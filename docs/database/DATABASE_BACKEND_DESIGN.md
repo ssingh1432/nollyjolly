@@ -305,6 +305,22 @@ The business owner must be able to manage category attributes through the NollyJ
 
 The exact permission granularity, approval flow for staff proposals, versioning strategy, data migration behaviour, rollback/forward-correction rules and audit schema remain open for detailed design. This approval records the business requirement and direction only; it does not authorise implementation.
 
+
+### AI-assisted product descriptions, specifications and translations
+
+**Business Owner selection: Option 3 — AI prepares content; staff review and approve before publication.**
+
+- AI may draft clear product descriptions, organise supplier-provided facts into structured specifications, and prepare translations for the supported customer-facing languages.
+- AI-generated content must remain a draft. It must never publish, activate or materially update a live product listing without an authorised staff member's explicit review and approval.
+- Staff must verify factual claims, measurements, materials, compatibility, warranty, safety information, included items and other specifications against reliable supplier/manufacturer information or other approved evidence. AI must not invent missing facts, infer unsupported product capabilities or turn uncertain information into a confident claim.
+- Where source information is missing, unclear or contradictory, the system should flag the field for staff confirmation, or leave it unspecified; it must not fill the gap by guessing.
+- Translations must preserve the meaning of the approved source content, product limitations, units and technical terms. Staff must review translations before publication, especially specifications, sizing, warranty and safety-related wording.
+- The review interface should show the source information and AI draft together, highlight missing/uncertain facts where possible, and allow staff to edit or reject the draft.
+- Record the source content, generated draft, language, model/service metadata where available, reviewer, approval time and published version in an appropriate audit/version history. Do not store unnecessary prompts or personal data.
+- AI content generation must respect role permissions, product status and the existing controlled publication workflow. AI must not change price, stock, supplier records, warranty terms or other operational facts as a side effect of writing copy.
+
+The detailed AI provider, prompt design, cost limits, data-retention rules, versioning model and approval permissions remain open for later API and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic publication.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -331,7 +347,10 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 | DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
-| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |\n| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |\n| DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
+| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |
+| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |
+| DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
+| DB-014 | AI drafts product descriptions, structured specifications and translations; authorised staff verify, edit and explicitly approve all content before publication; AI cannot invent unsupported facts or auto-publish | Approved by Business Owner on 16 December 2026; provider, workflow and detailed schema pending |
 
 ## 10. Approval gate
 
