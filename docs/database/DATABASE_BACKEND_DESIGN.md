@@ -1416,6 +1416,24 @@ NollyJolly will provide profitability intelligence at product, variant where cos
 
 **Open design work:** Exact profitability formulas, overhead allocation, treatment of taxes and returns, cost attribution, reporting periods, break-even assumptions and accountant-approved financial statement mappings remain to be specified and validated with a Nepal-qualified accountant before launch.
 
+## DB-069 — Financial year-end and accounting period management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide controlled accounting-period management, including:
+- Configurable financial-year start/end dates and monthly, quarterly and annual accounting periods, subject to accountant-confirmed Nepal requirements.
+- Period-end checklists covering bank/payment/courier reconciliation, supplier/customer balances, inventory valuation, returns/refunds, expenses, tax records, accruals and other required closing tasks.
+- Alerts for missing, pending, stale or unreconciled transactions and supporting documents before a period can be closed.
+- Review and approval workflow with clear status, responsible reviewer, timestamps and supporting evidence.
+- Authorised period locking after close to prevent ordinary backdated edits or postings into a closed period.
+- Controlled reopening only by appropriately authorised personnel, with reason, approval, scope, notifications and immutable audit history.
+- Corrections to closed periods through documented adjustment/reversal journal entries in an open period or another accountant-approved treatment; never silently rewrite or delete posted history.
+- Period-close reports and exportable accountant-ready records, including a record of outstanding exceptions and approved adjustments.
+
+**Approval and safety boundaries:** Only authorised finance/owner roles may close or reopen periods or approve adjustments. AI may identify possible issues and prepare explanations/checklists, but cannot close/reopen periods, post sensitive adjustments or submit statutory filings autonomously.
+
+**Open design work:** Financial-year dates, mandatory close checklist, materiality thresholds, locking permissions, reopening procedure, accounting treatment of prior-period corrections and statutory record-retention requirements must be confirmed with a Nepal-qualified accountant and legal/tax advisers before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1500,6 +1518,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-066 | Advanced expense management: expense capture, receipts, verification, recurring expenses, reimbursements, budgets, approval workflows, duplicate detection, accounting integration, cash-flow reporting and audit history. | Selected — Option 4 |
 | DB-067 | Complete cash-flow management: recorded/reconciled balances, forecasts, obligations, low-cash alerts, scenario planning, reports and AI-assisted advisory recommendations; transfers and commitments require human approval. | Selected — Option 4 |
 | DB-068 | Complete profitability intelligence: product/category/business profitability, landed and operating costs, returns, discounts, tax treatment, profit trends, break-even analysis and AI-assisted advisory recommendations; owner approval for pricing and business changes | Selected — Option 4; formulas, allocations and Nepal accounting/tax validation pending |
+| DB-069 | Configurable financial years; monthly/quarterly/annual closing; reconciliation checks; pending-item alerts; authorised period locking and controlled reopening; adjustment journals and audit history | Selected — Option 4; dates, close checklist, permissions and Nepal accounting/legal requirements pending professional validation |
 
 ## 10. Approval gate
 
