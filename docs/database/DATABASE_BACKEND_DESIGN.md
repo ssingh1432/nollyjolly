@@ -450,6 +450,26 @@ The workflow must:
 
 The detailed status matrix, default cancellation windows, category exceptions, permitted change types, refund/approval limits, customer-facing wording and staff escalation rules remain open for detailed design. This approval does not authorise implementation or live financial actions.
 
+## 7.21 Customer order tracking and delivery exception alerts (DB-021)
+
+**Approved business requirement — detailed tracking with proactive exception alerts (Option 4)**
+
+Customers must be able to view a clear order timeline with meaningful status changes. Where the selected courier supports a reliable integration, the system should also show courier tracking events and the latest available tracking information, along with an estimated delivery date when the courier or a validated internal calculation can provide one.
+
+The tracking experience must:
+- Present a customer-friendly timeline from order placement through fulfilment and delivery, without exposing internal-only notes or sensitive operational details.
+- Show courier tracking references and events when available through an approved courier integration. Clearly distinguish live/partner-provided tracking from the last status recorded by NollyJolly.
+- Display an estimated delivery date or window only when there is a reasonable source for it; identify estimates as estimates and update them when new information arrives.
+- Send relevant status notifications to customers using their permitted contact channels and applicable consent/preferences.
+- Detect configurable exceptions such as delivery delays, failed delivery attempts, stalled tracking, unexpected status sequences or unusual tracking activity, then create an actionable staff alert/escalation.
+- Notify customers when an exception materially affects their delivery or requires an action from them, using clear and accurate wording.
+- Handle missing, delayed, duplicated or out-of-order courier events safely. Validate incoming events, process them idempotently, and do not let an untrusted tracking event directly trigger a refund or other financial action.
+- Preserve an auditable record of tracking events, their source and receipt time, estimated-delivery changes, alerts, staff actions and customer notifications.
+
+Live courier tracking depends on the chosen courier's API/webhook capability, commercial access and service reliability. If a courier does not provide live tracking, the customer sees the latest status recorded by NollyJolly and the system must not imply that it has real-time visibility.
+
+Detailed event mapping, delay thresholds, estimated-delivery calculation, notification rules, courier-specific contracts and escalation ownership remain open for detailed design. This approval does not authorise a courier contract, live integration or implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -486,6 +506,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-018 | Complete inventory lifecycle with auditable stock movements, reservations, returns, damaged goods, reconciliation and alerts, plus supplier purchase orders and advisory replenishment recommendations; human approval required before supplier commitments or payments | Approved by Business Owner on 16 December 2026; inventory, supplier and purchasing schemas/workflows pending |
 | DB-019 | Automated order processing from placement through delivery, with owner-configurable rules and escalation for delayed, suspicious or high-value orders; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed states, rules, contracts and workflows pending |
 | DB-020 | Customer cancellation/change requests with owner-configurable rules by product/category, payment method, order/fulfilment status and time window; automatically apply eligible low-risk actions and route exceptions for staff review; refunds and material financial adjustments require authorised approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed status matrix, policy defaults and workflows pending |
+| DB-021 | Customer-facing order timeline, courier tracking where supported, estimated delivery information and proactive alerts for delays, failed attempts or unusual tracking activity; distinguish live courier data from last recorded status | Approved by Business Owner on 16 December 2026 (Option 4); courier capabilities, event mapping and thresholds pending |
 
 ## 10. Approval gate
 
