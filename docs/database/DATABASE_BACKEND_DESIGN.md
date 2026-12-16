@@ -726,6 +726,29 @@ The selected direction is:
 The exact data inventory, retention periods, customer request workflow, breach severity criteria, notification obligations, processor contracts and cross-border transfer controls require detailed design and review against Nepalese law and any other applicable law before launch. This decision records the required governance direction; it is not a legal compliance certification and does not authorise any live data processing changes.
 
 
+
+## 7.31 Saved delivery addresses and map-pin locations (DB-031)
+
+**Business Owner selection: Option 4 plus a customer-selected location pin on a map.**
+
+Customers should be able to save and manage multiple delivery addresses with clear labels such as Home, Office and Family. They should be able to select a default address, edit or remove saved addresses where legally and operationally permitted, and add or choose an address during checkout.
+
+The selected direction is:
+- Support multiple saved addresses per customer, each with a customer-defined or suggested label and an optional default designation. A customer may change the default at any time.
+- Provide a map interface where the customer can place, move and confirm a location pin for the exact delivery point.
+- Where the customer chooses to use device location, request permission at that moment and explain why it is needed. Do not access or continuously track device location in the background.
+- Allow manual map movement, map search and ordinary address entry as alternatives when location permission is declined, unavailable or inaccurate.
+- Store the confirmed coordinates together with a human-readable address and useful delivery details such as recipient name, phone number, ward/locality, street, house/building description, nearby landmark and delivery instructions, where applicable.
+- Show the selected pin and address back to the customer for confirmation before saving and before placing an order. Make it easy to correct an inaccurate pin.
+- Treat map coordinates as delivery guidance, not proof that a location is serviceable. Validate delivery coverage and any delivery charge using NollyJolly's configured service-area rules; route uncertain locations for staff confirmation.
+- Preserve an order-time snapshot of the selected delivery address, coordinates and instructions so later edits to a saved address do not alter an existing order.
+- Restrict access to precise delivery coordinates and contact details to staff and service providers who need them to fulfil the order. Do not expose customer address pins publicly or use them for unrelated analytics/marketing.
+- Select and verify a suitable map/geocoding provider, Nepal coverage, terms, privacy implications, availability, usage limits and costs before implementation. Provide a usable manual-entry fallback if the map provider is unavailable.
+- Test pin placement and correction, GPS permission denied, inaccurate GPS, address search, duplicate addresses, delivery-zone boundaries, checkout snapshots and mobile/browser compatibility.
+
+The exact address fields, coordinate precision, map/geocoding provider, delivery-zone rules, validation and retention controls remain for detailed design and provider/legal review. A map pin is optional customer-supplied delivery information; it does not authorise background location tracking or collection of more location data than necessary.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -772,6 +795,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-028 | Offer email/password, Google sign-in, phone-number OTP and additional approved identity providers where supported and justified; maintain one secure customer identity with verified account linking and consistent recovery/security controls | Approved by Business Owner on 16 December 2026 (Option 4); provider availability, costs and detailed workflows pending |
 | DB-029 | Flexible customer registration: collect only essential information initially and request additional profile, contact or delivery details when needed for a specific customer or operational purpose; separate optional data and marketing consent, support customer correction, and preserve order-time snapshots | Approved by Business Owner on 16 December 2026 (Option 4); detailed fields, validation, retention and legal review pending |
 | DB-030 | Comprehensive customer privacy governance: data minimisation and inventory, customer access/correction/deletion requests where lawful, separate consent management, retention rules, least-privilege access and audit trails, processor safeguards, breach response and owner-controlled privacy settings that preserve legal duties and customer rights | Approved by Business Owner on 16 December 2026 (Option 4); detailed data inventory, retention schedule, legal review and operational procedures pending |
+| DB-031 | Multiple saved and labelled delivery addresses with default selection, editing and checkout management, plus customer-confirmed map pins and optional permission-based device location; retain order-time address/coordinate snapshots, protect precise location data and provide manual-entry fallback | Approved by Business Owner on 16 December 2026 (Option 4 plus map pin); map provider, Nepal coverage, delivery-zone validation and detailed schema pending |
 
 ## 10. Approval gate
 
