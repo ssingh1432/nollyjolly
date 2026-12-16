@@ -975,6 +975,24 @@ Detailed delay thresholds, promised-date calculation, stale-feed rules, estimate
 Detailed OTP delivery and fallback methods, evidence types, customer reporting windows, retention periods, courier event authentication, manual verification permissions and COD reconciliation rules remain open for schema/workflow design and courier/legal/privacy verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.44 Incomplete orders and missing-item reports (DB-044)
+
+**Selected business requirement: Option 4 — customer online missing-item report with optional evidence, automatic order/shipment checks, staff investigation and an authorised replacement or refund process.**
+
+- Provide a customer-facing report flow linked to the relevant order, shipment and order items. Allow the customer to identify the missing product/variant and quantity, describe the issue and submit optional supporting evidence such as packaging or parcel photographs. Do not make a photograph mandatory where it is unavailable or inappropriate.
+- Validate the report against the order and shipment records, item quantities, split-shipment plan, dispatch/packing records and available courier/proof-of-delivery events. Detect duplicate reports and prevent the same missing quantity from receiving duplicate remedies. Automated checks may prioritise or flag inconsistencies but must not automatically reject a plausible customer report solely because a system or courier record says the parcel was complete.
+- Distinguish an item omitted during packing, a parcel or shipment not yet delivered, a partial shipment, a courier-reported complete delivery, a damaged parcel and an item allegedly delivered to the wrong recipient/location. If other parcels remain in transit, explain that clearly and keep the report associated with the affected shipment/item without treating undelivered goods as delivered.
+- Acknowledge the report with a case reference and status. Route it to a staff investigation queue using configurable priority and escalation rules. Staff should be able to review packing/dispatch records, parcel weight or scan data where available, courier evidence, customer-provided evidence and relevant communications; record findings, contact the courier/customer and request proportionate additional information where necessary.
+- Keep customer-submitted evidence private and access-controlled. Limit collection to relevant material, avoid requesting unnecessary personal or bystander information, apply file type/size and malware checks, and define retention and deletion rules subject to legal and dispute requirements. Do not expose internal investigation notes or another customer's data.
+- Resolve the case using an authorised outcome such as locating/dispatching the missing item, sending an approved replacement, issuing an authorised refund/credit or explaining a substantiated finding. Never send a replacement or issue a refund automatically merely because a form was submitted; financial remedies require the established human approval and payment controls. Any replacement must be available, correctly priced and linked to the original order/case without duplicate payment.
+- Preserve customer statutory rights and the approved returns, complaint and dispute processes. Internal evidence requirements, response windows or automated risk scores must not be used as an absolute barrier to a legitimate claim. Escalate ambiguous, disputed, repeated, high-value, safety-related or potentially fraudulent cases to an appropriately authorised reviewer.
+- Notify the customer of meaningful status changes and the outcome, with a clear route to request review or reopen where new evidence or a continuing issue exists. Do not describe a courier event as proof that the customer personally received every item unless the evidence supports that conclusion.
+- Maintain an auditable history of the report, affected item/quantity, shipment links, evidence references, automated checks and rule versions, staff access/actions, courier enquiries, decisions, approvals, replacement/refund links and customer notifications. Process retries and remedy actions idempotently; maintain consistency across order items, inventory, shipments, payments and accounting.
+- For split orders, assess missing quantities at the individual shipment and item level. A parcel's successful delivery must not close a report concerning a different parcel, and partial delivery must not be treated as fulfilment of the entire order.
+
+Detailed reporting windows, evidence standards, investigation service levels, courier data availability, duplicate-claim controls, remedy choices, retention periods and legal escalation rules remain open for schema/workflow design and Nepal legal/privacy/provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1034,6 +1052,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-041 | Customer delivery date/time changes: self-service selection before dispatch with capacity, courier, location and charge validation; staff escalation for exceptions | Approved by Business Owner in Phase 3; slot rules and provider capabilities pending verification |
 | DB-042 | Delivery delays: automated detection and customer notification, reliable revised estimates, staff escalation for serious cases, and resolution tracking through delivery | Approved by Business Owner in Phase 3; thresholds and provider mappings pending verification |
 | DB-043 | Delivery confirmation: courier evidence/OTP or authorised proof where supported, customer notification and problem reporting, with staff escalation for missing or disputed proof | Approved by Business Owner in Phase 3; courier evidence and legal/privacy controls pending verification |
+| DB-044 | Incomplete orders/missing items: customer report with optional evidence, automatic order/shipment checks, staff investigation and authorised replacement/refund resolution | Approved by Business Owner in Phase 3; evidence, service levels and legal/provider controls pending verification |
 
 ## 10. Approval gate
 
