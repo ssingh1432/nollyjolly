@@ -1825,6 +1825,33 @@ NollyJolly will support complete employee benefits and welfare administration, i
 
 **Implementation status:** Design decision approved; benefit catalogue, eligibility rules, claim evidence, accounting/tax treatment, privacy and Nepal legal requirements remain pending professional validation.
 
+### DB-088 — Employee Suggestions, Grievances and Whistleblowing
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support comprehensive employee voice and grievance management, including:
+
+- Confidential employee suggestions, complaints and grievance submissions.
+- Anonymous reporting where technically and operationally practical, with clear disclosure of any limits to anonymity.
+- A protected whistleblowing channel for serious misconduct, safety, fraud or legal concerns.
+- Case classification, priority, assignment and strictly restricted investigator access.
+- Evidence and document management with appropriate confidentiality safeguards.
+- Response targets, reminders, escalation and case-status tracking.
+- Investigation records, findings, resolution actions and documented closure.
+- Appeal or independent review routes, including conflict-of-interest handling.
+- Aggregated trend reports that avoid exposing complainant identities unnecessarily.
+- Immutable or protected audit history for access and case actions.
+
+**Controls and safeguards:**
+- Anti-retaliation protections and need-to-know access must be built into the workflow.
+- A person named in a complaint must not control access to, investigate, or approve closure of that complaint where a conflict exists.
+- Anonymous reporting must not promise absolute anonymity if technical metadata, external channels or legal obligations may reveal identity; limitations must be explained clearly.
+- AI may assist with routing or summarisation only under strict access controls; it must not decide whether allegations are true, identify anonymous reporters, or impose disciplinary outcomes.
+- Serious safety, criminal, regulatory or legally sensitive matters require prompt human escalation and qualified advice.
+- Nepal labour, whistleblower, privacy, evidence-retention and reporting requirements must be professionally validated before launch.
+
+**Implementation status:** Design decision approved; case taxonomy, investigator independence, anonymity model, escalation deadlines, appeal process and Nepal legal requirements remain pending validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1928,6 +1955,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-085 | Business travel: employee requests and purpose, approvals/limits/budgets, transport/accommodation arrangements, advances, itemised claims, receipts and verification, policy checks, reimbursements, cancellations, accounting integration and audit; commitments and payments require authorised approval | Selected — Option 4; Nepal tax, labour, reimbursement, accounting and retention requirements pending professional validation |
 | DB-086 | Employee loans and salary advances: applications, eligibility/affordability checks, approval limits, human approval, repayment schedules, balances, payroll integration, early repayment, separation settlement, hardship requests, statements and audit; no automatic lending or unlawful deductions | Selected — Option 4; Nepal labour/financial law, employee consent, interest/fees and deduction limits pending professional validation |
 | DB-087 | Employee benefits and welfare: configurable policies/eligibility, enrolment, allowances, insurance, statutory vs optional benefits, necessary dependant records, welfare requests/claims, approvals, renewals, payroll/accounting integration and audit; sensitive data restricted | Selected — Option 4; Nepal labour, tax, social-security, insurance and privacy requirements pending professional validation |
+| DB-088 | Employee voice/grievances: confidential and practical anonymous submissions, protected whistleblowing, restricted case access, conflict-aware investigation, evidence, response targets/escalation, appeal/review, resolutions, trend reports and audit; anti-retaliation safeguards | Selected — Option 4; Nepal labour, whistleblower, privacy, evidence-retention and reporting requirements pending professional validation |
 
 ## 10. Approval gate
 
