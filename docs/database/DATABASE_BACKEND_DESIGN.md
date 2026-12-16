@@ -201,6 +201,19 @@ This records the selected management approach. The exact table structure, versio
 
 The detailed schema, measurement units/precision, variant attributes, inventory reservation model, and update mechanism remain open for the later schema/API design and testing. This approval records product requirements and direction; it does not authorise implementation.
 
+### Product categorisation
+
+**Business Owner selection: Option 3 — one primary category with optional additional categories.**
+
+- Every product must have exactly one primary category.
+- A product may also be linked to one or more additional categories for navigation, browsing and product discovery.
+- The primary category is the default source for category-specific rules and defaults, including the relevant measurement-chart template where applicable.
+- Additional category links do not silently change a product's primary category, size chart or operational rules.
+- Product-specific measurement customisation remains available under the approved DB-010 approach.
+- Category assignments must be managed consistently so products do not appear in irrelevant or misleading categories.
+
+The detailed category hierarchy, whether categories can have parent/child levels, assignment constraints, URL/SEO behaviour and category-specific attributes remain open for the schema and API design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -227,6 +240,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 | DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
+| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |
 
 ## 10. Approval gate
 
