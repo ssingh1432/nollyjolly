@@ -1195,6 +1195,22 @@ Warranty duration and commencement rules, statutory rights after commercial warr
 
 The legal test for conformity, materiality, acceptable variation, burden and standard of proof, remedies, refund timing, exceptions and customer complaint rights must be reviewed against current Nepal consumer and e-commerce law by qualified counsel before launch. This records the business requirement only and does not authorise implementation.
 
+## Customer reports of missing or incorrect product safety information
+
+**Business Owner selection: Option 4 — online safety-information report, verified-source checks, immediate risk escalation, proportionate sales/dispatch controls and authorised corrective action.**
+
+- Provide a prominent customer route to report missing, incorrect, unclear or contradictory safety information for a product, including warnings, voltage/electrical ratings, safe-use instructions, installation guidance, chemical or material hazards, age restrictions and other category-specific precautions.
+- Link each report to the order line, product, variant, supplier, batch/serial identifier where available and the exact purchase-time listing and document versions. Preserve what the customer was shown at purchase.
+- Compare reported information with reliable manufacturer documentation, verified supplier records and applicable Nepal product-safety requirements. Record the source, version and verification date. Do not treat AI-generated text, an unverified supplier statement or an unrelated product document as authoritative safety evidence.
+- Allow optional photographs, packaging/label images, videos and document uploads. Do not require evidence that is unavailable or unreasonable to obtain before accepting a report. Protect evidence and customer personal information.
+- Immediately route credible or uncertain safety risks to trained staff and the designated product-safety workflow. For a potentially serious risk, authorised staff must be able to place a temporary hold on the affected product, variant, batch or serial range to prevent new sales, reservations, picking and dispatch while the issue is assessed. The hold must be proportionate, traceable and reviewable; urgent safety action must not wait for routine complaint processing.
+- Notify affected customers where warranted using verified, clear safety instructions and appropriate channels. Do not invent precautions or provide unverified technical advice. Where safe use cannot be confirmed, advise customers not to use or install the affected product until reliable guidance is available.
+- Investigate supplier/manufacturer records, other reports and potentially affected orders. Record risk assessment, decision owner, rationale, affected stock/customers, communications, corrective documents or labels, supplier action and any recall/regulatory escalation.
+- Release a safety hold only after an authorised person records verified corrective evidence and approval. Where a product is unsafe, non-compliant or cannot be made safe, arrange an appropriate legally compliant remedy, which may include return, replacement or refund. Refunds and material financial adjustments require authorised approval.
+- Preserve a complete, append-only audit history and link reports to product recalls, customer safety incidents, complaints, warranty and return/refund workflows. Ensure actions and notifications are idempotent and access to safety cases is restricted to appropriate roles.
+
+Applicable product standards, mandatory warnings and labels, import/sale obligations, regulator notification, recall duties, customer notification and evidence-retention requirements must be verified for each relevant product category under current Nepal law and qualified legal/product-safety advice before launch. This records the business requirement only and does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1267,6 +1283,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-054 | Missing/incorrect product documentation: online report, order-time document promise checks, verified supplier/manufacturer investigation and authorised document delivery or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); category-specific legal duties, document sources, safety and retention rules pending verification |
 | DB-055 | Expired/invalid/unfulfilled warranty reports: preserve purchase-time warranty terms, verify supplier/manufacturer coverage, investigate disputed claims and provide authorised lawful remedies | Approved by Business Owner in Phase 3 (Option 4); statutory warranty interaction, provider obligations and detailed remedy rules pending Nepal legal/provider verification |
 | DB-056 | Product differs from advertised specifications: preserve purchase-time listing snapshot, compare order/variant/dispatch details, investigate supplier/quality issues and provide authorised lawful remedy | Approved by Business Owner in Phase 3 (Option 4); conformity standards, acceptable variation and remedy deadlines pending Nepal legal review |
+| DB-057 | Missing/incorrect product safety information: online report, verified-source checks, immediate risk escalation, proportionate stock/sales holds and authorised corrective action | Approved by Business Owner in Phase 3 (Option 4); category-specific standards, regulator duties and notification rules pending Nepal legal/product-safety verification |
 
 ## 10. Approval gate
 
