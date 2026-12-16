@@ -1749,6 +1749,31 @@ NollyJolly will support complete employee separation management, including:
 
 **Implementation status:** Design decision approved; separation reason taxonomy, notice rules, approval roles, final-settlement formulas, document templates and Nepal legal requirements remain pending professional validation.
 
+### DB-085 — Employee Travel and Business Expense Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support complete business travel management, including:
+
+- Employee travel requests with business purpose, destination, dates and supporting details.
+- Configurable approval levels, spending limits and travel budgets.
+- Transport and accommodation arrangements, with booking details and supplier records where applicable.
+- Travel advances, expense claims and itemised expense records.
+- Receipt/document uploads, verification and duplicate-claim detection.
+- Policy checks, exceptions and approval history.
+- Reimbursement tracking, cancellation records and reconciliation of advances.
+- Accounting, budget and payroll/reimbursement integration where appropriate.
+- Reports and audit history for requests, approvals, commitments, claims and payments.
+
+**Controls and safeguards:**
+- Travel bookings and spending commitments must not be made without the required authorised approval.
+- The system must distinguish requested, approved, booked, incurred, claimed, reimbursed and reconciled amounts/statuses.
+- Expense claims require appropriate evidence and human review; automated checks may flag anomalies but must not independently reject legitimate claims or make payments.
+- Employee travel and location information must be limited to a legitimate business purpose, with role-restricted access and retention controls.
+- Nepal tax, labour, reimbursement, accounting and record-retention requirements must be professionally validated before launch.
+
+**Implementation status:** Design decision approved; travel policy, approval limits, eligible expense categories, evidence rules, reimbursement timelines and legal/accounting treatment remain pending validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1849,6 +1874,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-082 | Workforce scheduling: configurable shifts/breaks, availability, workload forecasting and schedule suggestions, approved shift swaps, absence coverage, working-hour/rest/overtime alerts, holiday/leave/attendance/payroll integration, notifications and audit; schedules are distinct from proof of attendance | Selected — Option 4; Nepal labour-law limits, privacy and calculation rules pending professional validation |
 | DB-083 | Recruitment: job descriptions and vacancy approvals, online applications, CV/document storage, applicant tracking, job-related screening, interviews/evaluations, candidate communication, offer approvals, lawful reference/background checks, analytics and audit; AI is administrative support only and cannot make hiring decisions | Selected — Option 4; Nepal employment, fairness, privacy, verification and retention requirements pending professional validation |
 | DB-084 | Employee separation: resignation and employer-initiated workflows, notice periods, HR/legal review and approvals, exit interviews, handovers, asset returns, access revocation, final payroll/settlement, statutory documents and audit; no automated termination decisions | Selected — Option 4; Nepal labour-law grounds, procedures, notice, dues, employee rights and retention requirements pending professional validation |
+| DB-085 | Business travel: employee requests and purpose, approvals/limits/budgets, transport/accommodation arrangements, advances, itemised claims, receipts and verification, policy checks, reimbursements, cancellations, accounting integration and audit; commitments and payments require authorised approval | Selected — Option 4; Nepal tax, labour, reimbursement, accounting and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
