@@ -1114,6 +1114,25 @@ This decision adds explicit post-sale customer and order handling to the broader
 
 Recall classification, mandatory notification timelines and channels, regulator reporting, customer remedy, safety wording, evidence retention and closure requirements must be verified against the actual recall notice and applicable Nepal law with qualified advice before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
+## Customer product-safety incident reporting and response
+
+**Business Owner selection: Option 4 — dedicated safety reporting, risk classification, urgent escalation, affected-product checks, proportionate controls and customer follow-up.**
+
+This decision complements DB-025 and DB-051. It covers individual safety incident reports and routes incidents into the existing recall/safety case process when a broader product or batch risk is identified.
+
+- Provide a dedicated customer-facing safety report route accessible from the order/product page and support area. Accept reports even when the customer cannot find an order record, where a product may have been gifted or purchased elsewhere; collect only the information needed to assess the report.
+- Allow optional photographs, video or other supporting details where safe and appropriate, plus product/variant, order reference if available, batch/serial/label details, incident date, description, and whether injury, property damage or ongoing danger is reported. Do not ask customers to recreate a dangerous event or handle/use a potentially unsafe product to obtain evidence.
+- Display clear emergency guidance: if someone is in immediate danger or needs urgent medical/fire/electrical assistance, contact the appropriate local emergency service or qualified professional first. NollyJolly support is not an emergency response service and must not delay urgent help.
+- Automatically assign a preliminary severity/urgency using conservative rules and available signals, but label it as a triage aid, not a diagnosis or definitive safety assessment. Allow staff to raise severity; uncertain or potentially serious incidents must be escalated promptly to the owner and designated safety lead.
+- Check relevant product, variant, supplier, batch/serial, purchase, stock, shipment, warranty, complaint and prior incident records. Identify potential related reports and affected customers, while clearly showing gaps in traceability and avoiding unsupported conclusions.
+- Where credible evidence indicates an ongoing or serious risk, an authorised person may immediately pause the affected listing, reservation, picking and dispatch, and quarantine identifiable stock. Record scope, rationale, evidence, decision-maker, timestamp and review status. Urgent temporary holds must trigger immediate owner notification and prompt review; do not automatically impose broad supplier/product bans solely on an unverified isolated allegation.
+- Assign a trained staff member to investigate, preserve relevant evidence, contact the customer safely, coordinate with the supplier/manufacturer and determine whether DB-025/DB-051 recall handling or legal/regulatory escalation is required. Keep customer-facing updates separate from internal notes and restrict sensitive incident evidence.
+- Track actions and outcomes, including safety advice approved from authoritative sources, return/collection, inspection, repair, replacement, refund, supplier corrective action and any required external notification. Do not generate medical, electrical or other technical safety instructions using AI without qualified verification.
+- Keep the reporter informed of case status and provide a complaint/escalation route. Protect personal and potentially sensitive injury information with strict access, minimisation, retention and audit controls.
+- Record every triage change, notification, evidence access, investigation, stock/listing control, approval and resolution. Make intake, alerts, holds and approved remedies idempotent. Do not automatically close a serious incident because a customer has not replied.
+
+Incident severity criteria, emergency wording, response targets, reporting obligations, safety instructions, evidence retention and regulator/manufacturer escalation must be verified with qualified Nepal legal and relevant product-safety professionals before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1181,6 +1200,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-049 | Order reported not received despite courier-delivered status: online shipment-linked report, delivery-evidence checks, staff investigation and authorised, evidence-based remedy; no automatic rejection or automatic refund solely from a status/claim | Approved by Business Owner in Phase 3 (Option 4); courier evidence, legal/privacy controls and detailed workflow pending verification |
 | DB-050 | Counterfeit/suspected counterfeit reports: online reporting with optional evidence, supplier/product traceability checks, staff investigation, proportionate authorised listing/stock controls and legally compliant customer remedies | Approved by Business Owner in Phase 3 (Option 4); authenticity standards, Nepal legal/regulatory review, supplier verification and detailed workflow pending |
 | DB-051 | Post-sale product recalls: trace affected batches and customers, stop affected sales/dispatch, issue and track safety notifications, coordinate returns or other recall remedies, and retain human oversight and auditable closure; extends DB-025 | Approved by Business Owner in Phase 3 (Option 4); recall law, authority instructions, notification channels/timelines and detailed workflow pending verification |
+| DB-052 | Customer product-safety incidents: dedicated report route, conservative urgency triage, prompt escalation, product/batch/customer traceability checks, authorised proportionate sales/stock holds and documented follow-up; integrates with DB-025/DB-051 | Approved by Business Owner in Phase 3 (Option 4); Nepal legal/regulatory duties, expert safety protocols, response targets and detailed workflow pending verification |
 
 ## 10. Approval gate
 
