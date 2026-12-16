@@ -749,6 +749,29 @@ The selected direction is:
 The exact address fields, coordinate precision, map/geocoding provider, delivery-zone rules, validation and retention controls remain for detailed design and provider/legal review. A map pin is optional customer-supplied delivery information; it does not authorise background location tracking or collection of more location data than necessary.
 
 
+
+## 7.32 Customer phone-number verification and sensitive-action checks (DB-032)
+
+**Business Owner selection: Option 4 — verify phone numbers when added, before the first COD order, when changed and for other appropriate sensitive account activities.**
+
+NollyJolly should verify that a customer can receive messages at a phone number before treating that number as verified or relying on it for important order and account workflows.
+
+The selected direction is:
+- Require OTP verification when a customer adds a phone number or registers with a phone number.
+- Require a verified phone number before the customer's first cash-on-delivery (COD) order. If the number is already verified for the account, do not ask for unnecessary repeat verification unless risk signals or a policy rule justify it.
+- Require verification of a new number when a customer changes their phone number. Keep the existing verified number active until the new number is successfully verified, with a secure recovery path if the old number is inaccessible.
+- Require step-up verification for other sensitive account activities where proportionate, based on risk and owner-approved security rules. Do not use OTP as the sole safeguard for every high-risk action.
+- Generate short-lived, single-use OTP challenges; enforce attempt limits, resend cooldowns, rate limits, abuse detection and safe expiry. Never log or store OTP values in plaintext application logs or expose them to staff.
+- Bind each challenge to its intended account, phone number and purpose so an OTP for one action cannot be replayed for another action or account.
+- Record verification status, verified timestamp, masked destination, purpose and provider delivery outcome. Store only the minimum challenge metadata needed for security, support and audit.
+- Handle delivery failures and provider outages with clear retry limits and a safe alternative support path. Do not mark a number verified when delivery or verification is uncertain.
+- Keep transactional OTP messages separate from promotional messages and marketing consent. Explain any applicable SMS charges or delivery limitations.
+- Protect against account enumeration, SIM-swap/social-engineering risks and repeated OTP abuse. Staff must not be able to bypass verification informally; exceptional recovery requires an authorised, audited process.
+- Test OTP expiry, replay prevention, wrong-code attempts, resend limits, number changes, first-COD gating, provider outage, duplicate numbers and recovery flows across supported devices.
+
+The OTP delivery provider, supported countries/numbers, Nepal delivery reliability, per-message costs, retry thresholds and detailed risk rules remain open for provider verification and detailed design. This decision does not authorise live SMS provider activation or guarantee that OTP delivery is instantaneous or available on every network.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -796,6 +819,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-029 | Flexible customer registration: collect only essential information initially and request additional profile, contact or delivery details when needed for a specific customer or operational purpose; separate optional data and marketing consent, support customer correction, and preserve order-time snapshots | Approved by Business Owner on 16 December 2026 (Option 4); detailed fields, validation, retention and legal review pending |
 | DB-030 | Comprehensive customer privacy governance: data minimisation and inventory, customer access/correction/deletion requests where lawful, separate consent management, retention rules, least-privilege access and audit trails, processor safeguards, breach response and owner-controlled privacy settings that preserve legal duties and customer rights | Approved by Business Owner on 16 December 2026 (Option 4); detailed data inventory, retention schedule, legal review and operational procedures pending |
 | DB-031 | Multiple saved and labelled delivery addresses with default selection, editing and checkout management, plus customer-confirmed map pins and optional permission-based device location; retain order-time address/coordinate snapshots, protect precise location data and provide manual-entry fallback | Approved by Business Owner on 16 December 2026 (Option 4 plus map pin); map provider, Nepal coverage, delivery-zone validation and detailed schema pending |
+| DB-032 | Verify customer phone numbers by OTP when added/registered, before first COD order, when changed and for proportionate sensitive account actions; use short-lived single-use challenges, rate limits, abuse protection, audited recovery and provider-failure handling | Approved by Business Owner on 16 December 2026 (Option 4); provider, Nepal delivery reliability, costs and detailed thresholds pending |
 
 ## 10. Approval gate
 
