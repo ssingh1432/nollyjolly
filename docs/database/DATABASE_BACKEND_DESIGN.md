@@ -1314,6 +1314,29 @@ NollyJolly shall support a controlled supplier accounts-payable workflow coverin
 
 **Open design work:** Detailed invoice/payment schemas, matching tolerances, approval limits, payment methods, multi-currency treatment, credit-note handling, reconciliation rules and reports remain to be specified in the Phase 3 design.
 
+## DB-064 — Financial records and accounting management
+
+**Decision:** Option 4 selected — complete accounting management.
+
+NollyJolly shall provide an integrated accounting capability designed around double-entry bookkeeping and a controlled, auditable financial record. The design shall cover:
+
+- A configurable chart of accounts suitable for the business and reviewed for Nepal accounting requirements.
+- Balanced journal entries, with debits and credits validated before posting.
+- Sales, sales returns, discounts, refunds, purchase invoices, supplier credit notes, operating expenses, inventory-related accounting, payment fees and other supported business transactions.
+- Reconciliation of recorded payments and receipts against verified bank, payment-provider and courier/COD settlement records.
+- Tax-related records and reports, with tax calculations and classifications driven only by verified, accountant-approved rules.
+- Financial statements and management reports, including profit and loss, balance sheet, cash flow, trial balance, general ledger, receivables/payables and relevant reconciliation reports.
+- Accountant-ready exports and controlled access for an accountant or authorised finance role.
+- Period controls, source-document links, transaction references, audit history and traceability from financial entries back to orders, supplier invoices, receipts, refunds and payments.
+- Exact monetary representation, explicit currency codes and documented currency-conversion rates/sources where multi-currency transactions are recorded.
+- Corrections to posted entries through authorised reversal and replacement/adjustment entries; posted financial history must not be silently overwritten or deleted.
+
+**Approval and access controls:** The system may prepare draft entries and accounting suggestions from operational events, but posting, material adjustments, period closing and other sensitive financial actions must follow authorised human approval and role limits. Automated processes must not bypass approval requirements. The owner interface should present clear business summaries and exception tasks rather than exposing unnecessary accounting complexity.
+
+**Compliance boundary:** Nepal-specific accounting standards, tax registrations, tax rates, invoice requirements, fiscal-year rules, statutory reports, retention periods and filing obligations must be verified with a Nepal-qualified accountant and, where necessary, legal counsel before launch. The system must not present unverified tax calculations or reports as legally compliant.
+
+**Open design work:** Detailed account codes, journal-generation rules, inventory costing method, tax treatment, fiscal periods, closing/reopening controls, multi-currency accounting, report layouts, accountant access and approval thresholds remain to be specified in Phase 3.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1393,6 +1416,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-061 | Supplier compliance management: secure supplier document records, role-based verification and approval, expiry monitoring and renewal alerts, configurable requirements by supplier/product risk, auditable supplier risk history and proportionate holds on affected purchasing/sourcing where mandatory documents are missing or invalid | Approved by Business Owner in Phase 3 (Option 4); exact Nepal legal/tax/customs requirements, document verification methods and retention rules pending specialist verification |
 | DB-062 | Supplier performance management: track delivery reliability, quality/conformity, order accuracy, pricing consistency, compliance, complaints/returns and corrective actions; provide transparent metrics, trend reports and improvement/alternative recommendations; require human approval for material supplier suspension or replacement decisions | Approved by Business Owner in Phase 3 (Option 4); metric definitions, attribution, weighting, thresholds and supplier/legal review pending |
 | DB-063 | Complete supplier accounts payable: invoice verification, PO/receipt matching, payment schedules, partial payments, balances, credit notes, disputes, reminders and reports; actual payments require human approval and verified reconciliation. | Selected — Option 4 |
+| DB-064 | Complete accounting management: double-entry bookkeeping, chart of accounts, journals, sales/purchase accounting, payment reconciliation, tax records, financial statements and accountant-ready reports; sensitive postings require authorised approval. | Selected — Option 4 |
 
 ## 10. Approval gate
 
