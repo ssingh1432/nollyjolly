@@ -2163,6 +2163,24 @@ The detailed schema, provider selection, channel-specific webhook contracts, ide
 
 **Implementation status:** Business capability approved; channel/provider feasibility, detailed data model, integrations, permissions, consent and retention controls remain pending.
 
+## 7.97 Central business document and digital file management
+
+**Decision: DB-101 — Option 4 approved.**
+
+NollyJolly will provide a central document and digital-file management capability covering:
+
+- A searchable document library with folders, categories, metadata and controlled ownership.
+- Version history, draft/review/approved states and controlled document replacement.
+- Configurable review and approval workflows with named approvers and recorded decisions.
+- Electronic signatures only through verified providers and where the signature method is legally valid for the document and transaction.
+- Expiry, renewal and review reminders for contracts, licences, insurance, supplier documents, employee records and other controlled files.
+- Role- and purpose-based access, secure sharing, download controls where supported, and access history.
+- Search by title, category, owner, related project, supplier, employee, contract or business record.
+- Retention schedules, legal holds, authorised disposal and auditable deletion.
+- AI-assisted document classification, extraction and search, with source references and human review for consequential outputs.
+
+**Security and governance requirements:** Documents must inherit the access restrictions of their business domain. Employee, financial, identity, legal and other sensitive records require appropriately restricted access. Public links must be time-limited and revocable where supported. Malware scanning, file-type and size limits, encryption, backup and restore testing are required. AI must not bypass permissions, make legal determinations, approve documents, apply signatures or dispose of records autonomously. Retention and deletion must preserve statutory records and active legal holds. The precise electronic-signature, privacy, retention and evidentiary requirements must be validated by qualified Nepalese legal/accounting professionals before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2279,6 +2297,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-098 | Complete project and task management: projects/workspaces, tasks/subtasks, milestones, dependencies, assignments, workload planning, budgets/expenses, documents/discussions, approvals, recurring tasks, progress, notifications, reports and AI-assisted planning | Selected — Option 4; employee privacy, labour/time-monitoring, document retention, procurement and financial approval rules require professional validation |
 | DB-099 | Complete meeting and appointment management: internal/external meetings, participants and availability, invitations, calendar integration, agendas, minutes, decisions, action items, approvals, attachments, recurring meetings, reminders, attendance, follow-ups and searchable history | Selected — Option 4; Nepal privacy, employment, recording/consent, evidence, electronic-signature and retention requirements require professional validation |
 | DB-100 | Complete unified business communication management: unified inbox, supported email/phone/WhatsApp/SMS/web chat/social channels, contact history, assignment, internal notes, templates, routing, response tracking, attachments, consent, escalation, analytics and audit | Selected — Option 4; provider availability/terms and Nepal privacy, consumer, telecom, marketing, employment, cross-border data and recording/consent requirements require validation |
+| DB-101 | Complete central business document and digital-file management | Option 4 | Approved; implementation and Nepal legal validation remain pending |
 
 ## 10. Approval gate
 
