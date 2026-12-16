@@ -409,22 +409,46 @@ The detailed inventory schema, stock-state definitions, warehouse/location rules
 
 ## 7.19 Order processing and automation (DB-019)
 
-**Approved business requirement — automated standard order workflow**
+**Approved business requirement — configurable automated order workflow (Option 4)**
 
-The system will manage the standard customer order journey automatically from placement through delivery. Customers receive status notifications at meaningful stages, while staff handle exceptions through an order-management queue.
+The system will manage the standard customer order journey automatically from placement through delivery. Customers receive status notifications at meaningful stages. The business owner can configure automation rules and escalation conditions for delayed, suspicious or high-value orders; staff handle exceptions through an order-management queue.
 
 The order workflow must:
 - Validate product availability, pricing, discounts, delivery eligibility and required customer/order details on the server before accepting an order.
 - Coordinate order status transitions with payment and COD workflows; an order status must not incorrectly imply that payment has been received or settled.
 - Support COD and approved online-payment flows, including verified payment-provider callbacks and idempotent event handling.
 - Trigger appropriate customer notifications when order status materially changes, with delivery-channel preferences, consent and retry/failure handling respected.
-- Route exceptions such as failed or uncertain payments, stock conflicts, incomplete details, delivery failures and delayed orders to staff for review and action.
-- Keep an auditable history of status changes, automated actions, staff interventions, notification attempts and relevant actor/system identities.
+- Allow the owner to configure operational rules and escalation thresholds for delayed, suspicious or high-value orders. Rules must be explicit, reviewable, versioned and auditable; they must not silently grant staff additional permissions.
+- Route exceptions such as failed or uncertain payments, stock conflicts, incomplete details, delivery failures and triggered risk/escalation conditions to the appropriate staff queue.
+- Keep an auditable history of status changes, automated actions, rule versions, staff interventions, notification attempts and relevant actor/system identities.
 - Enforce valid state transitions and permissions server-side; retries or duplicate provider/courier events must not repeat fulfilment or financial effects.
 
 Automation must not bypass required human approval for refunds, financial adjustments, or cancellations/changes that create a financial or fulfilment risk. Staff intervention must be available when an order cannot safely progress automatically.
 
-Detailed order states, transition rules, cancellation windows, exception thresholds, notification templates/channels, courier integration contracts, refund workflows and escalation timing remain open for detailed design. This approval does not authorise live notifications, payment processing, courier commitments or implementation.
+Detailed order states, transition rules, configurable thresholds, notification templates/channels, courier integration contracts, refund workflows and escalation timing remain open for detailed design. This approval does not authorise live notifications, payment processing, courier commitments or implementation.
+
+## 7.20 Customer-requested order cancellations and changes (DB-020)
+
+**Approved business requirement — configurable customer self-service and automated eligibility checks (Option 4)**
+
+Customers may submit cancellation or change requests through their account or the supported order-support channel. The system checks the order's current status and the owner's configurable policy rules to determine which actions are permitted automatically and which require staff review.
+
+The owner must be able to configure cancellation/change rules by relevant factors, including:
+- Product or product category, including products with special sourcing, preorder or customisation conditions.
+- Payment method and payment state, including COD and online payments.
+- Order and fulfilment status, such as placed, confirmed, being prepared, dispatched and delivered.
+- Configurable time windows and operational cut-off points.
+
+The workflow must:
+- Explain to customers whether a request is accepted automatically, needs staff review or is no longer eligible, with a clear reason and next step.
+- Apply eligible low-risk changes only after server-side validation of stock, price, delivery and payment consequences.
+- Route requests outside the configured rules, after dispatch, or with uncertain fulfilment/payment state to staff for review.
+- Require authorised human approval for refunds, financial adjustments and any action with material financial consequences; automation must never promise or issue an unapproved refund.
+- Prevent duplicate requests and repeated side effects through idempotency and clear request status tracking.
+- Notify customers of request receipt, decision and completion, and preserve an audit history of the customer request, policy/rule version, decision, staff intervention and resulting order changes.
+- Keep original order history and financial records traceable; do not silently overwrite or delete historical events.
+
+The detailed status matrix, default cancellation windows, category exceptions, permitted change types, refund/approval limits, customer-facing wording and staff escalation rules remain open for detailed design. This approval does not authorise implementation or live financial actions.
 
 ## 8. Current design status and audit boundary
 
@@ -460,7 +484,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
 | DB-017 | System recommends promotions using stock, demand and sales signals; owner or specifically authorised approver must approve all promotions before activation; server-side discount validation, margin guardrails and automatic expiry required | Approved by Business Owner on 16 December 2026; recommendation logic, schema and workflow pending |
 | DB-018 | Complete inventory lifecycle with auditable stock movements, reservations, returns, damaged goods, reconciliation and alerts, plus supplier purchase orders and advisory replenishment recommendations; human approval required before supplier commitments or payments | Approved by Business Owner on 16 December 2026; inventory, supplier and purchasing schemas/workflows pending |
-| DB-019 | Automated standard order processing from placement through delivery, customer status notifications and staff exception handling; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026; detailed states, contracts and workflows pending |
+| DB-019 | Automated order processing from placement through delivery, with owner-configurable rules and escalation for delayed, suspicious or high-value orders; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed states, rules, contracts and workflows pending |
+| DB-020 | Customer cancellation/change requests with owner-configurable rules by product/category, payment method, order/fulfilment status and time window; automatically apply eligible low-risk actions and route exceptions for staff review; refunds and material financial adjustments require authorised approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed status matrix, policy defaults and workflows pending |
 
 ## 10. Approval gate
 
