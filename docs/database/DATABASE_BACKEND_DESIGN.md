@@ -356,6 +356,24 @@ This approval records the business requirement and direction only; it does not a
 
 The detailed cost-component catalogue, landed-cost allocation formulas, exchange-rate source and update policy, target margin rules, tax treatment, rounding, price history and approval thresholds remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic price changes.
 
+
+### Discounts and promotional pricing recommendations
+
+**Business Owner selection: Option 3 — the system recommends promotions using stock, demand and sales signals; the owner approves before activation.**
+
+- The system may analyse relevant business information such as stock age and quantity, sales velocity, demand trends, seasonality and product performance to suggest a promotion or discount.
+- Each recommendation should explain why it is being suggested, which products/variants it affects, the proposed discount, expected impact on revenue and margin, and the assumptions or data period used.
+- Recommendations are advisory only. No AI or automated process may create, activate, extend or change a live promotion without explicit approval from the owner or another person specifically authorised under the owner's approval rules.
+- Before approval, calculate the expected selling price and margin using the approved cost model, including relevant landed costs, payment fees and any delivery subsidy. Clearly flag a promotion that falls below the owner's configured minimum price or margin guardrail. Any exception requires explicit authorised approval and an audit record.
+- The promotion workflow must define eligible products/variants, customer eligibility, discount type and value, usage limits, start/end time, stacking rules, exclusions and funding responsibility (for example, whether the store or a supplier funds the discount).
+- Approved promotions must have a clear effective period and automatic expiry at the approved end time. Expiry must restore the correct regular price without overwriting the underlying approved base price.
+- Validate all discount calculations and eligibility on the server at checkout. Do not trust prices, coupon values or eligibility sent by the browser. Prevent unintended stacking, duplicate redemption and race conditions through transactional validation and appropriate uniqueness/usage controls.
+- Record recommendation details, supporting inputs or references, approver, approval time, final terms, activation and expiry outcomes, and any later changes. Preserve historical order pricing and promotion snapshots.
+- Staff may be allowed to prepare or submit promotion proposals according to configurable permissions, but a proposal must not become active merely because it was created.
+- Use privacy-conscious, aggregated business signals for recommendations where possible; do not use sensitive customer attributes or expose individual customer purchase histories unnecessarily.
+
+The detailed recommendation logic, promotion/coupon schema, eligible discount types, stacking rules, margin floors, approval permissions, reporting and expiry/reconciliation behaviour remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise automatic promotion activation or implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -388,6 +406,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-014 | AI drafts product descriptions, structured specifications and translations; authorised staff verify, edit and explicitly approve all content before publication; AI cannot invent unsupported facts or auto-publish | Approved by Business Owner on 16 December 2026; provider, workflow and detailed schema pending |
 | DB-015 | Owner-configurable, granular catalogue permissions for creating, editing, reviewing, publishing, unpublishing/deactivating and archiving products; server-side enforcement and audit history required | Approved by Business Owner on 16 December 2026; detailed permissions matrix and workflow pending |
 | DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
+| DB-017 | System recommends promotions using stock, demand and sales signals; owner or specifically authorised approver must approve all promotions before activation; server-side discount validation, margin guardrails and automatic expiry required | Approved by Business Owner on 16 December 2026; recommendation logic, schema and workflow pending |
 
 ## 10. Approval gate
 
