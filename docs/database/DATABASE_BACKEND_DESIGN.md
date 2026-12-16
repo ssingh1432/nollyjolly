@@ -1244,6 +1244,22 @@ Recall triggers, regulator reporting and deadlines, customer notification requir
 
 This is a business and system requirement, not a legal finding or proof of authenticity. Exact evidence standards, escalation timelines, authority/rights-holder contacts, supplier contractual protections, stock disposition and customer remedies must be verified under current Nepal law and qualified legal advice before launch.
 
+## Country-of-origin declarations and discrepancy management
+
+**Business Owner selection: Option 4 — documented country-of-origin verification, comparison with advertised claims and received goods, discrepancy escalation, proportionate sales controls and lawful customer remedies.**
+
+- Capture country-of-origin information at product and, where origin may vary, batch/variant level. Distinguish country of manufacture from country of dispatch, supplier location, exporter location and country of import; never present one as another.
+- Record the supplier/manufacturer declaration, the person or organisation making it, date, supporting documents and their source. Retain relevant purchase-order, invoice, import/clearing and batch/lot records where available. Record document validity and review status; a declaration alone is not conclusive proof.
+- Preserve the exact country-of-origin claim and supporting disclosure shown to the customer at the time of purchase. Later edits must not overwrite historical order-time product information.
+- Compare declarations and available supporting evidence with the listing, packaging, labels, product markings and received-goods inspection. Record discrepancies, reviewer, evidence, confidence and resolution. Do not infer origin solely from shipping route, seller address, barcode prefix or language on packaging.
+- Support customer reports where the received product's origin appears inconsistent with the listing or required disclosure. Link the report to the order line, product, supplier and relevant batch/receipt; accept proportionate optional evidence and provide a case reference.
+- Where a credible discrepancy could mean a materially misleading claim, unlawful import/sale or product-safety/compliance issue, escalate promptly. Authorised staff may apply a proportionate precautionary hold to the affected listing or traceable stock while the facts are checked. Record scope, reason, authoriser and review; do not automatically accuse a supplier or classify goods as illegal based only on an unexplained discrepancy.
+- Investigate with the supplier, manufacturer, importer/clearing agent and relevant competent authority where appropriate. Correct inaccurate listings before further sale. If a material mismatch is confirmed, assess affected customers and provide remedies required by applicable Nepal law and the purchase agreement, including return, replacement or refund where appropriate; financial remedies require authorised approval.
+- If origin genuinely varies between batches or sourcing changes, disclose this clearly before purchase and preserve the actual batch-level information linked to the fulfilled order. Do not make unsupported claims such as "Made in Japan", "Made in Nepal" or "country of origin certified".
+- Restrict access to commercial/import documents and customer reports by role. Maintain an auditable history of declarations, document review, listing changes, stock holds, supplier follow-up, customer communications and case closure.
+
+Country-of-origin declarations, labelling, customs/import documents, mandatory disclosure, acceptable evidence, competent authorities, record-retention periods and remedies must be verified against current Nepal customs, consumer-protection, e-commerce and product-specific requirements with a qualified Nepal customs/legal adviser before launch. This records the business requirement only; it is not a legal determination that a particular product's origin is established.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1319,6 +1335,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-057 | Missing/incorrect product safety information: online report, verified-source checks, immediate risk escalation, proportionate stock/sales holds and authorised corrective action | Approved by Business Owner in Phase 3 (Option 4); category-specific standards, regulator duties and notification rules pending Nepal legal/product-safety verification |
 | DB-058 | Manufacturer/regulatory recalls: verify notices, trace affected products and customers, apply precautionary/confirmed recall controls, coordinate approved notifications and remedies, and retain authorised oversight | Approved by Business Owner in Phase 3 (Option 4); Nepal regulator deadlines, notification duties, remedy and release rules pending legal/product-safety verification |
 | DB-059 | Suspected counterfeit products: verify supplier and authenticity evidence, accept customer reports, apply proportionate precautionary sales/stock controls for credible risk, investigate and provide authorised lawful remedies; retain evidence and audit history | Approved by Business Owner in Phase 3 (Option 4); authenticity standards, Nepal legal/regulatory duties, evidence thresholds and detailed workflow pending verification |
+| DB-060 | Country-of-origin controls: record supplier/manufacturer declarations and supporting evidence, distinguish manufacture from dispatch/import location, preserve purchase-time claims, compare listings with received goods, investigate discrepancies, apply proportionate authorised holds and provide lawful remedies | Approved by Business Owner in Phase 3 (Option 4); Nepal customs/labelling/consumer-law requirements, evidence standards and detailed workflow pending specialist verification |
 
 ## 10. Approval gate
 
