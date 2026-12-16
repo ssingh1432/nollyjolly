@@ -1774,6 +1774,31 @@ NollyJolly will support complete business travel management, including:
 
 **Implementation status:** Design decision approved; travel policy, approval limits, eligible expense categories, evidence rules, reimbursement timelines and legal/accounting treatment remain pending validation.
 
+### DB-086 — Employee Loans and Salary Advance Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support employee loan and salary advance administration, including:
+
+- Employee applications with purpose, requested amount and supporting information.
+- Configurable eligibility criteria, affordability checks and approval limits.
+- Human review and authorised approval workflows.
+- Agreed repayment schedules, outstanding balances and employee statements.
+- Payroll integration for approved, lawful deductions only.
+- Early repayment, schedule changes and balance reconciliation.
+- Hardship requests and documented exception handling.
+- Settlement review when employment ends.
+- Complete application, consent, decision, repayment and audit history.
+
+**Controls and safeguards:**
+- The system must not autonomously approve or deny loans, set individual terms, or initiate disbursements.
+- No interest, fee, payroll deduction, set-off or recovery may be applied unless its legal basis, limits, disclosure and required employee consent have been verified under applicable Nepal law.
+- Payroll deductions must be separately authorised, transparent to the employee and subject to statutory protections; business settings cannot override legal limits.
+- Loan balances and repayments must reconcile to payroll and accounting records; corrections must preserve an auditable history.
+- Employee financial information must be strictly access-restricted and retained only as legally and operationally necessary.
+
+**Implementation status:** Design decision approved; loan types, eligibility, affordability methodology, approval limits, interest/fee treatment, deduction rules, hardship handling and Nepal labour/financial/legal requirements remain pending professional validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1875,6 +1900,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-083 | Recruitment: job descriptions and vacancy approvals, online applications, CV/document storage, applicant tracking, job-related screening, interviews/evaluations, candidate communication, offer approvals, lawful reference/background checks, analytics and audit; AI is administrative support only and cannot make hiring decisions | Selected — Option 4; Nepal employment, fairness, privacy, verification and retention requirements pending professional validation |
 | DB-084 | Employee separation: resignation and employer-initiated workflows, notice periods, HR/legal review and approvals, exit interviews, handovers, asset returns, access revocation, final payroll/settlement, statutory documents and audit; no automated termination decisions | Selected — Option 4; Nepal labour-law grounds, procedures, notice, dues, employee rights and retention requirements pending professional validation |
 | DB-085 | Business travel: employee requests and purpose, approvals/limits/budgets, transport/accommodation arrangements, advances, itemised claims, receipts and verification, policy checks, reimbursements, cancellations, accounting integration and audit; commitments and payments require authorised approval | Selected — Option 4; Nepal tax, labour, reimbursement, accounting and retention requirements pending professional validation |
+| DB-086 | Employee loans and salary advances: applications, eligibility/affordability checks, approval limits, human approval, repayment schedules, balances, payroll integration, early repayment, separation settlement, hardship requests, statements and audit; no automatic lending or unlawful deductions | Selected — Option 4; Nepal labour/financial law, employee consent, interest/fees and deduction limits pending professional validation |
 
 ## 10. Approval gate
 
