@@ -321,6 +321,23 @@ The exact permission granularity, approval flow for staff proposals, versioning 
 
 The detailed AI provider, prompt design, cost limits, data-retention rules, versioning model and approval permissions remain open for later API and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic publication.
 
+
+### Product publishing and catalogue permissions
+
+**Business Owner selection: Option 4 — configurable permissions controlled by the owner.**
+
+- The owner can decide which roles or specifically authorised staff may create, edit, submit for review, publish, unpublish/deactivate or archive products.
+- Use separate permissions for meaningful actions rather than one broad "manage products" permission. For example, drafting/editing product content does not automatically grant permission to publish it.
+- Only the owner, or a person explicitly delegated the relevant access by the owner under the approved access-control model, may grant or revoke catalogue permissions. Owner-level authority cannot be delegated by ordinary staff.
+- Apply permissions on the server and through database authorization/RLS where applicable. Hiding a button or menu item is not security; direct API requests must be denied when the actor lacks permission.
+- Product status transitions must be explicit and validated. A product with incomplete required information, unverified specifications or unresolved approval requirements must not be publishable.
+- AI-generated descriptions, specifications and translations remain drafts until an authorised human reviewer approves them. Permission to edit content does not by itself grant permission to approve or publish it.
+- Record who created, edited, reviewed, approved, published, unpublished or archived a product, with timestamps and relevant version/change history.
+- Provide a simple owner-facing permission interface using business terms. The owner should be able to review who can do what without managing database policies or technical roles directly.
+- The exact permission names, default role templates, whether a second-person review is required for selected product types, and detailed status-transition rules remain open for the permissions matrix and workflow design.
+
+This approval records the business requirement and direction only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -351,6 +368,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |
 | DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
 | DB-014 | AI drafts product descriptions, structured specifications and translations; authorised staff verify, edit and explicitly approve all content before publication; AI cannot invent unsupported facts or auto-publish | Approved by Business Owner on 16 December 2026; provider, workflow and detailed schema pending |
+| DB-015 | Owner-configurable, granular catalogue permissions for creating, editing, reviewing, publishing, unpublishing/deactivating and archiving products; server-side enforcement and audit history required | Approved by Business Owner on 16 December 2026; detailed permissions matrix and workflow pending |
 
 ## 10. Approval gate
 
