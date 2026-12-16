@@ -772,6 +772,26 @@ The selected direction is:
 The OTP delivery provider, supported countries/numbers, Nepal delivery reliability, per-message costs, retry thresholds and detailed risk rules remain open for provider verification and detailed design. This decision does not authorise live SMS provider activation or guarantee that OTP delivery is instantaneous or available on every network.
 
 
+
+## 7.33 Customer password reset and account recovery (DB-033)
+
+**Business Owner selection: Options 3 and 4 — support both verified email and verified phone OTP, with secure recovery safeguards and staff-assisted handling for exceptional cases. Option 4 includes the recovery channels in Option 3.**
+
+Customers should have practical ways to regain access without weakening account security. The selected direction is:
+- Allow password reset through a verified email address and, where the authentication provider supports it securely, through a verified phone-number OTP flow.
+- Do not treat an unverified email address or phone number as a valid recovery channel.
+- Require the recovery flow to prove control of the relevant verified channel and apply rate limits, short-lived single-use challenges, abuse detection and replay protection.
+- Notify the customer through existing verified channels when a password is reset, recovery details are changed or an unusual recovery attempt is detected, where delivery is available.
+- Apply additional risk checks when recovery is initiated from an unusual device/location, follows repeated failures, or attempts to change recovery details. Avoid exposing whether an account exists to unauthenticated users.
+- Revoke or offer revocation of existing sessions after a successful password reset or account recovery, with stronger session invalidation for suspicious or high-risk cases.
+- Provide a controlled staff-assisted recovery path only for exceptional cases where the customer cannot access either verified channel. Staff must follow documented identity checks, least-privilege permissions, separation of duties where appropriate and a complete audit trail.
+- Support staff must not be able to view customer passwords, OTP values or authentication secrets, nor bypass verification informally. Any exceptional recovery must be approved by an appropriately authorised role and recorded with the reason, evidence type, actor and outcome.
+- Keep recovery messages transactional and separate from marketing consent. Provide clear guidance to customers on keeping their recovery email and phone number current.
+- Test email and phone recovery, expired/invalid codes, repeated attempts, channel loss, session revocation, suspicious recovery alerts, duplicate-account risks and staff-assisted exceptions.
+
+The exact recovery factors, authentication-provider capabilities, risk thresholds, notification fallbacks and staff approval matrix remain for detailed design and provider verification. The recovery process must not rely on knowledge-based questions or information easily obtained from public/customer profile data. This decision does not authorise live authentication configuration changes.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -820,6 +840,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-030 | Comprehensive customer privacy governance: data minimisation and inventory, customer access/correction/deletion requests where lawful, separate consent management, retention rules, least-privilege access and audit trails, processor safeguards, breach response and owner-controlled privacy settings that preserve legal duties and customer rights | Approved by Business Owner on 16 December 2026 (Option 4); detailed data inventory, retention schedule, legal review and operational procedures pending |
 | DB-031 | Multiple saved and labelled delivery addresses with default selection, editing and checkout management, plus customer-confirmed map pins and optional permission-based device location; retain order-time address/coordinate snapshots, protect precise location data and provide manual-entry fallback | Approved by Business Owner on 16 December 2026 (Option 4 plus map pin); map provider, Nepal coverage, delivery-zone validation and detailed schema pending |
 | DB-032 | Verify customer phone numbers by OTP when added/registered, before first COD order, when changed and for proportionate sensitive account actions; use short-lived single-use challenges, rate limits, abuse protection, audited recovery and provider-failure handling | Approved by Business Owner on 16 December 2026 (Option 4); provider, Nepal delivery reliability, costs and detailed thresholds pending |
+| DB-033 | Support account/password recovery through both verified email and verified phone OTP, with abuse/risk checks, customer alerts, session revocation and tightly controlled, audited staff-assisted recovery for exceptional loss-of-access cases | Approved by Business Owner on 16 December 2026 (Options 3 and 4; Option 4 is the complete selection); provider capabilities and detailed recovery controls pending |
 
 ## 10. Approval gate
 
