@@ -702,6 +702,30 @@ The selected direction is:
 The exact registration fields, validation rules, address model, profile visibility, retention periods and customer data-rights workflow remain for detailed schema and legal review. This decision does not authorise collecting additional data without a defined purpose or changing live registration flows.
 
 
+
+## 7.30 Customer personal-data privacy and governance (DB-030)
+
+**Business Owner selection: Option 4 — comprehensive privacy governance with customer rights, consent, access auditing, breach response and owner-controlled settings.**
+
+NollyJolly must handle customer personal information transparently, securely and only for defined business or legal purposes. Privacy controls must be practical for customers and straightforward for the owner to operate.
+
+The selected direction is:
+- Maintain a documented inventory of personal-data categories, purposes, collection points, systems, recipients/processors, access roles and retention rules.
+- Apply data minimisation: collect only information needed for account security, order fulfilment, customer support, legal obligations or a clearly explained optional feature.
+- Provide customers with clear privacy information and practical ways to view, correct and submit requests concerning their personal information, including deletion where legally permitted.
+- Keep marketing consent separate from account creation and transactional notifications. Record the consent wording/version, time, channel and withdrawal; honour opt-outs.
+- Define retention and deletion schedules by data category. Preserve records that must be retained for lawful accounting, tax, payment, fraud-prevention or dispute purposes, and restrict their use after an account deletion request where appropriate.
+- Enforce least-privilege staff access, role-based permissions and purpose-limited access to customer records. Sensitive access and administrative changes must be logged with actor, action, target, timestamp and outcome.
+- Keep internal notes, credentials, authentication tokens and sensitive operational data out of customer-visible views and ordinary application logs. Protect exports and downloads with authorization and audit controls.
+- Maintain appropriate safeguards for data in transit, at rest, backups and third-party processors. Review processor access, contractual terms, location, security posture and data-sharing purpose before enabling an integration.
+- Establish a documented incident and personal-data-breach response process: detect, contain, preserve evidence, assess impact, assign responsibility, notify the owner, and meet any legally applicable notification duties and timelines.
+- Provide owner-controlled privacy settings for lawful operational choices such as retention configuration, optional analytics and marketing controls. Settings must not disable mandatory security, erase legally required records or reduce customer rights.
+- Review privacy controls periodically and when introducing a new data category, feature, provider, AI use or cross-border data flow. Record decisions and approvals.
+- Use synthetic or anonymised data in development and staging; do not copy live customer data into non-production environments.
+
+The exact data inventory, retention periods, customer request workflow, breach severity criteria, notification obligations, processor contracts and cross-border transfer controls require detailed design and review against Nepalese law and any other applicable law before launch. This decision records the required governance direction; it is not a legal compliance certification and does not authorise any live data processing changes.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -747,6 +771,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-027 | Secure customer account lifecycle with registration, email verification, password recovery, MFA, configurable security policies, suspicious-login detection and alerts, customer-controlled session review/revocation, and audited account recovery | Approved by Business Owner on 16 December 2026 (Option 4); provider verification and detailed schema/workflow pending |
 | DB-028 | Offer email/password, Google sign-in, phone-number OTP and additional approved identity providers where supported and justified; maintain one secure customer identity with verified account linking and consistent recovery/security controls | Approved by Business Owner on 16 December 2026 (Option 4); provider availability, costs and detailed workflows pending |
 | DB-029 | Flexible customer registration: collect only essential information initially and request additional profile, contact or delivery details when needed for a specific customer or operational purpose; separate optional data and marketing consent, support customer correction, and preserve order-time snapshots | Approved by Business Owner on 16 December 2026 (Option 4); detailed fields, validation, retention and legal review pending |
+| DB-030 | Comprehensive customer privacy governance: data minimisation and inventory, customer access/correction/deletion requests where lawful, separate consent management, retention rules, least-privilege access and audit trails, processor safeguards, breach response and owner-controlled privacy settings that preserve legal duties and customer rights | Approved by Business Owner on 16 December 2026 (Option 4); detailed data inventory, retention schedule, legal review and operational procedures pending |
 
 ## 10. Approval gate
 
