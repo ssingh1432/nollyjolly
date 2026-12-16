@@ -1065,6 +1065,21 @@ Detailed evidence standards, packing-scan coverage, parcel-weight availability, 
 Detailed legal treatment of unsolicited/extra goods, collection obligations, customer cost allocation, reporting guidance, evidence retention, incident escalation and courier procedures remain open for Nepal-qualified legal/privacy/provider verification and detailed workflow design. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## Customer reports an order not received despite courier delivery status
+
+**Business Owner selection: Option 4 — online non-receipt report, automated delivery-evidence checks, staff investigation and authorised resolution.**
+
+- Allow a customer to report through the order page that an order or shipment was not received even though the courier reports it as delivered. Link the report to the relevant order and individual shipment; support split shipments independently.
+- Check available courier events and proof-of-delivery records, including delivery timestamp, recorded recipient or handover details, OTP/proof status, delivery location evidence where lawfully available, and whether the evidence is missing, stale, contradictory or unverified. Record the source and verification status; do not present courier-reported delivery as independently confirmed customer receipt.
+- Notify staff and create an investigation case. Staff may contact the customer and courier, review dispatch and delivery records, and request proportionate additional information where appropriate. Protect recipient and third-party personal information.
+- Do not automatically reject a non-receipt claim solely because tracking says delivered, an OTP event exists, or a courier uploaded proof. Equally, do not automatically issue a refund or replacement solely because a customer submitted a claim. Assess the available evidence fairly and escalate disputed, inconsistent, suspicious, high-value or legally uncertain cases for authorised review.
+- Record investigation findings and the reasoned outcome. Depending on the facts and applicable law/policy, authorised staff may arrange redelivery/replacement, refund, courier claim or another appropriate remedy. Financial remedies require the established approval controls; prevent duplicate remedies and reconcile any later courier recovery separately.
+- Provide the customer with a case reference, status updates and a way to provide relevant information or request review. Preserve customer rights and a complaint/escalation route.
+- Make intake, evidence capture, courier enquiries, notifications and approved remedies idempotent. Keep the original order, shipment and courier event history immutable; log staff actions, evidence references, decisions and approvals. Apply least-privilege access, secure evidence storage, retention limits and privacy controls.
+- If the courier has no reliable integration or proof capability, provide a controlled manual verification workflow with named staff responsibility and audit history. Do not invent delivery evidence or claim that a check succeeded when the provider did not supply it.
+
+Courier proof types, evidence standards, investigation targets, customer response windows, retention, courier claim procedures and legal treatment remain subject to provider verification and Nepal-qualified legal/privacy review. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1129,6 +1144,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-046 | Wrong product/colour/size/variant: online report, optional evidence, order-versus-dispatch checks, staff investigation and authorised correct-item replacement/refund | Approved by Business Owner in Phase 3; evidence, workflow and legal/provider controls pending verification |
 | DB-047 | Quantity shortage: online report, ordered-versus-dispatched quantity checks, staff investigation and authorised missing-quantity delivery or refund | Approved by Business Owner in Phase 3; evidence, accounting, workflow and legal/provider controls pending verification |
 | DB-048 | Extra item received: online report, order-versus-dispatch and promotion checks, staff investigation, fair lawful return or other resolution | Approved by Business Owner in Phase 3; unsolicited-goods legal treatment and operational/provider controls pending verification |
+| DB-049 | Order reported not received despite courier-delivered status: online shipment-linked report, delivery-evidence checks, staff investigation and authorised, evidence-based remedy; no automatic rejection or automatic refund solely from a status/claim | Approved by Business Owner in Phase 3 (Option 4); courier evidence, legal/privacy controls and detailed workflow pending verification |
 
 ## 10. Approval gate
 
