@@ -470,6 +470,30 @@ Live courier tracking depends on the chosen courier's API/webhook capability, co
 
 Detailed event mapping, delay thresholds, estimated-delivery calculation, notification rules, courier-specific contracts and escalation ownership remain open for detailed design. This approval does not authorise a courier contract, live integration or implementation.
 
+
+## 7.22 Customer order notifications and delivery monitoring (DB-022)
+
+**Approved business requirement — configurable multi-channel notifications with delivery monitoring (Option 4)**
+
+NollyJolly should support customer order notifications through email, SMS and WhatsApp, subject to customer contact details, channel availability, applicable consent and provider capabilities. Customers should be able to manage their permitted notification preferences without suppressing essential transactional or legally required communications where those must still be sent.
+
+The notification system must:
+- Support configurable notification rules for meaningful order events, including order receipt, confirmation, payment updates, preparation, dispatch, delivery progress, delivery completion, cancellation/change decisions and material delivery exceptions.
+- Select eligible channels using customer preferences, consent, message purpose, verified contact details, provider availability and owner-configured fallback rules.
+- Allow the owner to configure which events use which channels, message templates, fallback order, retry limits, retry intervals and escalation conditions.
+- Use approved, versioned templates with clear language; support the website's planned languages and avoid exposing sensitive order or payment information in message content.
+- Track each notification attempt and its provider response/status. Distinguish queued, accepted by provider, delivered where delivery receipts are available, failed and unknown; do not claim delivery when the provider cannot confirm it.
+- Retry transient failures within configured limits using safe idempotency/deduplication so retries do not create duplicate customer messages.
+- Alert the appropriate staff when an important notification repeatedly fails, remains in an unknown state beyond a configured period, or cannot be sent through any permitted channel.
+- Provide an operational view of failed/at-risk notifications and the ability for authorised staff to take a recorded follow-up action, such as contacting the customer through an approved alternative channel.
+- Respect opt-outs and consent for promotional messages separately from transactional notifications. Do not treat an order phone number or email as blanket consent for marketing.
+- Protect provider credentials, validate provider callbacks where supported, apply rate/cost controls and retain only the notification content and delivery metadata needed for operations and audit.
+- Preserve an audit trail of rule/template versions, channel selection, attempts, provider events, retries, failures, staff interventions and relevant consent/preference changes.
+
+Email, SMS and WhatsApp availability, pricing, regional delivery, template approval requirements, sender registration and delivery receipts must be verified with the selected providers before launch. If a channel is unavailable or a customer has not permitted it, the system must use only an eligible configured fallback and must not imply that a message was sent or delivered.
+
+Detailed event-to-channel mapping, provider selection, template wording/translations, retry schedules, cost limits, retention periods and escalation ownership remain open for detailed design. This approval does not authorise purchasing messaging services, sending live messages or implementing integrations.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -507,6 +531,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-019 | Automated order processing from placement through delivery, with owner-configurable rules and escalation for delayed, suspicious or high-value orders; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed states, rules, contracts and workflows pending |
 | DB-020 | Customer cancellation/change requests with owner-configurable rules by product/category, payment method, order/fulfilment status and time window; automatically apply eligible low-risk actions and route exceptions for staff review; refunds and material financial adjustments require authorised approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed status matrix, policy defaults and workflows pending |
 | DB-021 | Customer-facing order timeline, courier tracking where supported, estimated delivery information and proactive alerts for delays, failed attempts or unusual tracking activity; distinguish live courier data from last recorded status | Approved by Business Owner on 16 December 2026 (Option 4); courier capabilities, event mapping and thresholds pending |
+| DB-022 | Email, SMS and WhatsApp order notifications with owner-configurable event/channel rules, eligible fallbacks, bounded retries, delivery-status tracking and staff alerts for important failures; transactional messages separated from marketing consent | Approved by Business Owner on 16 December 2026 (Option 4); providers, templates, retry schedules and escalation rules pending |
 
 ## 10. Approval gate
 
