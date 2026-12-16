@@ -628,6 +628,35 @@ Complaint acknowledgement, response and resolution deadlines, external escalatio
 
 Detailed category taxonomy, priority criteria, assignment logic, service targets, channel integration, reopen rules, legal escalation contacts, retention periods and role permissions remain open for detailed design and legal/provider verification. This approval records the business requirement and workflow direction only; it does not authorise implementation or external complaint submissions.
 
+
+## 7.27 Customer account security and session management (DB-027)
+
+**Business Owner selection: Option 4 — configurable customer-account security with suspicious-login detection, alerts and customer-controlled sessions.**
+
+NollyJolly must provide secure, understandable customer account management without making ordinary shopping unnecessarily difficult. Authentication is handled through the approved Supabase Auth platform, with application-side authorization and database access controls enforcing what each authenticated customer may view or change.
+
+The system must:
+- Support customer registration, login, logout, verified email addresses, password reset and secure account recovery.
+- Support multi-factor authentication (MFA), with customer-friendly enrolment, recovery codes or another securely designed recovery method, and clear guidance when a customer loses access to an authentication factor.
+- Allow owner-configurable account-security policies, including MFA requirements or prompts, session duration, re-authentication for sensitive account changes, login protections and alert preferences. Policy changes must be versioned and audited.
+- Detect and respond to suspicious authentication patterns using proportionate signals available from the authentication provider and application, such as repeated failed attempts, unusual session activity, credential recovery patterns or other risk indicators. Avoid claiming precise location or identity certainty from weak signals.
+- Apply appropriate protections such as rate limiting, temporary risk-based challenges or session revocation, without creating an easy denial-of-service path that lets an attacker lock out a legitimate customer.
+- Notify customers about important security events through verified and available channels, such as new sign-in alerts, password/email changes, MFA changes, account recovery and session revocation. Notifications must not disclose passwords, authentication secrets or sensitive session tokens.
+- Provide a customer security page showing active sessions/devices with useful context where available, such as device/browser type, approximate recent activity and session creation time. Do not present inferred location as exact or guaranteed.
+- Let customers review and revoke individual sessions or sign out of all other sessions. Sensitive actions, such as changing the primary email, disabling MFA or changing recovery methods, require appropriate re-authentication or step-up verification.
+- Keep session revocation effective on the server side; hiding a session in the user interface is not sufficient. Define token/session expiry and revocation behaviour consistently across web and future platform clients.
+- Provide a controlled account-recovery process that verifies ownership without allowing support staff to bypass authentication safeguards merely because a customer requests help. High-risk recovery exceptions require a documented, authorised and audited process.
+- Separate authentication identity from customer profile data. Store only necessary profile attributes in application tables; do not use user-editable authentication metadata as an authorization source.
+- Enforce customer ownership on all account, address, order, support and personal-data operations through server-side authorization and RLS where applicable. Customers must never be able to access another customer's records by changing an identifier or calling an API directly.
+- Support privacy-conscious account security settings and communication preferences, while keeping essential security notices separate from promotional marketing consent.
+- Record important security events and administrative actions in restricted audit records, with retention and access controls. Never store plaintext passwords, MFA secrets in application logs, raw recovery codes or session tokens in audit trails.
+- Provide account deactivation and deletion-request workflows that preserve records which must lawfully be retained for orders, accounting, disputes, fraud prevention or other legal obligations. Explain retention and anonymisation outcomes clearly and verify them against Nepalese privacy and other applicable laws.
+- Test authentication, MFA enrolment/recovery, session listing/revocation, account takeover scenarios, rate limits, IDOR, privilege escalation, notification integrity and cross-device behaviour before launch.
+
+Owner-configurable security policies must balance risk and usability. Policies cannot weaken the approved server-side authorization model or permit customer-controlled profile metadata to grant privileges. The implementation must use supported Supabase Auth capabilities and current platform guidance; exact MFA methods, session controls, risk signals and notification providers must be verified before implementation.
+
+Detailed session model, policy defaults, MFA methods, risk thresholds, alert channels, account recovery verification, privacy retention periods and customer-facing security settings remain open for detailed design and provider/legal verification. This approval records the business requirement and direction only; it does not authorise changes to a live authentication project or production account settings.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -670,6 +699,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-024 | Configurable electronics warranty and after-sales workflow by product, supplier and manufacturer, with recorded terms, online claims, automated preliminary eligibility checks, claim tracking, staff escalation, and repair/replacement/refund tracking; refunds and material financial adjustments require authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); legal/provider verification and detailed schema/workflow pending |
 | DB-025 | Owner-controlled product recall and safety-warning workflow with affected-product/order identification, stock quarantine and sale/dispatch blocking, supplier coordination, customer safety notifications, remedy tracking and auditable closure; urgent credible risks are escalated and stock release/closure require authorised human decisions | Approved by Business Owner on 16 December 2026 (Option 4); legal/regulatory verification and detailed schema/workflow pending |
 | DB-026 | Configurable customer complaint and dispute management with online intake, automated category/priority suggestions, assignment, response targets, escalation, linked operational cases, customer updates, review/reopen handling and complete auditable resolution history | Approved by Business Owner on 16 December 2026 (Option 4); legal verification and detailed schema/workflow pending |
+| DB-027 | Secure customer account lifecycle with registration, email verification, password recovery, MFA, configurable security policies, suspicious-login detection and alerts, customer-controlled session review/revocation, and audited account recovery | Approved by Business Owner on 16 December 2026 (Option 4); provider verification and detailed schema/workflow pending |
 
 ## 10. Approval gate
 
