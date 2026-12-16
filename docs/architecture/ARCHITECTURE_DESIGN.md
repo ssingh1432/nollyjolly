@@ -1,6 +1,6 @@
 # NollyJolly — Architecture Design Document
 
-**Document status:** Draft for Business Owner review  
+**Document status:** Approved by Business Owner on 16 December 2026  
 **Phase:** 2 — Architecture and Technical Design  
 **Version:** 1.0  
 **Date:** 16 December 2026  
