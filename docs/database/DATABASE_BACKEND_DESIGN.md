@@ -1163,6 +1163,22 @@ Package-content disclosure standards, implied/essential components, remedies, sa
 
 Document requirements by product category, legally required disclosures, warranty-document obligations, language/accessibility expectations, acceptable digital delivery, safety escalation and retention must be verified with Nepal-qualified legal advice and reliable supplier/manufacturer sources before launch. This records the business requirement only and does not authorise implementation.
 
+## Customer reports of expired, invalid or unfulfilled warranty promises
+
+**Business Owner selection: Option 4 — online warranty complaint, purchase-time warranty checks, supplier/manufacturer verification, staff investigation and an authorised remedy.**
+
+- Allow customers to report a warranty that appears expired, invalid, incorrectly denied, unavailable in practice, or not honoured by the stated seller, supplier, manufacturer or service centre. Link each complaint to the order line, product, variant, serial/batch identifier where available, warranty provider and relevant claim.
+- Preserve the exact warranty terms, duration, start/end basis, exclusions, provider identity, service route and document version disclosed at the time of purchase. Later changes to a listing or supplier terms must not silently alter an existing customer's recorded promise.
+- Check the purchase date, delivery date, disclosed warranty commencement rule, claim date, product/serial details and warranty version. Clearly distinguish a seller/manufacturer commercial warranty from statutory consumer rights; an expired commercial warranty must not automatically close a claim involving a possible statutory right, latent defect, misdescription, safety issue or other legal obligation.
+- Verify provider identity, coverage and service-centre details against reliable supplier/manufacturer records. Record verification source and date; do not represent an unverified provider or service centre as authorised.
+- Accept relevant documents, receipts, photographs, serial details and service-centre communications as evidence where available. Do not make evidence impossible or unreasonable to provide a condition for opening a complaint. Protect personal data and restrict access to uploaded documents.
+- Route disputed, denied, unclear or potentially legally protected claims to trained staff and, where appropriate, legal review. Staff should record the provider's stated reason, evidence considered, customer response and escalation outcome.
+- Where NollyJolly or its supplier is responsible for a warranty promise that is invalid or not honoured, coordinate a practical resolution such as a verified repair, replacement, service arrangement or other legally appropriate remedy. Do not promise a remedy that the supplier cannot actually deliver. Refunds and material financial adjustments require authorised human approval.
+- Provide case status, clear reasons and customer updates. Preserve the original warranty promise, checks, evidence references, supplier communications, decisions, approvals, service actions and final outcome in an auditable history.
+- Link warranty complaints to product-safety, recall, complaint/dispute and return/refund workflows where relevant. A potential safety incident must be escalated promptly and must not be rejected merely because a commercial warranty appears expired.
+
+Warranty duration and commencement rules, statutory rights after commercial warranty expiry, provider obligations, claim timelines, service-centre representations, remedies and evidence/retention rules require verification under applicable Nepal law and qualified legal advice before launch. Supplier/manufacturer capability must also be confirmed. This records the business requirement only and does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1233,6 +1249,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-052 | Customer product-safety incidents: dedicated report route, conservative urgency triage, prompt escalation, product/batch/customer traceability checks, authorised proportionate sales/stock holds and documented follow-up; integrates with DB-025/DB-051 | Approved by Business Owner in Phase 3 (Option 4); Nepal legal/regulatory duties, expert safety protocols, response targets and detailed workflow pending verification |
 | DB-053 | Missing accessories/components: online report, versioned package-content comparison and packing/shipment checks, staff investigation, and authorised delivery of missing parts or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); Nepal legal review, supplier specifications, evidence and detailed workflow pending verification |
 | DB-054 | Missing/incorrect product documentation: online report, order-time document promise checks, verified supplier/manufacturer investigation and authorised document delivery or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); category-specific legal duties, document sources, safety and retention rules pending verification |
+| DB-055 | Expired/invalid/unfulfilled warranty reports: preserve purchase-time warranty terms, verify supplier/manufacturer coverage, investigate disputed claims and provide authorised lawful remedies | Approved by Business Owner in Phase 3 (Option 4); statutory warranty interaction, provider obligations and detailed remedy rules pending Nepal legal/provider verification |
 
 ## 10. Approval gate
 
