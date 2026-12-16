@@ -2112,6 +2112,31 @@ The detailed project/task schema, status transitions, dependency rules, workload
 
 **Implementation status:** Business capability approved; detailed data model, workflows, permission matrix, integrations and legal/privacy validation remain pending.
 
+## 7.95 Business meeting and appointment management (DB-099)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete meeting and appointment management for internal and external business activities. The design will cover:
+
+- Internal meetings, supplier/customer appointments, recruitment interviews, project reviews, compliance reviews, training sessions and other business events.
+- Meeting records with purpose, organiser, participants, invited external parties, date/time, duration, time zone, location or secure meeting link, related project/task/contract/supplier/customer case and confidentiality classification.
+- Participant availability and scheduling support, with optional calendar integrations after provider permissions, costs and capabilities are verified. Calendar availability must not be assumed when an account is not connected or data is stale.
+- Invitations, responses, rescheduling, cancellations, attendance status and reminders, with sensible notification preferences and time-zone handling.
+- Agendas, pre-reading, reference documents and preparation checklists, with role-based access and version history.
+- Meeting minutes, summaries, decisions, approvals, action items, owners, due dates and follow-up status. Decisions that require formal authority must use the relevant approval workflow; minutes alone do not constitute approval.
+- Recurring meetings and templates for regular operational, supplier, project, staff, safety and management reviews, with each occurrence tracked separately.
+- Secure attachments and links to knowledge-base documents, project tasks, contracts, purchase orders, support cases and other authoritative records. Sensitive HR, legal, finance and grievance meetings require stricter access.
+- Searchable meeting history, filters and reports for upcoming meetings, decisions, unresolved actions, attendance and overdue follow-ups.
+- Optional meeting notes and transcription/summarisation only where lawful, disclosed to participants, consent and provider requirements are satisfied. Recording must not be enabled by default; access, retention and deletion must be controlled.
+- AI-assisted agenda drafting, notes summarisation and action-item extraction from authorised material. AI-generated minutes and extracted decisions remain drafts until a responsible participant reviews and confirms them. AI must not invent attendance, consent, decisions or approvals.
+- Audit history for scheduling, invitations, attendance changes, document access, minutes, decision confirmation, action updates, rescheduling and cancellation.
+
+The system must distinguish invited, accepted, attended, declined and unconfirmed participants. It must also distinguish a proposed decision from a confirmed decision and a recorded action from a completed action. Meeting records must not expose confidential participant lists, notes or attachments to unauthorised users.
+
+The detailed schema, calendar-provider integrations, scheduling rules, attendance evidence, minute approval workflow, recording/transcription policy, retention periods and notification settings remain to be specified. Nepal privacy, employment, recording/consent, evidence, electronic-signature and record-retention requirements must be validated by qualified professionals before enabling recordings, transcripts or legally significant meeting approvals.
+
+**Implementation status:** Business capability approved; detailed data model, workflows, integrations, privacy/consent rules and retention requirements remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2226,6 +2251,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-096 | Complete risk and business continuity management: enterprise risk register, scoring and controls, supplier/operational/cyber/legal risks, incident response, business impact analysis, continuity and disaster recovery plans, backup/restore validation, exercises, communications and owner dashboards | Selected — Option 4; Nepal legal reporting, privacy, breach notification, insurance, employment, safety and sector-specific obligations require professional validation |
 | DB-097 | Complete business knowledge management: searchable knowledge base, SOPs, process maps, policies, checklists, product/supplier guidance, versioning, review/approval, training and acknowledgements, role-based access, ownership, source references and AI-assisted search | Selected — Option 4; Nepal labour, privacy, copyright, retention and sector-specific controlled-document requirements require professional validation |
 | DB-098 | Complete project and task management: projects/workspaces, tasks/subtasks, milestones, dependencies, assignments, workload planning, budgets/expenses, documents/discussions, approvals, recurring tasks, progress, notifications, reports and AI-assisted planning | Selected — Option 4; employee privacy, labour/time-monitoring, document retention, procurement and financial approval rules require professional validation |
+| DB-099 | Complete meeting and appointment management: internal/external meetings, participants and availability, invitations, calendar integration, agendas, minutes, decisions, action items, approvals, attachments, recurring meetings, reminders, attendance, follow-ups and searchable history | Selected — Option 4; Nepal privacy, employment, recording/consent, evidence, electronic-signature and retention requirements require professional validation |
 
 ## 10. Approval gate
 
