@@ -1337,6 +1337,26 @@ NollyJolly shall provide an integrated accounting capability designed around dou
 
 **Open design work:** Detailed account codes, journal-generation rules, inventory costing method, tax treatment, fiscal periods, closing/reopening controls, multi-currency accounting, report layouts, accountant access and approval thresholds remain to be specified in Phase 3.
 
+## DB-065 — Tax management and compliance records
+
+**Decision:** Option 4 selected — complete tax management with accountant review.
+
+NollyJolly shall support a controlled tax-management capability covering:
+
+- Configurable tax rules and effective dates, maintained only from verified, accountant-approved Nepal requirements.
+- Product/category tax classifications and the ability to handle approved exceptions where legally applicable.
+- Tax-inclusive and tax-exclusive price handling, with clear customer-facing price presentation.
+- Sales and purchase tax records linked to orders, invoices, supplier invoices, credit notes, refunds and accounting entries.
+- Tax invoice and supporting-document generation, numbering and version/correction history, subject to verified statutory requirements.
+- Tax adjustments, credit/debit notes where applicable, tax-period organisation and filing-period reports.
+- Supporting evidence and source-document retention, traceability and audit history.
+- Accountant-review workflows, exception reporting and export of records needed for statutory preparation and filing.
+- Clear separation between draft calculations, reviewed records, approved postings and submitted/acknowledged filings where submission status is recorded.
+
+**Approval and compliance boundaries:** The system may calculate and prepare tax records using approved rules, but must not invent tax rates, classifications, invoice requirements or filing deadlines. Tax rules and material changes require authorised review. Tax returns or filings must not be submitted automatically; a qualified, authorised human must review and approve them through the applicable official process. The system must not claim a filing was submitted or accepted without verifiable confirmation.
+
+**Open design work:** Current Nepal tax registrations and obligations, product classifications, rates, exemptions, invoice formats and numbering, filing periods, correction procedures, record-retention requirements and any permitted electronic filing integration must be verified with a Nepal-qualified accountant and, where needed, legal counsel before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1417,6 +1437,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-062 | Supplier performance management: track delivery reliability, quality/conformity, order accuracy, pricing consistency, compliance, complaints/returns and corrective actions; provide transparent metrics, trend reports and improvement/alternative recommendations; require human approval for material supplier suspension or replacement decisions | Approved by Business Owner in Phase 3 (Option 4); metric definitions, attribution, weighting, thresholds and supplier/legal review pending |
 | DB-063 | Complete supplier accounts payable: invoice verification, PO/receipt matching, payment schedules, partial payments, balances, credit notes, disputes, reminders and reports; actual payments require human approval and verified reconciliation. | Selected — Option 4 |
 | DB-064 | Complete accounting management: double-entry bookkeeping, chart of accounts, journals, sales/purchase accounting, payment reconciliation, tax records, financial statements and accountant-ready reports; sensitive postings require authorised approval. | Selected — Option 4 |
+| DB-065 | Complete tax management: approved configurable rules, product/category classifications, inclusive/exclusive pricing, sales/purchase tax records, tax invoices, adjustments, filing-period reports, evidence, audit history and accountant review; no autonomous tax filing. | Selected — Option 4 |
 
 ## 10. Approval gate
 
