@@ -1096,6 +1096,24 @@ Courier proof types, evidence standards, investigation targets, customer respons
 
 Authenticity verification standards, supplier warranties/indemnities, evidence handling, listing suspension criteria, customer notification duties, regulatory reporting, remedies and retention must be reviewed against applicable Nepal law and verified with suppliers/manufacturers and qualified legal advice before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
+## Post-sale product recall and affected-customer management
+
+**Business Owner selection: Option 4 — full recall management covering traceability, sales/dispatch controls, customer notification, safety actions and monitored resolution.**
+
+This decision adds explicit post-sale customer and order handling to the broader product recall and safety-warning requirements in DB-025; it does not create a separate or conflicting recall system.
+
+- Record a recall or safety notice with its issuing source, reference, date, reason, severity, affected product/variant and, where known, batch, serial number, manufacture/import range and effective dates. Preserve the original notice and subsequent updates.
+- Match affected identifiers against current stock, reservations, purchase receipts, supplier records, orders, shipments and customer purchase history. Clearly identify incomplete traceability and possible false negatives; do not claim that every affected unit/customer has been found if records are insufficient.
+- Apply authorised, appropriately scoped controls to pause affected listings, prevent reservation/picking/dispatch and quarantine identifiable stock. Where a serious and credible safety risk requires urgent action, provide an expedited authorised hold process with immediate owner alert and recorded review.
+- Identify customers who may have received affected units, including customers with split or partially fulfilled orders. Create a traceable affected-customer list with the minimum personal data necessary and restrict access to staff handling the recall.
+- Send clear, actionable safety notifications through available, appropriate transactional channels (such as email, SMS or WhatsApp), subject to provider availability and lawful contact rules. Explain the product/identifiers, risk, what the customer should do, how to stop using or isolate the product if instructed by the authoritative recall notice, and how to contact NollyJolly. Track queued, accepted, delivered where confirmed, failed and unknown outcomes; escalate failed or unconfirmed critical notices for staff follow-up. Do not claim a message was delivered without confirmation.
+- Coordinate customer responses, return/collection, inspection, repair, replacement, refund, safe disposal or other remedy specified by the recall authority/manufacturer and applicable law. Do not invent safety instructions or substitute a less protective remedy for an authoritative recall requirement.
+- Track each affected unit/customer case through notification, acknowledgement where needed, action, receipt/inspection, remedy and closure. Record non-response and follow-up attempts without treating silence as proof that the customer is safe or the issue resolved.
+- Keep supplier/manufacturer and any required regulator communications, evidence, decisions, deadlines and corrective actions in the recall case. Escalate serious, urgent or legally uncertain recalls to the owner and qualified legal/regulatory advice.
+- Releasing quarantined stock, closing a recall or marking an affected-customer case resolved requires an authorised, documented decision. Preserve an audit trail and make bulk notifications, stock holds and remedies idempotent.
+
+Recall classification, mandatory notification timelines and channels, regulator reporting, customer remedy, safety wording, evidence retention and closure requirements must be verified against the actual recall notice and applicable Nepal law with qualified advice before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1162,6 +1180,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-048 | Extra item received: online report, order-versus-dispatch and promotion checks, staff investigation, fair lawful return or other resolution | Approved by Business Owner in Phase 3; unsolicited-goods legal treatment and operational/provider controls pending verification |
 | DB-049 | Order reported not received despite courier-delivered status: online shipment-linked report, delivery-evidence checks, staff investigation and authorised, evidence-based remedy; no automatic rejection or automatic refund solely from a status/claim | Approved by Business Owner in Phase 3 (Option 4); courier evidence, legal/privacy controls and detailed workflow pending verification |
 | DB-050 | Counterfeit/suspected counterfeit reports: online reporting with optional evidence, supplier/product traceability checks, staff investigation, proportionate authorised listing/stock controls and legally compliant customer remedies | Approved by Business Owner in Phase 3 (Option 4); authenticity standards, Nepal legal/regulatory review, supplier verification and detailed workflow pending |
+| DB-051 | Post-sale product recalls: trace affected batches and customers, stop affected sales/dispatch, issue and track safety notifications, coordinate returns or other recall remedies, and retain human oversight and auditable closure; extends DB-025 | Approved by Business Owner in Phase 3 (Option 4); recall law, authority instructions, notification channels/timelines and detailed workflow pending verification |
 
 ## 10. Approval gate
 
