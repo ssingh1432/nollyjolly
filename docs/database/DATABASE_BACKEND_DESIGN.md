@@ -599,6 +599,35 @@ Safety-case response times, reporting obligations, customer remedies, regulator 
 
 Detailed severity criteria, emergency stop-sale authority, notification deadlines/channels, batch and serial traceability coverage, regulator reporting workflow, collection/disposal arrangements, closure criteria and role permissions remain open for detailed design and legal/provider verification. This approval records the business requirement and safeguards only; it does not authorise a live recall, external notification or implementation.
 
+
+## 7.26 Customer complaints and disputes (DB-026)
+
+**Business Owner selection: Option 4 — configurable complaint management with automatic routing, deadlines, escalation and full case history.**
+
+NollyJolly must provide customers with an accessible way to raise complaints and disputes about their shopping experience, products, delivery, payments, customer service or other store-related matters. Complaints must be tracked as cases with clear ownership and outcomes. This workflow is distinct from ordinary returns, warranty claims and product-safety recalls, but a complaint may be linked to one or more of those records so the customer does not have to repeat the same information.
+
+The system must:
+- Allow customers to submit complaints through the website and, where staff receive them through approved support channels, allow staff to create a case on the customer's behalf while recording the source.
+- Capture the customer, relevant order/items where applicable, complaint category, description, preferred contact channel, submitted evidence, received timestamp, language, urgency indicators and consent/privacy constraints relevant to handling the case.
+- Support configurable categories such as product quality, inaccurate description, delivery delay or failure, payment/refund issue, staff conduct, privacy/data concern, website/accessibility issue and other/general complaint.
+- Use automated categorisation and priority suggestions to assist routing, but allow authorised staff to correct the category or priority. Automation must not silently downgrade a serious complaint or make a final legal determination.
+- Assign cases to the appropriate support team or authorised staff based on category, priority, workload and configured rules. Every open case must have a clear owner or queue.
+- Let the owner configure acknowledgement and response targets, operating hours, escalation thresholds, assignment rules and customer updates. Track elapsed time, pauses where legitimately configured, approaching deadlines and overdue cases.
+- Escalate serious, sensitive, repeated, unresolved or deadline-at-risk complaints to a manager or the owner. Safety risks, suspected fraud, payment disputes, privacy/security incidents and potential legal/regulatory matters must use dedicated escalation paths.
+- Provide a customer-facing case reference and status updates that explain what is happening without exposing internal staff notes, security details or another customer's information.
+- Keep internal notes separate from customer-visible messages, with access restrictions and audit history for both.
+- Support communication through the approved support channels, retaining a unified case timeline of messages, contact attempts, attachments, decisions and status changes. Respect language preferences and applicable privacy/marketing consent rules.
+- Link a complaint to an existing order, return, exchange, warranty claim, recall/safety case, payment or delivery record where relevant; avoid creating duplicate operational records for the same underlying issue.
+- Define resolution outcomes such as explanation/information provided, correction, replacement, service action, refund request, apology, policy exception, referral/escalation or no action with recorded reasons. Financial remedies must follow the existing authorised approval controls; complaint staff must not gain refund or payout authority merely by handling a case.
+- Allow customers to request further review of a decision. Reopened, repeated or unresolved cases must retain the earlier history and be escalated according to owner-configured rules.
+- Preserve an auditable case history including original submission, category/priority changes, assignment, deadlines, communications, evidence access, staff actions, approvals, resolution and closure. Do not silently overwrite or delete prior decisions.
+- Apply role-based access, least privilege, evidence/file access controls, retention limits and data minimisation, especially for complaints containing sensitive personal information.
+- Provide owner reporting on open/overdue cases, complaint categories, response/resolution times, repeat issues, escalation rates and outcomes, using appropriate access controls and aggregated reporting where possible.
+
+Complaint acknowledgement, response and resolution deadlines, external escalation routes, record-retention periods and statutory reporting obligations must be checked against applicable Nepalese consumer-protection, e-commerce, privacy and sector-specific requirements before launch. Owner-configured service targets may be stricter than legal minimums but must not be used to reduce statutory rights or delay a legally required response. A Nepal-qualified legal adviser should review the complaint policy and escalation process.
+
+Detailed category taxonomy, priority criteria, assignment logic, service targets, channel integration, reopen rules, legal escalation contacts, retention periods and role permissions remain open for detailed design and legal/provider verification. This approval records the business requirement and workflow direction only; it does not authorise implementation or external complaint submissions.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -640,6 +669,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-023 | Configurable returns, exchanges and refunds workflow with customer requests, condition/evidence assessment, inspection, pickup coordination, escalation and authorised refund approval; mandatory compliance with Nepalese consumer/e-commerce law, including lawful used-goods distinctions and protection for genuine defect/mismatch/late-delivery claims | Business requirement selected (Option 4) on 16 December 2026; final legal review, policy matrix and detailed workflow required before launch |
 | DB-024 | Configurable electronics warranty and after-sales workflow by product, supplier and manufacturer, with recorded terms, online claims, automated preliminary eligibility checks, claim tracking, staff escalation, and repair/replacement/refund tracking; refunds and material financial adjustments require authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); legal/provider verification and detailed schema/workflow pending |
 | DB-025 | Owner-controlled product recall and safety-warning workflow with affected-product/order identification, stock quarantine and sale/dispatch blocking, supplier coordination, customer safety notifications, remedy tracking and auditable closure; urgent credible risks are escalated and stock release/closure require authorised human decisions | Approved by Business Owner on 16 December 2026 (Option 4); legal/regulatory verification and detailed schema/workflow pending |
+| DB-026 | Configurable customer complaint and dispute management with online intake, automated category/priority suggestions, assignment, response targets, escalation, linked operational cases, customer updates, review/reopen handling and complete auditable resolution history | Approved by Business Owner on 16 December 2026 (Option 4); legal verification and detailed schema/workflow pending |
 
 ## 10. Approval gate
 
