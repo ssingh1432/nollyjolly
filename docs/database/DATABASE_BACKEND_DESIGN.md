@@ -1852,6 +1852,27 @@ NollyJolly will support comprehensive employee voice and grievance management, i
 
 **Implementation status:** Design decision approved; case taxonomy, investigator independence, anonymity model, escalation deadlines, appeal process and Nepal legal requirements remain pending validation.
 
+## 7.85 Employee document and personnel-file management (DB-089)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete, secure digital personnel files for employees. The design will cover:
+
+- Secure employee document uploads, downloads and previews, with individual access permissions and least-privilege defaults.
+- Document categories including employment contracts and amendments, identity and qualification documents, licences, certificates, training records, policy acknowledgements and other employment records.
+- Document metadata: employee, category, issuer, issue date, expiry date, status, source, verification status, sensitivity classification and applicable retention rule.
+- Expiry alerts and renewal workflows for documents that expire; reminders are operational prompts, not proof that a document remains valid.
+- Version history and traceability. Replacing a document must not silently erase the prior version or its audit history.
+- Electronic signature workflows only where the selected provider, identity checks, evidence and signature method are legally valid for the document and transaction in Nepal. Otherwise use a documented physical-signature or other approved process.
+- Controlled sharing with authorised internal users and, where justified, external parties; access should be time-limited where practical and logged.
+- Retention schedules, legal holds, lawful disposal and documented disposal evidence. Employee departure alone is not a reason to delete records that must legally be retained.
+- Append-only audit events for upload, view, download, edit, verification, sharing, signature, retention changes, legal holds and disposal.
+- Separate, stricter permissions for sensitive identity, financial, health, family/dependant and disciplinary documents. General managers or supervisors must not automatically receive access to every personnel document.
+- Secure storage using private buckets or equivalent private object access, short-lived authorised download links, server-side permission checks and malware/file-type/size validation. No public document URLs or exposure of storage credentials.
+- Employee access and correction requests handled under the approved privacy and legal process, without overriding lawful retention duties or legal holds.
+
+The detailed schema, role/permission matrix, storage-bucket design, upload validation, retention periods, legal-hold workflow and audit events remain to be specified in the database/backend design. Nepal employment, privacy, electronic-signature, identity-document, statutory retention and record-disposal requirements must be validated by qualified local professionals before launch. This decision approves the business capability, not unverified legal retention periods or a particular signature provider.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1956,6 +1977,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-086 | Employee loans and salary advances: applications, eligibility/affordability checks, approval limits, human approval, repayment schedules, balances, payroll integration, early repayment, separation settlement, hardship requests, statements and audit; no automatic lending or unlawful deductions | Selected — Option 4; Nepal labour/financial law, employee consent, interest/fees and deduction limits pending professional validation |
 | DB-087 | Employee benefits and welfare: configurable policies/eligibility, enrolment, allowances, insurance, statutory vs optional benefits, necessary dependant records, welfare requests/claims, approvals, renewals, payroll/accounting integration and audit; sensitive data restricted | Selected — Option 4; Nepal labour, tax, social-security, insurance and privacy requirements pending professional validation |
 | DB-088 | Employee voice/grievances: confidential and practical anonymous submissions, protected whistleblowing, restricted case access, conflict-aware investigation, evidence, response targets/escalation, appeal/review, resolutions, trend reports and audit; anti-retaliation safeguards | Selected — Option 4; Nepal labour, whistleblower, privacy, evidence-retention and reporting requirements pending professional validation |
+| DB-089 | Complete secure employee document management: digital personnel files, document categories, expiry alerts, version history, legally valid electronic signatures where applicable, controlled sharing, retention schedules, legal holds, access history and secure disposal; sensitive documents have stricter permissions | Selected — Option 4; Nepal employment, privacy, electronic-signature, retention and disposal requirements pending professional validation |
 
 ## 10. Approval gate
 
