@@ -1566,6 +1566,25 @@ NollyJolly will provide controlled payroll management, including:
 
 **Open design work:** Current Nepal minimum wage and labour rules, overtime and leave treatment, tax brackets/withholding, social-security obligations, filing/reporting duties, permitted deductions, payslip requirements, final settlement and retention periods must be verified with Nepal-qualified HR, legal and accounting advisers before implementation and periodically thereafter.
 
+## DB-077 — Employee leave and holiday management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide configurable leave and holiday management, including:
+- Leave categories and policies for statutory and additional company-provided leave, with separate rules and balances.
+- Accrual, eligibility, pro-rating, carry-forward, expiry and encashment settings only where permitted by applicable law and approved policy.
+- Public holidays and business-specific holidays by applicable location, with effective-dated calendars.
+- Staff leave requests, amendments and cancellations, with optional supporting documents only where necessary and lawful.
+- Configurable approval levels, delegation and escalation, with a recorded decision, reason and timestamp.
+- Team calendars and staffing-coverage alerts to help managers plan operations without disclosing unnecessary personal or medical details.
+- Balance calculations and clear employee visibility into accrued, used, pending and remaining leave.
+- Integration with attendance and payroll so approved leave is reflected consistently and is not incorrectly treated as unauthorised absence.
+- Audit history for policy changes, balances, requests, approvals, corrections and payroll-impacting adjustments.
+
+**Approval and safety boundaries:** Leave settings cannot reduce statutory entitlements or override applicable Nepal labour law. Sensitive health or family documents must be minimised, access-restricted and retained only as legally necessary. AI may assist with scheduling or summaries but cannot autonomously reject statutory leave, make employment decisions or alter balances without authorised review.
+
+**Open design work:** Nepal statutory leave types and minimum entitlements, public holiday obligations, accrual and carry-forward rules, leave encashment, documentation requirements, privacy/retention and approval arrangements must be confirmed with Nepal-qualified HR/legal/accounting advisers before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1658,6 +1677,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-074 | Complete staff lifecycle: recruitment, onboarding, employment documents, role/permission history, attendance, shifts, leave, payroll records, reimbursements, performance, training, restricted disciplinary records, resignation/termination, exit clearance and audit | Selected — Option 4; Nepal labour, payroll, privacy and retention requirements pending professional validation |
 | DB-075 | Complete staff attendance: mobile/web check-in/out, optional proportionate location verification, shifts, breaks, overtime, holidays, leave integration, correction/approval workflows, reports and payroll integration | Selected — Option 4; Nepal labour rules, location privacy, retention and calculation methods pending professional validation |
 | DB-076 | Complete payroll: configurable compensation, attendance/overtime inputs, allowances, bonuses, lawful deductions, Nepal tax/social-security records, payslips, approvals, payment reconciliation, final settlements and audit | Selected — Option 4; Nepal labour, tax, social-security and payroll rules pending professional validation |
+| DB-077 | Complete leave/holiday management: configurable statutory and company leave policies, accruals/carry-forward, holidays, requests/documents, approvals, team calendars, coverage alerts, balances, attendance/payroll integration and audit | Selected — Option 4; Nepal statutory entitlements, carry-forward/encashment, documentation and retention pending professional validation |
 
 ## 10. Approval gate
 
