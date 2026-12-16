@@ -2137,6 +2137,32 @@ The detailed schema, calendar-provider integrations, scheduling rules, attendanc
 
 **Implementation status:** Business capability approved; detailed data model, workflows, integrations, privacy/consent rules and retention requirements remain pending.
 
+## 7.96 Unified business communication management (DB-100)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will be designed to manage supported business communication channels through a unified communication workspace. The capability will cover:
+
+- A unified inbox for customer, supplier and internal business conversations, with clear separation of audiences, teams and confidentiality levels.
+- Supported channels may include business email, phone-call records, WhatsApp, SMS, website chat, Facebook Messenger and Instagram messages. Each channel is subject to provider availability, API eligibility, account ownership, regional support, approval, consent rules and operating cost verification.
+- Contact and organisation records with communication preferences, verified contact points, channel identifiers and links to relevant orders, returns, complaints, suppliers, projects, appointments and other authorised business records.
+- Conversation assignment, team queues, ownership, priority, status, categories, tags, response targets and escalation rules. Reassignment and handover history must be retained.
+- Internal notes and staff-only discussions clearly separated from customer-visible messages. Sensitive HR, finance, legal and grievance conversations must use restricted workspaces and must not appear in ordinary customer-support queues.
+- Message templates, approved replies, multilingual content and controlled automation. Automated responses must identify themselves where appropriate and provide a route to a human. High-impact decisions, legal conclusions, refund approvals and financial commitments require authorised human action.
+- Attachments and evidence with file validation, malware scanning where supported, size/type limits, access controls, retention and secure links. Do not expose private attachments through public URLs.
+- Consent and preference management for channel-specific contact, transactional messages and marketing. Transactional communications must be distinguished from promotional campaigns; opt-outs and legal restrictions must be respected.
+- Message delivery and failure status, provider message identifiers, timestamps, retry handling and duplicate prevention. A provider's accepted status must not be represented as proof that a person read a message.
+- Call logs and outcomes, with call recording/transcription disabled unless lawful, disclosed and appropriately consented. The system should not assume access to carrier call audio or personal device call history.
+- Search, filters, conversation history, response-time and resolution reporting, workload views, channel performance and service-quality analytics.
+- AI-assisted classification, translation drafts, suggested replies, summaries and routing using only authorised data. Staff must review AI-generated customer-facing content when risk or uncertainty is material. AI must not autonomously promise refunds, change orders, disclose restricted information or make legal/financial decisions.
+- Audit history for access, assignment, status changes, exports, message sending, template changes, consent updates, attachments, automation rules and privileged actions.
+
+The system must preserve the source channel and message identity, distinguish inbound from outbound messages, and maintain a reliable conversation timeline. Where a provider cannot supply message history or reliable delivery events, the interface must clearly show that limitation and support a documented manual workflow. Channel integrations must be modular so that one unavailable provider does not disrupt other channels.
+
+The detailed schema, provider selection, channel-specific webhook contracts, identity matching, inbox routing, service targets, automation limits, consent evidence, retention periods and export controls remain to be specified. Nepal privacy, consumer, telecommunications, marketing, employment, cross-border data-transfer and recording/consent requirements must be reviewed by qualified professionals before launch. Provider terms and platform policies must also be checked before enabling each integration.
+
+**Implementation status:** Business capability approved; channel/provider feasibility, detailed data model, integrations, permissions, consent and retention controls remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2252,6 +2278,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-097 | Complete business knowledge management: searchable knowledge base, SOPs, process maps, policies, checklists, product/supplier guidance, versioning, review/approval, training and acknowledgements, role-based access, ownership, source references and AI-assisted search | Selected — Option 4; Nepal labour, privacy, copyright, retention and sector-specific controlled-document requirements require professional validation |
 | DB-098 | Complete project and task management: projects/workspaces, tasks/subtasks, milestones, dependencies, assignments, workload planning, budgets/expenses, documents/discussions, approvals, recurring tasks, progress, notifications, reports and AI-assisted planning | Selected — Option 4; employee privacy, labour/time-monitoring, document retention, procurement and financial approval rules require professional validation |
 | DB-099 | Complete meeting and appointment management: internal/external meetings, participants and availability, invitations, calendar integration, agendas, minutes, decisions, action items, approvals, attachments, recurring meetings, reminders, attendance, follow-ups and searchable history | Selected — Option 4; Nepal privacy, employment, recording/consent, evidence, electronic-signature and retention requirements require professional validation |
+| DB-100 | Complete unified business communication management: unified inbox, supported email/phone/WhatsApp/SMS/web chat/social channels, contact history, assignment, internal notes, templates, routing, response tracking, attachments, consent, escalation, analytics and audit | Selected — Option 4; provider availability/terms and Nepal privacy, consumer, telecom, marketing, employment, cross-border data and recording/consent requirements require validation |
 
 ## 10. Approval gate
 
