@@ -889,6 +889,23 @@ Detailed availability states, reservation timing, customer response windows, def
 Detailed exception triggers, customer response deadlines, restock limits, refund calculation rules, tax/accounting treatment, alternative-product matching, payment-provider refund handling and escalation permissions remain open for detailed design and Nepal legal/accounting/provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.39 Failed COD delivery and customer risk review (DB-039)
+
+**Selected business requirement: Option 4 — assess failed COD deliveries using configurable risk rules, customer notification, an appeal route and human review before restricting COD.**
+
+- Record each COD delivery attempt with the order, shipment, courier/provider event, attempt time, outcome, reason code and available supporting evidence. Distinguish customer refusal or unavailability from courier failure, incorrect address, unreachable contact, operational delay and other causes; do not assume every failed delivery was caused by the customer.
+- Assess patterns using relevant delivery history, customer confirmation and recorded reasons. Risk indicators and thresholds must be configurable, proportionate, explainable to authorised staff and periodically reviewed. Avoid treating a single failed delivery as proof of misuse.
+- Where appropriate, send the customer a neutral notification explaining the failed attempt and provide a practical way to confirm details, reschedule or explain the circumstances. Keep transactional communications separate from promotional consent.
+- If a restriction is being considered, notify the customer of the proposed COD limitation and the reason at an appropriate level of detail, and provide a clear route to explain or appeal. Do not disclose fraud-detection details that would undermine legitimate safeguards.
+- A human reviewer with the appropriate permission must approve any restriction of COD access. Support staff may record evidence or recommend review but must not independently impose a restriction unless explicitly authorised under the approved permission model. Record the reviewer, reason, evidence considered, decision, rule/version and effective period.
+- Make restrictions proportionate and reviewable. Where appropriate, use a temporary or order-specific control rather than a permanent account-wide block. Provide a route for reconsideration when the customer supplies new information or the underlying delivery issue is corrected.
+- Do not restrict prepaid payment methods or customer account access merely because COD is restricted. Any other account or payment restriction requires its own lawful, proportionate basis and authorised review.
+- Preserve order, shipment, courier-event, customer-contact, complaint/appeal and audit records with appropriate access controls and retention. Protect customer privacy and do not retain unnecessary sensitive evidence.
+- Ensure COD risk controls do not override consumer rights, accessibility needs, courier obligations or a customer's right to raise a complaint. Escalate disputed, ambiguous or potentially discriminatory cases for further review.
+
+Detailed risk signals, thresholds, retention periods, restriction duration, customer messaging, appeal service levels and courier evidence quality remain open for schema/workflow design and Nepal legal/privacy review. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -943,6 +960,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-036 | Handle partial and multi-shipment orders under one parent order; issue order-level or shipment-related financial documents as required by verified Nepal accounting rules and the actual supply arrangement, distinguish invoices from fulfilment documents, reconcile quantities/totals and link every document to the order | Approved by Business Owner on 16 December 2026 (Option 4); invoice grouping, tax/accounting treatment and detailed shipment workflow pending legal/accounting verification |
 | DB-037 | When an order contains unavailable items, separate available and unavailable order lines, notify the customer, and let them explicitly choose to wait, remove or cancel affected items; recalculate fulfilment, charges and payment consequences server-side with confirmation, idempotent stock/payment handling and full audit history | Approved by Business Owner on 16 December 2026 (Option 4); availability states, response windows, split-shipment rules and detailed financial workflows pending |
 | DB-038 | If an item becomes unavailable after payment, promptly offer the customer a refund, waiting for restock or a customer-approved alternative; disclose deadlines and price differences, require approval before substitution or extra charge, route refunds through authorised approval, and keep order/payment/stock records consistent and auditable | Approved by Business Owner on 16 December 2026 (Option 4); deadlines, refund/accounting rules, provider handling and detailed workflow pending legal/accounting verification |
+| DB-039 | Failed COD delivery handling: configurable, proportionate risk assessment using delivery history, customer confirmation and recorded reasons; customer notification and appeal; human approval before COD restriction | Approved by Business Owner in Phase 3; detailed rules and legal/privacy review pending |
 
 ## 10. Approval gate
 
