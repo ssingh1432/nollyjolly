@@ -2333,6 +2333,30 @@ Capabilities include:
 
 **Security and privacy requirements:** Enforce least privilege, MFA for staff/owner, server-side authorisation, RLS, secure secrets, rate limits, signed and verified provider callbacks, tamper-resistant audit records, monitoring and tested incident recovery. Restrict access to investigation evidence and sensitive employee/customer data. Minimise collected signals, define lawful purposes and retention, and review monitoring against Nepalese privacy, consumer, employment and financial requirements. AI tools must not gain broader access than the investigator's authorised role, and external model routing must follow DB-106/DB-107 data-classification controls. Automated containment must be reversible where practical, logged and designed to avoid blocking legitimate customer activity unnecessarily.
 
+## 7.105 Advanced backup, disaster recovery and business continuity
+
+**Decision: DB-109 — Option 4 approved.**
+
+NollyJolly will have an advanced backup and disaster-recovery capability covering the database, uploaded files, application configuration, deployment artefacts and essential operational documentation.
+
+Requirements include:
+
+- Encrypted, access-controlled backups stored independently from the primary production environment and its credentials.
+- Database backups with point-in-time recovery where the selected managed database plan and configuration support it.
+- Independent backup of object storage, essential application configuration, infrastructure definitions, migration history and recovery documentation.
+- Defined backup schedules, retention periods, integrity checks, backup status monitoring and failure alerts.
+- Protection against accidental deletion, compromised credentials and ransomware through isolated or immutable backup copies where practical.
+- Regular restore exercises in an isolated environment, with recorded results and remediation of failures.
+- Documented recovery runbooks for database corruption, application/VPS failure, storage loss, provider outage, credential compromise, accidental deletion and cyber incidents.
+- Recovery sequencing and dependencies for DNS/CDN, application hosting, authentication, database, media storage, payment integrations and communications.
+- Owner-controlled recovery approvals, emergency contacts, role assignments and secure break-glass procedures.
+- Business continuity procedures for manual order handling, customer communication and essential operations during outages.
+- Monitoring of actual recovery performance against approved recovery point objective (RPO) and recovery time objective (RTO).
+
+**Recovery and verification requirements:** RPO/RTO values must be selected only after checking provider capabilities, plan limits, backup frequency, restore duration, data volume and cost. The previously discussed one-hour RPO and eight-hour RTO are planning targets, not guarantees. Point-in-time recovery must not be assumed to include object storage or external integrations. Database and file backups must be coordinated sufficiently to restore consistent references and media. Backups are not considered reliable until a restore test has succeeded. Recovery tests must not overwrite production data or expose live customer information in development/testing.
+
+**Security and operational governance:** Backup credentials and encryption keys must be separated from ordinary application credentials and protected by least privilege and MFA. Backup deletion and retention changes require restricted authorisation and audit logging. Keep at least one recovery copy outside the primary failure domain and periodically test access to it. Document provider-specific limitations, data residency, cross-region costs and legal retention requirements before production launch. The owner must receive clear alerts for missed backups, integrity failures and overdue restore tests.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2457,6 +2481,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-106 | Multi-provider AI architecture and model selection | Option 4 | Approved; named providers and future providers subject to per-provider API, cost, security, privacy and legal assessment |
 | DB-107 | Hybrid external, local and self-hosted AI infrastructure | Option 4 | Approved; model suitability, licences, infrastructure capacity, security and total cost must be validated per workload |
 | DB-108 | Intelligent security, fraud prevention and investigation | Option 4 | Approved; risk signals are not proof, high-impact decisions require human review, and monitoring requires privacy/legal validation |
+| DB-109 | Advanced backup, disaster recovery and business continuity | Option 4 | Approved; RPO/RTO targets and provider capabilities must be validated and proven through restore tests |
 
 ## 10. Approval gate
 
