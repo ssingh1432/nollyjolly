@@ -1148,6 +1148,21 @@ Incident severity criteria, emergency wording, response targets, reporting oblig
 
 Package-content disclosure standards, implied/essential components, remedies, safety wording, evidence and retention must be reviewed against applicable Nepal consumer/e-commerce law and verified supplier/manufacturer specifications before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
+## Customer reports of missing or incorrect product documentation
+
+**Business Owner selection: Option 4 — online documentation report, automatic checks against promised documents, staff/supplier investigation and an authorised remedy.**
+
+- Allow customers to report missing, incomplete, incorrect or inaccessible documents linked to the relevant order line, product, variant and shipment. Examples include a user manual, safety/installation instructions, warranty certificate or other document expressly promised or legally required to accompany the product.
+- Compare the report against the versioned product listing, package-content disclosure, manufacturer/supplier documentation and applicable order-time promises. Preserve the exact document requirements and product information disclosed when the customer purchased; later catalogue edits must not rewrite those terms.
+- Support secure document delivery through the customer order page and, where appropriate, an approved notification channel. Record document version, language, source, upload/review status and delivery status. Do not mark a document as delivered merely because a notification was queued or accepted.
+- Check whether the document is genuinely missing, was supplied digitally, is available through a verified manufacturer source, or is incorrect/incomplete. Do not substitute unofficial or unverified instructions, especially for electrical, mechanical, medical or other safety-sensitive products.
+- Permit optional photographs or other evidence, but do not make them mandatory where the issue can be checked from product, order or supplier records. Staff investigate uncertain cases and may request a corrected document from the supplier or manufacturer.
+- Where NollyJolly promised the document or is otherwise responsible, provide the correct, complete and accessible document promptly without improper additional charge. If the missing or incorrect documentation materially affects safe or intended use, warranty rights or the customer's purchase decision, escalate for an appropriate remedy under applicable law and the order terms. Refunds and other material financial remedies require authorised human approval.
+- Warn customers not to install or use a product where verified safety instructions are necessary and unavailable; use only approved manufacturer or qualified safety guidance. Escalate urgent safety concerns through the product-safety workflow.
+- Keep the original listing/document snapshot, customer report, evidence references, supplier checks, approved document version, delivery record, decisions and remedy history. Use access controls for private documents, malware/file validation, audit logging and idempotent notifications/remedy processing.
+
+Document requirements by product category, legally required disclosures, warranty-document obligations, language/accessibility expectations, acceptable digital delivery, safety escalation and retention must be verified with Nepal-qualified legal advice and reliable supplier/manufacturer sources before launch. This records the business requirement only and does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1217,6 +1232,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-051 | Post-sale product recalls: trace affected batches and customers, stop affected sales/dispatch, issue and track safety notifications, coordinate returns or other recall remedies, and retain human oversight and auditable closure; extends DB-025 | Approved by Business Owner in Phase 3 (Option 4); recall law, authority instructions, notification channels/timelines and detailed workflow pending verification |
 | DB-052 | Customer product-safety incidents: dedicated report route, conservative urgency triage, prompt escalation, product/batch/customer traceability checks, authorised proportionate sales/stock holds and documented follow-up; integrates with DB-025/DB-051 | Approved by Business Owner in Phase 3 (Option 4); Nepal legal/regulatory duties, expert safety protocols, response targets and detailed workflow pending verification |
 | DB-053 | Missing accessories/components: online report, versioned package-content comparison and packing/shipment checks, staff investigation, and authorised delivery of missing parts or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); Nepal legal review, supplier specifications, evidence and detailed workflow pending verification |
+| DB-054 | Missing/incorrect product documentation: online report, order-time document promise checks, verified supplier/manufacturer investigation and authorised document delivery or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); category-specific legal duties, document sources, safety and retention rules pending verification |
 
 ## 10. Approval gate
 
