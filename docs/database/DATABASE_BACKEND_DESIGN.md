@@ -28,6 +28,7 @@ Translate the approved architecture into a reviewable, secure and implementable 
 13. Storage bucket and object-access policy.
 14. Migration, seed-data, backup and rollback strategy.
 15. Automated database, authorization, integration and workflow tests.
+16. Security operations, audit logging, incident response and optional deception controls.
 
 ## 3. Fixed architecture constraints
 
@@ -83,11 +84,102 @@ Translate the approved architecture into a reviewable, secure and implementable 
 
 A separate project greatly reduces accidental impact, but it does not make production risk zero. A migration or deployment deliberately applied to production can still cause downtime, data errors or incompatibility if it is not tested and released carefully. Never test by pointing development code at production or by running unreviewed SQL on the live database.
 
-## 6. Current design status
+## 6. Approved security design
+
+**Status: Approved by Business Owner on 16 December 2026. Design only; implementation is not authorised by this approval.**
+
+The security model uses three delivery levels. The goal is strong server/database enforcement without building an unnecessarily complicated administration system at launch.
+
+### 6.1 Level 1 — Launch-critical controls
+
+**Identity and roles**
+- Customers have individual accounts and may access only their own permitted records.
+- Business owner has the highest business authority.
+- Managers and staff use individual accounts; shared staff logins are prohibited.
+- Begin with clear built-in role categories: customer, owner, manager and staff.
+- Support configurable staff roles and granular permissions where operationally needed (for example, order handling, customer support, inventory and finance). Avoid creating a separate role for every small task.
+- Permission grants are explicit, least-privilege and checked on the server and in database policies.
+- Only the owner may grant or revoke owner-level and administrator-level authority.
+- Temporary permission overrides, if needed, must have an expiry and an audit record.
+
+**Authorization and data access**
+- Apply RLS to every exposed table and test actual row-level ownership and staff scope.
+- Enforce authorization in server-side operations as well as RLS; never rely on hidden buttons or client-side role checks.
+- Customers can read or change only their own allowed customer data.
+- Staff can perform only actions granted to their role/permissions and operational scope.
+- Sensitive financial permissions are separated from ordinary support and order-handling permissions.
+- Support staff may submit a refund request but cannot approve a refund unless separately authorised.
+- Configure refund approval limits and escalation to the owner/authorised finance role. Exact monetary thresholds remain a later business decision.
+- No service-role key, database password, payment secret or other privileged credential may be shipped to the browser.
+
+**Authentication and account protection**
+- Require multi-factor authentication (MFA) for the owner, managers and all staff accounts.
+- Require a phishing-resistant passkey or hardware security key for the owner where supported by the chosen authentication setup; retain a securely documented recovery method.
+- Enforce email verification, strong password policy where passwords are used, login rate limits and protection against repeated failed attempts.
+- Support session/device visibility and revocation, especially for staff departures or suspected compromise.
+- Provide a documented, controlled account-recovery and emergency-access procedure. Emergency access must be limited, alerted and audited.
+
+**Audit trail**
+- Record important security and business actions, including authentication/security events, permission changes, customer-data exports, refunds, payout/bank-setting changes and privileged operations.
+- Audit entries should capture actor, action, target, timestamp, outcome and relevant before/after values; capture IP/device context only where appropriate, lawful and proportionate.
+- Application users, staff and the owner must not be able to edit or delete audit records through the application.
+- Restrict audit-log viewing to the owner and specifically authorised security personnel.
+- Design the audit store as append-only with tightly restricted database privileges. Stronger tamper-evidence and offsite protection are described in Level 2/3.
+- Define retention and access rules before collecting detailed device or network metadata.
+
+### 6.2 Level 2 — Before launch or early operational maturity
+
+- Require fresh MFA or equivalent step-up verification for high-risk actions such as changing payout/bank details, changing privileged access, approving high-value refunds and exporting sensitive customer data.
+- Use two-person approval for bank/payout destination changes and other explicitly designated high-impact financial operations. The requester cannot approve their own request.
+- Apply owner notification and an appropriate delay/review window to payout or bank-detail changes.
+- Keep an approval history showing requester, approver, decision, timestamps and outcome.
+- Back up audit records to a separately controlled location and test recovery.
+- Finalise the exact high-risk action list, refund thresholds, approver limits, notification channels and delay periods during detailed workflow design.
+
+### 6.3 Level 3 — Advanced detection and deception, later
+
+These controls are optional hardening, not launch prerequisites. They must not distract from correct authorization, patching, backups, rate limits and monitoring.
+
+- Consider isolated decoy routes or honeypot resources only after the real application is stable.
+- Any decoy must be separated from production customer data, credentials and business operations. Never place real customer records, working API keys or real administrator credentials in a decoy.
+- Do not collect real passwords in fake login pages. Decoy interactions should record only the minimum security telemetry required, such as requested path, timestamp, request pattern and proportionate network/client metadata.
+- Do not covertly track ordinary customers or attempt to access an alleged attacker's device.
+- Keep decoy events in a separate, restricted log stream; protect alerting credentials and encrypt sensitive alert/log data in transit and at rest.
+- Use proportionate rate limiting and edge protection. Avoid tarpitting or other response techniques that could degrade service for legitimate customers.
+- Define alert routing, retention, access and incident-handling procedures before enabling deception features.
+
+### 6.4 Security verification requirements
+
+Before launch, automated and manual tests must cover at least:
+- Customer-to-customer data isolation and staff scope isolation.
+- RLS bypass attempts, insecure direct object references (IDOR) and privilege escalation.
+- Server-side permission enforcement, including direct API calls that bypass the UI.
+- MFA enforcement and session revocation for privileged accounts.
+- Refund-limit enforcement and approval separation.
+- Webhook authentication/idempotency and replay handling.
+- Audit event creation and resistance to application-level modification/deletion.
+- Rate limiting, repeated login failures and account recovery.
+- Backup restoration and incident-response readiness.
+
+A security test passing in a development environment is not proof that production is secure; production configuration and release checks are also required.
+
+### 6.5 Administration experience
+
+The owner-facing interface should present business tasks and security status in understandable sections (for example, orders, support, inventory, finance, staff access and security). It should not expose raw database tables or require the owner to manage database internals. Access control remains enforced by server/database layers regardless of what the interface displays.
+
+## 7. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
 
-## 7. Decision log
+**Phase 1 security audit result (documentation/repository baseline only):**
+- At the time of review, the project had no implemented NollyJolly application or dedicated NollyJolly Supabase database available for code-level security testing.
+- Authentication, roles/permissions, database tables, RLS policies, admin dashboard, audit logging and honeypot controls were therefore not implemented and could not be tested as running controls.
+- No code-level penetration test or production configuration audit has been performed. The report is a readiness/gap assessment, not a certification that a deployed system is secure.
+- No SQL, migrations, application code, Supabase project or production settings were changed as part of that report.
+
+A genuine implementation audit must be performed after the relevant application and database components exist, first in the non-production environment and again against the production release/configuration.
+
+## 8. Decision log
 
 | ID | Decision | Status |
 |---|---|---|
@@ -95,11 +187,14 @@ No detailed schema has been approved yet. Entity lists in the Phase 2 architectu
 | DB-002 | Supabase Auth is the selected identity provider | Approved in Phase 2 |
 | DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
 | DB-004 | One non-production Supabase project shared by development/staging, plus a separate production project | Approved by Business Owner in Phase 3 |
-| DB-005 | Customers self-register; business owner has highest authority; staff use individual accounts with role-based permissions; sensitive actions require additional verification; important staff actions are audit-logged | Approved by Business Owner in Phase 3 |
+| DB-005 | Customers self-register; business owner has highest authority; staff use individual accounts with role-based permissions; sensitive actions require additional verification; important staff actions are audit-logged | Approved by Business Owner in Phase 3; detailed security model refined by DB-009 |
 | DB-006 | Detailed schema, constraints and indexes | Open |
 | DB-007 | RLS policy matrix | Open |
 | DB-008 | API and workflow contracts | Open |
+| DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 
-## 8. Approval gate
+## 9. Approval gate
 
 At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
+
+Approval of an individual design decision in this document does not waive the final Phase 3 approval gate or separately required approvals for infrastructure, production changes, external services or spending.
