@@ -274,6 +274,37 @@ The product description and specification section serve different purposes:
 
 The final attribute catalogue, attribute-definition/value tables, supported data types, translation model, category inheritance, variant linkage, filtering/index strategy and migration approach remain open for detailed schema design. This approval sets the product requirement and direction only; it does not authorise implementation.
 
+### Product attribute administration and change control
+
+**Business Owner selection: Option 3 — owner-managed attributes with validation and controlled activation.**
+
+The business owner must be able to manage category attributes through the NollyJolly administration interface without writing code or asking a developer for routine catalogue changes. The interface should use understandable business language and guided forms rather than exposing database tables or technical JSON.
+
+**Permitted owner workflows**
+- Create a new category attribute as a draft, with a customer-facing label, internal stable identifier, description, data type, unit (where relevant), allowed choices/range, required/optional setting and display/filter settings.
+- Edit labels, descriptions, translations, display order and other non-breaking presentation settings.
+- Preview how an attribute and its values will appear on product pages and in filters before activation.
+- Activate an approved attribute, deactivate it for future use, or retire it when it is no longer needed.
+- Review which categories, products and variants use an attribute and see the likely impact before making a change.
+
+**Validation and controlled changes**
+- Validate every change against its data type, allowed values, unit and category rules before it can become active.
+- Changes that can affect stored product data or customer decisions—such as changing an attribute's data type or unit, changing its meaning, making it mandatory, changing controlled choices, or removing/retiring it—must trigger an impact review and explicit confirmation before activation.
+- Do not silently reinterpret, overwrite or delete existing product/variant values when an attribute definition changes.
+- If a change requires data conversion, require a defined migration/mapping plan, preview affected records, and resolve invalid or missing values before activation.
+- Where an attribute is no longer used, prefer deactivation/retirement over destructive deletion. Preserve historical values where needed for old orders, product records, auditability and customer support.
+- A change that cannot be safely validated must remain a draft or be blocked, with a clear explanation and a suggested corrective action.
+- Routine safe presentation edits may follow a lighter workflow, but must still be authenticated, permission-checked and audit logged.
+
+**Permissions and audit**
+- The owner has authority to create and manage category attribute definitions.
+- Staff may receive narrower permissions to propose or edit drafts; only specifically authorised users may activate sensitive or breaking changes.
+- Server-side authorization must enforce these permissions; hiding controls in the interface is not sufficient.
+- Record the actor, time, attribute/category affected, change type, prior and new definition, validation result and activation outcome in the audit trail.
+- Provide a clear preview and confirmation step for impactful changes. The owner should not need to understand SQL, migrations or database internals.
+
+The exact permission granularity, approval flow for staff proposals, versioning strategy, data migration behaviour, rollback/forward-correction rules and audit schema remain open for detailed design. This approval records the business requirement and direction only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -300,7 +331,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 | DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
-| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |\n| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |
+| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |\n| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |\n| DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
 
 ## 10. Approval gate
 
