@@ -1975,6 +1975,34 @@ The detailed schema, contract taxonomy, approval thresholds, obligation template
 
 **Implementation status:** Business capability approved; detailed data model, workflows, legal validation and provider selection remain pending.
 
+## 7.90 Business insurance and claims management (DB-094)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete business insurance management for policies relevant to its actual operations. The design will cover:
+
+- A central insurance register for business property, inventory/stock, vehicles, employee-related coverage, public/product/professional liability where applicable, cyber risks, transit/cargo and other relevant policy types.
+- Insurer, broker/intermediary and service-provider records, authorised contacts, policy numbers, insured parties, policy owner, coverage territory, currency, start/end dates, renewal and notice deadlines.
+- Coverage details including insured assets or activities, limits, sub-limits, deductibles/excess, exclusions, conditions, warranties, waiting periods, endorsements and special notification duties. Store the insurer-issued wording and schedule as authoritative evidence; summaries must not replace the actual policy.
+- Insured-value and asset/inventory links, including declared values, valuation basis, location, vehicle or shipment references and effective dates. The system must distinguish replacement value, market value, declared value and policy limit.
+- Premiums, taxes/fees, instalments, due dates, payment status, receipts, commissions where disclosed, and accounting reconciliation. Payments and policy purchases require authorised human approval.
+- Renewal and expiry reminders, coverage-gap alerts, insurer requests and renewal review tasks. The system must not claim that a policy is active or adequate merely because a document exists or a premium is recorded.
+- Claims intake for incidents such as theft, fire, stock loss, vehicle accidents, transit damage, liability events, employee incidents and cyber events, as applicable to the policy.
+- Claim records with incident date/time, location, affected assets/orders/shipments/persons, description, evidence, witnesses where appropriate, notification deadlines, insurer reference, adjuster, submitted documents, correspondence, status, reserve/settlement and outcome.
+- Evidence handling with private storage, restricted access, timestamps, provenance, version history, audit logs and retention/legal holds. Sensitive employee, health, customer and security evidence must have stricter access permissions.
+- Claim workflow states for draft, internal review, authorised notification/submission, insurer assessment, information requested, accepted, partially accepted, denied, settled, withdrawn or closed, with configurable insurer-specific variations.
+- Follow-up tasks and deadline escalation, including prompt human review where late notification could prejudice cover. The system must not make unsupported coverage or claim-acceptance promises.
+- Policy comparison and renewal review using comparable coverage, exclusions, limits, deductibles, premium, insurer service and operational needs. AI may summarise policy wording and identify questions for a qualified broker/lawyer, but must not decide that coverage is sufficient or bind insurance.
+- Risk registers and mitigation actions linked to locations, vehicles, inventory, suppliers, employees and cyber/security controls; distinguish identified risks from insured risks.
+- Reporting for coverage schedules, upcoming renewals, premiums, claims, unresolved evidence requests, insurer performance and known coverage gaps.
+- Approval controls and audit history for purchasing, changing, renewing, cancelling or claiming under a policy, including authorised sign-off and relevant supporting records.
+
+Insurance records must link to assets, inventory, fleet, locations, employees, incidents, contracts, expenses and accounting without duplicating authoritative data. Insurance does not replace statutory safety duties, product-safety obligations, employment obligations or other legal responsibilities. The system must allow a business to record that a risk is uninsured or self-retained rather than implying that every risk is covered.
+
+The detailed schema, coverage taxonomy, claim workflows, approval limits, document access rules, retention periods and provider integrations remain to be specified. Nepal insurance regulation, compulsory vehicle and employee-related cover, employer liability, property/stock, transit, cyber and other policy requirements must be assessed with a qualified Nepal-licensed insurer/broker and legal/accounting professionals before launch. Cross-border imports and shipments may require separate cargo/transit cover and jurisdiction-specific review.
+
+**Implementation status:** Business capability approved; detailed data model, policy taxonomy, legal/regulatory validation and insurer/broker integrations remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2084,6 +2112,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-091 | Complete fleet management: owned/leased vehicles, registration and insurance, inspections, driver eligibility and assignments, trip logs, fuel, maintenance, repairs, accidents, fines, expenses, utilisation, document expiry alerts and approval controls | Selected — Option 4; Nepal vehicle, transport, insurance, employment, tax, privacy, driver-monitoring and retention requirements pending professional validation |
 | DB-092 | Complete business location management: offices, warehouses, stores and sites; location hierarchy and storage zones, capacity, inventory allocation/transfers, staff/access permissions, leases, rent, utilities, maintenance, safety inspections, documents, expenses and performance reports | Selected — Option 4; Nepal business registration, municipal, building/fire safety, warehouse/storage, lease, employment, tax, privacy and retention requirements pending professional validation |
 | DB-093 | Complete contract lifecycle management: contract register and parties, versions, obligations, reviews and approvals, legally valid signatures, renewals, notices, disputes, amendments, termination, retention, access controls and audit history | Selected — Option 4; Nepal contract, labour, electronic-signature, consumer, tax, privacy, cross-border and retention requirements pending professional legal/accounting validation |
+| DB-094 | Complete business insurance management: property, inventory, vehicle, employee-related, liability, cyber and transit policies as applicable; coverage/exclusions, insured values, premiums, renewals, claims/evidence, insurer contacts, risk assessments, comparisons and approval controls | Selected — Option 4; Nepal insurance regulation, compulsory cover, employment, property, transit, cyber, privacy and retention requirements pending qualified local validation |
 
 ## 10. Approval gate
 
