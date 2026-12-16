@@ -374,6 +374,37 @@ The detailed cost-component catalogue, landed-cost allocation formulas, exchange
 
 The detailed recommendation logic, promotion/coupon schema, eligible discount types, stacking rules, margin floors, approval permissions, reporting and expiry/reconciliation behaviour remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise automatic promotion activation or implementation.
 
+
+### Complete inventory, supplier purchase orders and replenishment recommendations
+
+**Business Owner selection: Options 3 and 4 — full inventory lifecycle management, plus supplier purchase orders and system-generated replenishment recommendations. Option 4 includes all capabilities in Option 3.**
+
+**Inventory lifecycle**
+- Track stock at the separately stocked product-variant level (for example, each size/colour combination), with clear stock states such as on hand, reserved, available, damaged/quarantined and in transit where applicable.
+- Record stock receiving, sales/dispatch, checkout reservations, reservation expiry/release, cancellations, returns, damaged/defective goods, write-offs and authorised manual adjustments as traceable inventory movements.
+- Maintain an append-only stock movement ledger with actor/source, timestamp, variant, quantity, reason and related order, return, purchase order or adjustment reference. Correct errors through a reversing/correcting movement, not by silently editing historical movements.
+- Reconcile physical counts against system quantities using controlled stock-count sessions. Differences require a reason and appropriate approval; high-impact adjustments must be permission-controlled and audited.
+- Automatically update stock for confirmed business events such as completed sales/dispatch, approved returns and received purchase-order quantities, according to the final state-transition rules. Avoid deducting the same order twice when events are repeated or retried.
+- Reserve stock during checkout using atomic server-side transactions, with expiry and release for abandoned/failed orders. Prevent overselling and test simultaneous attempts to buy the final unit.
+- Support low-stock and out-of-stock thresholds, alerts and stock visibility suitable for the customer-facing catalogue. Keep the server/database as the source of truth.
+- Design for the initial operating location while allowing additional storage locations/warehouses later without redesigning the core stock ledger.
+
+**Supplier purchasing and receiving**
+- Maintain supplier records and product-supplier references, including supplier SKU, purchase currency, quoted cost, lead time, minimum order quantity and relevant terms where known.
+- Support purchase orders with draft, submitted/approved, acknowledged, partially received, fully received, cancelled and closed states as appropriate. Preserve the agreed supplier prices, currency, quantities and terms on each purchase order.
+- Receiving must record actual quantities and discrepancies against the purchase order; partial deliveries, damaged goods and substitutions must be handled explicitly rather than assumed to match the order.
+- Link received quantities and landed-cost components to the relevant stock movements and costing records so inventory valuation and suggested selling prices can be reconciled.
+- Keep supplier invoices, payment status and purchase-order fulfilment distinct. Recording a purchase order or receiving stock must not falsely imply that a supplier invoice has been paid.
+
+**Replenishment recommendations and approvals**
+- Analyse available stock, reserved quantities, sales velocity, demand patterns, supplier lead times, minimum order quantities, seasonality and outstanding purchase orders to recommend when and how much to replenish.
+- Show the reasoning, suggested variant quantities, supplier, expected arrival/lead time, estimated purchase cost and relevant assumptions. Identify uncertain or insufficient data rather than presenting a guess as certainty.
+- Recommendations are advisory. The system may prepare a draft purchase order, but must not submit/commit an order to a supplier, make a payment or otherwise create a financial obligation without the required human approval.
+- Apply owner-configured permissions and approval limits to purchase-order creation, approval, amendment and cancellation. Record requester, approver, timestamps, supplier confirmation and changes in the audit history.
+- Prevent duplicate supplier orders when recommendations or background jobs are retried; use unique references/idempotency controls where appropriate.
+
+The detailed inventory schema, stock-state definitions, warehouse/location rules, reservation duration, return and damage workflows, stock-count approval thresholds, supplier model, purchase-order approval limits, replenishment formula, notifications and accounting/valuation integration remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation, supplier commitments or payments.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -407,6 +438,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-015 | Owner-configurable, granular catalogue permissions for creating, editing, reviewing, publishing, unpublishing/deactivating and archiving products; server-side enforcement and audit history required | Approved by Business Owner on 16 December 2026; detailed permissions matrix and workflow pending |
 | DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
 | DB-017 | System recommends promotions using stock, demand and sales signals; owner or specifically authorised approver must approve all promotions before activation; server-side discount validation, margin guardrails and automatic expiry required | Approved by Business Owner on 16 December 2026; recommendation logic, schema and workflow pending |
+| DB-018 | Complete inventory lifecycle with auditable stock movements, reservations, returns, damaged goods, reconciliation and alerts, plus supplier purchase orders and advisory replenishment recommendations; human approval required before supplier commitments or payments | Approved by Business Owner on 16 December 2026; inventory, supplier and purchasing schemas/workflows pending |
 
 ## 10. Approval gate
 
