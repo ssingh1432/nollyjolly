@@ -2003,6 +2003,32 @@ The detailed schema, coverage taxonomy, claim workflows, approval limits, docume
 
 **Implementation status:** Business capability approved; detailed data model, policy taxonomy, legal/regulatory validation and insurer/broker integrations remain pending.
 
+## 7.91 Business compliance and regulatory obligations (DB-095)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete compliance and regulatory-obligation management for the business activities and jurisdictions in which it operates. The design will cover:
+
+- A central register of applicable legal, regulatory, licence, registration, permit, tax, contractual and industry obligations, each with jurisdiction, topic, source/reference, applicability rationale, effective date, review date, owner and status.
+- Compliance areas relevant to NollyJolly, including business registration and municipal requirements, tax and accounting, e-commerce and consumer protection, privacy and personal data, employment and social security, imports/customs, product safety and labelling, advertising, payments, cybersecurity, premises/warehouse, transport and environmental or other requirements where applicable.
+- A licence, registration and permit register with issuing authority, holder, scope, conditions, covered location/activity, issue/expiry dates, renewal lead times, evidence and responsible person.
+- Compliance tasks, recurring calendars, filing/reporting deadlines, inspections, declarations, required submissions and reminders, with escalation for overdue or high-risk obligations.
+- Evidence registers for policies, filings, returns, receipts, certificates, inspection results, training, acknowledgements, supplier declarations, product records and correspondence, using private storage, version history, access controls and retention/legal holds.
+- Risk and applicability assessments recording why an obligation applies or does not apply, assumptions, business activities affected, risk rating, evidence, reviewer and next review date. Uncertain applicability must be flagged for qualified professional review rather than silently treated as compliant.
+- Assigned responsible owners and accountable approvers, separation of duties, review schedules, completion attestations and management oversight.
+- Compliance checks and audit preparation, including evidence completeness, upcoming deadlines, unresolved findings, exceptions and history of prior reviews.
+- Non-compliance, incident and regulatory inquiry workflows, including intake, severity, containment, notification assessment, investigation, corrective/preventive actions, response deadlines, professional advice and closure approval.
+- Change monitoring and controlled updates when laws, official guidance, business activities, products, locations or operating jurisdictions change. AI may summarise official materials and suggest potential impacts, but a qualified human must verify legal interpretation, applicability and required action.
+- Professional review records for lawyers, accountants, customs brokers, insurers, safety specialists and other qualified advisers, including scope, date, advice reference, open actions and next review.
+- Owner dashboards and reports showing obligations by area, responsible person, jurisdiction, due date, risk, evidence status, overdue tasks, findings and corrective actions.
+- Audit history for obligation creation/updates, applicability decisions, evidence uploads, reviews, attestations, submissions, exceptions, incidents, corrective actions and closure.
+
+The system must distinguish a reminder or internal checklist from an official filing, licence approval, tax payment or regulatory acceptance. It must never mark an obligation as legally satisfied merely because a task was checked off or a document was uploaded. Official submission/acceptance references and payment confirmations should be recorded where available. No autonomous legal conclusions, tax filings, regulatory declarations or representations to authorities are permitted.
+
+The detailed obligation catalogue, applicability rules, authority/source register, filing integrations, review intervals, evidence retention and approval matrix remain to be specified. Qualified Nepal legal, tax/accounting, customs and relevant sector professionals must validate requirements before launch and when activities or laws change. Requirements for any later foreign operation must be assessed separately for that jurisdiction.
+
+**Implementation status:** Business capability approved; obligation catalogue, detailed data model, workflow contracts, official-source monitoring and professional legal/tax validation remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2113,6 +2139,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-092 | Complete business location management: offices, warehouses, stores and sites; location hierarchy and storage zones, capacity, inventory allocation/transfers, staff/access permissions, leases, rent, utilities, maintenance, safety inspections, documents, expenses and performance reports | Selected — Option 4; Nepal business registration, municipal, building/fire safety, warehouse/storage, lease, employment, tax, privacy and retention requirements pending professional validation |
 | DB-093 | Complete contract lifecycle management: contract register and parties, versions, obligations, reviews and approvals, legally valid signatures, renewals, notices, disputes, amendments, termination, retention, access controls and audit history | Selected — Option 4; Nepal contract, labour, electronic-signature, consumer, tax, privacy, cross-border and retention requirements pending professional legal/accounting validation |
 | DB-094 | Complete business insurance management: property, inventory, vehicle, employee-related, liability, cyber and transit policies as applicable; coverage/exclusions, insured values, premiums, renewals, claims/evidence, insurer contacts, risk assessments, comparisons and approval controls | Selected — Option 4; Nepal insurance regulation, compulsory cover, employment, property, transit, cyber, privacy and retention requirements pending qualified local validation |
+| DB-095 | Complete compliance management: legal/regulatory obligation register, business licences and permits, tax, consumer/e-commerce, employment, import/customs, product safety, privacy, cybersecurity, inspections, deadlines, evidence, risk assessments, corrective actions, professional reviews and owner dashboards | Selected — Option 4; Nepal legal, tax/accounting, customs and sector-specific requirements require qualified professional validation and ongoing review |
 
 ## 10. Approval gate
 
