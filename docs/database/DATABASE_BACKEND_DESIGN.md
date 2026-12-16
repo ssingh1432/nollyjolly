@@ -573,6 +573,32 @@ Warranty periods, coverage, exclusions, repair obligations, statutory guarantees
 
 Detailed warranty data fields, rule precedence, eligibility matrix, evidence standards, claim time limits, supplier/service-centre integrations, repair SLAs, approval limits and customer notification templates remain open for detailed design and legal/provider verification. This approval records the business requirement and workflow direction only; it does not authorise implementation, supplier commitments or live warranty decisions.
 
+
+## 7.25 Product recalls and safety warnings (DB-025)
+
+**Business Owner selection: Option 4 — owner-controlled recall management with affected-stock blocking, customer notification and resolution tracking.**
+
+NollyJolly must have a controlled process to respond to supplier, manufacturer, regulator or other credible product-safety warnings and recalls. Customer and public safety takes priority over sales continuity. The process must support prompt action while preserving an auditable record of the information received and decisions made.
+
+The system must:
+- Allow the owner or specifically authorised staff to open a safety case, record its source, date received, reference/notice, affected product identifiers, supplier/manufacturer, batch/lot/serial ranges where known, risk description, required action and supporting documents.
+- Support different case types and severity levels, including precautionary safety warning, suspected defect, confirmed recall and regulator/manufacturer instruction. The owner or authorised lead must validate and classify the case; urgent credible risks must not wait for routine administrative review before protective action.
+- Identify potentially affected catalogue products, variants, supplier batches, serial numbers, purchase orders, receipts, current stock and historical customer orders using the identifiers actually available. Where batch/serial traceability is missing or incomplete, clearly flag uncertainty and widen the review rather than presenting the result as complete.
+- Place affected stock into a blocked/quarantined status so it cannot be sold, reserved, picked or dispatched while the safety case is active. Prevent staff or automated replenishment processes from silently reactivating it. Release requires an authorised, recorded decision supported by the recall resolution.
+- Identify affected customers and order items where traceability permits, and support prompt, owner-approved customer communications through eligible channels. Messages must explain the affected item, known risk, what the customer should do, how to obtain help and any verified remedy; do not minimise or speculate about the risk.
+- Support configurable response plans, including stop-sale, stop-dispatch, stock quarantine, supplier/manufacturer coordination, customer notification, return/collection, inspection, repair, replacement, refund or safe disposal, as applicable to the notice and verified legal requirements.
+- Track supplier/manufacturer instructions, regulator communications, deadlines, affected quantities, customer contact attempts, responses, returned units, remedy status and final disposition.
+- Escalate serious, uncertain or time-critical safety cases immediately to the owner and designated responsible staff. Provide a clear case dashboard showing open cases, severity, affected stock, potentially affected orders/customers, notification progress, deadlines and unresolved actions.
+- Require human authorisation for closing a recall, releasing quarantined stock, approving financial remedies or taking other material actions. Automation may identify affected records, block stock under an approved emergency rule, prepare notifications and track responses, but must not independently declare a safety issue resolved.
+- Preserve the original notice, evidence, affected-item matching results, rule/configuration version, decisions, approvals, notifications, supplier correspondence, stock movements and customer remedies in an append-only audit history.
+- Use idempotent processing so repeated supplier notices, staff actions or webhook events do not create duplicate customer notices, stock movements, collections, replacements or refunds.
+- Support correction of an affected-product/batch list without erasing earlier decisions; retain the history of what was known and acted upon at each stage.
+- Provide a way for customers to report a safety concern about a product and route it to staff for assessment. Such reports must not be automatically dismissed solely because the item is outside a recorded warranty period.
+
+Safety-case response times, reporting obligations, customer remedies, regulator contacts and disposal requirements must be determined from the specific product, notice and applicable Nepalese law/regulatory guidance. Before launch, a Nepal-qualified legal adviser should review the recall procedure and relevant obligations. Supplier/manufacturer agreements must support timely notice and traceability where possible. If the system cannot reliably identify every affected unit or customer, the interface must disclose that limitation and require a broader manual investigation.
+
+Detailed severity criteria, emergency stop-sale authority, notification deadlines/channels, batch and serial traceability coverage, regulator reporting workflow, collection/disposal arrangements, closure criteria and role permissions remain open for detailed design and legal/provider verification. This approval records the business requirement and safeguards only; it does not authorise a live recall, external notification or implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -613,6 +639,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-022 | Email, SMS and WhatsApp order notifications with owner-configurable event/channel rules, eligible fallbacks, bounded retries, delivery-status tracking and staff alerts for important failures; transactional messages separated from marketing consent | Approved by Business Owner on 16 December 2026 (Option 4); providers, templates, retry schedules and escalation rules pending |
 | DB-023 | Configurable returns, exchanges and refunds workflow with customer requests, condition/evidence assessment, inspection, pickup coordination, escalation and authorised refund approval; mandatory compliance with Nepalese consumer/e-commerce law, including lawful used-goods distinctions and protection for genuine defect/mismatch/late-delivery claims | Business requirement selected (Option 4) on 16 December 2026; final legal review, policy matrix and detailed workflow required before launch |
 | DB-024 | Configurable electronics warranty and after-sales workflow by product, supplier and manufacturer, with recorded terms, online claims, automated preliminary eligibility checks, claim tracking, staff escalation, and repair/replacement/refund tracking; refunds and material financial adjustments require authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); legal/provider verification and detailed schema/workflow pending |
+| DB-025 | Owner-controlled product recall and safety-warning workflow with affected-product/order identification, stock quarantine and sale/dispatch blocking, supplier coordination, customer safety notifications, remedy tracking and auditable closure; urgent credible risks are escalated and stock release/closure require authorised human decisions | Approved by Business Owner on 16 December 2026 (Option 4); legal/regulatory verification and detailed schema/workflow pending |
 
 ## 10. Approval gate
 
