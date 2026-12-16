@@ -1948,6 +1948,33 @@ The detailed schema, location hierarchy, capacity units, access matrix, transfer
 
 **Implementation status:** Business capability approved; detailed data model, workflows, legal validation and location-specific requirements remain pending.
 
+## 7.89 Business contracts and agreement lifecycle (DB-093)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete lifecycle management for business contracts and agreements. The design will cover:
+
+- A central register for supplier agreements, employment contracts, leases, courier and logistics agreements, service-provider contracts, payment-provider agreements, confidentiality agreements, customer terms and other business arrangements.
+- Contract parties and authorised representatives, contract type, purpose, owner/responsible team, effective date, start/end dates, renewal/notice deadlines, status, governing law and related business records.
+- Secure document storage with private access, sensitivity classifications, role-based permissions, version history, metadata, upload/download/view audit events and retention controls.
+- Drafting and review workflows, including business-owner, finance, HR, operations and qualified legal review where appropriate. Review responsibility must be configurable by contract risk and value.
+- Approval controls and delegation limits. A draft, review or signature request must not be treated as an executed agreement. Material commitments require authorised human approval.
+- Electronic signature workflows only where the selected provider, identity checks, evidence, document type and signature method are legally valid in Nepal and relevant counterpart jurisdictions. Otherwise retain a documented physical-signature or other legally approved process.
+- Obligation and milestone tracking, including payment dates, service levels, delivery commitments, insurance requirements, reporting duties, notice periods, compliance documents and responsible persons.
+- Renewal, expiry, notice and review alerts with configurable lead times and escalation. Alerts do not renew or amend a contract automatically.
+- Amendments, addenda, renewals, extensions, novations and replacement agreements linked to the prior executed version, preserving historical records and effective dates.
+- Contract-linked supplier, employee, location, fleet, purchase order, invoice, payment and service records, with clear links to authoritative records rather than duplicated financial or operational data.
+- Disputes, breaches, non-performance, claims, notices, corrective actions, settlement discussions and legal-case references with tightly restricted access and evidence history.
+- Suspension, termination, completion and archival workflows, including approval, notice evidence, outstanding obligations, final payments, asset/document return and retention/legal-hold checks.
+- Contract risk and performance reporting, upcoming obligations, renewals, expiry exposure, value commitments and unresolved disputes. AI may summarise or flag clauses for human review but must not provide definitive legal conclusions, negotiate binding terms or approve commitments.
+- Audit history for creation, edits, reviews, approvals, signatures, amendments, sharing, obligation changes, disputes, termination, access and disposal.
+
+Executed contracts and their signed versions must be preserved as authoritative records. Corrections and amendments must create traceable new versions rather than silently overwriting signed documents. Contract access must be limited to people with a genuine business need; HR, identity, financial, legal and dispute documents require stricter permissions.
+
+The detailed schema, contract taxonomy, approval thresholds, obligation templates, notification rules, signature-provider selection, legal-review criteria and retention periods remain to be specified. Nepal contract, labour, electronic-signature, consumer, tax, data-protection and sector-specific legal requirements, as well as governing-law and cross-border enforceability questions, must be reviewed by qualified legal/accounting professionals before launch. This decision approves the capability, not the validity of any particular template or signature provider.
+
+**Implementation status:** Business capability approved; detailed data model, workflows, legal validation and provider selection remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2056,6 +2083,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-090 | Secure employee self-service portal: profile updates, document access, leave and attendance requests, schedules, payslips, benefits, training, workplace announcements, grievance submissions and request tracking; approval controls and restricted sensitive records | Selected — Option 4; Nepal labour, privacy, payroll, grievance, employee-record access and retention requirements pending professional validation |
 | DB-091 | Complete fleet management: owned/leased vehicles, registration and insurance, inspections, driver eligibility and assignments, trip logs, fuel, maintenance, repairs, accidents, fines, expenses, utilisation, document expiry alerts and approval controls | Selected — Option 4; Nepal vehicle, transport, insurance, employment, tax, privacy, driver-monitoring and retention requirements pending professional validation |
 | DB-092 | Complete business location management: offices, warehouses, stores and sites; location hierarchy and storage zones, capacity, inventory allocation/transfers, staff/access permissions, leases, rent, utilities, maintenance, safety inspections, documents, expenses and performance reports | Selected — Option 4; Nepal business registration, municipal, building/fire safety, warehouse/storage, lease, employment, tax, privacy and retention requirements pending professional validation |
+| DB-093 | Complete contract lifecycle management: contract register and parties, versions, obligations, reviews and approvals, legally valid signatures, renewals, notices, disputes, amendments, termination, retention, access controls and audit history | Selected — Option 4; Nepal contract, labour, electronic-signature, consumer, tax, privacy, cross-border and retention requirements pending professional legal/accounting validation |
 
 ## 10. Approval gate
 
