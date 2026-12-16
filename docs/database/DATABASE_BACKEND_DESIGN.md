@@ -1675,6 +1675,30 @@ NollyJolly will support comprehensive internal employee communication, including
 
 **Implementation status:** Design decision approved; channel model, notification delivery, moderation, retention, attachments and permissions remain to be specified.
 
+### DB-082 — Employee Work Schedules and Shift Planning
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support advanced workforce scheduling, including:
+
+- Configurable shifts, working patterns, breaks and team calendars.
+- Employee availability, approved leave and holiday integration.
+- Workload and staffing-demand forecasting with schedule suggestions.
+- Shift swaps and changes subject to authorised approval.
+- Absence coverage and understaffing alerts.
+- Working-hour, rest-period and overtime alerts.
+- Attendance and payroll synchronisation with clear handling of corrections.
+- Schedule publication, employee notifications, change history and audit records.
+
+**Controls and safeguards:**
+- Scheduling rules must be configurable only within professionally verified Nepal labour-law limits; statutory rights cannot be overridden by business settings.
+- Suggested schedules are advisory until approved and published by an authorised manager.
+- The system must detect conflicts involving leave, availability, overlapping shifts, required rest and applicable working-hour limits.
+- Attendance records and planned schedules must remain distinct; a schedule must not be treated as proof that an employee worked.
+- Employee location or availability data must be collected proportionately, with restricted access and defined retention.
+
+**Implementation status:** Design decision approved; scheduling rules, demand model, approval roles, shift templates and Nepal labour-law calculations remain pending professional validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1772,6 +1796,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-079 | Employee training and compliance: role-based requirements, onboarding, mandatory training and policy acknowledgements, learning materials, assessments, certificates/qualification evidence, expiry and refresher reminders, competency tracking, training costs, completion reports and audit history; alerts do not independently determine employment outcomes | Selected — Option 4; Nepal labour, safety, qualification, privacy and retention requirements pending professional validation |
 | DB-080 | Workplace health and safety: risk assessments, hazards, inspections, incidents and near misses, investigations, corrective/preventive actions, emergency procedures, safety equipment records, employee training, regulatory records, reminders and audit history; sensitive health data strictly restricted | Selected — Option 4; Nepal occupational safety, labour, insurance, privacy and reporting requirements pending professional validation |
 | DB-081 | Internal employee communications: company/team/role-targeted announcements, messages and discussion threads, policy versioning and acknowledgements, controlled document sharing, urgent/scheduled notices, feedback channels, searchable history and audit; confidential HR/payroll/health records remain separately restricted | Selected — Option 4; Nepal workplace privacy, monitoring, retention and communication requirements pending professional validation |
+| DB-082 | Workforce scheduling: configurable shifts/breaks, availability, workload forecasting and schedule suggestions, approved shift swaps, absence coverage, working-hour/rest/overtime alerts, holiday/leave/attendance/payroll integration, notifications and audit; schedules are distinct from proof of attendance | Selected — Option 4; Nepal labour-law limits, privacy and calculation rules pending professional validation |
 
 ## 10. Approval gate
 
