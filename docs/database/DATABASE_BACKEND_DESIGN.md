@@ -939,6 +939,24 @@ Detailed eligibility cut-offs, address validation/geocoding provider, courier am
 Detailed slot granularity, operating calendars, cut-off rules, capacity definitions, reservation expiry, courier appointment capability, fees, customer change limits and exception service levels remain open for schema/workflow design and provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.42 Delivery-delay detection, customer updates and resolution tracking (DB-042)
+
+**Selected business requirement: Option 4 — automatically detect delivery delays, notify customers, provide updated estimates where reliable, escalate serious cases to staff and track resolution through delivery.**
+
+- Monitor order and shipment progress using recorded fulfilment milestones, courier/provider events and configured delivery commitments. Detect potential delays using the promised delivery date/time, last verified tracking event, missed milestones and provider/service-specific rules. Distinguish a confirmed delay from a risk or stale tracking feed.
+- Send eligible transactional notifications when a delay is detected, explaining what is known, the last verified status and the next expected update. Do not present an inferred or stale estimate as a confirmed delivery promise. Show the source and last-updated time for courier-derived status where useful.
+- Provide a revised delivery estimate only when supported by current, sufficiently reliable fulfilment or courier information. If no reliable estimate exists, say that the timing is being checked and provide a next-update expectation rather than inventing a date.
+- Escalate serious, repeated or unresolved delays to the staff exception queue according to owner-configurable rules, including missed delivery commitments, stalled tracking, failed delivery attempts, lost/damaged parcel indicators, courier service incidents and customer complaints. Staff must be able to record contact with the courier and customer, investigation notes, next action and accountable owner.
+- Keep the customer informed when the status materially changes and when the issue is resolved. Support authorised staff updates where a courier has no integration or tracking is incomplete; clearly distinguish manually verified information from automated provider events.
+- Track each delay case from detection through investigation, customer/courier communication, revised estimate or other agreed resolution, delivery confirmation or escalation/closure. Do not automatically mark an order delivered based only on an unverified event or close a case merely because a notification was sent.
+- A delay event must not automatically trigger a refund, cancellation, compensation, COD restriction or other material financial/customer-account action. Apply the approved cancellation, returns/refunds and complaint workflows, preserve statutory rights, and require authorised human approval for financial remedies.
+- Process courier events idempotently and protect against out-of-order, duplicated or contradictory events. Preserve raw provider event references/payloads under appropriate access and retention controls, normalised event history, detection rule/version, notification attempts and delivery status, revised estimates, staff actions and resolution evidence.
+- Apply monitoring and escalation independently to each shipment in a split order. Give customers a clear view of which parcel is delayed and which parcels remain on schedule; do not treat partial delivery as completion of the whole order.
+- Use owner-configurable thresholds and notification templates with sensible safeguards against excessive alerts. Respect transactional communication channel availability, customer contact preferences and applicable consent requirements; failed notifications should be visible to staff when important.
+
+Detailed delay thresholds, promised-date calculation, stale-feed rules, estimate confidence, notification cadence, courier event mappings, escalation service levels, case closure criteria and compensation policy remain open for schema/workflow design and provider/legal verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -996,6 +1014,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-039 | Failed COD delivery handling: configurable, proportionate risk assessment using delivery history, customer confirmation and recorded reasons; customer notification and appeal; human approval before COD restriction | Approved by Business Owner in Phase 3; detailed rules and legal/privacy review pending |
 | DB-040 | Customer delivery-address changes: self-service before dispatch with delivery-area, courier and charge validation; staff/courier escalation for exceptions and post-dispatch requests | Approved by Business Owner in Phase 3; detailed cut-offs and provider verification pending |
 | DB-041 | Customer delivery date/time changes: self-service selection before dispatch with capacity, courier, location and charge validation; staff escalation for exceptions | Approved by Business Owner in Phase 3; slot rules and provider capabilities pending verification |
+| DB-042 | Delivery delays: automated detection and customer notification, reliable revised estimates, staff escalation for serious cases, and resolution tracking through delivery | Approved by Business Owner in Phase 3; thresholds and provider mappings pending verification |
 
 ## 10. Approval gate
 
