@@ -1699,6 +1699,30 @@ NollyJolly will support advanced workforce scheduling, including:
 
 **Implementation status:** Design decision approved; scheduling rules, demand model, approval roles, shift templates and Nepal labour-law calculations remain pending professional validation.
 
+### DB-083 — Employee Recruitment Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support advanced recruitment management, including:
+
+- Job descriptions, vacancy requests and authorised vacancy approvals.
+- Online applications and controlled CV/document storage.
+- Applicant tracking with clear recruitment stages and status history.
+- Consistent, job-related screening criteria and shortlisting records.
+- Interview scheduling, evaluation forms and interviewer feedback.
+- Candidate communications and application status history.
+- Offer preparation and approval workflows.
+- Reference or background checks only where lawful, relevant, proportionate and appropriately disclosed.
+- Recruitment analytics, records retention controls and audit history.
+
+**Controls and safeguards:**
+- AI may assist with administrative organisation and summarisation, but must not independently reject, rank as a final decision, shortlist, or hire candidates.
+- Hiring decisions must remain with authorised humans and use fair, job-related criteria.
+- Sensitive applicant information must be access-restricted, protected and retained only for a justified period consistent with applicable law.
+- Candidate consent, notices, reasonable accommodations, non-discrimination and lawful verification requirements must be professionally validated under Nepal law before launch.
+
+**Implementation status:** Design decision approved; recruitment stages, evaluation templates, retention periods, access roles and Nepal employment/privacy requirements remain pending professional validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1797,6 +1821,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-080 | Workplace health and safety: risk assessments, hazards, inspections, incidents and near misses, investigations, corrective/preventive actions, emergency procedures, safety equipment records, employee training, regulatory records, reminders and audit history; sensitive health data strictly restricted | Selected — Option 4; Nepal occupational safety, labour, insurance, privacy and reporting requirements pending professional validation |
 | DB-081 | Internal employee communications: company/team/role-targeted announcements, messages and discussion threads, policy versioning and acknowledgements, controlled document sharing, urgent/scheduled notices, feedback channels, searchable history and audit; confidential HR/payroll/health records remain separately restricted | Selected — Option 4; Nepal workplace privacy, monitoring, retention and communication requirements pending professional validation |
 | DB-082 | Workforce scheduling: configurable shifts/breaks, availability, workload forecasting and schedule suggestions, approved shift swaps, absence coverage, working-hour/rest/overtime alerts, holiday/leave/attendance/payroll integration, notifications and audit; schedules are distinct from proof of attendance | Selected — Option 4; Nepal labour-law limits, privacy and calculation rules pending professional validation |
+| DB-083 | Recruitment: job descriptions and vacancy approvals, online applications, CV/document storage, applicant tracking, job-related screening, interviews/evaluations, candidate communication, offer approvals, lawful reference/background checks, analytics and audit; AI is administrative support only and cannot make hiring decisions | Selected — Option 4; Nepal employment, fairness, privacy, verification and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
