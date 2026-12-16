@@ -1294,6 +1294,26 @@ The exact mandatory documents, issuing authorities, verification methods, retent
 
 Metric definitions, attribution rules, review frequency, data retention, supplier contract terms and any legally relevant supplier qualification requirements must be reviewed before launch. Performance reporting is decision support, not an automatic supplier blacklisting mechanism.
 
+## DB-063 — Supplier invoices, accounts payable and payment reconciliation
+
+**Decision:** Option 4 selected — complete supplier account management.
+
+NollyJolly shall support a controlled supplier accounts-payable workflow covering:
+
+- Supplier invoice capture and verification, including supplier identity, invoice number/date, currency, line items, taxes/charges where applicable, due date and supporting documents.
+- Matching supplier invoices against the relevant purchase order and goods-received records, including partial receipts, shortages, damaged goods, substitutions and price/quantity discrepancies.
+- Exception queues for duplicate invoices, unmatched items, price differences, missing receipts, disputed charges and suspected errors. Unresolved discrepancies must not be silently approved for payment.
+- Supplier payment schedules, due-date reminders, partial payments, payment allocations across invoices, outstanding balances, credit notes and supplier disputes.
+- Supplier account statements and reports showing invoices, credits, payments, ageing and outstanding balances.
+- Separation of purchase-order approval, goods receipt, invoice verification, payment preparation and payment approval according to configurable roles and limits. No person or automated process may bypass required approval controls.
+- Actual payments require explicit approval by an authorised human and must be reconciled against verified bank or payment-provider records. Recording a planned or submitted payment must not falsely mark an invoice as paid.
+- Idempotent payment-event processing, immutable financial audit history and correction by reversal/adjustment rather than silent deletion or rewriting of posted records.
+- Clear links between supplier, purchase order, receipt, invoice, credit note, payment and accounting records, with exact monetary values and explicit currency codes.
+
+**Controls and boundaries:** The system may calculate due amounts, prepare payment batches and issue reminders, but it must not autonomously transfer funds or approve its own payment proposals. Supplier statements and invoices are evidence to verify, not proof that goods were received or that a payment occurred. Tax treatment, required invoice fields, record-retention periods and accounting treatment must be confirmed with a Nepal-qualified accountant before launch.
+
+**Open design work:** Detailed invoice/payment schemas, matching tolerances, approval limits, payment methods, multi-currency treatment, credit-note handling, reconciliation rules and reports remain to be specified in the Phase 3 design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1372,6 +1392,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-060 | Country-of-origin controls: record supplier/manufacturer declarations and supporting evidence, distinguish manufacture from dispatch/import location, preserve purchase-time claims, compare listings with received goods, investigate discrepancies, apply proportionate authorised holds and provide lawful remedies | Approved by Business Owner in Phase 3 (Option 4); Nepal customs/labelling/consumer-law requirements, evidence standards and detailed workflow pending specialist verification |
 | DB-061 | Supplier compliance management: secure supplier document records, role-based verification and approval, expiry monitoring and renewal alerts, configurable requirements by supplier/product risk, auditable supplier risk history and proportionate holds on affected purchasing/sourcing where mandatory documents are missing or invalid | Approved by Business Owner in Phase 3 (Option 4); exact Nepal legal/tax/customs requirements, document verification methods and retention rules pending specialist verification |
 | DB-062 | Supplier performance management: track delivery reliability, quality/conformity, order accuracy, pricing consistency, compliance, complaints/returns and corrective actions; provide transparent metrics, trend reports and improvement/alternative recommendations; require human approval for material supplier suspension or replacement decisions | Approved by Business Owner in Phase 3 (Option 4); metric definitions, attribution, weighting, thresholds and supplier/legal review pending |
+| DB-063 | Complete supplier accounts payable: invoice verification, PO/receipt matching, payment schedules, partial payments, balances, credit notes, disputes, reminders and reports; actual payments require human approval and verified reconciliation. | Selected — Option 4 |
 
 ## 10. Approval gate
 
