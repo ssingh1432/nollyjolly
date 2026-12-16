@@ -2384,6 +2384,30 @@ Requirements include:
 
 **Rollout boundary:** Nepal is the only assumed initial operating country. International sales, foreign-currency collection, foreign supplier payments, cross-border data transfers, additional legal entities and overseas warehouses remain disabled until the owner approves a country-specific readiness assessment covering legal authority, registrations, banking/payment access, logistics, tax/accounting, customer support, data protection, product compliance, costs and operational controls. The system must not imply that technical capability alone grants legal permission to trade internationally.
 
+## 7.107 Legal and regulatory document management
+
+**Decision: DB-111 — Option 4 approved.**
+
+NollyJolly will include a dedicated legal and regulatory management centre, separate from the general business document library. It will organise the obligations, official records, approvals and evidence needed to operate lawfully in Nepal and, later, in any separately approved country.
+
+Requirements include:
+
+- A jurisdiction-specific register of applicable laws, regulations, directives, licence conditions, permits and official obligations, with source authority, effective dates, applicability rationale and responsible owner.
+- Secure records for business registrations, licences, permits, tax registrations, import/export approvals, product certificates, insurance and other regulatory documents as applicable.
+- Renewal, filing, inspection, reporting and payment deadlines with configurable reminders, escalation, accountable staff and owner dashboards.
+- Versioned legal documents and regulatory notices, preserving the original source, publication/effective dates, retrieval date and superseded versions.
+- Compliance evidence registers linking each obligation to policies, procedures, filings, receipts, inspection reports, approvals, professional advice and corrective actions.
+- Legal review workflows recording questions, advice received, reviewer qualifications/organisation, scope, date, assumptions, decisions and follow-up actions.
+- AI-assisted monitoring, source discovery, change summaries, impact assessments and draft checklists, with citations and confidence/uncertainty indicators. AI output is informational and must be reviewed by the owner and, where appropriate, a qualified Nepal legal, tax, customs or other professional.
+- No AI agent or automated rule may make a final legal interpretation, certify compliance, submit a regulated filing, sign a legal document, or change legal obligations without an authorised human approval.
+- Restricted access for confidential legal advice, investigations, employee matters and commercially sensitive records; immutable or append-only access and decision history where appropriate.
+- Retention schedules, legal holds, secure sharing, export and authorised disposal aligned with verified legal requirements.
+- Country activation gates: no new jurisdiction may be enabled for sales or fulfilment until its registrations, tax, consumer, product, import/export, privacy, payments, logistics and support obligations have been assessed and approved.
+- Clear status distinctions between verified obligations, pending professional review, expired documents, unresolved issues and AI-suggested changes. A reminder or uploaded document alone does not prove compliance.
+
+The initial implementation must prioritise Nepal business registration, tax/accounting, consumer/e-commerce, employment, import/customs, product safety and privacy obligations relevant to the approved business model. The exact obligation register, source-monitoring approach, retention periods, responsible roles and filing integrations remain subject to qualified local professional review and ongoing verification.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2510,6 +2534,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-108 | Intelligent security, fraud prevention and investigation | Option 4 | Approved; risk signals are not proof, high-impact decisions require human review, and monitoring requires privacy/legal validation |
 | DB-109 | Advanced backup, disaster recovery and business continuity | Option 4 | Approved; RPO/RTO targets and provider capabilities must be validated and proven through restore tests |
 | DB-110 | Multi-currency and international business capability | Option 4 | Approved; Nepal is the initial market and each additional country requires an owner-approved legal and operational readiness assessment |
+| DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
 
