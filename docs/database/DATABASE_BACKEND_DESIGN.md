@@ -1,0 +1,540 @@
+# NollyJolly — Database and Backend Design
+
+**Phase:** 3 — Database and Backend Design  
+**Status:** In progress — design only  
+**Architecture baseline:** Approved Phase 2 Architecture Design Document  
+**Date opened:** 16 December 2026
+
+> This document is a design workspace. No Supabase project has been selected or created for NollyJolly through this phase, and no production database, table, policy, migration, API or application code is being changed by this document.
+
+## 1. Phase 3 objective
+
+Translate the approved architecture into a reviewable, secure and implementable database/backend specification before application development.
+
+## 2. Deliverables
+
+1. Database region and environment strategy.
+2. Domain model and entity relationship diagram.
+3. Table catalogue with purpose, columns, types, nullability and defaults.
+4. Primary keys, foreign keys, unique constraints, checks and indexes.
+5. Tenant/business ownership and staff/customer identity model.
+6. Supabase Auth integration and profile lifecycle.
+7. Row Level Security (RLS) policy matrix and role/permission model.
+8. Inventory ledger, reservations, transfers and reconciliation design.
+9. Order, checkout, payment, refund and COD state machines.
+10. Currency, pricing, tax and landed-cost data model.
+11. API route catalogue, request/response contracts and error conventions.
+12. Webhook verification, idempotency, retries and background-job design.
+13. Storage bucket and object-access policy.
+14. Migration, seed-data, backup and rollback strategy.
+15. Automated database, authorization, integration and workflow tests.
+16. Security operations, audit logging, incident response and optional deception controls.
+
+## 3. Fixed architecture constraints
+
+- PostgreSQL through Supabase; Supabase Auth for identity.
+- Next.js server-side application layer; browser is untrusted.
+- Modular monolith; no separate backend service at launch without a documented reason.
+- Customer-facing currency NPR; supplier/import currencies NPR, INR and USD.
+- Exact monetary representation; no floating-point arithmetic for money.
+- Immutable order-item commercial snapshots.
+- Append-only inventory movement history and auditable financial corrections.
+- Idempotent payment and webhook processing.
+- RLS on every table in exposed schemas; policies must implement actual row-level authorization, not merely require an authenticated session.
+- No service-role or secret keys in browser code.
+- Human approval for sensitive financial, legal, pricing and privileged-access actions.
+- Separate development/staging and production projects, credentials and data.
+- No production customer data in development or test environments.
+
+## 4. Design rules
+
+- Use explicit, lowercase snake_case identifiers.
+- Prefer UUID primary keys for application entities unless a documented reason supports another type.
+- Use timestamptz for event timestamps and store instants consistently.
+- Use numeric(p,s) or integer minor units for money, with an explicit ISO currency code; final precision/scale is to be decided and documented.
+- Use foreign keys and database constraints to enforce invariants.
+- Index foreign-key columns and measured query paths; avoid speculative over-indexing.
+- Keep high-value transactional data relational. Use JSONB only for genuinely flexible attributes or provider payload snapshots with validation and retention rules.
+- Avoid hard deletes for orders, payment records, stock movements, posted accounting entries and audit records.
+- Use explicit state machines and transition validation for orders, payments, returns and purchase orders.
+- Design RLS by actor and operation (customer, staff role, service process), including ownership and branch/warehouse scope where relevant.
+- Views exposed to clients must not accidentally bypass RLS; use security-invoker semantics where supported and test them.
+- Any privileged database function requires a specific security review, constrained execution privileges and tests.
+
+## 5. Environment and safe-release strategy
+
+### Approved environment layout
+
+- One non-production Supabase project is shared by development and staging, with clearly separated workflows, test data and access controls.
+- A separate production Supabase project holds real customer, order, payment and inventory data.
+- Production credentials and secrets are never reused in development/staging.
+- Development/staging must use synthetic or anonymised data; never copy live customer data into the non-production project.
+- The Mumbai region is the target for both projects, subject to actual region availability and plan constraints when each project is created.
+
+### Updating a live feature safely
+
+1. Build and change the feature against development data, not production.
+2. Test it in the non-production project, including permissions, payment simulations, stock/order workflows and failure cases.
+3. Review the code and database migration before release.
+4. Use backward-compatible database migrations wherever possible: add new structures first, deploy code that can work with old and new structures, migrate data carefully, and remove obsolete structures only in a later release after verification.
+5. Take/verify a production backup and confirm a recovery path before a risky migration.
+6. Apply the reviewed production migration and deploy the matching application version through a controlled release.
+7. Run production smoke checks and monitor errors, payments, orders and inventory.
+8. If a release fails, roll back the application where safe; database rollback must be planned separately. Prefer forward-fix or a tested restore for destructive data changes.
+
+A separate project greatly reduces accidental impact, but it does not make production risk zero. A migration or deployment deliberately applied to production can still cause downtime, data errors or incompatibility if it is not tested and released carefully. Never test by pointing development code at production or by running unreviewed SQL on the live database.
+
+## 6. Approved security design
+
+**Status: Approved by Business Owner on 16 December 2026. Design only; implementation is not authorised by this approval.**
+
+The security model uses three delivery levels. The goal is strong server/database enforcement without building an unnecessarily complicated administration system at launch.
+
+### 6.1 Level 1 — Launch-critical controls
+
+**Identity and roles**
+- Customers have individual accounts and may access only their own permitted records.
+- Business owner has the highest business authority.
+- Managers and staff use individual accounts; shared staff logins are prohibited.
+- Begin with clear built-in role categories: customer, owner, manager and staff.
+- Support configurable staff roles and granular permissions where operationally needed (for example, order handling, customer support, inventory and finance). Avoid creating a separate role for every small task.
+- Permission grants are explicit, least-privilege and checked on the server and in database policies.
+- Only the owner may grant or revoke owner-level and administrator-level authority.
+- Temporary permission overrides, if needed, must have an expiry and an audit record.
+
+**Authorization and data access**
+- Apply RLS to every exposed table and test actual row-level ownership and staff scope.
+- Enforce authorization in server-side operations as well as RLS; never rely on hidden buttons or client-side role checks.
+- Customers can read or change only their own allowed customer data.
+- Staff can perform only actions granted to their role/permissions and operational scope.
+- Sensitive financial permissions are separated from ordinary support and order-handling permissions.
+- Support staff may submit a refund request but cannot approve a refund unless separately authorised.
+- Configure refund approval limits and escalation to the owner/authorised finance role. Exact monetary thresholds remain a later business decision.
+- No service-role key, database password, payment secret or other privileged credential may be shipped to the browser.
+
+**Authentication and account protection**
+- Require multi-factor authentication (MFA) for the owner, managers and all staff accounts.
+- Require a phishing-resistant passkey or hardware security key for the owner where supported by the chosen authentication setup; retain a securely documented recovery method.
+- Enforce email verification, strong password policy where passwords are used, login rate limits and protection against repeated failed attempts.
+- Support session/device visibility and revocation, especially for staff departures or suspected compromise.
+- Provide a documented, controlled account-recovery and emergency-access procedure. Emergency access must be limited, alerted and audited.
+
+**Audit trail**
+- Record important security and business actions, including authentication/security events, permission changes, customer-data exports, refunds, payout/bank-setting changes and privileged operations.
+- Audit entries should capture actor, action, target, timestamp, outcome and relevant before/after values; capture IP/device context only where appropriate, lawful and proportionate.
+- Application users, staff and the owner must not be able to edit or delete audit records through the application.
+- Restrict audit-log viewing to the owner and specifically authorised security personnel.
+- Design the audit store as append-only with tightly restricted database privileges. Stronger tamper-evidence and offsite protection are described in Level 2/3.
+- Define retention and access rules before collecting detailed device or network metadata.
+
+### 6.2 Level 2 — Before launch or early operational maturity
+
+- Require fresh MFA or equivalent step-up verification for high-risk actions such as changing payout/bank details, changing privileged access, approving high-value refunds and exporting sensitive customer data.
+- Use two-person approval for bank/payout destination changes and other explicitly designated high-impact financial operations. The requester cannot approve their own request.
+- Apply owner notification and an appropriate delay/review window to payout or bank-detail changes.
+- Keep an approval history showing requester, approver, decision, timestamps and outcome.
+- Back up audit records to a separately controlled location and test recovery.
+- Finalise the exact high-risk action list, refund thresholds, approver limits, notification channels and delay periods during detailed workflow design.
+
+### 6.3 Level 3 — Advanced detection and deception, later
+
+These controls are optional hardening, not launch prerequisites. They must not distract from correct authorization, patching, backups, rate limits and monitoring.
+
+- Consider isolated decoy routes or honeypot resources only after the real application is stable.
+- Any decoy must be separated from production customer data, credentials and business operations. Never place real customer records, working API keys or real administrator credentials in a decoy.
+- Do not collect real passwords in fake login pages. Decoy interactions should record only the minimum security telemetry required, such as requested path, timestamp, request pattern and proportionate network/client metadata.
+- Do not covertly track ordinary customers or attempt to access an alleged attacker's device.
+- Keep decoy events in a separate, restricted log stream; protect alerting credentials and encrypt sensitive alert/log data in transit and at rest.
+- Use proportionate rate limiting and edge protection. Avoid tarpitting or other response techniques that could degrade service for legitimate customers.
+- Define alert routing, retention, access and incident-handling procedures before enabling deception features.
+
+### 6.4 Security verification requirements
+
+Before launch, automated and manual tests must cover at least:
+- Customer-to-customer data isolation and staff scope isolation.
+- RLS bypass attempts, insecure direct object references (IDOR) and privilege escalation.
+- Server-side permission enforcement, including direct API calls that bypass the UI.
+- MFA enforcement and session revocation for privileged accounts.
+- Refund-limit enforcement and approval separation.
+- Webhook authentication/idempotency and replay handling.
+- Audit event creation and resistance to application-level modification/deletion.
+- Rate limiting, repeated login failures and account recovery.
+- Backup restoration and incident-response readiness.
+
+A security test passing in a development environment is not proof that production is secure; production configuration and release checks are also required.
+
+### 6.5 Administration experience
+
+The owner-facing interface should present business tasks and security status in understandable sections (for example, orders, support, inventory, finance, staff access and security). It should not expose raw database tables or require the owner to manage database internals. Access control remains enforced by server/database layers regardless of what the interface displays.
+
+## 7. Product catalogue and variant requirements
+
+**Approved direction: product variations with customer-friendly sizing.** The product parent may have multiple independently purchasable variants. A variant may carry its own SKU, price, colour, size, and stock position as applicable.
+
+### Clothing and other measured products
+- Support familiar size labels where relevant, including S, M, L, XL, XXL and XXXL; do not limit the catalogue to those labels.
+- Also support exact centimetre-based measurements so customers can make informed choices rather than relying on letter sizes alone.
+- Measurement profiles must be configurable by product category and, where necessary, by product. Relevant dimensions may include chest/bust, waist, hips, shoulder, sleeve, inseam and garment length; do not force irrelevant dimensions onto every product.
+- Clearly distinguish body measurements from actual garment measurements. Explain which measurement the guide is showing and how the customer should measure.
+- Allow a product's size guide to show the relevant measurements in centimetres alongside its standard size label. Keep room for category-specific sizing conventions and supplier sizing differences.
+- Where a purchasable size/colour combination is stocked separately, it must have its own variant identity/SKU and accurate stock tracking.
+- The product page should make size guidance easy to find before checkout and avoid making the customer guess. The later UX design should consider a simple measurement comparison/fit helper, without claiming a guaranteed fit.
+
+### Availability and stock accuracy
+- Show availability as quickly as practical, with near-real-time updates when stock changes. A one-nanosecond end-to-end display guarantee is not physically or technically realistic and will not be used as an SLA.
+- The database/server remains the source of truth. The browser's displayed availability is informative and may briefly lag while updates propagate.
+- Recheck and reserve stock atomically on the server during checkout; never rely on a product-page display as a stock guarantee.
+- Prevent overselling through transactional stock reservation, expiry/release of abandoned reservations, and idempotent order/payment workflows. Define low-stock and out-of-stock display rules during the inventory and checkout design.
+- Test simultaneous checkouts for the same final unit, delayed/repeated events, and failed payment/order completion.
+
+### Approved size-chart management approach
+
+**Business Owner selection: Option 3 — standard category charts with product-level customisation.**
+
+- Maintain reusable standard measurement charts for each relevant product category (for example, shirts, trousers and shoes).
+- Allow an individual product to override or customise the category's standard measurements when its supplier, cut, fit or manufacturing specification differs.
+- A product should use the appropriate category chart by default; product-specific values should be explicit and should not silently change the category standard or other products.
+- Show customers the actual applicable chart for the selected product, in centimetres, and clearly identify body measurements versus garment measurements.
+- Keep chart revisions traceable so a later size-guide correction does not silently rewrite the historical information associated with an earlier order or customer decision.
+
+This records the selected management approach. The exact table structure, versioning behaviour, measurement precision, validation rules and customer-facing presentation remain part of the detailed schema and UX design.
+
+The detailed schema, measurement units/precision, variant attributes, inventory reservation model, and update mechanism remain open for the later schema/API design and testing. This approval records product requirements and direction; it does not authorise implementation.
+
+### Product categorisation
+
+**Business Owner selection: Option 3 — one primary category with optional additional categories.**
+
+- Every product must have exactly one primary category.
+- A product may also be linked to one or more additional categories for navigation, browsing and product discovery.
+- The primary category is the default source for category-specific rules and defaults, including the relevant measurement-chart template where applicable.
+- Additional category links do not silently change a product's primary category, size chart or operational rules.
+- Product-specific measurement customisation remains available under the approved DB-010 approach.
+- Category assignments must be managed consistently so products do not appear in irrelevant or misleading categories.
+
+The detailed category hierarchy, whether categories can have parent/child levels, assignment constraints, URL/SEO behaviour and category-specific attributes remain open for the schema and API design.
+
+### Product attributes and category-specific specifications
+
+**Business Owner selection: Option 3 — common product information plus category-specific custom attributes.**
+
+The catalogue must not force every product to use an identical long list of fields. A shirt, mobile phone and kitchen appliance need different technical information. The design will therefore combine a consistent common product record with configurable attribute definitions for each category.
+
+**A. Common product information**
+
+Every product should support the common information that is relevant to a customer and to store operations, such as:
+- Product name/title and a clear, useful product description.
+- Primary category and optional additional categories.
+- Brand or manufacturer, where known/applicable.
+- Product images and other approved media.
+- Product status (for example, draft, active, inactive or discontinued).
+- Product identifiers and supplier references where applicable.
+- Price and sale/offer information, governed by the pricing rules.
+- Delivery/fulfilment information where relevant.
+- Product-level search keywords or tags where useful.
+
+Not every common field must be mandatory for every product. For example, a generic unbranded household item may have no known brand. The product editor should make required fields clear and should not encourage staff to enter invented or misleading values just to complete a form.
+
+**B. Category-specific attributes**
+
+Each category may define its own additional attributes, with clear names, descriptions, data types and validation rules. Examples:
+
+| Category | Example attributes |
+|---|---|
+| Clothing | Material/fabric, fit, pattern, sleeve type, neckline, care instructions |
+| Mobile phones | RAM, storage capacity, screen size, battery capacity, operating system, network compatibility |
+| Mobile accessories | Compatible device/model, connector type, cable length, material |
+| Home appliances | Power rating, voltage, dimensions, capacity, energy information, warranty |
+| Household goods | Material, dimensions, weight, colour, care/cleaning instructions |
+
+These are examples, not a final fixed catalogue. The business can configure the useful attributes as its product range develops.
+
+**C. Attribute behaviour and rules**
+
+- Attribute definitions belong to a category or an explicitly shared attribute group. Reuse a definition where the same meaning applies across categories; do not create duplicate fields with slightly different names for the same concept.
+- Each attribute must have a defined data type, such as text, number, true/false, date, single choice or multiple choice. Numeric attributes must define their unit where applicable (for example, cm, kg, W, mAh or GB).
+- Attribute definitions may specify whether a value is required, optional or conditionally required; accepted values/ranges; display label; customer-facing description; and whether it can be used for filtering or search.
+- Support translations for customer-facing attribute labels, descriptions and choice values in the website's supported languages. Internal field identifiers remain stable and language-neutral.
+- Distinguish descriptive product attributes from variant-defining attributes. For example, fabric material may describe the whole shirt, while colour and size may define separately purchasable variants if each combination has its own stock/SKU.
+- Store a value at product level when it applies to the whole product; store it at variant level when it differs between purchasable variants. Do not duplicate a product-level value across every variant without a business reason.
+- Category changes must be validated. If a product is moved to another category, the system must identify missing, incompatible or no-longer-applicable attributes for staff review rather than silently discarding data.
+- Customer-facing product pages should display relevant attributes in a readable, category-appropriate specification section. Do not display empty fields, internal identifiers, supplier-only notes or irrelevant technical data to customers.
+- Attribute filters should use controlled, normalised values where possible (for example, storage capacities or colour choices) so that "128 GB", "128GB" and "128 gb" do not become separate filter options.
+- Supplier-provided data must be checked before publication. Staff should not publish unsupported claims, invented specifications or unverified compatibility statements.
+- Keep flexible attributes structured and validated. JSONB may be considered for genuinely variable attribute values only where the final schema documents validation, querying/indexing and data-integrity safeguards; it must not become an unstructured dumping ground.
+
+**D. Clear customer descriptions**
+
+The product description and specification section serve different purposes:
+- The description explains in plain language what the product is, what it is for, its main benefits and any important limitations.
+- The specifications list factual, comparable details such as material, dimensions, capacity, compatibility and warranty.
+- Variant choices such as colour or size must be clearly labelled and must match the selected variant's actual price and availability.
+- Product pages must not imply that an attribute is confirmed when the supplier information is unknown or unverified. Where useful, show "Not specified" or omit the field rather than guessing.
+- The product editor should provide helpful prompts/examples for staff, but should not auto-publish AI-generated claims without human review.
+
+The final attribute catalogue, attribute-definition/value tables, supported data types, translation model, category inheritance, variant linkage, filtering/index strategy and migration approach remain open for detailed schema design. This approval sets the product requirement and direction only; it does not authorise implementation.
+
+### Product attribute administration and change control
+
+**Business Owner selection: Option 3 — owner-managed attributes with validation and controlled activation.**
+
+The business owner must be able to manage category attributes through the NollyJolly administration interface without writing code or asking a developer for routine catalogue changes. The interface should use understandable business language and guided forms rather than exposing database tables or technical JSON.
+
+**Permitted owner workflows**
+- Create a new category attribute as a draft, with a customer-facing label, internal stable identifier, description, data type, unit (where relevant), allowed choices/range, required/optional setting and display/filter settings.
+- Edit labels, descriptions, translations, display order and other non-breaking presentation settings.
+- Preview how an attribute and its values will appear on product pages and in filters before activation.
+- Activate an approved attribute, deactivate it for future use, or retire it when it is no longer needed.
+- Review which categories, products and variants use an attribute and see the likely impact before making a change.
+
+**Validation and controlled changes**
+- Validate every change against its data type, allowed values, unit and category rules before it can become active.
+- Changes that can affect stored product data or customer decisions—such as changing an attribute's data type or unit, changing its meaning, making it mandatory, changing controlled choices, or removing/retiring it—must trigger an impact review and explicit confirmation before activation.
+- Do not silently reinterpret, overwrite or delete existing product/variant values when an attribute definition changes.
+- If a change requires data conversion, require a defined migration/mapping plan, preview affected records, and resolve invalid or missing values before activation.
+- Where an attribute is no longer used, prefer deactivation/retirement over destructive deletion. Preserve historical values where needed for old orders, product records, auditability and customer support.
+- A change that cannot be safely validated must remain a draft or be blocked, with a clear explanation and a suggested corrective action.
+- Routine safe presentation edits may follow a lighter workflow, but must still be authenticated, permission-checked and audit logged.
+
+**Permissions and audit**
+- The owner has authority to create and manage category attribute definitions.
+- Staff may receive narrower permissions to propose or edit drafts; only specifically authorised users may activate sensitive or breaking changes.
+- Server-side authorization must enforce these permissions; hiding controls in the interface is not sufficient.
+- Record the actor, time, attribute/category affected, change type, prior and new definition, validation result and activation outcome in the audit trail.
+- Provide a clear preview and confirmation step for impactful changes. The owner should not need to understand SQL, migrations or database internals.
+
+The exact permission granularity, approval flow for staff proposals, versioning strategy, data migration behaviour, rollback/forward-correction rules and audit schema remain open for detailed design. This approval records the business requirement and direction only; it does not authorise implementation.
+
+
+### AI-assisted product descriptions, specifications and translations
+
+**Business Owner selection: Option 3 — AI prepares content; staff review and approve before publication.**
+
+- AI may draft clear product descriptions, organise supplier-provided facts into structured specifications, and prepare translations for the supported customer-facing languages.
+- AI-generated content must remain a draft. It must never publish, activate or materially update a live product listing without an authorised staff member's explicit review and approval.
+- Staff must verify factual claims, measurements, materials, compatibility, warranty, safety information, included items and other specifications against reliable supplier/manufacturer information or other approved evidence. AI must not invent missing facts, infer unsupported product capabilities or turn uncertain information into a confident claim.
+- Where source information is missing, unclear or contradictory, the system should flag the field for staff confirmation, or leave it unspecified; it must not fill the gap by guessing.
+- Translations must preserve the meaning of the approved source content, product limitations, units and technical terms. Staff must review translations before publication, especially specifications, sizing, warranty and safety-related wording.
+- The review interface should show the source information and AI draft together, highlight missing/uncertain facts where possible, and allow staff to edit or reject the draft.
+- Record the source content, generated draft, language, model/service metadata where available, reviewer, approval time and published version in an appropriate audit/version history. Do not store unnecessary prompts or personal data.
+- AI content generation must respect role permissions, product status and the existing controlled publication workflow. AI must not change price, stock, supplier records, warranty terms or other operational facts as a side effect of writing copy.
+
+The detailed AI provider, prompt design, cost limits, data-retention rules, versioning model and approval permissions remain open for later API and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic publication.
+
+
+### Product publishing and catalogue permissions
+
+**Business Owner selection: Option 4 — configurable permissions controlled by the owner.**
+
+- The owner can decide which roles or specifically authorised staff may create, edit, submit for review, publish, unpublish/deactivate or archive products.
+- Use separate permissions for meaningful actions rather than one broad "manage products" permission. For example, drafting/editing product content does not automatically grant permission to publish it.
+- Only the owner, or a person explicitly delegated the relevant access by the owner under the approved access-control model, may grant or revoke catalogue permissions. Owner-level authority cannot be delegated by ordinary staff.
+- Apply permissions on the server and through database authorization/RLS where applicable. Hiding a button or menu item is not security; direct API requests must be denied when the actor lacks permission.
+- Product status transitions must be explicit and validated. A product with incomplete required information, unverified specifications or unresolved approval requirements must not be publishable.
+- AI-generated descriptions, specifications and translations remain drafts until an authorised human reviewer approves them. Permission to edit content does not by itself grant permission to approve or publish it.
+- Record who created, edited, reviewed, approved, published, unpublished or archived a product, with timestamps and relevant version/change history.
+- Provide a simple owner-facing permission interface using business terms. The owner should be able to review who can do what without managing database policies or technical roles directly.
+- The exact permission names, default role templates, whether a second-person review is required for selected product types, and detailed status-transition rules remain open for the permissions matrix and workflow design.
+
+This approval records the business requirement and direction only; it does not authorise implementation.
+
+
+### Product cost calculation and owner-approved pricing
+
+**Business Owner selection: Option 3 — calculate a suggested selling price from costs and target profit; the owner approves the final price.**
+
+- The system should calculate a transparent suggested selling price using the product's purchase cost and applicable landed/operating costs, which may include international or domestic freight, customs duties and taxes where applicable, clearing/forwarding charges, insurance, local transport, packaging, payment fees and any delivery subsidy the business chooses to absorb.
+- Allocate shared shipment/import costs to products using a documented, configurable allocation method appropriate to the cost (for example, by quantity, weight, volume or item value). Do not silently spread every cost equally if that would distort product costs.
+- Preserve original supplier cost, supplier currency, exchange-rate source/date, converted NPR amount, cost components and allocation method so the owner can understand and audit the calculation. Do not overwrite historical cost records when rates or costs change.
+- Show the owner a clear cost breakdown, suggested selling price, expected gross profit and gross margin, and the assumptions used. Distinguish margin from markup so the dashboard does not confuse the two.
+- The owner sets or approves the target profit/margin rules and approves the final customer-facing selling price. A calculated suggestion or AI recommendation must never change a live price automatically.
+- Price changes, discounts and promotional prices must follow the approved pricing permissions and approval workflow, with effective dates, actor, reason and before/after values recorded. Enforce any minimum-price or margin guardrails configured by the owner; exceptions require explicit authorised approval and an audit record.
+- Calculate all monetary values using exact decimal or integer-minor-unit arithmetic with explicit currency codes and documented rounding rules. Never use binary floating-point arithmetic for money.
+- Separate product cost/pricing from customer delivery charges, taxes and payment fees in the model and checkout calculation. The final checkout must calculate applicable charges on the server and show customers a clear breakdown before order confirmation.
+- Tax, customs and regulatory treatment must be configurable only after verified Nepal-specific professional/provider guidance; the system must not invent tax rates or assume that every cost is recoverable or deductible.
+- Recalculate suggestions when relevant costs or exchange rates change, but retain prior approved selling prices and their history until an authorised person approves a new price.
+
+The detailed cost-component catalogue, landed-cost allocation formulas, exchange-rate source and update policy, target margin rules, tax treatment, rounding, price history and approval thresholds remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic price changes.
+
+
+### Discounts and promotional pricing recommendations
+
+**Business Owner selection: Option 3 — the system recommends promotions using stock, demand and sales signals; the owner approves before activation.**
+
+- The system may analyse relevant business information such as stock age and quantity, sales velocity, demand trends, seasonality and product performance to suggest a promotion or discount.
+- Each recommendation should explain why it is being suggested, which products/variants it affects, the proposed discount, expected impact on revenue and margin, and the assumptions or data period used.
+- Recommendations are advisory only. No AI or automated process may create, activate, extend or change a live promotion without explicit approval from the owner or another person specifically authorised under the owner's approval rules.
+- Before approval, calculate the expected selling price and margin using the approved cost model, including relevant landed costs, payment fees and any delivery subsidy. Clearly flag a promotion that falls below the owner's configured minimum price or margin guardrail. Any exception requires explicit authorised approval and an audit record.
+- The promotion workflow must define eligible products/variants, customer eligibility, discount type and value, usage limits, start/end time, stacking rules, exclusions and funding responsibility (for example, whether the store or a supplier funds the discount).
+- Approved promotions must have a clear effective period and automatic expiry at the approved end time. Expiry must restore the correct regular price without overwriting the underlying approved base price.
+- Validate all discount calculations and eligibility on the server at checkout. Do not trust prices, coupon values or eligibility sent by the browser. Prevent unintended stacking, duplicate redemption and race conditions through transactional validation and appropriate uniqueness/usage controls.
+- Record recommendation details, supporting inputs or references, approver, approval time, final terms, activation and expiry outcomes, and any later changes. Preserve historical order pricing and promotion snapshots.
+- Staff may be allowed to prepare or submit promotion proposals according to configurable permissions, but a proposal must not become active merely because it was created.
+- Use privacy-conscious, aggregated business signals for recommendations where possible; do not use sensitive customer attributes or expose individual customer purchase histories unnecessarily.
+
+The detailed recommendation logic, promotion/coupon schema, eligible discount types, stacking rules, margin floors, approval permissions, reporting and expiry/reconciliation behaviour remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise automatic promotion activation or implementation.
+
+
+### Complete inventory, supplier purchase orders and replenishment recommendations
+
+**Business Owner selection: Options 3 and 4 — full inventory lifecycle management, plus supplier purchase orders and system-generated replenishment recommendations. Option 4 includes all capabilities in Option 3.**
+
+**Inventory lifecycle**
+- Track stock at the separately stocked product-variant level (for example, each size/colour combination), with clear stock states such as on hand, reserved, available, damaged/quarantined and in transit where applicable.
+- Record stock receiving, sales/dispatch, checkout reservations, reservation expiry/release, cancellations, returns, damaged/defective goods, write-offs and authorised manual adjustments as traceable inventory movements.
+- Maintain an append-only stock movement ledger with actor/source, timestamp, variant, quantity, reason and related order, return, purchase order or adjustment reference. Correct errors through a reversing/correcting movement, not by silently editing historical movements.
+- Reconcile physical counts against system quantities using controlled stock-count sessions. Differences require a reason and appropriate approval; high-impact adjustments must be permission-controlled and audited.
+- Automatically update stock for confirmed business events such as completed sales/dispatch, approved returns and received purchase-order quantities, according to the final state-transition rules. Avoid deducting the same order twice when events are repeated or retried.
+- Reserve stock during checkout using atomic server-side transactions, with expiry and release for abandoned/failed orders. Prevent overselling and test simultaneous attempts to buy the final unit.
+- Support low-stock and out-of-stock thresholds, alerts and stock visibility suitable for the customer-facing catalogue. Keep the server/database as the source of truth.
+- Design for the initial operating location while allowing additional storage locations/warehouses later without redesigning the core stock ledger.
+
+**Supplier purchasing and receiving**
+- Maintain supplier records and product-supplier references, including supplier SKU, purchase currency, quoted cost, lead time, minimum order quantity and relevant terms where known.
+- Support purchase orders with draft, submitted/approved, acknowledged, partially received, fully received, cancelled and closed states as appropriate. Preserve the agreed supplier prices, currency, quantities and terms on each purchase order.
+- Receiving must record actual quantities and discrepancies against the purchase order; partial deliveries, damaged goods and substitutions must be handled explicitly rather than assumed to match the order.
+- Link received quantities and landed-cost components to the relevant stock movements and costing records so inventory valuation and suggested selling prices can be reconciled.
+- Keep supplier invoices, payment status and purchase-order fulfilment distinct. Recording a purchase order or receiving stock must not falsely imply that a supplier invoice has been paid.
+
+**Replenishment recommendations and approvals**
+- Analyse available stock, reserved quantities, sales velocity, demand patterns, supplier lead times, minimum order quantities, seasonality and outstanding purchase orders to recommend when and how much to replenish.
+- Show the reasoning, suggested variant quantities, supplier, expected arrival/lead time, estimated purchase cost and relevant assumptions. Identify uncertain or insufficient data rather than presenting a guess as certainty.
+- Recommendations are advisory. The system may prepare a draft purchase order, but must not submit/commit an order to a supplier, make a payment or otherwise create a financial obligation without the required human approval.
+- Apply owner-configured permissions and approval limits to purchase-order creation, approval, amendment and cancellation. Record requester, approver, timestamps, supplier confirmation and changes in the audit history.
+- Prevent duplicate supplier orders when recommendations or background jobs are retried; use unique references/idempotency controls where appropriate.
+
+The detailed inventory schema, stock-state definitions, warehouse/location rules, reservation duration, return and damage workflows, stock-count approval thresholds, supplier model, purchase-order approval limits, replenishment formula, notifications and accounting/valuation integration remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation, supplier commitments or payments.
+
+
+
+## 7.19 Order processing and automation (DB-019)
+
+**Approved business requirement — configurable automated order workflow (Option 4)**
+
+The system will manage the standard customer order journey automatically from placement through delivery. Customers receive status notifications at meaningful stages. The business owner can configure automation rules and escalation conditions for delayed, suspicious or high-value orders; staff handle exceptions through an order-management queue.
+
+The order workflow must:
+- Validate product availability, pricing, discounts, delivery eligibility and required customer/order details on the server before accepting an order.
+- Coordinate order status transitions with payment and COD workflows; an order status must not incorrectly imply that payment has been received or settled.
+- Support COD and approved online-payment flows, including verified payment-provider callbacks and idempotent event handling.
+- Trigger appropriate customer notifications when order status materially changes, with delivery-channel preferences, consent and retry/failure handling respected.
+- Allow the owner to configure operational rules and escalation thresholds for delayed, suspicious or high-value orders. Rules must be explicit, reviewable, versioned and auditable; they must not silently grant staff additional permissions.
+- Route exceptions such as failed or uncertain payments, stock conflicts, incomplete details, delivery failures and triggered risk/escalation conditions to the appropriate staff queue.
+- Keep an auditable history of status changes, automated actions, rule versions, staff interventions, notification attempts and relevant actor/system identities.
+- Enforce valid state transitions and permissions server-side; retries or duplicate provider/courier events must not repeat fulfilment or financial effects.
+
+Automation must not bypass required human approval for refunds, financial adjustments, or cancellations/changes that create a financial or fulfilment risk. Staff intervention must be available when an order cannot safely progress automatically.
+
+Detailed order states, transition rules, configurable thresholds, notification templates/channels, courier integration contracts, refund workflows and escalation timing remain open for detailed design. This approval does not authorise live notifications, payment processing, courier commitments or implementation.
+
+## 7.20 Customer-requested order cancellations and changes (DB-020)
+
+**Approved business requirement — configurable customer self-service and automated eligibility checks (Option 4)**
+
+Customers may submit cancellation or change requests through their account or the supported order-support channel. The system checks the order's current status and the owner's configurable policy rules to determine which actions are permitted automatically and which require staff review.
+
+The owner must be able to configure cancellation/change rules by relevant factors, including:
+- Product or product category, including products with special sourcing, preorder or customisation conditions.
+- Payment method and payment state, including COD and online payments.
+- Order and fulfilment status, such as placed, confirmed, being prepared, dispatched and delivered.
+- Configurable time windows and operational cut-off points.
+
+The workflow must:
+- Explain to customers whether a request is accepted automatically, needs staff review or is no longer eligible, with a clear reason and next step.
+- Apply eligible low-risk changes only after server-side validation of stock, price, delivery and payment consequences.
+- Route requests outside the configured rules, after dispatch, or with uncertain fulfilment/payment state to staff for review.
+- Require authorised human approval for refunds, financial adjustments and any action with material financial consequences; automation must never promise or issue an unapproved refund.
+- Prevent duplicate requests and repeated side effects through idempotency and clear request status tracking.
+- Notify customers of request receipt, decision and completion, and preserve an audit history of the customer request, policy/rule version, decision, staff intervention and resulting order changes.
+- Keep original order history and financial records traceable; do not silently overwrite or delete historical events.
+
+The detailed status matrix, default cancellation windows, category exceptions, permitted change types, refund/approval limits, customer-facing wording and staff escalation rules remain open for detailed design. This approval does not authorise implementation or live financial actions.
+
+## 7.21 Customer order tracking and delivery exception alerts (DB-021)
+
+**Approved business requirement — detailed tracking with proactive exception alerts (Option 4)**
+
+Customers must be able to view a clear order timeline with meaningful status changes. Where the selected courier supports a reliable integration, the system should also show courier tracking events and the latest available tracking information, along with an estimated delivery date when the courier or a validated internal calculation can provide one.
+
+The tracking experience must:
+- Present a customer-friendly timeline from order placement through fulfilment and delivery, without exposing internal-only notes or sensitive operational details.
+- Show courier tracking references and events when available through an approved courier integration. Clearly distinguish live/partner-provided tracking from the last status recorded by NollyJolly.
+- Display an estimated delivery date or window only when there is a reasonable source for it; identify estimates as estimates and update them when new information arrives.
+- Send relevant status notifications to customers using their permitted contact channels and applicable consent/preferences.
+- Detect configurable exceptions such as delivery delays, failed delivery attempts, stalled tracking, unexpected status sequences or unusual tracking activity, then create an actionable staff alert/escalation.
+- Notify customers when an exception materially affects their delivery or requires an action from them, using clear and accurate wording.
+- Handle missing, delayed, duplicated or out-of-order courier events safely. Validate incoming events, process them idempotently, and do not let an untrusted tracking event directly trigger a refund or other financial action.
+- Preserve an auditable record of tracking events, their source and receipt time, estimated-delivery changes, alerts, staff actions and customer notifications.
+
+Live courier tracking depends on the chosen courier's API/webhook capability, commercial access and service reliability. If a courier does not provide live tracking, the customer sees the latest status recorded by NollyJolly and the system must not imply that it has real-time visibility.
+
+Detailed event mapping, delay thresholds, estimated-delivery calculation, notification rules, courier-specific contracts and escalation ownership remain open for detailed design. This approval does not authorise a courier contract, live integration or implementation.
+
+
+## 7.22 Customer order notifications and delivery monitoring (DB-022)
+
+**Approved business requirement — configurable multi-channel notifications with delivery monitoring (Option 4)**
+
+NollyJolly should support customer order notifications through email, SMS and WhatsApp, subject to customer contact details, channel availability, applicable consent and provider capabilities. Customers should be able to manage their permitted notification preferences without suppressing essential transactional or legally required communications where those must still be sent.
+
+The notification system must:
+- Support configurable notification rules for meaningful order events, including order receipt, confirmation, payment updates, preparation, dispatch, delivery progress, delivery completion, cancellation/change decisions and material delivery exceptions.
+- Select eligible channels using customer preferences, consent, message purpose, verified contact details, provider availability and owner-configured fallback rules.
+- Allow the owner to configure which events use which channels, message templates, fallback order, retry limits, retry intervals and escalation conditions.
+- Use approved, versioned templates with clear language; support the website's planned languages and avoid exposing sensitive order or payment information in message content.
+- Track each notification attempt and its provider response/status. Distinguish queued, accepted by provider, delivered where delivery receipts are available, failed and unknown; do not claim delivery when the provider cannot confirm it.
+- Retry transient failures within configured limits using safe idempotency/deduplication so retries do not create duplicate customer messages.
+- Alert the appropriate staff when an important notification repeatedly fails, remains in an unknown state beyond a configured period, or cannot be sent through any permitted channel.
+- Provide an operational view of failed/at-risk notifications and the ability for authorised staff to take a recorded follow-up action, such as contacting the customer through an approved alternative channel.
+- Respect opt-outs and consent for promotional messages separately from transactional notifications. Do not treat an order phone number or email as blanket consent for marketing.
+- Protect provider credentials, validate provider callbacks where supported, apply rate/cost controls and retain only the notification content and delivery metadata needed for operations and audit.
+- Preserve an audit trail of rule/template versions, channel selection, attempts, provider events, retries, failures, staff interventions and relevant consent/preference changes.
+
+Email, SMS and WhatsApp availability, pricing, regional delivery, template approval requirements, sender registration and delivery receipts must be verified with the selected providers before launch. If a channel is unavailable or a customer has not permitted it, the system must use only an eligible configured fallback and must not imply that a message was sent or delivered.
+
+Detailed event-to-channel mapping, provider selection, template wording/translations, retry schedules, cost limits, retention periods and escalation ownership remain open for detailed design. This approval does not authorise purchasing messaging services, sending live messages or implementing integrations.
+
+## 8. Current design status and audit boundary
+
+No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
+
+**Phase 1 security audit result (documentation/repository baseline only):**
+- At the time of review, the project had no implemented NollyJolly application or dedicated NollyJolly Supabase database available for code-level security testing.
+- Authentication, roles/permissions, database tables, RLS policies, admin dashboard, audit logging and honeypot controls were therefore not implemented and could not be tested as running controls.
+- No code-level penetration test or production configuration audit has been performed. The report is a readiness/gap assessment, not a certification that a deployed system is secure.
+- No SQL, migrations, application code, Supabase project or production settings were changed as part of that report.
+
+A genuine implementation audit must be performed after the relevant application and database components exist, first in the non-production environment and again against the production release/configuration.
+
+## 9. Decision log
+
+| ID | Decision | Status |
+|---|---|---|
+| DB-001 | PostgreSQL is the approved database engine; Supabase is the selected managed platform | Approved by Business Owner in Phase 3 |
+| DB-002 | Supabase Auth is the selected identity provider | Approved in Phase 2 |
+| DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
+| DB-004 | One non-production Supabase project shared by development/staging, plus a separate production project | Approved by Business Owner in Phase 3 |
+| DB-005 | Customers self-register; business owner has highest authority; staff use individual accounts with role-based permissions; sensitive actions require additional verification; important staff actions are audit-logged | Approved by Business Owner in Phase 3; detailed security model refined by DB-009 |
+| DB-006 | Product variants with standard and centimetre-based sizing, plus near-real-time stock visibility; detailed schema, constraints and indexes remain open | Product/variant direction approved by Business Owner on 16 December 2026; implementation and detailed schema pending |
+| DB-007 | RLS policy matrix | Open |
+| DB-008 | API and workflow contracts | Open |
+| DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
+| DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
+| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |
+| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |
+| DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
+| DB-014 | AI drafts product descriptions, structured specifications and translations; authorised staff verify, edit and explicitly approve all content before publication; AI cannot invent unsupported facts or auto-publish | Approved by Business Owner on 16 December 2026; provider, workflow and detailed schema pending |
+| DB-015 | Owner-configurable, granular catalogue permissions for creating, editing, reviewing, publishing, unpublishing/deactivating and archiving products; server-side enforcement and audit history required | Approved by Business Owner on 16 December 2026; detailed permissions matrix and workflow pending |
+| DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
+| DB-017 | System recommends promotions using stock, demand and sales signals; owner or specifically authorised approver must approve all promotions before activation; server-side discount validation, margin guardrails and automatic expiry required | Approved by Business Owner on 16 December 2026; recommendation logic, schema and workflow pending |
+| DB-018 | Complete inventory lifecycle with auditable stock movements, reservations, returns, damaged goods, reconciliation and alerts, plus supplier purchase orders and advisory replenishment recommendations; human approval required before supplier commitments or payments | Approved by Business Owner on 16 December 2026; inventory, supplier and purchasing schemas/workflows pending |
+| DB-019 | Automated order processing from placement through delivery, with owner-configurable rules and escalation for delayed, suspicious or high-value orders; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed states, rules, contracts and workflows pending |
+| DB-020 | Customer cancellation/change requests with owner-configurable rules by product/category, payment method, order/fulfilment status and time window; automatically apply eligible low-risk actions and route exceptions for staff review; refunds and material financial adjustments require authorised approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed status matrix, policy defaults and workflows pending |
+| DB-021 | Customer-facing order timeline, courier tracking where supported, estimated delivery information and proactive alerts for delays, failed attempts or unusual tracking activity; distinguish live courier data from last recorded status | Approved by Business Owner on 16 December 2026 (Option 4); courier capabilities, event mapping and thresholds pending |
+| DB-022 | Email, SMS and WhatsApp order notifications with owner-configurable event/channel rules, eligible fallbacks, bounded retries, delivery-status tracking and staff alerts for important failures; transactional messages separated from marketing consent | Approved by Business Owner on 16 December 2026 (Option 4); providers, templates, retry schedules and escalation rules pending |
+
+## 10. Approval gate
+
+At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
+
+Approval of an individual design decision in this document does not waive the final Phase 3 approval gate or separately required approvals for infrastructure, production changes, external services or spending.
