@@ -816,6 +816,23 @@ The selected direction is:
 The exact guest identity model, temporary checkout data retention, order lookup verification, account matching rules and link/unlink procedures remain for detailed schema and security design. Guest checkout must not create a weaker security route into customer accounts or order records.
 
 
+## 7.35 Order invoices and receipts delivery (DB-035)
+
+**Selected business requirement: Option 4 — email plus downloadable invoice/receipt, with WhatsApp delivery where the customer has provided consent and the service is available.**
+
+- Generate an order-specific invoice/receipt after the relevant business event, using the correct document type and verified Nepal legal/accounting requirements. The exact trigger (order placement, payment confirmation, dispatch or another legally appropriate point) and invoice numbering/required fields must be confirmed during accounting and legal design.
+- Make the document available to the customer through the relevant order page for secure viewing or download, subject to customer/guest order verification and authorization. Do not expose documents through guessable public URLs.
+- Send the invoice/receipt by email to the verified or order-confirmed address where available. Record the document version, recipient, timestamp, provider response and delivery state.
+- Offer WhatsApp delivery only where the customer has provided the required consent, the number is eligible/verified as appropriate, and a supported provider/service is available. WhatsApp is an additional channel, not a condition for receiving the document.
+- Keep transactional invoice/receipt delivery separate from promotional marketing consent. Consent must be recorded with its purpose, channel, timestamp and applicable notice/version; withdrawal must stop future optional WhatsApp delivery without removing the customer's ability to access required order documents.
+- Track channel outcomes accurately (queued, accepted/sent, delivered where provider confirms, failed or unknown). Never describe a message as delivered merely because it was submitted to a provider. Apply bounded retries, fallback rules and staff-visible failure handling without duplicate documents or uncontrolled message costs.
+- Preserve the authoritative invoice/receipt and its version in the system. Corrections must follow applicable accounting rules (for example, issuing a credit note or corrected document where required), not silently overwriting an already-issued financial document.
+- Enforce role-based access, audit document generation/reissue and delivery events, protect personal and transaction data, and use secure, appropriately expiring document links where links are sent.
+- The exact document types, legal invoice fields, tax treatment, numbering, issue/correction rules, retention period, email/WhatsApp providers, consent wording and event triggers remain subject to Nepal-qualified accounting/legal review and provider verification before launch.
+
+This decision specifies delivery channels and customer access; it does not by itself determine when a tax invoice must legally be issued or replace statutory accounting and record-retention obligations.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -866,6 +883,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-032 | Verify customer phone numbers by OTP when added/registered, before first COD order, when changed and for proportionate sensitive account actions; use short-lived single-use challenges, rate limits, abuse protection, audited recovery and provider-failure handling | Approved by Business Owner on 16 December 2026 (Option 4); provider, Nepal delivery reliability, costs and detailed thresholds pending |
 | DB-033 | Support account/password recovery through both verified email and verified phone OTP, with abuse/risk checks, customer alerts, session revocation and tightly controlled, audited staff-assisted recovery for exceptional loss-of-access cases | Approved by Business Owner on 16 December 2026 (Options 3 and 4; Option 4 is the complete selection); provider capabilities and detailed recovery controls pending |
 | DB-034 | Allow secure guest checkout without mandatory registration; offer optional account creation before or after purchase and verified linking of eligible guest orders to a customer account, preserving order snapshots, privacy and consistent customer rights | Approved by Business Owner on 16 December 2026 (Option 4); guest identity, verification and account-linking schema/workflows pending |
+| DB-035 | Provide the customer with an order-specific invoice/receipt by email and secure download from the order page, plus WhatsApp delivery where the customer has given the required consent and the service is available; track channel outcomes accurately and preserve document/accounting history | Approved by Business Owner on 16 December 2026 (Option 4); legal document requirements, issue triggers, providers and detailed workflow pending |
 
 ## 10. Approval gate
 
