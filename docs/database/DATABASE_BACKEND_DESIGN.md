@@ -792,6 +792,30 @@ Customers should have practical ways to regain access without weakening account 
 The exact recovery factors, authentication-provider capabilities, risk thresholds, notification fallbacks and staff approval matrix remain for detailed design and provider verification. The recovery process must not rely on knowledge-based questions or information easily obtained from public/customer profile data. This decision does not authorise live authentication configuration changes.
 
 
+
+## 7.34 Guest checkout and post-purchase account linking (DB-034)
+
+**Business Owner selection: Option 4 — allow guest checkout, optional account creation before or after ordering, and secure linking of eligible guest orders to a customer account later.**
+
+NollyJolly should make purchasing accessible without forcing account creation, while offering customers the benefits of an account when they want them.
+
+The selected direction is:
+- Allow customers to place orders as guests without creating a password or full customer account.
+- Collect only the contact and delivery information necessary to validate and fulfil the guest order. Verify phone contact according to the approved phone-verification rules, including before the first COD order.
+- Offer optional account creation before checkout or after a successful order. Do not make account creation a condition for placing an otherwise eligible order.
+- If a customer chooses to create an account during checkout, use the approved sign-in and verification methods and clearly explain what account creation does.
+- After ordering, provide a secure way for a guest to create an account and link eligible previous guest orders. Require proof of control of the contact channel associated with the order and any additional verification appropriate to the risk.
+- Never link orders solely because a person enters an email address or phone number that appears on an order. Prevent account takeover and cross-customer order disclosure.
+- When an order is securely linked, preserve its original guest checkout details and immutable order-time address/contact snapshots. Linking must not rewrite order history, payment records, fulfilment events or audit records.
+- Provide customers with access to linked order history while ensuring that unlinked guest orders remain private. Staff-assisted linking must be exceptional, permission-controlled and audited.
+- Avoid duplicate customer profiles where a verified guest later creates an account. Define deterministic matching and conflict-resolution rules; uncertain matches must require customer verification or staff review.
+- Apply the same pricing, stock reservation, payment, COD, cancellation, return, warranty and consumer-rights rules to guest and registered orders. Guest status must not reduce statutory rights or change the published terms.
+- Provide a secure guest order lookup/status path using an unpredictable order reference plus an additional verification factor; do not expose order details through guessable IDs.
+- Test guest purchase, interrupted checkout, optional account creation, post-order linking, wrong-contact attempts, duplicate profiles, shared family contact details, privacy isolation and account recovery.
+
+The exact guest identity model, temporary checkout data retention, order lookup verification, account matching rules and link/unlink procedures remain for detailed schema and security design. Guest checkout must not create a weaker security route into customer accounts or order records.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -841,6 +865,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-031 | Multiple saved and labelled delivery addresses with default selection, editing and checkout management, plus customer-confirmed map pins and optional permission-based device location; retain order-time address/coordinate snapshots, protect precise location data and provide manual-entry fallback | Approved by Business Owner on 16 December 2026 (Option 4 plus map pin); map provider, Nepal coverage, delivery-zone validation and detailed schema pending |
 | DB-032 | Verify customer phone numbers by OTP when added/registered, before first COD order, when changed and for proportionate sensitive account actions; use short-lived single-use challenges, rate limits, abuse protection, audited recovery and provider-failure handling | Approved by Business Owner on 16 December 2026 (Option 4); provider, Nepal delivery reliability, costs and detailed thresholds pending |
 | DB-033 | Support account/password recovery through both verified email and verified phone OTP, with abuse/risk checks, customer alerts, session revocation and tightly controlled, audited staff-assisted recovery for exceptional loss-of-access cases | Approved by Business Owner on 16 December 2026 (Options 3 and 4; Option 4 is the complete selection); provider capabilities and detailed recovery controls pending |
+| DB-034 | Allow secure guest checkout without mandatory registration; offer optional account creation before or after purchase and verified linking of eligible guest orders to a customer account, preserving order snapshots, privacy and consistent customer rights | Approved by Business Owner on 16 December 2026 (Option 4); guest identity, verification and account-linking schema/workflows pending |
 
 ## 10. Approval gate
 
