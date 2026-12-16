@@ -70,7 +70,7 @@ No detailed schema has been approved yet. Entity lists in the Phase 2 architectu
 |---|---|---|
 | DB-001 | Supabase PostgreSQL is the selected database platform | Approved in Phase 2 |
 | DB-002 | Supabase Auth is the selected identity provider | Approved in Phase 2 |
-| DB-003 | Database region | Open |
+| DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
 | DB-004 | Environment/project separation and cost model | Open |
 | DB-005 | Identity/profile and staff authorization model | Open |
 | DB-006 | Detailed schema, constraints and indexes | Open |
