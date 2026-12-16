@@ -1920,6 +1920,34 @@ The detailed schema, driver eligibility rules, trip fields, maintenance interval
 
 **Implementation status:** Business capability approved; detailed data model, workflows, legal validation and provider decisions remain pending.
 
+## 7.88 Business locations, offices and warehouses (DB-092)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete management of its physical business locations, including offices, warehouses, stores and other operational sites. The design will cover:
+
+- A location register with location type, legal/business name, address, map coordinates where justified, contact details, operating status, responsible manager and effective dates.
+- A hierarchy of business sites, buildings, floors, rooms, storage areas, shelves, bins and other zones where operationally useful. The hierarchy must remain simple for a small business and must not force unnecessary levels.
+- Warehouse and storage-zone capacity, permitted product/storage types, occupancy, restrictions and utilisation reporting. Capacity units must be explicit and suitable for the relevant goods.
+- Inventory allocation and movement between locations and zones, linked to the append-only stock ledger, transfer approvals, dispatch/receipt confirmation, discrepancy handling and audit history. A transfer must not create or destroy stock.
+- Staff assignments and location-specific access permissions, including authorised opening/closing responsibilities and separation of duties for sensitive stock or records.
+- Physical access and key/card custody registers where required, with restricted access to security-sensitive information and an audit trail for material changes.
+- Lease, rent, landlord, deposit, renewal, notice-period and occupancy records, including reminders and supporting documents.
+- Utilities and service accounts, meter readings where useful, bills, consumption trends, service providers and payment status.
+- Building and equipment maintenance, inspections, repairs, cleaning, pest control, safety checks, incident reporting, corrective actions and scheduled reminders.
+- Location-specific safety and compliance documents, permits, inspection reports, insurance and expiry alerts, with controlled document access and retention.
+- Location expenses and budgets, including rent, utilities, maintenance, security, internet and other operating costs, linked to accounting and expense records without duplicate posting.
+- Location transfers, opening/closure checklists, inventory counts, staff reassignment, utility/lease closure and controlled archival of historical records.
+- Reports on stock by location, storage capacity, occupancy, operating costs, incidents, maintenance, service status and location-level performance.
+
+Location records must integrate with inventory, purchasing, employee, fleet, asset, supplier, expense, accounting and delivery designs. The system must distinguish a business location from a customer delivery address and from a supplier address. Customer map pins and delivery instructions must not automatically become internal business locations.
+
+Location creation, closure, lease commitments, major works, security-sensitive access grants and material expenses require configured human approval. Small-business users must be able to operate the system without maintaining unnecessary building/facility detail when a simple address and storage-zone record is sufficient.
+
+The detailed schema, location hierarchy, capacity units, access matrix, transfer workflow, inspections, cost allocation, integrations and retention periods remain to be specified. Nepal business registration, municipal permissions, building/fire safety, warehouse/storage, lease, employment, tax, privacy and record-retention requirements must be validated by qualified local professionals before launch. Requirements may differ by location and activity.
+
+**Implementation status:** Business capability approved; detailed data model, workflows, legal validation and location-specific requirements remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2027,6 +2055,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-089 | Complete secure employee document management: digital personnel files, document categories, expiry alerts, version history, legally valid electronic signatures where applicable, controlled sharing, retention schedules, legal holds, access history and secure disposal; sensitive documents have stricter permissions | Selected — Option 4; Nepal employment, privacy, electronic-signature, retention and disposal requirements pending professional validation |
 | DB-090 | Secure employee self-service portal: profile updates, document access, leave and attendance requests, schedules, payslips, benefits, training, workplace announcements, grievance submissions and request tracking; approval controls and restricted sensitive records | Selected — Option 4; Nepal labour, privacy, payroll, grievance, employee-record access and retention requirements pending professional validation |
 | DB-091 | Complete fleet management: owned/leased vehicles, registration and insurance, inspections, driver eligibility and assignments, trip logs, fuel, maintenance, repairs, accidents, fines, expenses, utilisation, document expiry alerts and approval controls | Selected — Option 4; Nepal vehicle, transport, insurance, employment, tax, privacy, driver-monitoring and retention requirements pending professional validation |
+| DB-092 | Complete business location management: offices, warehouses, stores and sites; location hierarchy and storage zones, capacity, inventory allocation/transfers, staff/access permissions, leases, rent, utilities, maintenance, safety inspections, documents, expenses and performance reports | Selected — Option 4; Nepal business registration, municipal, building/fire safety, warehouse/storage, lease, employment, tax, privacy and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
