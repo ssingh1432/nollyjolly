@@ -214,6 +214,66 @@ The detailed schema, measurement units/precision, variant attributes, inventory 
 
 The detailed category hierarchy, whether categories can have parent/child levels, assignment constraints, URL/SEO behaviour and category-specific attributes remain open for the schema and API design.
 
+### Product attributes and category-specific specifications
+
+**Business Owner selection: Option 3 — common product information plus category-specific custom attributes.**
+
+The catalogue must not force every product to use an identical long list of fields. A shirt, mobile phone and kitchen appliance need different technical information. The design will therefore combine a consistent common product record with configurable attribute definitions for each category.
+
+**A. Common product information**
+
+Every product should support the common information that is relevant to a customer and to store operations, such as:
+- Product name/title and a clear, useful product description.
+- Primary category and optional additional categories.
+- Brand or manufacturer, where known/applicable.
+- Product images and other approved media.
+- Product status (for example, draft, active, inactive or discontinued).
+- Product identifiers and supplier references where applicable.
+- Price and sale/offer information, governed by the pricing rules.
+- Delivery/fulfilment information where relevant.
+- Product-level search keywords or tags where useful.
+
+Not every common field must be mandatory for every product. For example, a generic unbranded household item may have no known brand. The product editor should make required fields clear and should not encourage staff to enter invented or misleading values just to complete a form.
+
+**B. Category-specific attributes**
+
+Each category may define its own additional attributes, with clear names, descriptions, data types and validation rules. Examples:
+
+| Category | Example attributes |
+|---|---|
+| Clothing | Material/fabric, fit, pattern, sleeve type, neckline, care instructions |
+| Mobile phones | RAM, storage capacity, screen size, battery capacity, operating system, network compatibility |
+| Mobile accessories | Compatible device/model, connector type, cable length, material |
+| Home appliances | Power rating, voltage, dimensions, capacity, energy information, warranty |
+| Household goods | Material, dimensions, weight, colour, care/cleaning instructions |
+
+These are examples, not a final fixed catalogue. The business can configure the useful attributes as its product range develops.
+
+**C. Attribute behaviour and rules**
+
+- Attribute definitions belong to a category or an explicitly shared attribute group. Reuse a definition where the same meaning applies across categories; do not create duplicate fields with slightly different names for the same concept.
+- Each attribute must have a defined data type, such as text, number, true/false, date, single choice or multiple choice. Numeric attributes must define their unit where applicable (for example, cm, kg, W, mAh or GB).
+- Attribute definitions may specify whether a value is required, optional or conditionally required; accepted values/ranges; display label; customer-facing description; and whether it can be used for filtering or search.
+- Support translations for customer-facing attribute labels, descriptions and choice values in the website's supported languages. Internal field identifiers remain stable and language-neutral.
+- Distinguish descriptive product attributes from variant-defining attributes. For example, fabric material may describe the whole shirt, while colour and size may define separately purchasable variants if each combination has its own stock/SKU.
+- Store a value at product level when it applies to the whole product; store it at variant level when it differs between purchasable variants. Do not duplicate a product-level value across every variant without a business reason.
+- Category changes must be validated. If a product is moved to another category, the system must identify missing, incompatible or no-longer-applicable attributes for staff review rather than silently discarding data.
+- Customer-facing product pages should display relevant attributes in a readable, category-appropriate specification section. Do not display empty fields, internal identifiers, supplier-only notes or irrelevant technical data to customers.
+- Attribute filters should use controlled, normalised values where possible (for example, storage capacities or colour choices) so that "128 GB", "128GB" and "128 gb" do not become separate filter options.
+- Supplier-provided data must be checked before publication. Staff should not publish unsupported claims, invented specifications or unverified compatibility statements.
+- Keep flexible attributes structured and validated. JSONB may be considered for genuinely variable attribute values only where the final schema documents validation, querying/indexing and data-integrity safeguards; it must not become an unstructured dumping ground.
+
+**D. Clear customer descriptions**
+
+The product description and specification section serve different purposes:
+- The description explains in plain language what the product is, what it is for, its main benefits and any important limitations.
+- The specifications list factual, comparable details such as material, dimensions, capacity, compatibility and warranty.
+- Variant choices such as colour or size must be clearly labelled and must match the selected variant's actual price and availability.
+- Product pages must not imply that an attribute is confirmed when the supplier information is unknown or unverified. Where useful, show "Not specified" or omit the field rather than guessing.
+- The product editor should provide helpful prompts/examples for staff, but should not auto-publish AI-generated claims without human review.
+
+The final attribute catalogue, attribute-definition/value tables, supported data types, translation model, category inheritance, variant linkage, filtering/index strategy and migration approach remain open for detailed schema design. This approval sets the product requirement and direction only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -240,7 +300,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 | DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
-| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |
+| DB-011 | Each product has one primary category and may have additional categories for browsing/discovery; primary category governs category defaults | Approved by Business Owner on 16 December 2026; hierarchy and detailed schema pending |\n| DB-012 | Common product information combined with configurable, validated category-specific attributes; distinguish product-level descriptive attributes from variant-defining attributes and present clear customer-facing descriptions/specifications | Approved by Business Owner on 16 December 2026; final attribute catalogue and schema pending |
 
 ## 10. Approval gate
 
