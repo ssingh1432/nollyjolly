@@ -1895,6 +1895,31 @@ The detailed portal permissions, request types and state transitions, profile-fi
 
 **Implementation status:** Business capability approved; detailed data model, access matrix, workflow contracts and legal validation remain pending.
 
+## 7.87 Company vehicles and fleet management (DB-091)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support complete fleet management for vehicles owned, leased or otherwise lawfully operated by the business. The design will cover:
+
+- Vehicle master records: registration and plate details, make/model, vehicle class, VIN/chassis and engine identifiers where appropriate, ownership or lease status, acquisition/lease dates, assigned location, operational status and responsible custodian.
+- Secure vehicle documents: registration, insurance, roadworthiness/inspection certificates, permits, lease agreements and related records, with expiry alerts, version history, restricted access and retention controls.
+- Driver records and eligibility checks, including licence class, validity and expiry, authorised vehicle assignments, training/competency records where relevant, and access restrictions for sensitive personal information.
+- Vehicle assignment and handover records, including who had custody, assignment dates, condition checks, odometer readings and return status.
+- Trip and usage logs recording business purpose, vehicle, authorised driver, start/end times, odometer readings, route or destination where justified, and exceptions. Location collection must be proportionate and disclosed; continuous tracking is not assumed.
+- Fuel and charging records, consumption trends, receipts, approved fuel-card or payment references, and anomaly flags for human review.
+- Preventive maintenance schedules, inspections, service history, repairs, spare parts, downtime, warranty and supplier records, with reminders and approval workflows.
+- Accident, damage, breakdown and incident reporting, evidence, investigation, insurer/repairer coordination, corrective actions and case history.
+- Traffic fines, tolls, parking charges and other vehicle-related liabilities, with responsible-party review, dispute status and lawful payment/settlement tracking. No automatic wage deduction or employee penalty.
+- Fleet expenses, budgets, cost allocation, utilisation, availability, operating-cost and maintenance reports, with clear distinction between actual, estimated and forecast values.
+- Vehicle reservation and dispatch planning, authorised use, handover/return checks and escalation for overdue or unavailable vehicles.
+- Human approval for vehicle acquisition, lease commitments, major repairs, insurance changes, disposal and payments; all material actions must be authorised and audited.
+
+Fleet records must integrate with the approved business asset, employee, accounting, expense, supplier and travel designs without duplicating authoritative records. The system must support manual operation where telematics, fuel-card, insurer or workshop integrations are unavailable. GPS/telematics integrations are optional and require a separate provider, cost, security and privacy assessment.
+
+The detailed schema, driver eligibility rules, trip fields, maintenance intervals, approval thresholds, integrations, reporting and retention periods remain to be specified. Nepal vehicle, transport, insurance, employment, tax, privacy, driver-monitoring and record-retention requirements must be validated by qualified local professionals before launch. Any fleet operation must use appropriately licensed drivers and legally compliant vehicles.
+
+**Implementation status:** Business capability approved; detailed data model, workflows, legal validation and provider decisions remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2001,6 +2026,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-088 | Employee voice/grievances: confidential and practical anonymous submissions, protected whistleblowing, restricted case access, conflict-aware investigation, evidence, response targets/escalation, appeal/review, resolutions, trend reports and audit; anti-retaliation safeguards | Selected — Option 4; Nepal labour, whistleblower, privacy, evidence-retention and reporting requirements pending professional validation |
 | DB-089 | Complete secure employee document management: digital personnel files, document categories, expiry alerts, version history, legally valid electronic signatures where applicable, controlled sharing, retention schedules, legal holds, access history and secure disposal; sensitive documents have stricter permissions | Selected — Option 4; Nepal employment, privacy, electronic-signature, retention and disposal requirements pending professional validation |
 | DB-090 | Secure employee self-service portal: profile updates, document access, leave and attendance requests, schedules, payslips, benefits, training, workplace announcements, grievance submissions and request tracking; approval controls and restricted sensitive records | Selected — Option 4; Nepal labour, privacy, payroll, grievance, employee-record access and retention requirements pending professional validation |
+| DB-091 | Complete fleet management: owned/leased vehicles, registration and insurance, inspections, driver eligibility and assignments, trip logs, fuel, maintenance, repairs, accidents, fines, expenses, utilisation, document expiry alerts and approval controls | Selected — Option 4; Nepal vehicle, transport, insurance, employment, tax, privacy, driver-monitoring and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
