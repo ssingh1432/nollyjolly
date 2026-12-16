@@ -1080,6 +1080,22 @@ Detailed legal treatment of unsolicited/extra goods, collection obligations, cus
 
 Courier proof types, evidence standards, investigation targets, customer response windows, retention, courier claim procedures and legal treatment remain subject to provider verification and Nepal-qualified legal/privacy review. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
+## Customer reports of counterfeit or suspected counterfeit products
+
+**Business Owner selection: Option 4 — online authenticity report, traceability checks, staff investigation, proportionate sales controls and authorised customer remedy.**
+
+- Allow customers to report a product they believe may be counterfeit or unauthorised through the order page. Support reports before purchase through a separate product-report route where appropriate. Link post-purchase reports to the relevant order, product, variant and supplier/batch/serial identifiers when available.
+- Accept optional photographs and relevant details such as packaging, labels, serial or batch markings, seller/manufacturer claims and observed differences. Do not require a customer to expose unnecessary personal information or retain original identity documents.
+- Check available product provenance and traceability records, including supplier identity and invoices, import/clearing documentation, batch/serial details, authenticity statements and previous related complaints. Record which checks were actually completed and any gaps; do not treat missing records alone as conclusive proof of counterfeiting.
+- Route reports to trained, authorised staff for investigation and supplier/manufacturer verification. Escalate credible, repeated, high-risk or legally uncertain allegations to the owner and appropriate professional or regulatory advice.
+- Where credible evidence indicates a material authenticity or safety risk, an authorised person may temporarily pause the affected listing, quarantine identifiable stock and stop fulfilment of affected units while investigating. Scope controls to the affected product, batch or supplier where traceability allows; record the reason, evidence, decision-maker and review point. Do not automatically label a supplier or product counterfeit based only on an unverified allegation.
+- If the product is confirmed counterfeit, materially misrepresented or otherwise unlawful, apply the legally appropriate customer remedy, which may include return/collection, replacement or refund, with authorised approval for financial actions. Preserve statutory rights; do not force the customer to resolve the matter directly with the supplier.
+- Notify affected customers where a verified issue or recall requires it, coordinate supplier/manufacturer investigation and any required regulator notification through an authorised process, and track stock disposition and corrective actions.
+- Maintain an auditable case history: report, evidence references, traceability checks, communications, supplier response, sales/stock controls, findings, approvals, customer remedy and closure rationale. Keep internal investigation notes separate from customer-facing updates and restrict evidence access.
+- Make report intake, listing/stock holds, notifications and approved remedies idempotent. Preserve original order, supplier and stock records; correct errors through traceable adjustments rather than silent edits.
+
+Authenticity verification standards, supplier warranties/indemnities, evidence handling, listing suspension criteria, customer notification duties, regulatory reporting, remedies and retention must be reviewed against applicable Nepal law and verified with suppliers/manufacturers and qualified legal advice before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1145,6 +1161,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-047 | Quantity shortage: online report, ordered-versus-dispatched quantity checks, staff investigation and authorised missing-quantity delivery or refund | Approved by Business Owner in Phase 3; evidence, accounting, workflow and legal/provider controls pending verification |
 | DB-048 | Extra item received: online report, order-versus-dispatch and promotion checks, staff investigation, fair lawful return or other resolution | Approved by Business Owner in Phase 3; unsolicited-goods legal treatment and operational/provider controls pending verification |
 | DB-049 | Order reported not received despite courier-delivered status: online shipment-linked report, delivery-evidence checks, staff investigation and authorised, evidence-based remedy; no automatic rejection or automatic refund solely from a status/claim | Approved by Business Owner in Phase 3 (Option 4); courier evidence, legal/privacy controls and detailed workflow pending verification |
+| DB-050 | Counterfeit/suspected counterfeit reports: online reporting with optional evidence, supplier/product traceability checks, staff investigation, proportionate authorised listing/stock controls and legally compliant customer remedies | Approved by Business Owner in Phase 3 (Option 4); authenticity standards, Nepal legal/regulatory review, supplier verification and detailed workflow pending |
 
 ## 10. Approval gate
 
