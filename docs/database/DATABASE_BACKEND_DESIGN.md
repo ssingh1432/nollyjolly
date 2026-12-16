@@ -1604,6 +1604,29 @@ NollyJolly will provide employee performance and development management, includi
 
 **Open design work:** Review frequency, KPI frameworks by role, employee access and appeal procedures, record retention, lawful monitoring boundaries, improvement-plan processes and links to compensation or disciplinary procedures require HR/legal review under applicable Nepal labour and privacy requirements before launch.
 
+### DB-079 — Employee Training and Compliance Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support comprehensive employee training and compliance management, including:
+
+- Role-based training requirements and onboarding programmes.
+- Mandatory training, policy acknowledgements and learning materials.
+- Assessments, competency tracking and training completion records.
+- Certificates, qualification evidence and expiry/renewal reminders.
+- Refresher training, training plans, development links and training costs.
+- Completion, overdue-training and compliance reports.
+- Versioned records and audit history for assignments, acknowledgements, assessments and approvals.
+
+**Controls and safeguards:**
+- Training requirements must be linked to genuine role responsibilities and verified legal or business requirements.
+- The system may alert managers to overdue or expired qualifications, but must not independently make employment, disciplinary, promotion or termination decisions.
+- Access to employee records must be role-restricted, with appropriate retention and privacy controls.
+- Training records must distinguish employee completion, assessment outcomes, certificate verification and manager acknowledgement.
+- Nepal-specific labour, occupational safety, qualification, privacy and record-retention requirements must be professionally validated before launch.
+
+**Implementation status:** Design decision approved; detailed training catalogue, assessment model, evidence rules, reminders, permissions and legal validation remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1698,6 +1721,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-076 | Complete payroll: configurable compensation, attendance/overtime inputs, allowances, bonuses, lawful deductions, Nepal tax/social-security records, payslips, approvals, payment reconciliation, final settlements and audit | Selected — Option 4; Nepal labour, tax, social-security and payroll rules pending professional validation |
 | DB-077 | Complete leave/holiday management: configurable statutory and company leave policies, accruals/carry-forward, holidays, requests/documents, approvals, team calendars, coverage alerts, balances, attendance/payroll integration and audit | Selected — Option 4; Nepal statutory entitlements, carry-forward/encashment, documentation and retention pending professional validation |
 | DB-078 | Employee performance and development: role-based goals/KPIs, regular reviews, two-way feedback, skills assessments, training/certifications, career plans, improvement plans, recognition, review history and reports | Selected — Option 4; HR/legal validation of review, appeal, retention and employment decision procedures required |
+| DB-079 | Employee training and compliance: role-based requirements, onboarding, mandatory training and policy acknowledgements, learning materials, assessments, certificates/qualification evidence, expiry and refresher reminders, competency tracking, training costs, completion reports and audit history; alerts do not independently determine employment outcomes | Selected — Option 4; Nepal labour, safety, qualification, privacy and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
