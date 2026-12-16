@@ -1470,6 +1470,25 @@ NollyJolly will provide an owner-focused financial intelligence dashboard and re
 
 **Open design work:** Exact KPI definitions, report layouts, refresh intervals, export formats, role visibility, forecast methodology, retention and accountant-approved financial statement mappings remain to be specified and tested before launch.
 
+## DB-072 — Business budget management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide integrated budget planning and control, including:
+- Annual and monthly budgets with configurable categories, departments, projects and expense types appropriate to the business's actual operating structure.
+- Budget planning linked to sales forecasts, inventory purchasing, supplier obligations, payroll/operating costs, marketing, delivery subsidies, refunds and other expected commitments.
+- Actual-versus-budget tracking, committed-but-not-yet-paid amounts, available budget and clear variance explanations.
+- Cash-flow-aware spending visibility so a budget allocation is not mistaken for cash available to spend.
+- Configurable thresholds and alerts for approaching or exceeding budgets, with owner dashboards and drill-down to source transactions.
+- Controlled budget creation, approval, revision and version history, including documented reasons and effective dates.
+- Scenario planning and revised forecasts for changes in sales, costs, supplier terms or other assumptions.
+- AI-assisted recommendations to identify overspending, savings opportunities and budget risks, with evidence and assumptions disclosed; recommendations remain advisory.
+- Integration with accounting and cash-flow reports so approved budgets can be compared with posted and reconciled actuals.
+
+**Approval and safety boundaries:** A budget is a planning/control limit, not authority to spend. Purchase orders, expenses, supplier commitments, transfers and other financial commitments require separate human approval under authorised permissions. Any override or budget revision affecting approval limits must be authorised and audited. AI cannot approve spending or commit funds.
+
+**Open design work:** Budget hierarchy, fiscal periods, carry-forward rules, commitment recognition, variance thresholds, approval limits, scenario assumptions and links to Nepal accounting/tax treatment remain to be designed and validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1557,6 +1576,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-069 | Configurable financial years; monthly/quarterly/annual closing; reconciliation checks; pending-item alerts; authorised period locking and controlled reopening; adjustment journals and audit history | Selected — Option 4; dates, close checklist, permissions and Nepal accounting/legal requirements pending professional validation |
 | DB-070 | Layered financial fraud monitoring: risk checks, suspicious payment/refund and account activity detection, configurable scoring/rules, investigation queues, evidence, owner alerts and audit; sensitive restrictions and financial decisions require authorised human review | Selected — Option 4; provider capabilities, thresholds, privacy/legal basis and investigation procedures pending verification |
 | DB-071 | Owner-focused financial intelligence dashboard: sales, profit, expenses, inventory value, supplier balances, tax and cash indicators; custom reports, period comparisons, drill-down, forecasts, AI-assisted explanations and accountant-ready exports | Selected — Option 4; KPI definitions, refresh, permissions, forecast methods and report formats pending design/validation |
+| DB-072 | Integrated budget management: annual/monthly plans, category/project budgets, cash-flow-aware limits, actual-versus-budget and commitments, variance alerts, approval/revision workflows, scenarios and AI-assisted advisory recommendations | Selected — Option 4; hierarchy, carry-forward, thresholds and approval limits pending design |
 
 ## 10. Approval gate
 
