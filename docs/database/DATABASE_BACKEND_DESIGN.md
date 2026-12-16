@@ -1547,6 +1547,25 @@ NollyJolly will provide configurable attendance and working-hours management, in
 
 **Open design work:** Nepal statutory working hours, overtime, rest breaks, weekly rest, holidays, leave entitlements, permitted location processing, retention periods, shift rules, rounding and payroll calculation methods must be verified with Nepal-qualified HR/legal/accounting advisers before launch.
 
+## DB-076 — Employee salary and payroll management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide controlled payroll management, including:
+- Configurable employee salary structures, effective dates, pay frequency, allowances, bonuses and other approved compensation components.
+- Attendance- and approved-overtime-linked payroll inputs, with traceability to the underlying attendance records and authorised corrections.
+- Configurable deductions and adjustments, with each item classified, explained and supported by the appropriate approval and evidence.
+- Payroll calculations and records for applicable Nepal income-tax withholding, social-security contributions and other statutory obligations, using accountant/HR-approved rules and effective dates.
+- Payroll review and approval workflows, separation of preparation from approval where practicable, and controlled handling of corrections and off-cycle payments.
+- Employee payslips and payroll statements with restricted access and clear breakdowns of earnings, deductions and net pay.
+- Payment preparation, payment status tracking and reconciliation against verified bank/payment records; the system must not claim payment succeeded until confirmed.
+- Final salary and settlement records for resignation or termination, linked to approved leave, outstanding advances, reimbursements, asset clearance and applicable legal requirements.
+- Payroll reports, accounting integration, versioned calculation rules and audit history for changes, approvals, exports and payment reconciliation.
+
+**Approval and safety boundaries:** Payroll calculations are preparatory until reviewed and approved by authorised personnel. Actual salary transfers require explicit human approval and verified payment execution. AI cannot independently change compensation, determine disciplinary deductions, approve payroll or initiate transfers. Employee payroll data is highly restricted and must be protected by least-privilege access.
+
+**Open design work:** Current Nepal minimum wage and labour rules, overtime and leave treatment, tax brackets/withholding, social-security obligations, filing/reporting duties, permitted deductions, payslip requirements, final settlement and retention periods must be verified with Nepal-qualified HR, legal and accounting advisers before implementation and periodically thereafter.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1638,6 +1657,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-073 | Complete business asset lifecycle: registration and documents, serials/location/custody, assignment/transfers, depreciation, maintenance/warranty/insurance, physical verification, damage/loss, disposal and accounting integration | Selected — Option 4; capitalisation, depreciation, tax treatment and approval rules pending accountant/legal validation |
 | DB-074 | Complete staff lifecycle: recruitment, onboarding, employment documents, role/permission history, attendance, shifts, leave, payroll records, reimbursements, performance, training, restricted disciplinary records, resignation/termination, exit clearance and audit | Selected — Option 4; Nepal labour, payroll, privacy and retention requirements pending professional validation |
 | DB-075 | Complete staff attendance: mobile/web check-in/out, optional proportionate location verification, shifts, breaks, overtime, holidays, leave integration, correction/approval workflows, reports and payroll integration | Selected — Option 4; Nepal labour rules, location privacy, retention and calculation methods pending professional validation |
+| DB-076 | Complete payroll: configurable compensation, attendance/overtime inputs, allowances, bonuses, lawful deductions, Nepal tax/social-security records, payslips, approvals, payment reconciliation, final settlements and audit | Selected — Option 4; Nepal labour, tax, social-security and payroll rules pending professional validation |
 
 ## 10. Approval gate
 
