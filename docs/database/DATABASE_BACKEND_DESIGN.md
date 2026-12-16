@@ -993,6 +993,24 @@ Detailed OTP delivery and fallback methods, evidence types, customer reporting w
 Detailed reporting windows, evidence standards, investigation service levels, courier data availability, duplicate-claim controls, remedy choices, retention periods and legal escalation rules remain open for schema/workflow design and Nepal legal/privacy/provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.45 Products damaged during delivery (DB-045)
+
+**Selected business requirement: Option 4 — customer-facing damage report with optional photographs, shipment evidence checks, staff investigation and an authorised replacement or refund process.**
+
+- Provide a simple customer report flow linked to the relevant order, shipment and affected order item(s). Let the customer describe the damage, identify affected quantities and submit optional photographs or other relevant evidence. Evidence should help the investigation but must not be an absolute prerequisite where the customer cannot reasonably provide it.
+- Record when the customer received or discovered the damage, the shipment and item concerned, the reported condition, packaging condition where relevant, and the customer's requested resolution. Preserve the order-time product description, disclosed condition, warranty/return terms and applicable policy version so the claim can be assessed against what was actually sold and promised.
+- Check available fulfilment and courier evidence, including packing/dispatch records, parcel scans, delivery events, proof-of-delivery material and any recorded packaging or parcel-condition evidence. Distinguish damage that may have occurred before dispatch, during transit, at delivery or after receipt; do not assume the cause from a courier status alone.
+- Acknowledge the report with a case reference and status, then route it to a staff investigation queue using configurable priority and escalation rules. Staff may request proportionate additional information, contact the courier or supplier, inspect returned goods where appropriate and record the evidence and reasoning. Do not demand irrelevant or excessive information.
+- Support item- and quantity-level outcomes, including repair where appropriate, replacement, return/collection, refund or a reasoned explanation after investigation. A damaged item must not be silently treated as an ordinary change-of-mind return. Preserve statutory rights for defective, damaged, misdescribed or otherwise non-conforming goods; store policy and automation must not narrow legal remedies.
+- Do not automatically reject a claim solely because the customer did not report it immediately, lacks photographs, or the courier marked the shipment delivered. Use legally reviewed reporting guidance and escalation for late-discovered, disputed, ambiguous, high-value, safety-related or potentially fraudulent claims. Any legal time limits and the treatment of latent damage require Nepal-qualified legal review.
+- Require authorised human approval for refunds, financial adjustments and material replacement commitments under the established permission and audit model. A submitted report alone must not trigger a refund or replacement. Check replacement availability and link any replacement shipment to the original order and case without duplicate charging or duplicate remedy.
+- Protect uploaded photographs and other evidence with file validation, malware scanning, access controls, secure storage and retention/deletion rules. Collect only relevant images; avoid unnecessary capture of people, homes, precise location or other sensitive information. Restrict evidence access to staff who need it for fulfilment, claims or dispute resolution.
+- Keep customer-facing updates separate from internal investigation notes. Notify the customer of meaningful status changes and the outcome, provide a clear route to ask for review or raise a complaint, and preserve a complete timeline of reports, evidence references, courier/supplier enquiries, staff actions, decisions, approvals, remedy links and notifications.
+- Handle split shipments and partial damage at shipment, item and quantity level. Damage to one parcel must not incorrectly mark unaffected parcels or items as damaged, and a resolution for one item must not silently close another item's claim. Make claim creation, evidence processing and remedy execution idempotent and consistent with inventory, returns, shipments, payments and accounting records.
+
+Detailed reporting guidance, investigation service levels, courier evidence availability, inspection/collection rules, remedy workflows, evidence retention and legal time limits remain open for schema/workflow design and Nepal legal/privacy/provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1053,6 +1071,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-042 | Delivery delays: automated detection and customer notification, reliable revised estimates, staff escalation for serious cases, and resolution tracking through delivery | Approved by Business Owner in Phase 3; thresholds and provider mappings pending verification |
 | DB-043 | Delivery confirmation: courier evidence/OTP or authorised proof where supported, customer notification and problem reporting, with staff escalation for missing or disputed proof | Approved by Business Owner in Phase 3; courier evidence and legal/privacy controls pending verification |
 | DB-044 | Incomplete orders/missing items: customer report with optional evidence, automatic order/shipment checks, staff investigation and authorised replacement/refund resolution | Approved by Business Owner in Phase 3; evidence, service levels and legal/provider controls pending verification |
+| DB-045 | Products damaged during delivery: online report, optional photographs, shipment evidence checks, staff investigation and authorised replacement/refund | Approved by Business Owner in Phase 3; legal, evidence and provider controls pending verification |
 
 ## 10. Approval gate
 
