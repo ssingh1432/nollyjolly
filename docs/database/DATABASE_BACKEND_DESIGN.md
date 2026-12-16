@@ -405,6 +405,27 @@ The detailed recommendation logic, promotion/coupon schema, eligible discount ty
 
 The detailed inventory schema, stock-state definitions, warehouse/location rules, reservation duration, return and damage workflows, stock-count approval thresholds, supplier model, purchase-order approval limits, replenishment formula, notifications and accounting/valuation integration remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation, supplier commitments or payments.
 
+
+
+## 7.19 Order processing and automation (DB-019)
+
+**Approved business requirement — automated standard order workflow**
+
+The system will manage the standard customer order journey automatically from placement through delivery. Customers receive status notifications at meaningful stages, while staff handle exceptions through an order-management queue.
+
+The order workflow must:
+- Validate product availability, pricing, discounts, delivery eligibility and required customer/order details on the server before accepting an order.
+- Coordinate order status transitions with payment and COD workflows; an order status must not incorrectly imply that payment has been received or settled.
+- Support COD and approved online-payment flows, including verified payment-provider callbacks and idempotent event handling.
+- Trigger appropriate customer notifications when order status materially changes, with delivery-channel preferences, consent and retry/failure handling respected.
+- Route exceptions such as failed or uncertain payments, stock conflicts, incomplete details, delivery failures and delayed orders to staff for review and action.
+- Keep an auditable history of status changes, automated actions, staff interventions, notification attempts and relevant actor/system identities.
+- Enforce valid state transitions and permissions server-side; retries or duplicate provider/courier events must not repeat fulfilment or financial effects.
+
+Automation must not bypass required human approval for refunds, financial adjustments, or cancellations/changes that create a financial or fulfilment risk. Staff intervention must be available when an order cannot safely progress automatically.
+
+Detailed order states, transition rules, cancellation windows, exception thresholds, notification templates/channels, courier integration contracts, refund workflows and escalation timing remain open for detailed design. This approval does not authorise live notifications, payment processing, courier commitments or implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -439,6 +460,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
 | DB-017 | System recommends promotions using stock, demand and sales signals; owner or specifically authorised approver must approve all promotions before activation; server-side discount validation, margin guardrails and automatic expiry required | Approved by Business Owner on 16 December 2026; recommendation logic, schema and workflow pending |
 | DB-018 | Complete inventory lifecycle with auditable stock movements, reservations, returns, damaged goods, reconciliation and alerts, plus supplier purchase orders and advisory replenishment recommendations; human approval required before supplier commitments or payments | Approved by Business Owner on 16 December 2026; inventory, supplier and purchasing schemas/workflows pending |
+| DB-019 | Automated standard order processing from placement through delivery, customer status notifications and staff exception handling; sensitive financial actions remain subject to authorised human approval | Approved by Business Owner on 16 December 2026; detailed states, contracts and workflows pending |
 
 ## 10. Approval gate
 
