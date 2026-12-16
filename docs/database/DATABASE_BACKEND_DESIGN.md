@@ -1507,6 +1507,27 @@ NollyJolly will provide controlled asset lifecycle management for business-owned
 
 **Open design work:** Capitalisation thresholds, asset classes, depreciation methods, useful lives, residual values, tax treatment, physical verification frequency, insurance requirements and disposal approvals must be confirmed with a Nepal-qualified accountant and relevant advisers before launch.
 
+## DB-074 — Employee and staff lifecycle management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide controlled staff lifecycle management, including:
+- Recruitment records and candidate details with restricted access and retention controls.
+- Onboarding, identity/contact details, employment agreements, joining dates, job titles, departments and employment status.
+- Employment documents, acknowledgements, renewals and expiry reminders.
+- Role and permission assignment/change history, keeping HR records separate from application authorisation; access rights must be granted through the approved RBAC process and revoked promptly when roles change or employment ends.
+- Attendance, shift schedules, leave requests, balances and approvals, subject to applicable Nepal labour requirements.
+- Payroll-related records, salary components, deductions, payslips and payment reconciliation, integrated with accounting but not treated as a substitute for a compliant payroll process.
+- Staff reimbursements and expense claims linked to the expense approval workflow.
+- Performance reviews, training, qualifications and completion records.
+- Restricted disciplinary and grievance records with due-process controls and narrowly limited access.
+- Resignation, termination, exit clearance, return of business assets, final settlement records and timely access/session revocation.
+- Audit history for sensitive record access, changes, approvals and exports.
+
+**Approval and safety boundaries:** Hiring, pay changes, disciplinary outcomes, termination, payroll approval and other material employment decisions require authorised human review. AI may assist with administrative summaries or reminders but must not make employment decisions, infer sensitive traits or autonomously change staff access. Staff personal data must be minimised, protected by least-privilege access and retained only as legally and operationally justified.
+
+**Open design work:** Nepal labour-law requirements, employment classifications, working-time and leave rules, payroll/social-security/tax obligations, record-retention periods, candidate-data handling, disciplinary due process and final-settlement requirements must be verified with Nepal-qualified HR, legal and accounting advisers before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1596,6 +1617,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-071 | Owner-focused financial intelligence dashboard: sales, profit, expenses, inventory value, supplier balances, tax and cash indicators; custom reports, period comparisons, drill-down, forecasts, AI-assisted explanations and accountant-ready exports | Selected — Option 4; KPI definitions, refresh, permissions, forecast methods and report formats pending design/validation |
 | DB-072 | Integrated budget management: annual/monthly plans, category/project budgets, cash-flow-aware limits, actual-versus-budget and commitments, variance alerts, approval/revision workflows, scenarios and AI-assisted advisory recommendations | Selected — Option 4; hierarchy, carry-forward, thresholds and approval limits pending design |
 | DB-073 | Complete business asset lifecycle: registration and documents, serials/location/custody, assignment/transfers, depreciation, maintenance/warranty/insurance, physical verification, damage/loss, disposal and accounting integration | Selected — Option 4; capitalisation, depreciation, tax treatment and approval rules pending accountant/legal validation |
+| DB-074 | Complete staff lifecycle: recruitment, onboarding, employment documents, role/permission history, attendance, shifts, leave, payroll records, reimbursements, performance, training, restricted disciplinary records, resignation/termination, exit clearance and audit | Selected — Option 4; Nepal labour, payroll, privacy and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
