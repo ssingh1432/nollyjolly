@@ -1179,6 +1179,22 @@ Document requirements by product category, legally required disclosures, warrant
 
 Warranty duration and commencement rules, statutory rights after commercial warranty expiry, provider obligations, claim timelines, service-centre representations, remedies and evidence/retention rules require verification under applicable Nepal law and qualified legal advice before launch. Supplier/manufacturer capability must also be confirmed. This records the business requirement only and does not authorise implementation.
 
+## Customer reports of products not matching advertised specifications
+
+**Business Owner selection: Option 4 — online complaint, comparison with the purchase-time listing, staff/supplier investigation and an authorised remedy.**
+
+- Allow customers to report a product that materially differs from its advertised or agreed specifications, including capacity, storage, dimensions, material, model, compatibility, performance claims, included features, colour or other stated attributes. Link each report to the order line, product, variant and shipment.
+- Preserve an immutable purchase-time snapshot of the product listing, selected variant, specifications, images and material disclosures, including language and version. Later catalogue edits must not change the evidence of what the customer was shown and agreed to buy.
+- Compare the complaint with the order-time snapshot, SKU/variant, supplier/manufacturer specification, batch or serial information where available, and warehouse dispatch records. Identify whether the difference is a listing error, supplier substitution, fulfilment mistake, counterfeit concern, normal disclosed variation or a genuinely different product.
+- Accept optional photographs, videos, labels, packaging, serial/model details and other reasonable evidence. Do not make evidence impossible or unreasonable to provide a condition for reporting a mismatch. Protect uploaded evidence and personal information.
+- Prevent undisclosed substitutions. If a material change is proposed before dispatch, obtain the customer's informed agreement and clearly disclose any price, feature or delivery change. A customer's silence must not be treated as consent.
+- Route uncertain, disputed, safety-sensitive or potentially systemic mismatches to staff. Where necessary, pause sale or dispatch of the affected SKU/batch under authorised controls and investigate other affected orders.
+- Where the product does not conform to the purchase agreement or applicable legal requirements, offer an appropriate remedy such as delivery of the correctly described product, exchange, return or refund, consistent with applicable Nepal law. Do not impose an improper fee or rely on a disclaimer to remove statutory rights. Refunds and material financial adjustments require authorised human approval.
+- Give the customer a case reference, status, clear decision reasons and updates. Preserve the purchase-time listing snapshot, evidence, investigation, supplier response, decision, approvals, return/replacement shipment and final outcome in an auditable record. Make remedy processing idempotent.
+- Link serious or repeated specification mismatches to supplier quality, counterfeit, product-safety, recall, complaint and return/refund workflows. Use aggregated mismatch trends to identify inaccurate listings and suppliers requiring corrective action.
+
+The legal test for conformity, materiality, acceptable variation, burden and standard of proof, remedies, refund timing, exceptions and customer complaint rights must be reviewed against current Nepal consumer and e-commerce law by qualified counsel before launch. This records the business requirement only and does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1250,6 +1266,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-053 | Missing accessories/components: online report, versioned package-content comparison and packing/shipment checks, staff investigation, and authorised delivery of missing parts or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); Nepal legal review, supplier specifications, evidence and detailed workflow pending verification |
 | DB-054 | Missing/incorrect product documentation: online report, order-time document promise checks, verified supplier/manufacturer investigation and authorised document delivery or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); category-specific legal duties, document sources, safety and retention rules pending verification |
 | DB-055 | Expired/invalid/unfulfilled warranty reports: preserve purchase-time warranty terms, verify supplier/manufacturer coverage, investigate disputed claims and provide authorised lawful remedies | Approved by Business Owner in Phase 3 (Option 4); statutory warranty interaction, provider obligations and detailed remedy rules pending Nepal legal/provider verification |
+| DB-056 | Product differs from advertised specifications: preserve purchase-time listing snapshot, compare order/variant/dispatch details, investigate supplier/quality issues and provide authorised lawful remedy | Approved by Business Owner in Phase 3 (Option 4); conformity standards, acceptable variation and remedy deadlines pending Nepal legal review |
 
 ## 10. Approval gate
 
