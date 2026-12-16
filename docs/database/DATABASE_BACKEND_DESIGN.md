@@ -1528,6 +1528,25 @@ NollyJolly will provide controlled staff lifecycle management, including:
 
 **Open design work:** Nepal labour-law requirements, employment classifications, working-time and leave rules, payroll/social-security/tax obligations, record-retention periods, candidate-data handling, disciplinary due process and final-settlement requirements must be verified with Nepal-qualified HR, legal and accounting advisers before launch.
 
+## DB-075 — Staff attendance and working-hours management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide configurable attendance and working-hours management, including:
+- Mobile and web check-in/check-out with reliable timestamps and clear correction history.
+- Optional location verification only where justified, disclosed, proportionate, consented to where required, and legally reviewed; provide a non-location alternative for staff where appropriate. No continuous/background location tracking.
+- Configurable shifts, work schedules, breaks, holidays and assigned work locations.
+- Attendance exceptions such as lateness, absence, missed punches and early departure, with staff correction requests and manager review.
+- Overtime and working-hours calculations using approved policies and applicable Nepal labour rules; system calculations remain reviewable and cannot silently override statutory entitlements.
+- Leave integration so approved leave and holidays are reflected correctly without treating them as unauthorised absence.
+- Configurable alerts, manager approvals, attendance summaries and exportable reports.
+- Payroll integration using approved attendance records, with a traceable link from calculated hours to payroll inputs and corrections.
+- Audit history for check-ins, edits, location-verification events, approvals, policy changes and report exports.
+
+**Approval and safety boundaries:** Attendance corrections, overtime approvals and payroll-impacting changes require authorised review. Staff must be able to see their own records and raise corrections. Location data must be minimised, access-restricted and retained only for a documented lawful purpose. No covert tracking or automatic disciplinary action based solely on an attendance alert.
+
+**Open design work:** Nepal statutory working hours, overtime, rest breaks, weekly rest, holidays, leave entitlements, permitted location processing, retention periods, shift rules, rounding and payroll calculation methods must be verified with Nepal-qualified HR/legal/accounting advisers before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1618,6 +1637,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-072 | Integrated budget management: annual/monthly plans, category/project budgets, cash-flow-aware limits, actual-versus-budget and commitments, variance alerts, approval/revision workflows, scenarios and AI-assisted advisory recommendations | Selected — Option 4; hierarchy, carry-forward, thresholds and approval limits pending design |
 | DB-073 | Complete business asset lifecycle: registration and documents, serials/location/custody, assignment/transfers, depreciation, maintenance/warranty/insurance, physical verification, damage/loss, disposal and accounting integration | Selected — Option 4; capitalisation, depreciation, tax treatment and approval rules pending accountant/legal validation |
 | DB-074 | Complete staff lifecycle: recruitment, onboarding, employment documents, role/permission history, attendance, shifts, leave, payroll records, reimbursements, performance, training, restricted disciplinary records, resignation/termination, exit clearance and audit | Selected — Option 4; Nepal labour, payroll, privacy and retention requirements pending professional validation |
+| DB-075 | Complete staff attendance: mobile/web check-in/out, optional proportionate location verification, shifts, breaks, overtime, holidays, leave integration, correction/approval workflows, reports and payroll integration | Selected — Option 4; Nepal labour rules, location privacy, retention and calculation methods pending professional validation |
 
 ## 10. Approval gate
 
