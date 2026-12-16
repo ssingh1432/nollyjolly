@@ -167,7 +167,29 @@ A security test passing in a development environment is not proof that productio
 
 The owner-facing interface should present business tasks and security status in understandable sections (for example, orders, support, inventory, finance, staff access and security). It should not expose raw database tables or require the owner to manage database internals. Access control remains enforced by server/database layers regardless of what the interface displays.
 
-## 7. Current design status and audit boundary
+## 7. Product catalogue and variant requirements
+
+**Approved direction: product variations with customer-friendly sizing.** The product parent may have multiple independently purchasable variants. A variant may carry its own SKU, price, colour, size, and stock position as applicable.
+
+### Clothing and other measured products
+- Support familiar size labels where relevant, including S, M, L, XL, XXL and XXXL; do not limit the catalogue to those labels.
+- Also support exact centimetre-based measurements so customers can make informed choices rather than relying on letter sizes alone.
+- Measurement profiles must be configurable by product category and, where necessary, by product. Relevant dimensions may include chest/bust, waist, hips, shoulder, sleeve, inseam and garment length; do not force irrelevant dimensions onto every product.
+- Clearly distinguish body measurements from actual garment measurements. Explain which measurement the guide is showing and how the customer should measure.
+- Allow a product's size guide to show the relevant measurements in centimetres alongside its standard size label. Keep room for category-specific sizing conventions and supplier sizing differences.
+- Where a purchasable size/colour combination is stocked separately, it must have its own variant identity/SKU and accurate stock tracking.
+- The product page should make size guidance easy to find before checkout and avoid making the customer guess. The later UX design should consider a simple measurement comparison/fit helper, without claiming a guaranteed fit.
+
+### Availability and stock accuracy
+- Show availability as quickly as practical, with near-real-time updates when stock changes. A one-nanosecond end-to-end display guarantee is not physically or technically realistic and will not be used as an SLA.
+- The database/server remains the source of truth. The browser's displayed availability is informative and may briefly lag while updates propagate.
+- Recheck and reserve stock atomically on the server during checkout; never rely on a product-page display as a stock guarantee.
+- Prevent overselling through transactional stock reservation, expiry/release of abandoned reservations, and idempotent order/payment workflows. Define low-stock and out-of-stock display rules during the inventory and checkout design.
+- Test simultaneous checkouts for the same final unit, delayed/repeated events, and failed payment/order completion.
+
+The detailed schema, measurement units/precision, variant attributes, inventory reservation model, and update mechanism remain open for the later schema/API design and testing. This approval records product requirements and direction; it does not authorise implementation.
+
+## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
 
@@ -179,7 +201,7 @@ No detailed schema has been approved yet. Entity lists in the Phase 2 architectu
 
 A genuine implementation audit must be performed after the relevant application and database components exist, first in the non-production environment and again against the production release/configuration.
 
-## 8. Decision log
+## 9. Decision log
 
 | ID | Decision | Status |
 |---|---|---|
@@ -188,12 +210,12 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
 | DB-004 | One non-production Supabase project shared by development/staging, plus a separate production project | Approved by Business Owner in Phase 3 |
 | DB-005 | Customers self-register; business owner has highest authority; staff use individual accounts with role-based permissions; sensitive actions require additional verification; important staff actions are audit-logged | Approved by Business Owner in Phase 3; detailed security model refined by DB-009 |
-| DB-006 | Detailed schema, constraints and indexes | Open |
+| DB-006 | Product variants with standard and centimetre-based sizing, plus near-real-time stock visibility; detailed schema, constraints and indexes remain open | Product/variant direction approved by Business Owner on 16 December 2026; implementation and detailed schema pending |
 | DB-007 | RLS policy matrix | Open |
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
 
-## 9. Approval gate
+## 10. Approval gate
 
 At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
 
