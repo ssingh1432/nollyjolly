@@ -1651,6 +1651,30 @@ NollyJolly will support comprehensive workplace health and safety management, in
 
 **Implementation status:** Design decision approved; detailed risk scoring, reporting thresholds, retention, responsible roles and legal requirements remain pending validation.
 
+### DB-081 — Employee Communication and Internal Announcements
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support comprehensive internal employee communication, including:
+
+- Company-wide announcements and targeted notices by team, department or role.
+- Internal team messages and discussion threads with appropriate access controls.
+- Policy and procedure updates with versioning and required employee acknowledgements.
+- Controlled internal document sharing and searchable communication history.
+- Read acknowledgements and completion tracking for important notices.
+- Urgent alerts and scheduled announcements with delivery/status records.
+- Employee feedback channels and routing to appropriate managers.
+- Audit history for publication, edits, targeting, acknowledgements and administrative actions.
+
+**Controls and safeguards:**
+- Internal employee communications must remain separate from customer-facing support and marketing communications.
+- Confidential HR, payroll, disciplinary, health and other sensitive records must not be exposed through general announcements or team channels.
+- Access must be role- and audience-restricted; acknowledgement proves receipt, not necessarily agreement or understanding.
+- Urgent safety alerts must use appropriate escalation and must not depend solely on an in-app read receipt.
+- Retention, employee monitoring, privacy and workplace communication rules must be validated against applicable Nepal law before launch.
+
+**Implementation status:** Design decision approved; channel model, notification delivery, moderation, retention, attachments and permissions remain to be specified.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1747,6 +1771,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-078 | Employee performance and development: role-based goals/KPIs, regular reviews, two-way feedback, skills assessments, training/certifications, career plans, improvement plans, recognition, review history and reports | Selected — Option 4; HR/legal validation of review, appeal, retention and employment decision procedures required |
 | DB-079 | Employee training and compliance: role-based requirements, onboarding, mandatory training and policy acknowledgements, learning materials, assessments, certificates/qualification evidence, expiry and refresher reminders, competency tracking, training costs, completion reports and audit history; alerts do not independently determine employment outcomes | Selected — Option 4; Nepal labour, safety, qualification, privacy and retention requirements pending professional validation |
 | DB-080 | Workplace health and safety: risk assessments, hazards, inspections, incidents and near misses, investigations, corrective/preventive actions, emergency procedures, safety equipment records, employee training, regulatory records, reminders and audit history; sensitive health data strictly restricted | Selected — Option 4; Nepal occupational safety, labour, insurance, privacy and reporting requirements pending professional validation |
+| DB-081 | Internal employee communications: company/team/role-targeted announcements, messages and discussion threads, policy versioning and acknowledgements, controlled document sharing, urgent/scheduled notices, feedback channels, searchable history and audit; confidential HR/payroll/health records remain separately restricted | Selected — Option 4; Nepal workplace privacy, monitoring, retention and communication requirements pending professional validation |
 
 ## 10. Approval gate
 
