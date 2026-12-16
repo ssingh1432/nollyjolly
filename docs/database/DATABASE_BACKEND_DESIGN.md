@@ -1489,6 +1489,24 @@ NollyJolly will provide integrated budget planning and control, including:
 
 **Open design work:** Budget hierarchy, fiscal periods, carry-forward rules, commitment recognition, variance thresholds, approval limits, scenario assumptions and links to Nepal accounting/tax treatment remain to be designed and validated before launch.
 
+## DB-073 — Business asset and equipment lifecycle management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide controlled asset lifecycle management for business-owned equipment and other capital assets, including:
+- Asset registration with unique internal asset identifiers, category, description, purchase date/cost/currency, supplier, invoice and ownership/supporting documents.
+- Serial numbers, make/model, warranty and insurance details where applicable, current condition, physical location and responsible staff member.
+- Assignment, handover, transfer, return and custody history, with acknowledgement and audit records.
+- Depreciation schedules and asset book values using accountant-approved methods, useful lives, residual values and effective dates; preserve historical calculations and adjustments.
+- Maintenance schedules, service history, repair costs, warranty claims and reminders.
+- Physical verification and reconciliation, including missing, damaged, lost or stolen asset reports and authorised investigation.
+- Controlled disposal, sale, write-off or retirement with approval, supporting evidence and accounting entries.
+- Integration with expense, purchasing, supplier, inventory and accounting records while distinguishing consumable inventory from capital assets.
+
+**Approval and safety boundaries:** Asset purchases, transfers involving custody, write-offs, disposals and material accounting adjustments require approval by appropriately authorised personnel. AI may help identify maintenance needs or missing records but cannot approve purchases, disposal or financial postings. Access to documents and staff assignment information must follow role-based permissions and privacy controls.
+
+**Open design work:** Capitalisation thresholds, asset classes, depreciation methods, useful lives, residual values, tax treatment, physical verification frequency, insurance requirements and disposal approvals must be confirmed with a Nepal-qualified accountant and relevant advisers before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1577,6 +1595,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-070 | Layered financial fraud monitoring: risk checks, suspicious payment/refund and account activity detection, configurable scoring/rules, investigation queues, evidence, owner alerts and audit; sensitive restrictions and financial decisions require authorised human review | Selected — Option 4; provider capabilities, thresholds, privacy/legal basis and investigation procedures pending verification |
 | DB-071 | Owner-focused financial intelligence dashboard: sales, profit, expenses, inventory value, supplier balances, tax and cash indicators; custom reports, period comparisons, drill-down, forecasts, AI-assisted explanations and accountant-ready exports | Selected — Option 4; KPI definitions, refresh, permissions, forecast methods and report formats pending design/validation |
 | DB-072 | Integrated budget management: annual/monthly plans, category/project budgets, cash-flow-aware limits, actual-versus-budget and commitments, variance alerts, approval/revision workflows, scenarios and AI-assisted advisory recommendations | Selected — Option 4; hierarchy, carry-forward, thresholds and approval limits pending design |
+| DB-073 | Complete business asset lifecycle: registration and documents, serials/location/custody, assignment/transfers, depreciation, maintenance/warranty/insurance, physical verification, damage/loss, disposal and accounting integration | Selected — Option 4; capitalisation, depreciation, tax treatment and approval rules pending accountant/legal validation |
 
 ## 10. Approval gate
 
