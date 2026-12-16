@@ -1723,6 +1723,32 @@ NollyJolly will support advanced recruitment management, including:
 
 **Implementation status:** Design decision approved; recruitment stages, evaluation templates, retention periods, access roles and Nepal employment/privacy requirements remain pending professional validation.
 
+### DB-084 — Employee Resignation and Separation Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support complete employee separation management, including:
+
+- Employee resignation requests, notice dates and acknowledgement records.
+- Employer-initiated separation workflows with documented reasons and required review.
+- Notice-period tracking, lawful waivers and handover planning.
+- HR/legal review checkpoints and authorised approval controls.
+- Exit interviews and structured feedback records.
+- Knowledge, task and responsibility handovers.
+- Company asset return, condition checks and outstanding access/device reconciliation.
+- Timely access revocation or adjustment coordinated with the effective separation date and security needs.
+- Outstanding salary, leave balances, lawful deductions, benefits and final settlement calculations.
+- Required employment/separation documents, employee copies, retention controls and audit history.
+
+**Controls and safeguards:**
+- No resignation acceptance, dismissal, disciplinary outcome or termination may be decided or executed solely by automation or AI.
+- Employer-initiated termination requires documented human review, authorised approval and verification of applicable Nepal labour-law grounds, procedures, notice, dues and employee rights.
+- System access changes must be planned and authorised, preserve required business records and avoid inappropriate access to personal employee data.
+- Final settlement calculations must be reviewable, traceable and approved by authorised personnel; unlawful deductions or waiver of statutory entitlements must not be enabled.
+- Disputed or legally uncertain cases must be escalated for qualified HR/legal advice.
+
+**Implementation status:** Design decision approved; separation reason taxonomy, notice rules, approval roles, final-settlement formulas, document templates and Nepal legal requirements remain pending professional validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1822,6 +1848,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-081 | Internal employee communications: company/team/role-targeted announcements, messages and discussion threads, policy versioning and acknowledgements, controlled document sharing, urgent/scheduled notices, feedback channels, searchable history and audit; confidential HR/payroll/health records remain separately restricted | Selected — Option 4; Nepal workplace privacy, monitoring, retention and communication requirements pending professional validation |
 | DB-082 | Workforce scheduling: configurable shifts/breaks, availability, workload forecasting and schedule suggestions, approved shift swaps, absence coverage, working-hour/rest/overtime alerts, holiday/leave/attendance/payroll integration, notifications and audit; schedules are distinct from proof of attendance | Selected — Option 4; Nepal labour-law limits, privacy and calculation rules pending professional validation |
 | DB-083 | Recruitment: job descriptions and vacancy approvals, online applications, CV/document storage, applicant tracking, job-related screening, interviews/evaluations, candidate communication, offer approvals, lawful reference/background checks, analytics and audit; AI is administrative support only and cannot make hiring decisions | Selected — Option 4; Nepal employment, fairness, privacy, verification and retention requirements pending professional validation |
+| DB-084 | Employee separation: resignation and employer-initiated workflows, notice periods, HR/legal review and approvals, exit interviews, handovers, asset returns, access revocation, final payroll/settlement, statutory documents and audit; no automated termination decisions | Selected — Option 4; Nepal labour-law grounds, procedures, notice, dues, employee rights and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
