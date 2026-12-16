@@ -1799,6 +1799,32 @@ NollyJolly will support employee loan and salary advance administration, includi
 
 **Implementation status:** Design decision approved; loan types, eligibility, affordability methodology, approval limits, interest/fee treatment, deduction rules, hardship handling and Nepal labour/financial/legal requirements remain pending professional validation.
 
+### DB-087 — Employee Benefits and Welfare Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support complete employee benefits and welfare administration, including:
+
+- Configurable benefit policies and eligibility rules.
+- Employee enrolment, changes, dependants where genuinely necessary and benefit history.
+- Allowances and employer-provided benefits.
+- Insurance policy and coverage records, renewal dates and claim status.
+- Statutory benefits clearly distinguished from optional company benefits.
+- Employee welfare assistance requests, supporting records and approval workflows.
+- Benefit claims, supporting evidence, decisions and payment/reimbursement tracking.
+- Renewal and eligibility reminders.
+- Payroll and accounting integration with traceable records.
+- Reports, access controls and audit history.
+
+**Controls and safeguards:**
+- Statutory entitlements must not be reduced, replaced or treated as optional through configurable company policies.
+- Benefit eligibility and calculations must be reviewed against applicable Nepal labour, tax, social-security and insurance requirements.
+- Sensitive health, insurance and family/dependent information must be minimised and restricted to authorised roles.
+- Welfare requests must be handled confidentially and fairly; automated tools may assist administration but cannot independently make adverse employment decisions.
+- Employer commitments, claim approvals and payments must follow documented authority limits and human approval.
+
+**Implementation status:** Design decision approved; benefit catalogue, eligibility rules, claim evidence, accounting/tax treatment, privacy and Nepal legal requirements remain pending professional validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1901,6 +1927,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-084 | Employee separation: resignation and employer-initiated workflows, notice periods, HR/legal review and approvals, exit interviews, handovers, asset returns, access revocation, final payroll/settlement, statutory documents and audit; no automated termination decisions | Selected — Option 4; Nepal labour-law grounds, procedures, notice, dues, employee rights and retention requirements pending professional validation |
 | DB-085 | Business travel: employee requests and purpose, approvals/limits/budgets, transport/accommodation arrangements, advances, itemised claims, receipts and verification, policy checks, reimbursements, cancellations, accounting integration and audit; commitments and payments require authorised approval | Selected — Option 4; Nepal tax, labour, reimbursement, accounting and retention requirements pending professional validation |
 | DB-086 | Employee loans and salary advances: applications, eligibility/affordability checks, approval limits, human approval, repayment schedules, balances, payroll integration, early repayment, separation settlement, hardship requests, statements and audit; no automatic lending or unlawful deductions | Selected — Option 4; Nepal labour/financial law, employee consent, interest/fees and deduction limits pending professional validation |
+| DB-087 | Employee benefits and welfare: configurable policies/eligibility, enrolment, allowances, insurance, statutory vs optional benefits, necessary dependant records, welfare requests/claims, approvals, renewals, payroll/accounting integration and audit; sensitive data restricted | Selected — Option 4; Nepal labour, tax, social-security, insurance and privacy requirements pending professional validation |
 
 ## 10. Approval gate
 
