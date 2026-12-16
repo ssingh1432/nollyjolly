@@ -187,6 +187,18 @@ The owner-facing interface should present business tasks and security status in 
 - Prevent overselling through transactional stock reservation, expiry/release of abandoned reservations, and idempotent order/payment workflows. Define low-stock and out-of-stock display rules during the inventory and checkout design.
 - Test simultaneous checkouts for the same final unit, delayed/repeated events, and failed payment/order completion.
 
+### Approved size-chart management approach
+
+**Business Owner selection: Option 3 — standard category charts with product-level customisation.**
+
+- Maintain reusable standard measurement charts for each relevant product category (for example, shirts, trousers and shoes).
+- Allow an individual product to override or customise the category's standard measurements when its supplier, cut, fit or manufacturing specification differs.
+- A product should use the appropriate category chart by default; product-specific values should be explicit and should not silently change the category standard or other products.
+- Show customers the actual applicable chart for the selected product, in centimetres, and clearly identify body measurements versus garment measurements.
+- Keep chart revisions traceable so a later size-guide correction does not silently rewrite the historical information associated with an earlier order or customer decision.
+
+This records the selected management approach. The exact table structure, versioning behaviour, measurement precision, validation rules and customer-facing presentation remain part of the detailed schema and UX design.
+
 The detailed schema, measurement units/precision, variant attributes, inventory reservation model, and update mechanism remain open for the later schema/API design and testing. This approval records product requirements and direction; it does not authorise implementation.
 
 ## 8. Current design status and audit boundary
@@ -214,6 +226,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-007 | RLS policy matrix | Open |
 | DB-008 | API and workflow contracts | Open |
 | DB-009 | Three-level security design: launch-critical RBAC/RLS/MFA/audit controls; step-up verification and dual approval for designated high-risk actions; advanced isolated deception/detection controls later | Approved by Business Owner on 16 December 2026; design only |
+| DB-010 | Standard measurement charts per product category, with individual product-level customisation/overrides where required | Approved by Business Owner on 16 December 2026; detailed schema and versioning design pending |
 
 ## 10. Approval gate
 
