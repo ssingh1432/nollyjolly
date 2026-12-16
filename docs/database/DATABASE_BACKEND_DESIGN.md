@@ -2310,6 +2310,29 @@ The design will support:
 
 **Governance requirements:** Apply DB-104 human approval controls and DB-106 provider/model eligibility rules to every route. Sensitive data must not be sent to an external provider unless that provider and processing purpose are approved for the data classification. Self-hosted models still require access controls, patching, isolation, logging, backup of configuration, incident response and licence compliance. Routing and fallback must never silently downgrade privacy or security protections. Owner-authorised administrators control deployment, model activation, resource budgets and retirement.
 
+## 7.104 Intelligent security, fraud prevention and investigation
+
+**Decision: DB-108 — Option 4 approved.**
+
+NollyJolly will provide a layered security and fraud-prevention capability using deterministic security controls, risk rules, anomaly detection and AI-assisted analysis. It will monitor relevant signals across customer accounts, authentication, orders, payments, refunds, COD, suppliers, staff actions, inventory and administrative activity.
+
+Capabilities include:
+
+- Login and session anomaly detection, account-takeover indicators, credential-stuffing and unusual access patterns.
+- Order, payment, COD, refund, promotion and chargeback-abuse signals, with idempotent checks and provider verification.
+- Supplier risk indicators, unusual bank/detail changes, suspicious invoices, purchase-order/receipt mismatches and unusual payment requests.
+- Inventory and fulfilment anomalies, unusual adjustments, repeated write-offs, unexpected stock movements and suspicious returns.
+- Staff and privileged-action monitoring, unusual access patterns, permission changes, bulk exports and attempts to bypass approval controls.
+- Configurable risk rules and scoring, explainable alerts, correlation of related events and prioritised investigation queues.
+- Case management with evidence references, restricted notes, assignment, escalation, resolution and audit history.
+- Owner/security dashboards, alert routing, incident response playbooks and trend reports.
+- Safe protective actions such as rate limiting, step-up authentication, temporary session revocation or transaction holds only where pre-approved, proportionate rules permit them.
+- AI-assisted investigation summaries and recommendations that cite source events and communicate uncertainty.
+
+**Human review and fairness requirements:** A risk score or AI alert is a signal, not proof of fraud or wrongdoing. Do not automatically accuse, permanently ban, terminate, blacklist or impose a material financial penalty on a customer, supplier or employee based solely on AI output. High-impact account restrictions, payment/refund decisions, supplier suspension and employment actions require authorised human review, a recorded rationale and an appropriate appeal or correction route. False positives must be monitored and rules regularly evaluated for accuracy and unfair impact.
+
+**Security and privacy requirements:** Enforce least privilege, MFA for staff/owner, server-side authorisation, RLS, secure secrets, rate limits, signed and verified provider callbacks, tamper-resistant audit records, monitoring and tested incident recovery. Restrict access to investigation evidence and sensitive employee/customer data. Minimise collected signals, define lawful purposes and retention, and review monitoring against Nepalese privacy, consumer, employment and financial requirements. AI tools must not gain broader access than the investigator's authorised role, and external model routing must follow DB-106/DB-107 data-classification controls. Automated containment must be reversible where practical, logged and designed to avoid blocking legitimate customer activity unnecessarily.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2433,6 +2456,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-105 | Central AI control, governance and monitoring centre | Option 4 | Approved; provider capabilities, budgets and operational thresholds require validation |
 | DB-106 | Multi-provider AI architecture and model selection | Option 4 | Approved; named providers and future providers subject to per-provider API, cost, security, privacy and legal assessment |
 | DB-107 | Hybrid external, local and self-hosted AI infrastructure | Option 4 | Approved; model suitability, licences, infrastructure capacity, security and total cost must be validated per workload |
+| DB-108 | Intelligent security, fraud prevention and investigation | Option 4 | Approved; risk signals are not proof, high-impact decisions require human review, and monitoring requires privacy/legal validation |
 
 ## 10. Approval gate
 
