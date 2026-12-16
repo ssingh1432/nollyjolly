@@ -680,6 +680,28 @@ The additional-provider requirement is conditional, not a commitment to integrat
 
 The exact provider list, OTP delivery provider and cost limits, phone-number verification rules, account-linking rules and fallback behaviour remain open for detailed design and provider/legal verification. This decision records the business direction only; it does not authorise live authentication changes or external provider activation.
 
+
+## 7.29 Customer registration information and profile completion (DB-029)
+
+**Business Owner selection: Option 4 — flexible registration with progressive collection of customer information.**
+
+Customer registration should ask only for information essential to create and secure an account. NollyJolly should request additional information at the point it becomes necessary for a clear business purpose, rather than making every field mandatory at sign-up.
+
+The selected direction is:
+- Keep initial registration short. Collect only the minimum information required by the selected sign-in method and account-security process.
+- Request delivery name, contact phone number and delivery address during checkout when needed to fulfil an order. Allow customers to save or manage these details in their profile for future orders.
+- Request optional profile details only when they provide a clear customer benefit. Explain why each non-obvious field is needed.
+- Do not require a customer to provide a delivery address merely to browse the store or create an account.
+- Distinguish required operational information from optional profile information and marketing preferences. Marketing consent must be separate, explicit and withdrawable.
+- Validate information on the server as well as in the user interface. Apply field-level access controls and collect only what is needed for the relevant workflow.
+- Allow customers to review and correct their profile and saved addresses. Keep order-time address/contact snapshots so later profile edits do not silently change historical orders or delivery records.
+- Do not use optional profile data as a condition for access to unrelated account features. Avoid collecting sensitive or unnecessary personal information.
+- Show clear prompts when required information is missing for checkout, delivery, account recovery or another specific feature. Explain the purpose and do not block unrelated functionality.
+- Define retention, deletion, correction and access workflows in the privacy/data-rights design, subject to legally required record retention for orders, payments, tax and disputes.
+
+The exact registration fields, validation rules, address model, profile visibility, retention periods and customer data-rights workflow remain for detailed schema and legal review. This decision does not authorise collecting additional data without a defined purpose or changing live registration flows.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -724,6 +746,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-026 | Configurable customer complaint and dispute management with online intake, automated category/priority suggestions, assignment, response targets, escalation, linked operational cases, customer updates, review/reopen handling and complete auditable resolution history | Approved by Business Owner on 16 December 2026 (Option 4); legal verification and detailed schema/workflow pending |
 | DB-027 | Secure customer account lifecycle with registration, email verification, password recovery, MFA, configurable security policies, suspicious-login detection and alerts, customer-controlled session review/revocation, and audited account recovery | Approved by Business Owner on 16 December 2026 (Option 4); provider verification and detailed schema/workflow pending |
 | DB-028 | Offer email/password, Google sign-in, phone-number OTP and additional approved identity providers where supported and justified; maintain one secure customer identity with verified account linking and consistent recovery/security controls | Approved by Business Owner on 16 December 2026 (Option 4); provider availability, costs and detailed workflows pending |
+| DB-029 | Flexible customer registration: collect only essential information initially and request additional profile, contact or delivery details when needed for a specific customer or operational purpose; separate optional data and marketing consent, support customer correction, and preserve order-time snapshots | Approved by Business Owner on 16 December 2026 (Option 4); detailed fields, validation, retention and legal review pending |
 
 ## 10. Approval gate
 
