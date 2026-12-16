@@ -1452,6 +1452,24 @@ NollyJolly will provide layered financial fraud monitoring and investigation sup
 
 **Open design work:** Provider fraud tools and webhook capabilities, risk indicators and thresholds, false-positive review, evidence standards, chargeback handling, customer appeal procedures, privacy/legal basis, retention and staff permissions require detailed design and verification before launch.
 
+## DB-071 — Financial dashboards and reporting
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide an owner-focused financial intelligence dashboard and reporting capability, including:
+- A clear overview of sales, revenue, gross profit, operating expenses, estimated/posted profit, inventory value, supplier balances, tax-related figures and cash position.
+- Daily, weekly, monthly, quarterly and annual views, with comparisons to prior periods and clearly labelled reporting dates and time zones.
+- Customisable reports and filters, with drill-down from summary indicators to authorised underlying transactions and supporting records.
+- Live or near-real-time recorded indicators only where source updates support them; show last-updated time and distinguish actual, pending, estimated, forecast and unreconciled figures.
+- Forecasts and trends with visible assumptions and uncertainty; forecasts must not be represented as guaranteed results or confirmed available cash.
+- AI-assisted explanations, anomaly summaries and recommendations grounded in accessible records, with citations/links to supporting business records where practical; AI remains advisory and must disclose missing or stale data.
+- Downloadable accountant-ready reports and exports, with role-based access, privacy controls and audit history for report generation and sensitive data access.
+- A simple owner dashboard that prioritises key decisions and alerts rather than exposing database tables or overwhelming the owner with technical detail.
+
+**Approval and safety boundaries:** Dashboard figures must respect role permissions and reconcile to the accounting source of truth. AI cannot alter accounting records, approve payments/refunds, submit tax filings or make financial commitments. Sensitive exports and reports containing personal or financial information require appropriate access controls.
+
+**Open design work:** Exact KPI definitions, report layouts, refresh intervals, export formats, role visibility, forecast methodology, retention and accountant-approved financial statement mappings remain to be specified and tested before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1538,6 +1556,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-068 | Complete profitability intelligence: product/category/business profitability, landed and operating costs, returns, discounts, tax treatment, profit trends, break-even analysis and AI-assisted advisory recommendations; owner approval for pricing and business changes | Selected — Option 4; formulas, allocations and Nepal accounting/tax validation pending |
 | DB-069 | Configurable financial years; monthly/quarterly/annual closing; reconciliation checks; pending-item alerts; authorised period locking and controlled reopening; adjustment journals and audit history | Selected — Option 4; dates, close checklist, permissions and Nepal accounting/legal requirements pending professional validation |
 | DB-070 | Layered financial fraud monitoring: risk checks, suspicious payment/refund and account activity detection, configurable scoring/rules, investigation queues, evidence, owner alerts and audit; sensitive restrictions and financial decisions require authorised human review | Selected — Option 4; provider capabilities, thresholds, privacy/legal basis and investigation procedures pending verification |
+| DB-071 | Owner-focused financial intelligence dashboard: sales, profit, expenses, inventory value, supplier balances, tax and cash indicators; custom reports, period comparisons, drill-down, forecasts, AI-assisted explanations and accountant-ready exports | Selected — Option 4; KPI definitions, refresh, permissions, forecast methods and report formats pending design/validation |
 
 ## 10. Approval gate
 
