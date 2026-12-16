@@ -2085,6 +2085,33 @@ The detailed taxonomy, metadata model, search/index design, source citation form
 
 **Implementation status:** Business capability approved; detailed data model, publication workflows, permission model, search design and AI governance controls remain pending.
 
+## 7.94 Business project and task management (DB-098)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support integrated project and task management for business work such as website development, marketing, supplier onboarding, operations, compliance activities, infrastructure work and future expansion. The design will cover:
+
+- Projects and workspaces with name, purpose, sponsor/owner, responsible manager, status, priority, start/target dates, scope, success criteria and participating teams.
+- Tasks and subtasks with descriptions, assignees, reviewers, priority, status, due dates, estimates, actual effort where useful, completion evidence and linked project/milestone.
+- Milestones, deliverables and dependencies, including blocked-by/blocks relationships, critical dates and impact visibility when upstream work changes.
+- Project phases and configurable workflows with clear states such as proposed, planned, active, on hold, completed and cancelled; task completion must not silently mark dependent work complete.
+- Workload and capacity planning with staff availability, assignments, leave and shift constraints where appropriate. AI suggestions are advisory and managers remain responsible for fair, realistic assignments.
+- Project budgets, approved commitments, expenses and actual-versus-budget reporting linked to the accounting/expense modules. A project budget is not authority to spend or sign a contract.
+- Document and knowledge-base links, discussions, decisions, meeting notes, comments, attachments and version history, with role-based access and retention controls.
+- Approval workflows for project initiation, scope changes, budget changes, major deliverables, procurement and closure, based on configurable authority limits.
+- Recurring tasks, checklists, templates and reminders for routine operational, maintenance, compliance and review activities.
+- Progress updates, risks, issues, blockers, change requests, decision logs, lessons learned and closure reports.
+- Notifications for assignments, mentions, due dates, overdue work, blockers, approvals and material project changes, with user preferences and sensible notification limits.
+- Portfolio and management dashboards for project status, milestone health, overdue work, workload, budget variance, risks, blockers and completion trends.
+- AI-assisted project planning, task breakdown, summarisation, schedule-risk identification and draft status reports using only authorised project information. AI must not commit budgets, approve work, sign contracts, alter staff employment decisions or mark material deliverables accepted without authorised human action.
+- Audit history for creation, assignments, status changes, due-date changes, approvals, budget revisions, access, attachments, comments, dependencies and closure.
+
+The system should remain practical for a small business: simple personal and team task views for daily work, with project and portfolio features available when needed. Project tasks must not duplicate authoritative records in orders, inventory, accounting, HR, compliance or support; link to those records using stable references and permission checks.
+
+The detailed project/task schema, status transitions, dependency rules, workload calculations, approval matrix, budget integration, notification preferences, reporting and audit events remain to be specified. Employee privacy, labour/time-monitoring, document retention, procurement and financial approval rules must be validated before launch. Time tracking, if enabled, must be transparent, proportionate and not treated as proof of attendance or payroll entitlement without the appropriate validated workflow.
+
+**Implementation status:** Business capability approved; detailed data model, workflows, permission matrix, integrations and legal/privacy validation remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2198,6 +2225,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-095 | Complete compliance management: legal/regulatory obligation register, business licences and permits, tax, consumer/e-commerce, employment, import/customs, product safety, privacy, cybersecurity, inspections, deadlines, evidence, risk assessments, corrective actions, professional reviews and owner dashboards | Selected — Option 4; Nepal legal, tax/accounting, customs and sector-specific requirements require qualified professional validation and ongoing review |
 | DB-096 | Complete risk and business continuity management: enterprise risk register, scoring and controls, supplier/operational/cyber/legal risks, incident response, business impact analysis, continuity and disaster recovery plans, backup/restore validation, exercises, communications and owner dashboards | Selected — Option 4; Nepal legal reporting, privacy, breach notification, insurance, employment, safety and sector-specific obligations require professional validation |
 | DB-097 | Complete business knowledge management: searchable knowledge base, SOPs, process maps, policies, checklists, product/supplier guidance, versioning, review/approval, training and acknowledgements, role-based access, ownership, source references and AI-assisted search | Selected — Option 4; Nepal labour, privacy, copyright, retention and sector-specific controlled-document requirements require professional validation |
+| DB-098 | Complete project and task management: projects/workspaces, tasks/subtasks, milestones, dependencies, assignments, workload planning, budgets/expenses, documents/discussions, approvals, recurring tasks, progress, notifications, reports and AI-assisted planning | Selected — Option 4; employee privacy, labour/time-monitoring, document retention, procurement and financial approval rules require professional validation |
 
 ## 10. Approval gate
 
