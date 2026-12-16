@@ -2357,6 +2357,33 @@ Requirements include:
 
 **Security and operational governance:** Backup credentials and encryption keys must be separated from ordinary application credentials and protected by least privilege and MFA. Backup deletion and retention changes require restricted authorisation and audit logging. Keep at least one recovery copy outside the primary failure domain and periodically test access to it. Document provider-specific limitations, data residency, cross-region costs and legal retention requirements before production launch. The owner must receive clear alerts for missed backups, integrity failures and overdue restore tests.
 
+## 7.106 Multi-currency and international business capability
+
+**Decision: DB-110 — Option 4 approved.**
+
+NollyJolly's data model and workflows will support future international operations while Nepal remains the initial launch market. International capability will be activated progressively, only after the relevant legal, tax, banking, payment, logistics and operational requirements have been verified for each country.
+
+Requirements include:
+
+- NPR as the initial customer-facing and primary operating currency for Nepal.
+- Multi-currency product costs, supplier quotations, purchase orders, invoices, expenses, settlements and financial reporting, including NPR, INR and USD initially, with extensible currency support.
+- Exact monetary values and explicit ISO currency codes; no floating-point arithmetic for financial calculations.
+- Versioned exchange-rate records with source, effective timestamp, retrieval timestamp, rate type and approval/audit history.
+- Separate handling of transaction-date exchange rates, settlement rates and accounting-period rates; preserve the original foreign-currency amount and the NPR accounting value used at posting.
+- Owner-approved exchange-rate sources, rate freshness limits, manual override controls and clear display of estimated versus final conversion amounts.
+- Multi-currency customer pricing and regional price lists when an approved market is activated; customer checkout must clearly disclose the charged currency and any conversion implications.
+- Supplier foreign-currency obligations, payment tracking, bank/provider reconciliation, realised and unrealised foreign-exchange gain/loss handling, fees and supporting documents.
+- International shipping and order fulfilment workflows, shipment-level customs/export/import documentation, origin and classification evidence, freight, insurance, duties, brokerage, taxes and landed-cost allocation.
+- Country-specific tax, consumer protection, privacy, product safety, labelling, import/export, sanctions and record-retention configuration, subject to qualified local professional review.
+- Multi-country warehouse and stock-location support, with country, legal entity/branch and ownership context where required; transfers must preserve traceability and customs records.
+- Localised languages, addresses, phone formats, time zones, calendars, measurement units, delivery rules and customer communications.
+- Country and region activation controls, permitted product/currency/payment/shipping combinations, operational readiness checks and auditable rollout/rollback.
+- Consolidated reporting with transparent currency conversion assumptions, reporting currency, rate date and reconciliation to underlying ledgers.
+
+**Financial and accounting safeguards:** Never overwrite original transaction currency or silently recalculate posted historical entries using today's exchange rate. Preserve the rate and accounting basis used at the time of posting. Corrections must use authorised adjustment or reversal entries with audit history. Distinguish quote rates, customer display estimates, payment-provider settlement rates, bank rates and accounting rates. Taxes, duties, customs classifications and statutory reporting must be configured only after professional validation in the relevant jurisdiction.
+
+**Rollout boundary:** Nepal is the only assumed initial operating country. International sales, foreign-currency collection, foreign supplier payments, cross-border data transfers, additional legal entities and overseas warehouses remain disabled until the owner approves a country-specific readiness assessment covering legal authority, registrations, banking/payment access, logistics, tax/accounting, customer support, data protection, product compliance, costs and operational controls. The system must not imply that technical capability alone grants legal permission to trade internationally.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2482,6 +2509,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-107 | Hybrid external, local and self-hosted AI infrastructure | Option 4 | Approved; model suitability, licences, infrastructure capacity, security and total cost must be validated per workload |
 | DB-108 | Intelligent security, fraud prevention and investigation | Option 4 | Approved; risk signals are not proof, high-impact decisions require human review, and monitoring requires privacy/legal validation |
 | DB-109 | Advanced backup, disaster recovery and business continuity | Option 4 | Approved; RPO/RTO targets and provider capabilities must be validated and proven through restore tests |
+| DB-110 | Multi-currency and international business capability | Option 4 | Approved; Nepal is the initial market and each additional country requires an owner-approved legal and operational readiness assessment |
 
 ## 10. Approval gate
 
