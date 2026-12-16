@@ -2287,6 +2287,29 @@ The system will support task-based model routing, approved-model allowlists, pro
 
 **Governance and security requirements:** Maintain a provider/model registry with approval status, permitted tasks and data classifications, current terms/security review date, cost limits and fallback eligibility. Secrets remain server-side in managed secret storage and are never exposed to browsers, prompts, logs or source control. Minimise and redact personal, financial, employee and commercially sensitive data before external processing; use local or self-hosted models where appropriate and justified. Do not assume consumer subscriptions (such as ChatGPT, Claude or Gemini subscriptions) include API access; each provider's API account, billing, terms and capabilities must be verified separately. Do not claim that any provider is secure or suitable without a current assessment. The owner or authorised administrator approves provider onboarding, model changes and material policy changes. Human approval requirements from DB-104 remain in force regardless of which model is selected.
 
+## 7.103 Hybrid external, local and self-hosted AI infrastructure
+
+**Decision: DB-107 — Option 4 approved.**
+
+NollyJolly will use a hybrid AI infrastructure that can combine approved external AI APIs with open-source models hosted on NollyJolly-controlled infrastructure and local inference where practical. The architecture must avoid unnecessary dependence on a single provider while keeping operating costs, security, performance and operational complexity under control.
+
+The design will support:
+
+- External model APIs for tasks where their capability, reliability and total cost justify their use.
+- Self-hosted open-source models for suitable privacy-sensitive, repetitive or specialised workloads, subject to licence and security review.
+- Local inference for development, testing or operational tasks where available hardware and performance make it practical.
+- Task routing based on data classification, model capability, quality evaluation, latency, availability, cost and resource capacity.
+- CPU/GPU resource monitoring, queue management, concurrency limits, scaling policies and workload prioritisation.
+- Model registry, approved versions, licence tracking, evaluation datasets, deployment approvals, rollback and retirement.
+- Cost comparison across API usage and self-hosted total cost of ownership, including compute, storage, bandwidth, maintenance, monitoring and staff time.
+- Isolation of model-serving workloads from the production application and sensitive database systems, with controlled network access and scoped credentials.
+- Monitoring for model quality drift, latency, failures, resource exhaustion and security issues.
+- Human-reviewed testing before a model is authorised for production use.
+
+**Practical deployment rule:** Self-hosting is not automatically cheaper, safer or more capable. The initial platform should use external APIs where they provide better value and run self-hosted models only for workloads that pass documented quality, security, licence, capacity and total-cost tests. Do not assume the initial VPS can efficiently run large models or GPU workloads; hardware suitability must be measured. GPU infrastructure may be a separate service or later phase and must be approved against budget and business value.
+
+**Governance requirements:** Apply DB-104 human approval controls and DB-106 provider/model eligibility rules to every route. Sensitive data must not be sent to an external provider unless that provider and processing purpose are approved for the data classification. Self-hosted models still require access controls, patching, isolation, logging, backup of configuration, incident response and licence compliance. Routing and fallback must never silently downgrade privacy or security protections. Owner-authorised administrators control deployment, model activation, resource budgets and retirement.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2409,6 +2432,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-104 | AI-first business automation with specialised agents and human approval governance | Option 4 (highly recommended); target >90% automation of eligible routine workflows | Approved; automation rate is a measured target, with human approval gates and strict permission controls |
 | DB-105 | Central AI control, governance and monitoring centre | Option 4 | Approved; provider capabilities, budgets and operational thresholds require validation |
 | DB-106 | Multi-provider AI architecture and model selection | Option 4 | Approved; named providers and future providers subject to per-provider API, cost, security, privacy and legal assessment |
+| DB-107 | Hybrid external, local and self-hosted AI infrastructure | Option 4 | Approved; model suitability, licences, infrastructure capacity, security and total cost must be validated per workload |
 
 ## 10. Approval gate
 
