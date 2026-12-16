@@ -338,6 +338,24 @@ The detailed AI provider, prompt design, cost limits, data-retention rules, vers
 
 This approval records the business requirement and direction only; it does not authorise implementation.
 
+
+### Product cost calculation and owner-approved pricing
+
+**Business Owner selection: Option 3 — calculate a suggested selling price from costs and target profit; the owner approves the final price.**
+
+- The system should calculate a transparent suggested selling price using the product's purchase cost and applicable landed/operating costs, which may include international or domestic freight, customs duties and taxes where applicable, clearing/forwarding charges, insurance, local transport, packaging, payment fees and any delivery subsidy the business chooses to absorb.
+- Allocate shared shipment/import costs to products using a documented, configurable allocation method appropriate to the cost (for example, by quantity, weight, volume or item value). Do not silently spread every cost equally if that would distort product costs.
+- Preserve original supplier cost, supplier currency, exchange-rate source/date, converted NPR amount, cost components and allocation method so the owner can understand and audit the calculation. Do not overwrite historical cost records when rates or costs change.
+- Show the owner a clear cost breakdown, suggested selling price, expected gross profit and gross margin, and the assumptions used. Distinguish margin from markup so the dashboard does not confuse the two.
+- The owner sets or approves the target profit/margin rules and approves the final customer-facing selling price. A calculated suggestion or AI recommendation must never change a live price automatically.
+- Price changes, discounts and promotional prices must follow the approved pricing permissions and approval workflow, with effective dates, actor, reason and before/after values recorded. Enforce any minimum-price or margin guardrails configured by the owner; exceptions require explicit authorised approval and an audit record.
+- Calculate all monetary values using exact decimal or integer-minor-unit arithmetic with explicit currency codes and documented rounding rules. Never use binary floating-point arithmetic for money.
+- Separate product cost/pricing from customer delivery charges, taxes and payment fees in the model and checkout calculation. The final checkout must calculate applicable charges on the server and show customers a clear breakdown before order confirmation.
+- Tax, customs and regulatory treatment must be configurable only after verified Nepal-specific professional/provider guidance; the system must not invent tax rates or assume that every cost is recoverable or deductible.
+- Recalculate suggestions when relevant costs or exchange rates change, but retain prior approved selling prices and their history until an authorised person approves a new price.
+
+The detailed cost-component catalogue, landed-cost allocation formulas, exchange-rate source and update policy, target margin rules, tax treatment, rounding, price history and approval thresholds remain open for detailed schema and workflow design. This approval records the business requirement only; it does not authorise implementation or automatic price changes.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -369,6 +387,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-013 | Business owner manages category attributes through the admin interface; impactful changes require validation, impact review, controlled activation and audit history | Approved by Business Owner on 16 December 2026; permissions, versioning and detailed workflow pending |
 | DB-014 | AI drafts product descriptions, structured specifications and translations; authorised staff verify, edit and explicitly approve all content before publication; AI cannot invent unsupported facts or auto-publish | Approved by Business Owner on 16 December 2026; provider, workflow and detailed schema pending |
 | DB-015 | Owner-configurable, granular catalogue permissions for creating, editing, reviewing, publishing, unpublishing/deactivating and archiving products; server-side enforcement and audit history required | Approved by Business Owner on 16 December 2026; detailed permissions matrix and workflow pending |
+| DB-016 | System calculates transparent suggested selling prices from purchase and applicable landed/operating costs plus owner-defined profit targets; owner approves every final price and price change | Approved by Business Owner on 16 December 2026; cost model, formulas and workflow pending |
 
 ## 10. Approval gate
 
