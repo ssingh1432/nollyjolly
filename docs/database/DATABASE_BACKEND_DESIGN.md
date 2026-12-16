@@ -1627,6 +1627,30 @@ NollyJolly will support comprehensive employee training and compliance managemen
 
 **Implementation status:** Design decision approved; detailed training catalogue, assessment model, evidence rules, reminders, permissions and legal validation remain pending.
 
+### DB-080 — Workplace Health and Safety Management
+
+**Decision:** Option 4 approved by the Business Owner.
+
+NollyJolly will support comprehensive workplace health and safety management, including:
+
+- Workplace and task risk assessments with review dates and responsible persons.
+- Hazard reporting, near-miss reporting and workplace safety inspections.
+- Incident reporting, investigation, evidence and follow-up actions.
+- Corrective and preventive action assignment, deadlines and verification of completion.
+- Emergency procedures, contacts, drills and relevant employee acknowledgements.
+- Safety equipment and protective equipment records, inspections and replacement reminders.
+- Role-appropriate safety training and competency records.
+- Regulatory and internal safety records, reminders, reports and audit history.
+
+**Controls and safeguards:**
+- The system must prioritise prevention and timely escalation of serious or imminent risks.
+- Employees must have a clear way to report hazards and incidents without retaliation; urgent reports must not wait for routine approval.
+- Access to sensitive health or injury information must be strictly limited to authorised roles and only the information necessary for their duties.
+- Automated alerts and risk flags support human action; they do not replace competent safety assessment, emergency response or legally required reporting.
+- Applicable Nepal occupational safety, labour, insurance, privacy and incident-reporting requirements must be professionally validated before launch.
+
+**Implementation status:** Design decision approved; detailed risk scoring, reporting thresholds, retention, responsible roles and legal requirements remain pending validation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1722,6 +1746,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-077 | Complete leave/holiday management: configurable statutory and company leave policies, accruals/carry-forward, holidays, requests/documents, approvals, team calendars, coverage alerts, balances, attendance/payroll integration and audit | Selected — Option 4; Nepal statutory entitlements, carry-forward/encashment, documentation and retention pending professional validation |
 | DB-078 | Employee performance and development: role-based goals/KPIs, regular reviews, two-way feedback, skills assessments, training/certifications, career plans, improvement plans, recognition, review history and reports | Selected — Option 4; HR/legal validation of review, appeal, retention and employment decision procedures required |
 | DB-079 | Employee training and compliance: role-based requirements, onboarding, mandatory training and policy acknowledgements, learning materials, assessments, certificates/qualification evidence, expiry and refresher reminders, competency tracking, training costs, completion reports and audit history; alerts do not independently determine employment outcomes | Selected — Option 4; Nepal labour, safety, qualification, privacy and retention requirements pending professional validation |
+| DB-080 | Workplace health and safety: risk assessments, hazards, inspections, incidents and near misses, investigations, corrective/preventive actions, emergency procedures, safety equipment records, employee training, regulatory records, reminders and audit history; sensitive health data strictly restricted | Selected — Option 4; Nepal occupational safety, labour, insurance, privacy and reporting requirements pending professional validation |
 
 ## 10. Approval gate
 
