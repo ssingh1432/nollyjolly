@@ -1133,6 +1133,21 @@ This decision complements DB-025 and DB-051. It covers individual safety inciden
 
 Incident severity criteria, emergency wording, response targets, reporting obligations, safety instructions, evidence retention and regulator/manufacturer escalation must be verified with qualified Nepal legal and relevant product-safety professionals before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
+## Customer reports of missing accessories or product components
+
+**Business Owner selection: Option 4 — online missing-component report, package-content and packing checks, staff investigation and authorised fulfilment remedy.**
+
+- Allow customers to report missing accessories, parts or required components through the order page, linked to the relevant order line, product, variant and shipment. Examples include a charger or cable disclosed as included, required furniture fittings, appliance parts or other components listed as supplied.
+- Compare the product's versioned/listed package contents and any disclosed exclusions against the applicable supplier specification, packing checklist, warehouse scan/weight records where available, and shipment/parcel records. Preserve the product-description/package-content version shown at purchase so later catalogue edits do not rewrite the customer's original purchase terms.
+- Accept optional photographs of the received package, contents, labels and relevant product details. Do not require photographs where they are unavailable or unreasonable; use proportionate evidence and staff investigation.
+- Distinguish an item that was expressly not included or sold separately from a component that was promised, required for ordinary intended use, or necessary for safe assembly/operation. Do not use an undisclosed exclusion or later catalogue edit to defeat the customer's purchase rights.
+- Route uncertain, safety-related or disputed cases to staff. Coordinate with warehouse and supplier to determine whether the component was omitted, separately packaged, shipped in another parcel, or not part of the agreed package.
+- Where NollyJolly is responsible, arrange delivery of the missing component without an improper extra charge, or offer another legally appropriate remedy such as replacement, return or refund where the missing part materially affects use or the issue cannot reasonably be corrected. Obtain customer agreement where a proposed alternative changes the agreed product or price; refunds require authorised approval.
+- Provide case tracking and customer updates. For a component needed for safe operation, warn the customer not to use or assemble the product until the safety issue has been assessed, using only verified manufacturer or qualified safety guidance.
+- Record the package-content snapshot, report, evidence references, warehouse/supplier checks, decision, approvals, replacement-part shipment and outcome. Keep original order and catalogue history intact; make reports, shipments and financial remedies idempotent and auditable.
+
+Package-content disclosure standards, implied/essential components, remedies, safety wording, evidence and retention must be reviewed against applicable Nepal consumer/e-commerce law and verified supplier/manufacturer specifications before launch. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1201,6 +1216,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-050 | Counterfeit/suspected counterfeit reports: online reporting with optional evidence, supplier/product traceability checks, staff investigation, proportionate authorised listing/stock controls and legally compliant customer remedies | Approved by Business Owner in Phase 3 (Option 4); authenticity standards, Nepal legal/regulatory review, supplier verification and detailed workflow pending |
 | DB-051 | Post-sale product recalls: trace affected batches and customers, stop affected sales/dispatch, issue and track safety notifications, coordinate returns or other recall remedies, and retain human oversight and auditable closure; extends DB-025 | Approved by Business Owner in Phase 3 (Option 4); recall law, authority instructions, notification channels/timelines and detailed workflow pending verification |
 | DB-052 | Customer product-safety incidents: dedicated report route, conservative urgency triage, prompt escalation, product/batch/customer traceability checks, authorised proportionate sales/stock holds and documented follow-up; integrates with DB-025/DB-051 | Approved by Business Owner in Phase 3 (Option 4); Nepal legal/regulatory duties, expert safety protocols, response targets and detailed workflow pending verification |
+| DB-053 | Missing accessories/components: online report, versioned package-content comparison and packing/shipment checks, staff investigation, and authorised delivery of missing parts or other lawful remedy | Approved by Business Owner in Phase 3 (Option 4); Nepal legal review, supplier specifications, evidence and detailed workflow pending verification |
 
 ## 10. Approval gate
 
