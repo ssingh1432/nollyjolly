@@ -1378,6 +1378,27 @@ NollyJolly shall support an auditable expense workflow covering:
 
 **Open design work:** Expense categories, approval limits, budget periods, reimbursement rules, document-retention controls, tax deductibility treatment and reporting formats remain to be defined. Nepal accounting and tax treatment must be validated by a qualified accountant before launch.
 
+## DB-067 — Cash-flow management and forecasting
+
+**Decision:** Option 4 selected — complete cash-flow management.
+
+NollyJolly shall provide an owner-focused cash-flow capability covering:
+
+- Recorded cash and bank balances based on verified opening balances and reconciled transactions, with clear distinction between actual, pending, expected and forecast amounts.
+- Cash inflows and outflows from sales, COD collections, payment-provider settlements, refunds, supplier invoices, operating expenses, payroll or reimbursements where applicable, taxes and other recorded obligations.
+- Cash-flow forecasts using expected order receipts, settlement delays, supplier due dates, recurring expenses, refunds, inventory purchases and other known commitments.
+- Forecast horizons and configurable assumptions, with clear source data, last-updated time and confidence/uncertainty indicators. Forecasts must not be presented as guaranteed balances.
+- Upcoming payment obligations, expected settlements, overdue receivables and potential cash shortages, with configurable alerts and owner dashboards.
+- Scenario planning such as lower sales, delayed courier remittance, increased returns, supplier prepayments or unexpected expenses, without changing live accounting records.
+- Cash-flow reports by period, account, currency and relevant business category, with drill-down to supporting transactions.
+- AI-assisted explanations and recommendations that disclose assumptions, supporting data and uncertainty, and remain advisory.
+- Reconciliation with the accounting ledger and verified bank, payment-provider and courier/COD records. Unreconciled amounts must be clearly labelled and excluded from claims of confirmed available cash.
+- Audit history for forecast assumptions, manual adjustments, scenario versions and approvals.
+
+**Approval and safety boundaries:** Forecasts and alerts may be generated automatically, but AI or automation must not initiate transfers, approve payments, commit the business to supplier purchases or credit, or make other financial commitments. Those actions require explicit approval by an authorised human under the relevant controls. The dashboard must distinguish actual cash, restricted/reserved funds, pending settlements and forecast cash to avoid overstating spendable money.
+
+**Open design work:** Bank/account feeds and availability, settlement import methods, forecast horizons, assumptions, alert thresholds, currencies, treatment of restricted funds and report formats remain to be defined. Forecast quality depends on complete and reconciled source records; the system must disclose missing or stale inputs.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1460,6 +1481,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-064 | Complete accounting management: double-entry bookkeeping, chart of accounts, journals, sales/purchase accounting, payment reconciliation, tax records, financial statements and accountant-ready reports; sensitive postings require authorised approval. | Selected — Option 4 |
 | DB-065 | Complete tax management: approved configurable rules, product/category classifications, inclusive/exclusive pricing, sales/purchase tax records, tax invoices, adjustments, filing-period reports, evidence, audit history and accountant review; no autonomous tax filing. | Selected — Option 4 |
 | DB-066 | Advanced expense management: expense capture, receipts, verification, recurring expenses, reimbursements, budgets, approval workflows, duplicate detection, accounting integration, cash-flow reporting and audit history. | Selected — Option 4 |
+| DB-067 | Complete cash-flow management: recorded/reconciled balances, forecasts, obligations, low-cash alerts, scenario planning, reports and AI-assisted advisory recommendations; transfers and commitments require human approval. | Selected — Option 4 |
 
 ## 10. Approval gate
 
