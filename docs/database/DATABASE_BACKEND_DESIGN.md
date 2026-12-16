@@ -1357,6 +1357,27 @@ NollyJolly shall support a controlled tax-management capability covering:
 
 **Open design work:** Current Nepal tax registrations and obligations, product classifications, rates, exemptions, invoice formats and numbering, filing periods, correction procedures, record-retention requirements and any permitted electronic filing integration must be verified with a Nepal-qualified accountant and, where needed, legal counsel before launch.
 
+## DB-066 — Business expense management
+
+**Decision:** Option 4 selected — advanced expense management.
+
+NollyJolly shall support an auditable expense workflow covering:
+
+- Expense capture by authorised owner and staff, with category, business purpose, supplier/payee, date, amount, currency, payment method and related business reference.
+- Receipt and supporting-document uploads, with document access controls and links to the relevant expense record.
+- Verification checks for required information, arithmetic consistency, duplicate or near-duplicate submissions and potential policy violations. Automated flags are advisory and must be reviewable by an authorised person.
+- Recurring expenses and scheduled reminders, without automatically authorising or making payments.
+- Staff and supplier reimbursements, including submitted, reviewed, approved, rejected, paid and reconciled states as appropriate.
+- Configurable expense categories, budgets, spending limits and approval thresholds by role, category, project or period.
+- Budget-versus-actual reports, monthly summaries, cash-flow impact and expense trends.
+- Integration with the approved accounting ledger, chart of accounts, tax records and payment reconciliation process.
+- Clear separation between expense submission, verification, approval, payment execution and reconciliation. Users must not approve their own expenses where segregation of duties is required.
+- Audit history for submissions, edits, document changes, approvals, rejections, postings, payments and reversals. Posted financial records must be corrected through controlled adjustment or reversal, not silent deletion.
+
+**Approval and safety boundaries:** Staff may submit expenses and supporting evidence within their permissions. Approval and payment authority must be separately configurable and restricted. The system may flag suspicious or incomplete claims, but must not make unsupported accusations or automatically reject a legitimate claim solely from an automated score. Actual payments require authorised human approval and verified payment reconciliation.
+
+**Open design work:** Expense categories, approval limits, budget periods, reimbursement rules, document-retention controls, tax deductibility treatment and reporting formats remain to be defined. Nepal accounting and tax treatment must be validated by a qualified accountant before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1438,6 +1459,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-063 | Complete supplier accounts payable: invoice verification, PO/receipt matching, payment schedules, partial payments, balances, credit notes, disputes, reminders and reports; actual payments require human approval and verified reconciliation. | Selected — Option 4 |
 | DB-064 | Complete accounting management: double-entry bookkeeping, chart of accounts, journals, sales/purchase accounting, payment reconciliation, tax records, financial statements and accountant-ready reports; sensitive postings require authorised approval. | Selected — Option 4 |
 | DB-065 | Complete tax management: approved configurable rules, product/category classifications, inclusive/exclusive pricing, sales/purchase tax records, tax invoices, adjustments, filing-period reports, evidence, audit history and accountant review; no autonomous tax filing. | Selected — Option 4 |
+| DB-066 | Advanced expense management: expense capture, receipts, verification, recurring expenses, reimbursements, budgets, approval workflows, duplicate detection, accounting integration, cash-flow reporting and audit history. | Selected — Option 4 |
 
 ## 10. Approval gate
 
