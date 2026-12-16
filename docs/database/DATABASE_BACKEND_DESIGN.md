@@ -922,6 +922,23 @@ Detailed risk signals, thresholds, retention periods, restriction duration, cust
 Detailed eligibility cut-offs, address validation/geocoding provider, courier amendment capabilities, pricing rules, payment adjustments and staff permissions remain open for schema/workflow design and provider/legal verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.41 Customer delivery date and time-slot changes (DB-041)
+
+**Selected business requirement: Option 4 — customer self-service selection of an available delivery date or time slot before dispatch, with automatic capacity, courier, location and charge validation and staff escalation for exceptions.**
+
+- Allow customers to request and confirm a different delivery date or time slot while the order/shipment remains eligible and has not been dispatched. Show only dates and slots that the system can currently offer based on configured operating days, cut-off times, fulfilment capacity, delivery area and available courier/service information.
+- Treat a displayed slot as provisional until the server validates and reserves the relevant capacity. Use an atomic, time-limited reservation or equivalent concurrency-safe mechanism so simultaneous customers cannot overbook the same constrained capacity. Expire or release unused slot reservations idempotently.
+- Revalidate the order's delivery address and service area, courier coverage, shipment readiness, current capacity and any applicable delivery charge before confirming the change. Do not promise a courier time window unless the courier/provider actually supports and confirms it; distinguish NollyJolly's requested/preferred slot from a courier-confirmed appointment.
+- Explain any delivery fee, surcharge, discount or other amount change before confirmation. Obtain explicit customer agreement before collecting an additional charge; any refund or material financial adjustment must follow the authorised approval workflow. Recalculate all amounts server-side.
+- Update courier bookings or instructions only after validation and customer confirmation. Verify the selected provider's ability to amend or rebook; do not assume API support. Process courier events idempotently and retain the provider's confirmation or failure response.
+- Escalate to staff when the requested date/slot is full or unavailable, courier coverage or timing cannot be confirmed, the order is already being picked/packed or dispatched, the provider cannot amend an existing booking, or payment/fulfilment consequences are unresolved. Staff actions must follow role permissions and be audit-logged.
+- After dispatch, provide a separate courier/staff request process rather than allowing a customer-side overwrite. A post-dispatch change is not confirmed until accepted by the courier or authorised staff.
+- Notify the customer when a change is confirmed, rejected or awaiting staff/courier review. Preserve the original promised date/slot, revised request, confirmed slot, capacity reservation/release, validation results, customer confirmation, charges, courier response, rule version and staff interventions in the order/shipment history.
+- Apply the same controls to split shipments independently where separate parcels have different readiness, routes or delivery capacity. Do not imply that all items will arrive together unless the fulfilment plan confirms it.
+
+Detailed slot granularity, operating calendars, cut-off rules, capacity definitions, reservation expiry, courier appointment capability, fees, customer change limits and exception service levels remain open for schema/workflow design and provider verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -978,6 +995,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-038 | If an item becomes unavailable after payment, promptly offer the customer a refund, waiting for restock or a customer-approved alternative; disclose deadlines and price differences, require approval before substitution or extra charge, route refunds through authorised approval, and keep order/payment/stock records consistent and auditable | Approved by Business Owner on 16 December 2026 (Option 4); deadlines, refund/accounting rules, provider handling and detailed workflow pending legal/accounting verification |
 | DB-039 | Failed COD delivery handling: configurable, proportionate risk assessment using delivery history, customer confirmation and recorded reasons; customer notification and appeal; human approval before COD restriction | Approved by Business Owner in Phase 3; detailed rules and legal/privacy review pending |
 | DB-040 | Customer delivery-address changes: self-service before dispatch with delivery-area, courier and charge validation; staff/courier escalation for exceptions and post-dispatch requests | Approved by Business Owner in Phase 3; detailed cut-offs and provider verification pending |
+| DB-041 | Customer delivery date/time changes: self-service selection before dispatch with capacity, courier, location and charge validation; staff escalation for exceptions | Approved by Business Owner in Phase 3; slot rules and provider capabilities pending verification |
 
 ## 10. Approval gate
 
