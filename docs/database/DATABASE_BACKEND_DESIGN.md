@@ -1585,6 +1585,25 @@ NollyJolly will provide configurable leave and holiday management, including:
 
 **Open design work:** Nepal statutory leave types and minimum entitlements, public holiday obligations, accrual and carry-forward rules, leave encashment, documentation requirements, privacy/retention and approval arrangements must be confirmed with Nepal-qualified HR/legal/accounting advisers before launch.
 
+## DB-078 — Employee performance and development management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide employee performance and development management, including:
+- Role-based goals and measurable, job-relevant KPIs with clear definitions and review periods.
+- Regular review cycles and documented manager reviews, with employee self-assessment and two-way feedback.
+- Skills and training-needs assessments tied to role requirements and development goals.
+- Training plans, completion records, qualifications and certification records, including expiry reminders where relevant.
+- Career-development plans and progress tracking, without promising promotion or continued employment.
+- Structured performance-improvement plans with clear expectations, reasonable support, timelines and review records.
+- Recognition and achievement records, subject to fair and consistent criteria.
+- Review history, employee comments or acknowledgement, correction/dispute routes and management reports.
+- Role-restricted access, audit history and retention controls for sensitive employment records.
+
+**Approval and safety boundaries:** Performance decisions must be human-reviewed, evidence-based, relevant to the employee's role and handled consistently. Employees should be able to see appropriate review outcomes and provide comments or raise factual corrections. AI may help organise evidence or draft review summaries, but must not independently assign consequential ratings, recommend or execute discipline, promotion, pay changes or termination. Protected or sensitive personal information must not be used as an improper performance criterion.
+
+**Open design work:** Review frequency, KPI frameworks by role, employee access and appeal procedures, record retention, lawful monitoring boundaries, improvement-plan processes and links to compensation or disciplinary procedures require HR/legal review under applicable Nepal labour and privacy requirements before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1678,6 +1697,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-075 | Complete staff attendance: mobile/web check-in/out, optional proportionate location verification, shifts, breaks, overtime, holidays, leave integration, correction/approval workflows, reports and payroll integration | Selected — Option 4; Nepal labour rules, location privacy, retention and calculation methods pending professional validation |
 | DB-076 | Complete payroll: configurable compensation, attendance/overtime inputs, allowances, bonuses, lawful deductions, Nepal tax/social-security records, payslips, approvals, payment reconciliation, final settlements and audit | Selected — Option 4; Nepal labour, tax, social-security and payroll rules pending professional validation |
 | DB-077 | Complete leave/holiday management: configurable statutory and company leave policies, accruals/carry-forward, holidays, requests/documents, approvals, team calendars, coverage alerts, balances, attendance/payroll integration and audit | Selected — Option 4; Nepal statutory entitlements, carry-forward/encashment, documentation and retention pending professional validation |
+| DB-078 | Employee performance and development: role-based goals/KPIs, regular reviews, two-way feedback, skills assessments, training/certifications, career plans, improvement plans, recognition, review history and reports | Selected — Option 4; HR/legal validation of review, appeal, retention and employment decision procedures required |
 
 ## 10. Approval gate
 
