@@ -850,6 +850,26 @@ This decision specifies delivery channels and customer access; it does not by it
 Detailed shipment state transitions, quantity allocation, invoice grouping rules, accounting entries, tax handling, courier event mapping and document templates remain open for detailed design and legal/accounting/provider verification. This decision records the business requirement and design direction only; it does not authorise implementation.
 
 
+## 7.37 Partial availability and unavailable order items (DB-037)
+
+**Selected business requirement: Option 4 — automatically separate available and unavailable order items, notify the customer, and let the customer decide how to proceed with unavailable items.**
+
+- At order validation and again before fulfilment, check stock and availability at the product-variant level. The server/database remains the source of truth; displayed availability is informational and stock must be atomically reserved according to the approved reservation design.
+- When an order contains a mix of available and unavailable items, preserve the parent order and identify each affected order item and quantity. Show the customer which items can proceed and which are unavailable, without silently deleting, substituting or changing any item.
+- Where the business rules and stock state permit, allow available items to continue through fulfilment while the unavailable items remain pending the customer's decision. The system must not promise a split shipment date or delivery cost until it can be supported operationally.
+- Notify the customer through eligible transactional channels and provide clear actions to wait for restock, remove the affected item/quantity, or cancel the affected item/quantity. The available choices and response window may depend on item type, supplier/preorder terms, order state, payment status and fulfilment stage, but must be disclosed and legally reviewed.
+- Ask for and record the customer's explicit confirmation before changing quantities, removing items, cancelling item lines, changing shipment plans or applying any financial adjustment. If the customer does not respond within a configured window, follow a clearly disclosed, legally reviewed default or escalate to staff; do not silently choose a customer-unfavourable outcome.
+- Revalidate stock, price, discounts, delivery eligibility and all order totals after the customer's choice. Preserve the original accepted order terms and record subsequent changes as auditable amendments rather than overwriting the history.
+- Recalculate shipping charges, free-delivery eligibility, discounts, taxes and payment due/refund amounts using server-side rules. Explain any material change to the customer and obtain confirmation where required before proceeding.
+- For prepaid orders, calculate any amount due or refundable and route refunds through the authorised human-approval workflow. For COD orders, update the amount due and courier/COD instructions only after validation and confirmation. Never mark a payment settled or refunded solely because an order item was removed.
+- Maintain correct order, order-item, reservation, stock-ledger, shipment, payment and refund relationships. Release reservations idempotently when an item is removed or cancelled; prevent duplicate release, overselling, duplicate refunds or fulfilment of cancelled quantities.
+- Track restock estimates as estimates with source and last-updated time. Do not invent or guarantee a restock date when supplier information is missing or uncertain. Provide a staff exception queue for supplier delays, repeated unavailability, customer non-response and fulfilment constraints.
+- Keep customers informed of each confirmed change and its effect on the remaining order. Preserve a complete audit trail of availability checks, notifications, customer selections, rule versions, staff interventions, stock movements, shipment changes and financial approvals.
+- Apply applicable consumer/e-commerce rights and the approved returns/cancellation policy. Automation must not remove statutory rights or force a customer to accept a substitute, wait indefinitely or pay an undisclosed additional charge.
+
+Detailed availability states, reservation timing, customer response windows, default handling, split-shipment feasibility, shipping/discount recalculation rules, payment/refund transitions and staff permissions remain open for detailed schema/workflow design and legal/provider verification. This decision records the business requirement and direction only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -902,6 +922,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-034 | Allow secure guest checkout without mandatory registration; offer optional account creation before or after purchase and verified linking of eligible guest orders to a customer account, preserving order snapshots, privacy and consistent customer rights | Approved by Business Owner on 16 December 2026 (Option 4); guest identity, verification and account-linking schema/workflows pending |
 | DB-035 | Provide the customer with an order-specific invoice/receipt by email and secure download from the order page, plus WhatsApp delivery where the customer has given the required consent and the service is available; track channel outcomes accurately and preserve document/accounting history | Approved by Business Owner on 16 December 2026 (Option 4); legal document requirements, issue triggers, providers and detailed workflow pending |
 | DB-036 | Handle partial and multi-shipment orders under one parent order; issue order-level or shipment-related financial documents as required by verified Nepal accounting rules and the actual supply arrangement, distinguish invoices from fulfilment documents, reconcile quantities/totals and link every document to the order | Approved by Business Owner on 16 December 2026 (Option 4); invoice grouping, tax/accounting treatment and detailed shipment workflow pending legal/accounting verification |
+| DB-037 | When an order contains unavailable items, separate available and unavailable order lines, notify the customer, and let them explicitly choose to wait, remove or cancel affected items; recalculate fulfilment, charges and payment consequences server-side with confirmation, idempotent stock/payment handling and full audit history | Approved by Business Owner on 16 December 2026 (Option 4); availability states, response windows, split-shipment rules and detailed financial workflows pending |
 
 ## 10. Approval gate
 
