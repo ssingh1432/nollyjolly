@@ -1873,6 +1873,28 @@ NollyJolly will support complete, secure digital personnel files for employees. 
 
 The detailed schema, role/permission matrix, storage-bucket design, upload validation, retention periods, legal-hold workflow and audit events remain to be specified in the database/backend design. Nepal employment, privacy, electronic-signature, identity-document, statutory retention and record-disposal requirements must be validated by qualified local professionals before launch. This decision approves the business capability, not unverified legal retention periods or a particular signature provider.
 
+## 7.86 Employee self-service portal (DB-090)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will provide a secure employee self-service portal so employees can complete routine tasks without needing HR or the business owner for every request. The portal will support:
+
+- Viewing and requesting corrections to personal profile information, with changes to sensitive or verified fields subject to appropriate checks and approval.
+- Secure access to permitted employment documents, certificates, policy versions and acknowledgements; confidential personnel records remain restricted.
+- Submitting leave, attendance corrections, shift-related requests and other employee-service requests, with clear status tracking and authorised approvals.
+- Viewing assigned schedules, approved leave balances, payslips and permitted benefits information.
+- Accessing assigned training, completing learning or acknowledgement tasks, and viewing certificates and completion status.
+- Reading company announcements and role/team communications, with acknowledgement tracking where required.
+- Submitting confidential employee voice, grievance or whistleblowing reports through the separately restricted case workflow. Anonymous reporting must not be undermined by portal identity logging or routine manager access.
+- Tracking requests and receiving status notifications, reminders and decisions, with a clear route to raise an issue or request review.
+- Accessible mobile-first web experience with individual authentication, session controls, least-privilege access, audit history and privacy-conscious notifications.
+
+Self-service submission does not itself approve a request or change an authoritative HR, payroll, attendance or access-control record. The system must show whether a request is submitted, under review, approved, rejected or completed. Approval authority remains with the configured authorised role; sensitive actions may require fresh authentication or additional approval. Employees must not see another employee's records, internal HR notes, investigation evidence or restricted management information.
+
+The detailed portal permissions, request types and state transitions, profile-field approval rules, notification settings, accessibility requirements and audit events remain to be specified. Nepal labour, privacy, payroll, grievance, employee-record access and retention requirements must be validated by qualified local professionals before launch. The portal must not reduce statutory employee rights or replace required human review.
+
+**Implementation status:** Business capability approved; detailed data model, access matrix, workflow contracts and legal validation remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1978,6 +2000,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-087 | Employee benefits and welfare: configurable policies/eligibility, enrolment, allowances, insurance, statutory vs optional benefits, necessary dependant records, welfare requests/claims, approvals, renewals, payroll/accounting integration and audit; sensitive data restricted | Selected — Option 4; Nepal labour, tax, social-security, insurance and privacy requirements pending professional validation |
 | DB-088 | Employee voice/grievances: confidential and practical anonymous submissions, protected whistleblowing, restricted case access, conflict-aware investigation, evidence, response targets/escalation, appeal/review, resolutions, trend reports and audit; anti-retaliation safeguards | Selected — Option 4; Nepal labour, whistleblower, privacy, evidence-retention and reporting requirements pending professional validation |
 | DB-089 | Complete secure employee document management: digital personnel files, document categories, expiry alerts, version history, legally valid electronic signatures where applicable, controlled sharing, retention schedules, legal holds, access history and secure disposal; sensitive documents have stricter permissions | Selected — Option 4; Nepal employment, privacy, electronic-signature, retention and disposal requirements pending professional validation |
+| DB-090 | Secure employee self-service portal: profile updates, document access, leave and attendance requests, schedules, payslips, benefits, training, workplace announcements, grievance submissions and request tracking; approval controls and restricted sensitive records | Selected — Option 4; Nepal labour, privacy, payroll, grievance, employee-record access and retention requirements pending professional validation |
 
 ## 10. Approval gate
 
