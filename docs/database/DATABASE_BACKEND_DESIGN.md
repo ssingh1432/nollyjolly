@@ -95,7 +95,7 @@ No detailed schema has been approved yet. Entity lists in the Phase 2 architectu
 | DB-002 | Supabase Auth is the selected identity provider | Approved in Phase 2 |
 | DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
 | DB-004 | One non-production Supabase project shared by development/staging, plus a separate production project | Approved by Business Owner in Phase 3 |
-| DB-005 | Identity/profile and staff authorization model | Open |
+| DB-005 | Customers self-register; business owner has highest authority; staff use individual accounts with role-based permissions; sensitive actions require additional verification; important staff actions are audit-logged | Approved by Business Owner in Phase 3 |
 | DB-006 | Detailed schema, constraints and indexes | Open |
 | DB-007 | RLS policy matrix | Open |
 | DB-008 | API and workflow contracts | Open |
