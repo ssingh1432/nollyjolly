@@ -494,6 +494,59 @@ Email, SMS and WhatsApp availability, pricing, regional delivery, template appro
 
 Detailed event-to-channel mapping, provider selection, template wording/translations, retry schedules, cost limits, retention periods and escalation ownership remain open for detailed design. This approval does not authorise purchasing messaging services, sending live messages or implementing integrations.
 
+
+## 7.23 Customer returns, exchanges and refunds (DB-023)
+
+**Business Owner selection: Option 4 — configurable, automated returns/exchanges workflow with staff escalation, subject to Nepalese law.**
+
+NollyJolly must provide a clear and accessible return, exchange and refund process. The policy must protect legitimate customer rights while also protecting the business from unreasonable or abusive requests. A mandatory process for receiving, recording and assessing return requests does not mean every request must be approved: eligibility and remedy depend on the legal ground, product condition, evidence and applicable policy. No store policy or automated rule may reduce a right that applicable Nepalese law gives the customer.
+
+**Legal compliance baseline to verify before launch**
+
+The design must account for, at minimum:
+- Consumer Protection Act, 2075, Section 14, including the statutory seven-day return provision and its stated exceptions, including goods already used, altered quality/quantity and broken seals in sealed goods.
+- Electronic Commerce Act, 2081, Section 10, concerning goods that do not conform to the description disclosed under Section 6, including its unused/undamaged condition requirement, unconditional acceptance for a qualifying return, and exchange/refund provisions.
+- Electronic Commerce Act, 2081, Section 15(h), concerning the list-based e-commerce business's obligation to accept return/cancellation/discontinuation and refund where goods do not conform to the display or mutual agreement, are delivered later than the predetermined time, or are defective.
+- Other applicable consumer, product-specific, warranty, payment, tax and e-commerce requirements, including any amendments, regulations, authoritative directions or judicial interpretation in force at launch.
+
+These provisions must be read together by a Nepal-qualified legal adviser before the final public policy is published. The system must not assume that a single general change-of-mind rule resolves every statutory return, defect, delay, warranty or description-mismatch case. Where legal requirements conflict or their interaction is uncertain, the case must be routed for human/legal review rather than automatically rejected.
+
+**Fair product-condition assessment**
+
+- Distinguish a change-of-mind request from a complaint about a defective, damaged, incorrect, late-delivered or misdescribed product.
+- For ordinary change-of-mind requests, record whether the product is unused, unwashed, unaltered, clean, complete and in its original packaging/tags where relevant, applying only conditions permitted by law.
+- Clothing that has been worn, washed, stained, soiled, altered or otherwise used may be ineligible for an ordinary change-of-mind return where the applicable statutory exception permits rejection. A customer wearing an item once or twice and returning it dirty must not automatically receive a change-of-mind refund.
+- Do not use a used-goods exclusion to dismiss a genuine claim that a manufacturing defect, hidden fault or other legally actionable problem existed at delivery or became apparent during normal use. Such claims require assessment under applicable law and any valid warranty/guarantee.
+- Do not reject a legally valid claim merely because original packaging or tags are missing if that condition is not a lawful basis for rejection in the circumstances.
+- Product categories with hygiene, safety, customisation, perishability or seal considerations may have category-specific rules only where supported by applicable law and clearly disclosed before purchase.
+- Product pages and checkout must clearly disclose returnability, applicable conditions and time limits as required by the Electronic Commerce Act, 2081, Section 6(k), and related contract terms.
+
+**Customer request and staff workflow**
+
+The system must:
+- Let customers submit a return, exchange, defect, wrong-item, description-mismatch, late-delivery or refund request against an order/item, with a reason, description and optional supporting photographs/documents.
+- Capture delivery date, request date, product category, item/variant, order and payment status, declared reason, product-condition responses, evidence, policy version and applicable legal-rule version.
+- Apply owner-configured rules only within legally reviewed boundaries. Rules may set operational windows, evidence prompts, category handling, pickup/inspection steps, staff assignment and escalation; they must not silently override statutory rights.
+- Determine whether a request can be auto-approved, requires physical inspection/staff review, or must be escalated for legal/manager review. Ambiguous or disputed cases must not be automatically rejected.
+- Provide clear reasons and next steps to the customer. A rejection must include the specific factual and policy/legal basis, be recorded and allow escalation or complaint handling.
+- Coordinate return pickup/drop-off, item receipt, inspection, quarantine/restocking/damage disposition, exchange stock reservation and refund approval as separate traceable steps.
+- Never restock a returned item as sellable until an authorised inspection confirms its condition and suitability.
+- Require authorised human approval for refunds and material financial adjustments, with approval limits, separation of duties and audit records. Automation may calculate or prepare a refund request but must not issue an unapproved payment.
+- Use idempotency to prevent duplicate pickup instructions, exchanges, stock movements or refunds. Preserve the original order and financial history.
+- Notify customers when the request is received, under review, approved/rejected with reasons, item received/inspected, exchange dispatched or refund initiated/completed.
+- Record every decision, policy version, evidence access, staff action, stock disposition, refund status and customer communication in an auditable history.
+- Provide a complaint/grievance route and track statutory response deadlines after the applicable legal requirements are verified.
+
+**Business protection and customer fairness**
+
+NollyJolly may protect itself against return abuse through clear pre-purchase disclosures, reliable size charts and product descriptions, delivery-condition records, tamper-evident packaging where appropriate, time-stamped evidence, item inspection checklists, fraud/risk escalation and consistent documented decisions. Such controls must be proportionate, privacy-conscious and must not create unlawful barriers to a valid customer claim.
+
+**Legal verification gate**
+
+Before launch, a Nepal-qualified lawyer must review the complete return/exchange/refund policy, including the interaction of Consumer Protection Act, 2075, Section 14 and Electronic Commerce Act, 2081, Sections 10 and 15(h); clothing use/soiling scenarios; defect and hidden-defect claims; category-specific hygiene rules; delivery-delay remedies; refund timing and method; and customer complaint handling. The final legal interpretation and approved policy version must be recorded before enabling automated eligibility decisions in production.
+
+Detailed eligibility matrices, category exceptions, evidence standards, pickup fees, refund timing, exchange pricing, complaint deadlines and role/approval thresholds remain open for detailed design and legal verification. This approval records the business requirement and safeguards only; it does not authorise implementation or live refunds.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -532,6 +585,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-020 | Customer cancellation/change requests with owner-configurable rules by product/category, payment method, order/fulfilment status and time window; automatically apply eligible low-risk actions and route exceptions for staff review; refunds and material financial adjustments require authorised approval | Approved by Business Owner on 16 December 2026 (Option 4); detailed status matrix, policy defaults and workflows pending |
 | DB-021 | Customer-facing order timeline, courier tracking where supported, estimated delivery information and proactive alerts for delays, failed attempts or unusual tracking activity; distinguish live courier data from last recorded status | Approved by Business Owner on 16 December 2026 (Option 4); courier capabilities, event mapping and thresholds pending |
 | DB-022 | Email, SMS and WhatsApp order notifications with owner-configurable event/channel rules, eligible fallbacks, bounded retries, delivery-status tracking and staff alerts for important failures; transactional messages separated from marketing consent | Approved by Business Owner on 16 December 2026 (Option 4); providers, templates, retry schedules and escalation rules pending |
+| DB-023 | Configurable returns, exchanges and refunds workflow with customer requests, condition/evidence assessment, inspection, pickup coordination, escalation and authorised refund approval; mandatory compliance with Nepalese consumer/e-commerce law, including lawful used-goods distinctions and protection for genuine defect/mismatch/late-delivery claims | Business requirement selected (Option 4) on 16 December 2026; final legal review, policy matrix and detailed workflow required before launch |
 
 ## 10. Approval gate
 
