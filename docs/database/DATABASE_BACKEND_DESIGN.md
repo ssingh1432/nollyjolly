@@ -2219,6 +2219,34 @@ NollyJolly will provide a central business intelligence and reporting capability
 
 **Governance and accuracy requirements:** Reports must distinguish actual, estimated and forecast figures; show reporting periods, time zones, currencies, filters and data freshness; and use consistent, documented metric definitions. Financial figures must reconcile to authorised accounting records. AI-generated findings are advisory, cite the underlying data or reports, communicate uncertainty and must not fabricate causes or guarantees. Material decisions—including pricing, staffing, supplier suspension, budgets, refunds and financial commitments—remain subject to authorised human approval. Access to personal, employee, financial and commercially sensitive data must follow least-privilege permissions and applicable retention rules. Analytics must not silently expose restricted records through dashboards, exports or AI summaries. Forecasts and anomaly alerts require validation before operational reliance.
 
+## 7.100 AI-first business automation and human approval governance
+
+**Decision: DB-104 — Option 4 approved (user marked highly recommended).**
+
+**Business direction:** NollyJolly is intended to be AI-first. The target is for AI and automation to handle more than 90% of eligible routine website and business workflows, while staff and the owner retain review, editing, approval and accountable decision-making. This is an ambitious design target, not a guaranteed automation rate. Actual coverage will depend on reliability, legal requirements, provider capabilities, cost, risk and measured performance.
+
+The platform will provide coordinated AI assistance and specialised capabilities across sales, marketing, finance, inventory, supplier operations, customer service, HR, projects, compliance, reporting and business strategy. Capabilities may include natural-language business queries, research, forecasting, anomaly detection, data analysis, knowledge retrieval, workflow orchestration, task preparation, drafts, summaries, alerts and recommendations.
+
+**Human approval boundary:** Staff and/or the owner, according to configurable role permissions and approval limits, retain control of consequential business decisions. This includes product creation and publication, product/specification changes, price and discount changes, economic and financial approvals, supplier commitments, purchase orders, budgets, payments, refunds, privileged access, contracts, employment decisions, compliance/legal determinations and other material business commitments. AI may prepare proposals, validate information, show evidence and route approval requests, but must not bypass the authorised human approval step. Routine low-risk actions may be automated only when explicitly authorised by documented rules and within defined limits.
+
+**AI automation governance requirements:**
+
+- Use a central orchestration layer with specialised agents/tools, explicit scopes, least-privilege service identities and server-side permission checks.
+- Treat AI output and external content as untrusted input; validate all data and enforce business rules on the server before any action.
+- Separate read, draft, recommend, submit-for-review and execute permissions. Default new capabilities to read/draft until reviewed and authorised.
+- Use human approval queues for designated actions, with clear summaries, supporting evidence, expected financial impact, risks, proposed changes and an immutable decision record.
+- Require stronger verification for sensitive approvals and preserve maker-checker/two-person controls where the risk policy requires them.
+- Record agent identity, model/tool version, inputs or references, proposed action, policy checks, approver, outcome and timestamps in audit history, while minimising sensitive prompt/data retention.
+- Apply idempotency, transaction boundaries, rate limits, budget/cost limits, retries, rollback or compensating actions, and safe failure handling.
+- Escalate low-confidence, conflicting, unusual, legally sensitive or high-impact cases to staff/owner; never invent facts or silently proceed when required data is missing.
+- Provide a manual operational fallback if AI, integrations or automation are unavailable. Staff must be able to inspect and correct outcomes.
+- Monitor accuracy, approval/rejection rates, error rates, latency, cost, customer impact and automation coverage. Expand autonomy only after measured testing and explicit policy approval.
+- Respect customer consent, privacy, data minimisation, retention, access controls and applicable law. AI must not use restricted records through reports, search, messages or agent tools.
+
+**Non-negotiable restriction:** AI must not independently transfer or disburse money, approve or execute refunds, change privileged access, sign contracts, make legal or tax determinations, terminate employees, commit significant spending, or alter protected prices/products outside an expressly approved and auditable human-controlled workflow.
+
+The system must measure the actual percentage of eligible workflows completed automatically and report exceptions; it must not claim a 90% rate until production evidence supports that figure.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2338,6 +2366,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-101 | Complete central business document and digital-file management | Option 4 | Approved; implementation and Nepal legal validation remain pending |
 | DB-102 | Central business notification and reminder management | Option 4 | Approved; provider availability, costs and legal requirements remain to be verified |
 | DB-103 | Central business intelligence, analytics and reporting | Option 4 (highly recommended) | Approved; metric definitions, data quality, privacy and forecast validation remain design requirements |
+| DB-104 | AI-first business automation with specialised agents and human approval governance | Option 4 (highly recommended); target >90% automation of eligible routine workflows | Approved; automation rate is a measured target, with human approval gates and strict permission controls |
 
 ## 10. Approval gate
 
