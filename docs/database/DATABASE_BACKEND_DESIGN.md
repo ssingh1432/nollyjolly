@@ -2268,6 +2268,25 @@ NollyJolly will provide an owner-controlled AI control centre to manage and moni
 
 **Governance requirements:** AI agents must use scoped identities and least-privilege access. The control centre itself must enforce server-side authorisation and MFA for privileged users. Agent logs and monitoring views must not expose secrets or bypass the permissions protecting customer, employee, financial or legal records. Model or provider changes require impact review, testing and authorised approval. Budgets and usage limits must fail safely; no agent may raise its own limits or grant itself permissions. The owner must be able to pause an agent or automation workflow and switch to a documented manual process. Audit records for approvals, policy changes and consequential agent actions must be protected from ordinary editing or deletion.
 
+## 7.102 Multi-provider AI architecture and model selection
+
+**Decision: DB-106 — Option 4 approved.**
+
+**Business direction:** NollyJolly must not depend on a single AI company. The architecture will support multiple AI providers and future providers through a provider-neutral integration layer. The user's named providers are OpenAI/ChatGPT, xAI/Grok, Anthropic/Claude, Perplexity, DeepSeek and Google/Gemini, alongside suitable future AI services.
+
+Provider and model selection will depend on the task and verified criteria, including:
+
+- API availability, reliability, latency, throughput and regional availability.
+- Total API cost, usage pricing, rate limits and predictable budget controls.
+- Security posture, authentication, data handling, retention, training-use terms, encryption, access controls and incident history.
+- Privacy, contractual terms, applicable law, data residency and whether sensitive business/customer information may be sent.
+- Model quality for the specific task, language capability (including Nepali, English and Hindi), factuality, structured-output support and tool/function calling.
+- Compatibility with required safety controls, auditability, version stability and service-level commitments.
+
+The system will support task-based model routing, approved-model allowlists, provider health monitoring, cost/performance comparison, evaluation before activation, controlled model/version changes, provider switching and fallback when a provider is unavailable or fails quality/health checks. Fallback must use only a provider/model already approved for the data classification and task; it must not silently send restricted data to a less trusted service. Provider-specific adapters will isolate differences in APIs, capabilities and response formats.
+
+**Governance and security requirements:** Maintain a provider/model registry with approval status, permitted tasks and data classifications, current terms/security review date, cost limits and fallback eligibility. Secrets remain server-side in managed secret storage and are never exposed to browsers, prompts, logs or source control. Minimise and redact personal, financial, employee and commercially sensitive data before external processing; use local or self-hosted models where appropriate and justified. Do not assume consumer subscriptions (such as ChatGPT, Claude or Gemini subscriptions) include API access; each provider's API account, billing, terms and capabilities must be verified separately. Do not claim that any provider is secure or suitable without a current assessment. The owner or authorised administrator approves provider onboarding, model changes and material policy changes. Human approval requirements from DB-104 remain in force regardless of which model is selected.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2389,6 +2408,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-103 | Central business intelligence, analytics and reporting | Option 4 (highly recommended) | Approved; metric definitions, data quality, privacy and forecast validation remain design requirements |
 | DB-104 | AI-first business automation with specialised agents and human approval governance | Option 4 (highly recommended); target >90% automation of eligible routine workflows | Approved; automation rate is a measured target, with human approval gates and strict permission controls |
 | DB-105 | Central AI control, governance and monitoring centre | Option 4 | Approved; provider capabilities, budgets and operational thresholds require validation |
+| DB-106 | Multi-provider AI architecture and model selection | Option 4 | Approved; named providers and future providers subject to per-provider API, cost, security, privacy and legal assessment |
 
 ## 10. Approval gate
 
