@@ -833,6 +833,23 @@ The exact guest identity model, temporary checkout data retention, order lookup 
 This decision specifies delivery channels and customer access; it does not by itself determine when a tax invoice must legally be issued or replace statutory accounting and record-retention obligations.
 
 
+## 7.36 Multi-shipment invoicing and fulfilment documents (DB-036)
+
+**Selected business requirement: Option 4 — follow verified Nepal accounting requirements and the actual fulfilment arrangement, keeping all documents linked to the original customer order.**
+
+- An order may be fulfilled in one shipment or multiple partial shipments. The system must preserve one parent customer order and record each shipment, its items and quantities, dispatch/delivery events, courier references, and any shipment-specific charges or adjustments.
+- The system must determine the appropriate customer-facing financial document(s) from the legally verified invoicing and accounting rules and the actual commercial arrangement. Do not assume that every shipment requires a separate tax invoice, or that one invoice is always sufficient.
+- Where a single order-level invoice is legally and commercially appropriate, issue it once and link all relevant shipment records to it. Where separate invoices or other financial documents are required or appropriate for separate supplies, dispatches or transactions, issue them with correct numbering, amounts, tax treatment and references, and link them to the same parent order.
+- Distinguish financial invoices/receipts from non-financial fulfilment documents such as packing slips, dispatch notes and delivery confirmations. A shipment document must not be presented as a tax invoice unless it meets the applicable requirements.
+- Support partial dispatches and deliveries without marking the whole order delivered prematurely. Reconcile ordered, allocated, shipped, delivered, cancelled and outstanding quantities at order-item level; prevent duplicate shipment quantities and inconsistent fulfilment states.
+- Keep document versions and issue history. Corrections, cancellations, credit notes or replacement documents must follow verified accounting rules; never silently overwrite an issued financial document. Ensure totals across documents reconcile to the order and any authorised adjustments without double-charging the customer.
+- Make relevant documents securely available to the customer and deliver them through the approved channels from DB-035, respecting consent for optional WhatsApp delivery. Keep document access and delivery status auditable.
+- Apply the same controls to refunds, returns, exchanges, COD reconciliation and payment settlement so partial shipments do not cause incorrect payment or refund amounts. Any financial adjustment remains subject to the approved human-approval controls.
+- Before launch, obtain Nepal-qualified accounting/legal confirmation of invoice timing, document type, numbering, tax treatment, partial-supply rules, credit/debit note handling, retention and any required customer disclosures. The implementation must reflect those verified rules rather than hard-code an assumed universal rule.
+
+Detailed shipment state transitions, quantity allocation, invoice grouping rules, accounting entries, tax handling, courier event mapping and document templates remain open for detailed design and legal/accounting/provider verification. This decision records the business requirement and design direction only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -884,6 +901,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-033 | Support account/password recovery through both verified email and verified phone OTP, with abuse/risk checks, customer alerts, session revocation and tightly controlled, audited staff-assisted recovery for exceptional loss-of-access cases | Approved by Business Owner on 16 December 2026 (Options 3 and 4; Option 4 is the complete selection); provider capabilities and detailed recovery controls pending |
 | DB-034 | Allow secure guest checkout without mandatory registration; offer optional account creation before or after purchase and verified linking of eligible guest orders to a customer account, preserving order snapshots, privacy and consistent customer rights | Approved by Business Owner on 16 December 2026 (Option 4); guest identity, verification and account-linking schema/workflows pending |
 | DB-035 | Provide the customer with an order-specific invoice/receipt by email and secure download from the order page, plus WhatsApp delivery where the customer has given the required consent and the service is available; track channel outcomes accurately and preserve document/accounting history | Approved by Business Owner on 16 December 2026 (Option 4); legal document requirements, issue triggers, providers and detailed workflow pending |
+| DB-036 | Handle partial and multi-shipment orders under one parent order; issue order-level or shipment-related financial documents as required by verified Nepal accounting rules and the actual supply arrangement, distinguish invoices from fulfilment documents, reconcile quantities/totals and link every document to the order | Approved by Business Owner on 16 December 2026 (Option 4); invoice grouping, tax/accounting treatment and detailed shipment workflow pending legal/accounting verification |
 
 ## 10. Approval gate
 
