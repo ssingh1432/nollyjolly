@@ -2057,6 +2057,34 @@ The detailed risk taxonomy, scoring matrix, critical-process inventory, RTO/RPO 
 
 **Implementation status:** Business capability approved; detailed risk model, continuity plans, recovery objectives, test procedures and professional validation remain pending.
 
+## 7.93 Business knowledge base and internal procedures (DB-097)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will provide a central, searchable business knowledge base so important operational knowledge is documented, maintained and available to authorised people. The design will cover:
+
+- A structured knowledge library for standard operating procedures (SOPs), process maps, checklists, policies, work instructions, product and supplier guidance, customer-service guidance, troubleshooting, safety instructions, onboarding and training materials.
+- Categories, tags, keywords, departments, roles, locations, related systems and process ownership, with simple navigation and search suitable for a small business.
+- Document and article metadata: title, purpose, owner, audience, status, version, effective date, review date, approval record, source references, sensitivity and retention classification.
+- Draft, review, approval, publication, supersession, withdrawal and archival workflows. Only authorised roles may approve or publish controlled policies and procedures.
+- Version history with change summaries, author, reviewer, approval, effective dates and links to superseded versions. Staff must be able to identify the current approved version and must not accidentally rely on withdrawn instructions.
+- Scheduled reviews and reminders for policies, procedures, supplier guidance, safety materials and other controlled content, with overdue review escalation.
+- Role- and location-based access controls, including restricted HR, finance, legal, security, supplier-confidential and personal information. Search results and AI retrieval must enforce the same permissions as direct document access.
+- Employee onboarding and training links, required reading, policy acknowledgements, completion records and refresher reminders. Acknowledgement confirms receipt/attestation only; it does not by itself prove understanding or legal compliance.
+- Process checklists and operational templates linked to relevant procedures, with task completion and exception escalation where useful. The knowledge base must not silently replace authoritative transaction records in inventory, orders, accounting, HR or compliance modules.
+- Source references and evidence links for factual, technical, legal, tax, product and supplier guidance. External or legal information must identify its source, jurisdiction, effective date and review owner where known.
+- AI-assisted search, question answering, summarisation and draft preparation using only documents the requesting user is authorised to access. Answers should cite the exact source document/version and relevant section; if no reliable source is found, the system must say so rather than inventing a policy or instruction.
+- AI-generated or AI-modified knowledge content must remain a draft until reviewed and approved by an authorised human. AI must not invent legal requirements, product specifications, supplier commitments or internal policies, and must not change operational records through knowledge search.
+- Feedback mechanisms for reporting outdated, unclear, missing or incorrect content, with assigned review tasks and audit history.
+- Controlled publication and communication of material changes, including notification to affected roles and acknowledgement where required.
+- Audit history for creation, edits, reviews, approvals, publication, access to sensitive material, acknowledgements, feedback, supersession and archival.
+
+The knowledge base must distinguish approved policy from draft notes, informal discussion, AI-generated suggestions and external reference material. Confidential content must not be exposed through search snippets, summaries, embeddings, exports or AI responses to users lacking permission. The owner should be able to maintain the library without needing database-level knowledge.
+
+The detailed taxonomy, metadata model, search/index design, source citation format, AI retrieval safeguards, acknowledgement rules, retention and review schedules remain to be specified. Nepal legal, labour, privacy, copyright, record-retention and sector-specific requirements for controlled documents must be validated by qualified professionals before launch.
+
+**Implementation status:** Business capability approved; detailed data model, publication workflows, permission model, search design and AI governance controls remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2169,6 +2197,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-094 | Complete business insurance management: property, inventory, vehicle, employee-related, liability, cyber and transit policies as applicable; coverage/exclusions, insured values, premiums, renewals, claims/evidence, insurer contacts, risk assessments, comparisons and approval controls | Selected — Option 4; Nepal insurance regulation, compulsory cover, employment, property, transit, cyber, privacy and retention requirements pending qualified local validation |
 | DB-095 | Complete compliance management: legal/regulatory obligation register, business licences and permits, tax, consumer/e-commerce, employment, import/customs, product safety, privacy, cybersecurity, inspections, deadlines, evidence, risk assessments, corrective actions, professional reviews and owner dashboards | Selected — Option 4; Nepal legal, tax/accounting, customs and sector-specific requirements require qualified professional validation and ongoing review |
 | DB-096 | Complete risk and business continuity management: enterprise risk register, scoring and controls, supplier/operational/cyber/legal risks, incident response, business impact analysis, continuity and disaster recovery plans, backup/restore validation, exercises, communications and owner dashboards | Selected — Option 4; Nepal legal reporting, privacy, breach notification, insurance, employment, safety and sector-specific obligations require professional validation |
+| DB-097 | Complete business knowledge management: searchable knowledge base, SOPs, process maps, policies, checklists, product/supplier guidance, versioning, review/approval, training and acknowledgements, role-based access, ownership, source references and AI-assisted search | Selected — Option 4; Nepal labour, privacy, copyright, retention and sector-specific controlled-document requirements require professional validation |
 
 ## 10. Approval gate
 
