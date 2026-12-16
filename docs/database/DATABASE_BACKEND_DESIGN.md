@@ -2029,6 +2029,34 @@ The detailed obligation catalogue, applicability rules, authority/source registe
 
 **Implementation status:** Business capability approved; obligation catalogue, detailed data model, workflow contracts, official-source monitoring and professional legal/tax validation remain pending.
 
+## 7.92 Enterprise risk and business continuity management (DB-096)
+
+**Decision: Option 4 approved.**
+
+NollyJolly will support an integrated risk-management and business-continuity capability proportionate to the size and maturity of the business. The design will cover:
+
+- A central risk register across financial, operational, supplier, inventory, legal, regulatory, cyber, privacy, infrastructure, fraud, product safety, workforce, reputation, premises, logistics and external/environmental risks.
+- Risk records with description, category, affected business process/assets, cause, likelihood, impact, inherent and residual risk, owner, reviewer, status, review date, evidence and linked controls/incidents.
+- Configurable scoring definitions and escalation thresholds. Scores are prioritisation aids, not proof of safety or compliance; critical risks require human assessment.
+- Preventive, detective and corrective controls with accountable owners, evidence, test frequency, control effectiveness, exceptions and remediation deadlines.
+- Risk treatment plans: avoid, mitigate, transfer/insure or consciously accept, with documented rationale, residual exposure, authorised acceptance and review date. Material risk acceptance requires owner/management approval.
+- Third-party and supplier risk assessments covering financial and operational dependency, product quality/safety, compliance documents, cyber/privacy exposure, logistics alternatives and concentration risk.
+- Business impact analysis for critical processes, systems, data, suppliers, premises, payments, fulfilment, customer support and communications. Record dependencies, maximum tolerable disruption, recovery time objectives (RTO), recovery point objectives (RPO), minimum service levels and manual workarounds, with targets clearly distinguished from tested capability.
+- Business continuity plans with activation criteria, decision authority, roles, contact/escalation trees, alternate suppliers or locations, manual operating procedures, customer/staff communications, essential records and recovery steps.
+- Disaster recovery plans linked to the approved infrastructure and backup architecture, including restoration order, credential recovery, environment isolation, DNS/CDN and application recovery, database/object recovery, integrity checks, monitoring and return-to-service approval.
+- Incident management for outages, data loss, cyber events, fraud, supplier failure, stock loss, premises disruption, safety events and other material incidents; severity, timeline, decisions, evidence, notifications, containment, recovery, post-incident review and corrective actions.
+- Backup governance with backup inventory, schedule/status, encryption/access controls, retention, off-site separation, restore-test evidence, recovery duration, data-integrity checks and unresolved gaps. A successful backup job is not proof that restoration works.
+- Continuity exercises and disaster-recovery tests, including tabletop scenarios, restore drills and supplier/communication exercises; record objectives, participants, results, failures, lessons and remediation.
+- Crisis communication plans for employees, customers, suppliers, payment/courier providers, insurers and authorities as appropriate, with approved templates and authorised spokespeople. Legal notification decisions require qualified review.
+- Business continuity and risk dashboards showing critical risks, overdue treatments, control failures, incident status, recovery-test results, dependencies and readiness gaps.
+- Audit history for risk scoring, control changes, acceptance, plan activation, incident decisions, tests, evidence, approvals and closure.
+
+The continuity capability must remain practical for a small business: use a concise set of critical processes, clear owners and tested recovery instructions rather than paperwork-heavy enterprise procedures. RTO/RPO targets must not be presented as achieved until supported by actual infrastructure and successful timed recovery tests. AI may help classify risks, summarise incidents and draft plans, but it cannot accept risks, declare an incident legally resolved, make external notifications or approve return to service without authorised human decisions.
+
+The detailed risk taxonomy, scoring matrix, critical-process inventory, RTO/RPO values, recovery dependencies, incident severity rules, communication contacts, test schedule and evidence-retention rules remain to be specified and validated. Nepal legal reporting, privacy/breach notification, insurance, employment, safety and sector-specific obligations must be reviewed by qualified professionals before launch and when the business changes.
+
+**Implementation status:** Business capability approved; detailed risk model, continuity plans, recovery objectives, test procedures and professional validation remain pending.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2140,6 +2168,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-093 | Complete contract lifecycle management: contract register and parties, versions, obligations, reviews and approvals, legally valid signatures, renewals, notices, disputes, amendments, termination, retention, access controls and audit history | Selected — Option 4; Nepal contract, labour, electronic-signature, consumer, tax, privacy, cross-border and retention requirements pending professional legal/accounting validation |
 | DB-094 | Complete business insurance management: property, inventory, vehicle, employee-related, liability, cyber and transit policies as applicable; coverage/exclusions, insured values, premiums, renewals, claims/evidence, insurer contacts, risk assessments, comparisons and approval controls | Selected — Option 4; Nepal insurance regulation, compulsory cover, employment, property, transit, cyber, privacy and retention requirements pending qualified local validation |
 | DB-095 | Complete compliance management: legal/regulatory obligation register, business licences and permits, tax, consumer/e-commerce, employment, import/customs, product safety, privacy, cybersecurity, inspections, deadlines, evidence, risk assessments, corrective actions, professional reviews and owner dashboards | Selected — Option 4; Nepal legal, tax/accounting, customs and sector-specific requirements require qualified professional validation and ongoing review |
+| DB-096 | Complete risk and business continuity management: enterprise risk register, scoring and controls, supplier/operational/cyber/legal risks, incident response, business impact analysis, continuity and disaster recovery plans, backup/restore validation, exercises, communications and owner dashboards | Selected — Option 4; Nepal legal reporting, privacy, breach notification, insurance, employment, safety and sector-specific obligations require professional validation |
 
 ## 10. Approval gate
 
