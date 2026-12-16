@@ -68,7 +68,7 @@ No detailed schema has been approved yet. Entity lists in the Phase 2 architectu
 
 | ID | Decision | Status |
 |---|---|---|
-| DB-001 | Supabase PostgreSQL is the selected database platform | Approved in Phase 2 |
+| DB-001 | PostgreSQL is the approved database engine; Supabase is the selected managed platform | Approved by Business Owner in Phase 3 |
 | DB-002 | Supabase Auth is the selected identity provider | Approved in Phase 2 |
 | DB-003 | Plan for the Mumbai, India region, subject to confirmation that it is available for the chosen Supabase plan at project-creation time | Selected; availability verification pending |
 | DB-004 | Environment/project separation and cost model | Open |
