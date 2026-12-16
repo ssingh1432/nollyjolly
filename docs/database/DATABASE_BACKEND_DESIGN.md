@@ -547,6 +547,32 @@ Before launch, a Nepal-qualified lawyer must review the complete return/exchange
 
 Detailed eligibility matrices, category exceptions, evidence standards, pickup fees, refund timing, exchange pricing, complaint deadlines and role/approval thresholds remain open for detailed design and legal verification. This approval records the business requirement and safeguards only; it does not authorise implementation or live refunds.
 
+
+## 7.24 Electronics warranty and after-sales support (DB-024)
+
+**Business Owner selection: Option 4 — configurable warranty rules with automated claim checks, tracking and staff escalation.**
+
+NollyJolly must maintain clear warranty information for applicable electronics and provide customers with an online route to submit warranty claims. Warranty terms must be based on verified product, supplier and manufacturer information; the store must not invent, extend or promise coverage that has not been confirmed.
+
+The system must:
+- Record warranty applicability, duration, start/end rules, coverage scope, exclusions, responsible party (supplier, manufacturer or NollyJolly), claim channel and required documents for each applicable product or product variant.
+- Support owner-configurable warranty rules by product, supplier and manufacturer, with controlled precedence where more than one rule applies. Product-specific disclosed terms must remain traceable to the order.
+- Capture the warranty terms/version disclosed at purchase and preserve that snapshot with the order item so later catalogue edits do not rewrite an existing customer's purchase terms.
+- Allow customers to submit a claim online against an order item, including the reported fault, date noticed, description and proportionate supporting evidence such as photographs, videos, serial number or proof of purchase where relevant.
+- Run automated preliminary eligibility checks using purchase date, recorded warranty period, product identity, claim category and configured terms. The result is an initial assessment, not an irreversible legal decision.
+- Route unclear, disputed, exceptional or potentially statutory consumer-rights cases to trained staff or legal review. Warranty rules must not reduce rights available under applicable Nepalese law.
+- Track each claim through clear states such as submitted, eligibility check, awaiting information, under review, approved, rejected with reasons, repair arranged, replacement arranged, refund review, resolved and closed. Exact state transitions remain part of detailed workflow design.
+- Support repair, replacement and refund pathways, including supplier/manufacturer authorisation, service-centre details, shipment/pickup, item receipt, inspection, repair progress, replacement stock reservation and customer communication.
+- Require authorised human approval for refunds and material financial adjustments. Automation may check terms, gather evidence, recommend an outcome or prepare an approval request, but must not issue an unapproved refund.
+- Distinguish a warranty remedy from an ordinary change-of-mind return and link the claim to the existing returns/refunds process where appropriate without conflating their legal grounds.
+- Record claim decisions, evidence access, supplier/manufacturer communications, repair outcomes, replacement serial/variant details, refund approvals and customer notifications in an auditable history.
+- Use idempotency and controlled transitions to prevent duplicate repair requests, replacement dispatches, stock movements or refunds.
+- Provide clear customer-facing warranty terms before purchase and make the applicable terms easy to retrieve after purchase.
+
+Warranty periods, coverage, exclusions, repair obligations, statutory guarantees and the responsible party must be verified for each relevant product/supplier arrangement. Before launch, a Nepal-qualified legal adviser should review the customer-facing warranty terms and their interaction with applicable consumer-protection and e-commerce requirements. Supplier/manufacturer agreements and actual service capability must also be verified; the system must not promise a repair or replacement route that NollyJolly cannot operationally provide.
+
+Detailed warranty data fields, rule precedence, eligibility matrix, evidence standards, claim time limits, supplier/service-centre integrations, repair SLAs, approval limits and customer notification templates remain open for detailed design and legal/provider verification. This approval records the business requirement and workflow direction only; it does not authorise implementation, supplier commitments or live warranty decisions.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -586,6 +612,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-021 | Customer-facing order timeline, courier tracking where supported, estimated delivery information and proactive alerts for delays, failed attempts or unusual tracking activity; distinguish live courier data from last recorded status | Approved by Business Owner on 16 December 2026 (Option 4); courier capabilities, event mapping and thresholds pending |
 | DB-022 | Email, SMS and WhatsApp order notifications with owner-configurable event/channel rules, eligible fallbacks, bounded retries, delivery-status tracking and staff alerts for important failures; transactional messages separated from marketing consent | Approved by Business Owner on 16 December 2026 (Option 4); providers, templates, retry schedules and escalation rules pending |
 | DB-023 | Configurable returns, exchanges and refunds workflow with customer requests, condition/evidence assessment, inspection, pickup coordination, escalation and authorised refund approval; mandatory compliance with Nepalese consumer/e-commerce law, including lawful used-goods distinctions and protection for genuine defect/mismatch/late-delivery claims | Business requirement selected (Option 4) on 16 December 2026; final legal review, policy matrix and detailed workflow required before launch |
+| DB-024 | Configurable electronics warranty and after-sales workflow by product, supplier and manufacturer, with recorded terms, online claims, automated preliminary eligibility checks, claim tracking, staff escalation, and repair/replacement/refund tracking; refunds and material financial adjustments require authorised human approval | Approved by Business Owner on 16 December 2026 (Option 4); legal/provider verification and detailed schema/workflow pending |
 
 ## 10. Approval gate
 
