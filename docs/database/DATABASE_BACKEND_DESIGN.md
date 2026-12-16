@@ -2200,6 +2200,25 @@ NollyJolly will provide a central notification and reminder service supporting:
 
 **Security and governance requirements:** Notification content must not disclose sensitive personal, financial or business information to an unverified recipient. Verify destination ownership where appropriate, protect OTPs and links, use short-lived single-use tokens for sensitive actions, and never include passwords or secret credentials. Respect channel-specific consent, opt-outs, provider rules and applicable Nepalese law. Retries and fallback must not create duplicate financial actions or misleading status messages. Provider availability, pricing, sender registration, WhatsApp templates, push delivery and regional restrictions must be verified before enabling each channel. Notifications inform users; they do not themselves approve payments, refunds, access changes or other controlled actions.
 
+## 7.99 Central business intelligence, analytics and reporting
+
+**Decision: DB-103 — Option 4 approved (user marked highly recommended).**
+
+NollyJolly will provide a central business intelligence and reporting capability covering:
+
+- Operational dashboards for orders, fulfilment, customer support, returns, inventory, suppliers, staff and projects.
+- Sales, revenue, margin and profitability analysis by product, category, channel, period and customer segment.
+- Customer behaviour and retention analysis using appropriately minimised and aggregated data.
+- Inventory movement, stock ageing, demand forecasting, replenishment and supplier performance analysis.
+- Marketing campaign performance, conversion and return-on-advertising-spend analysis where reliable attribution data is available.
+- Employee, workload and project progress reporting, subject to role permissions and fair-use safeguards.
+- Financial reports, cash-flow analysis, budget-versus-actual comparisons and accounting exports, aligned with the approved accounting model.
+- Custom dashboards, filters, drill-downs, date comparisons, scheduled reports and controlled exports.
+- AI-assisted summaries, trend explanations, anomaly detection, forecasts and actionable recommendations.
+- Data freshness indicators, metric definitions, report ownership, source lineage and audit history.
+
+**Governance and accuracy requirements:** Reports must distinguish actual, estimated and forecast figures; show reporting periods, time zones, currencies, filters and data freshness; and use consistent, documented metric definitions. Financial figures must reconcile to authorised accounting records. AI-generated findings are advisory, cite the underlying data or reports, communicate uncertainty and must not fabricate causes or guarantees. Material decisions—including pricing, staffing, supplier suspension, budgets, refunds and financial commitments—remain subject to authorised human approval. Access to personal, employee, financial and commercially sensitive data must follow least-privilege permissions and applicable retention rules. Analytics must not silently expose restricted records through dashboards, exports or AI summaries. Forecasts and anomaly alerts require validation before operational reliance.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2318,6 +2337,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-100 | Complete unified business communication management: unified inbox, supported email/phone/WhatsApp/SMS/web chat/social channels, contact history, assignment, internal notes, templates, routing, response tracking, attachments, consent, escalation, analytics and audit | Selected — Option 4; provider availability/terms and Nepal privacy, consumer, telecom, marketing, employment, cross-border data and recording/consent requirements require validation |
 | DB-101 | Complete central business document and digital-file management | Option 4 | Approved; implementation and Nepal legal validation remain pending |
 | DB-102 | Central business notification and reminder management | Option 4 | Approved; provider availability, costs and legal requirements remain to be verified |
+| DB-103 | Central business intelligence, analytics and reporting | Option 4 (highly recommended) | Approved; metric definitions, data quality, privacy and forecast validation remain design requirements |
 
 ## 10. Approval gate
 
