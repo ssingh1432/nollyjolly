@@ -2247,6 +2247,27 @@ The platform will provide coordinated AI assistance and specialised capabilities
 
 The system must measure the actual percentage of eligible workflows completed automatically and report exceptions; it must not claim a 90% rate until production evidence supports that figure.
 
+## 7.101 Central AI control, governance and monitoring centre
+
+**Decision: DB-105 — Option 4 approved.**
+
+NollyJolly will provide an owner-controlled AI control centre to manage and monitor the AI-first operating model. It will include:
+
+- AI agent and capability registry, with purpose, owner, status, version and approved scope for each agent.
+- Role- and task-specific permissions, tool access, data access boundaries and environment restrictions.
+- Central approval queues showing proposed actions, evidence, expected impact, risk, requester/agent and authorised approvers.
+- Live and historical task monitoring, including queued, running, awaiting approval, completed, failed, cancelled and escalated states.
+- Model/provider configuration and approved model selection, with capability, region, data-handling, availability and cost review before changes.
+- Usage, token/compute consumption, provider charges, per-agent and per-workflow budgets, alerts and hard spending limits where provider controls allow.
+- Quality and performance evaluation: accuracy, task completion, human edit/rejection rates, false positives, latency, reliability and customer/business impact.
+- Automation coverage reporting, including the measured proportion of eligible workflows completed without manual intervention and reasons for exceptions.
+- Security and audit monitoring for agent identity, tool calls, data access, policy checks, approvals, execution results and configuration changes.
+- Failure handling, retry controls, pause/disable/rollback options, incident escalation and manual fallback procedures.
+- Agent testing and evaluation before release, version history, staged rollout, change approvals and rollback to a previously approved configuration.
+- Owner-configurable AI policies, risk tiers, approval thresholds, permitted operating hours and prohibited actions.
+
+**Governance requirements:** AI agents must use scoped identities and least-privilege access. The control centre itself must enforce server-side authorisation and MFA for privileged users. Agent logs and monitoring views must not expose secrets or bypass the permissions protecting customer, employee, financial or legal records. Model or provider changes require impact review, testing and authorised approval. Budgets and usage limits must fail safely; no agent may raise its own limits or grant itself permissions. The owner must be able to pause an agent or automation workflow and switch to a documented manual process. Audit records for approvals, policy changes and consequential agent actions must be protected from ordinary editing or deletion.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2367,6 +2388,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-102 | Central business notification and reminder management | Option 4 | Approved; provider availability, costs and legal requirements remain to be verified |
 | DB-103 | Central business intelligence, analytics and reporting | Option 4 (highly recommended) | Approved; metric definitions, data quality, privacy and forecast validation remain design requirements |
 | DB-104 | AI-first business automation with specialised agents and human approval governance | Option 4 (highly recommended); target >90% automation of eligible routine workflows | Approved; automation rate is a measured target, with human approval gates and strict permission controls |
+| DB-105 | Central AI control, governance and monitoring centre | Option 4 | Approved; provider capabilities, budgets and operational thresholds require validation |
 
 ## 10. Approval gate
 
