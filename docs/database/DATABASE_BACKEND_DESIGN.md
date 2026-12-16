@@ -1399,6 +1399,23 @@ NollyJolly shall provide an owner-focused cash-flow capability covering:
 
 **Open design work:** Bank/account feeds and availability, settlement import methods, forecast horizons, assumptions, alert thresholds, currencies, treatment of restricted funds and report formats remain to be defined. Forecast quality depends on complete and reconciled source records; the system must disclose missing or stale inputs.
 
+## DB-068 — Complete profitability management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide profitability intelligence at product, variant where cost data permits, category and whole-business levels. The system will:
+- Calculate revenue and gross contribution using recorded sales, discounts, refunds, returns, purchase costs and allocated landed costs.
+- Include relevant operating expenses, payment fees, delivery subsidies, packaging, warranty/return costs and other recorded cost components in profitability reporting, with transparent allocation methods.
+- Distinguish revenue, gross profit, contribution, operating profit and net profit; distinguish margin from markup and disclose the calculation basis.
+- Provide historical trends, product/category comparisons, break-even analysis and configurable reports by period and channel where reliable data exists.
+- Show the effects of discounts, returns, tax treatment and cost changes without silently rewriting historical results. Preserve source transactions, cost versions, calculation methods and reporting snapshots as needed.
+- Offer AI-assisted explanations and improvement recommendations with supporting data, assumptions and uncertainty disclosed. AI output remains advisory and must not invent missing costs or present estimates as confirmed profit.
+- Reconcile reports to approved accounting records and flag incomplete, stale or unreconciled inputs; label estimates separately from verified accounting results.
+
+**Approval and safety boundaries:** Pricing changes, discount activation, supplier commitments, spending and other material business changes require approval by the owner or an authorised human under configured permissions. AI may not autonomously change prices, commit funds, post sensitive accounting adjustments or submit tax/accounting filings.
+
+**Open design work:** Exact profitability formulas, overhead allocation, treatment of taxes and returns, cost attribution, reporting periods, break-even assumptions and accountant-approved financial statement mappings remain to be specified and validated with a Nepal-qualified accountant before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1482,6 +1499,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-065 | Complete tax management: approved configurable rules, product/category classifications, inclusive/exclusive pricing, sales/purchase tax records, tax invoices, adjustments, filing-period reports, evidence, audit history and accountant review; no autonomous tax filing. | Selected — Option 4 |
 | DB-066 | Advanced expense management: expense capture, receipts, verification, recurring expenses, reimbursements, budgets, approval workflows, duplicate detection, accounting integration, cash-flow reporting and audit history. | Selected — Option 4 |
 | DB-067 | Complete cash-flow management: recorded/reconciled balances, forecasts, obligations, low-cash alerts, scenario planning, reports and AI-assisted advisory recommendations; transfers and commitments require human approval. | Selected — Option 4 |
+| DB-068 | Complete profitability intelligence: product/category/business profitability, landed and operating costs, returns, discounts, tax treatment, profit trends, break-even analysis and AI-assisted advisory recommendations; owner approval for pricing and business changes | Selected — Option 4; formulas, allocations and Nepal accounting/tax validation pending |
 
 ## 10. Approval gate
 
