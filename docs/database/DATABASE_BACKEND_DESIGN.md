@@ -906,6 +906,22 @@ Detailed exception triggers, customer response deadlines, restock limits, refund
 Detailed risk signals, thresholds, retention periods, restriction duration, customer messaging, appeal service levels and courier evidence quality remain open for schema/workflow design and Nepal legal/privacy review. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.40 Customer delivery-address changes after order placement (DB-040)
+
+**Selected business requirement: Option 4 — customer self-service address changes before dispatch, with server-side checks and staff escalation for exceptions.**
+
+- Provide a customer-facing way to request and confirm a delivery-address change while the order remains eligible and has not been dispatched. The order's original address and any previously confirmed address must remain in its history; store the newly confirmed address as a versioned change rather than silently overwriting the order-time snapshot.
+- Revalidate the new address using the delivery-area rules and available courier/service coverage. A saved address or map pin is not proof that a location is serviceable. Use the confirmed human-readable address, coordinates where available, delivery instructions and customer confirmation; allow manual correction where map/geocoding data is incomplete.
+- Recalculate delivery charges, free-delivery eligibility, delivery estimates and any applicable order totals using server-side rules. If the change creates an additional amount due or a refund/credit, explain it and obtain customer confirmation. Any refund or material financial adjustment follows the authorised approval process; never charge an additional amount without explicit customer agreement and a valid payment method.
+- Update courier instructions or booking details only after the change is validated and confirmed. If a courier booking already exists, verify whether the provider supports amendment or cancellation/rebooking; do not assume an API capability. Keep the order and courier records consistent and process provider events idempotently.
+- Escalate to staff when the new address is outside the service area, courier coverage or pricing cannot be confirmed, the order is being picked/packed or dispatched, the courier booking cannot be amended safely, or the change creates an unresolved payment/fulfilment issue. Staff decisions must follow role permissions and be audit-logged.
+- Once a shipment is dispatched, do not permit a silent customer-side overwrite. Provide a separate request workflow for courier/staff review, subject to courier capability, safety, cost and customer confirmation. Clearly communicate that a post-dispatch request is not guaranteed until confirmed by the courier or authorised staff.
+- Notify the customer of the accepted change or the reason it requires staff/courier handling. Preserve the original and revised address snapshots, actor, timestamps, validation results, customer confirmation, rule version, courier response, charge/refund calculation and staff interventions in the audit history.
+- Restrict access to precise address and location data to staff and providers who need it for fulfilment. Do not enable background location tracking. Apply the approved privacy, retention and customer-data access controls.
+
+Detailed eligibility cut-offs, address validation/geocoding provider, courier amendment capabilities, pricing rules, payment adjustments and staff permissions remain open for schema/workflow design and provider/legal verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -961,6 +977,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-037 | When an order contains unavailable items, separate available and unavailable order lines, notify the customer, and let them explicitly choose to wait, remove or cancel affected items; recalculate fulfilment, charges and payment consequences server-side with confirmation, idempotent stock/payment handling and full audit history | Approved by Business Owner on 16 December 2026 (Option 4); availability states, response windows, split-shipment rules and detailed financial workflows pending |
 | DB-038 | If an item becomes unavailable after payment, promptly offer the customer a refund, waiting for restock or a customer-approved alternative; disclose deadlines and price differences, require approval before substitution or extra charge, route refunds through authorised approval, and keep order/payment/stock records consistent and auditable | Approved by Business Owner on 16 December 2026 (Option 4); deadlines, refund/accounting rules, provider handling and detailed workflow pending legal/accounting verification |
 | DB-039 | Failed COD delivery handling: configurable, proportionate risk assessment using delivery history, customer confirmation and recorded reasons; customer notification and appeal; human approval before COD restriction | Approved by Business Owner in Phase 3; detailed rules and legal/privacy review pending |
+| DB-040 | Customer delivery-address changes: self-service before dispatch with delivery-area, courier and charge validation; staff/courier escalation for exceptions and post-dispatch requests | Approved by Business Owner in Phase 3; detailed cut-offs and provider verification pending |
 
 ## 10. Approval gate
 
