@@ -1434,6 +1434,24 @@ NollyJolly will provide controlled accounting-period management, including:
 
 **Open design work:** Financial-year dates, mandatory close checklist, materiality thresholds, locking permissions, reopening procedure, accounting treatment of prior-period corrections and statutory record-retention requirements must be confirmed with a Nepal-qualified accountant and legal/tax advisers before launch.
 
+## DB-070 — Financial fraud and suspicious-transaction management
+
+**Business decision:** Selected — Option 4.
+
+NollyJolly will provide layered financial fraud monitoring and investigation support, including:
+- Configurable risk checks for payments, refunds, chargebacks/disputes, COD patterns, account access and sensitive account changes.
+- Detection signals for duplicate or inconsistent transactions, unusual refund patterns, abnormal order/payment behaviour, repeated failed attempts and potential account takeover.
+- Risk scoring and rule explanations showing the signals and evidence that contributed; scores are indicators for review, not proof of fraud.
+- Real-time or near-real-time alerts where provider events and system capabilities support them, with clear distinction between confirmed provider outcomes, internal risk signals and delayed/unknown events.
+- Staff investigation queues, case notes, supporting evidence, assignment, escalation and documented outcomes.
+- Owner alerts for high-risk or repeated patterns, with configurable thresholds and controls to limit false positives and alert fatigue.
+- Audit history for rule changes, alerts, investigations, staff actions, customer communications and approvals.
+- Privacy-conscious monitoring, data minimisation, access restrictions and retention limits; use only lawful, relevant signals and avoid discriminatory or unsupported profiling.
+
+**Approval and safety boundaries:** Automated checks may flag, step up verification or temporarily hold an operation only under explicit, proportionate, owner-approved rules and applicable provider/legal requirements. Permanent restrictions, customer accusations, material financial decisions, refunds, reversals and release of held funds require authorised human review and a recorded reason. Customers must have an appropriate route to challenge mistaken restrictions. AI recommendations remain advisory and cannot autonomously transfer funds, approve refunds or impose permanent account restrictions.
+
+**Open design work:** Provider fraud tools and webhook capabilities, risk indicators and thresholds, false-positive review, evidence standards, chargeback handling, customer appeal procedures, privacy/legal basis, retention and staff permissions require detailed design and verification before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1519,6 +1537,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-067 | Complete cash-flow management: recorded/reconciled balances, forecasts, obligations, low-cash alerts, scenario planning, reports and AI-assisted advisory recommendations; transfers and commitments require human approval. | Selected — Option 4 |
 | DB-068 | Complete profitability intelligence: product/category/business profitability, landed and operating costs, returns, discounts, tax treatment, profit trends, break-even analysis and AI-assisted advisory recommendations; owner approval for pricing and business changes | Selected — Option 4; formulas, allocations and Nepal accounting/tax validation pending |
 | DB-069 | Configurable financial years; monthly/quarterly/annual closing; reconciliation checks; pending-item alerts; authorised period locking and controlled reopening; adjustment journals and audit history | Selected — Option 4; dates, close checklist, permissions and Nepal accounting/legal requirements pending professional validation |
+| DB-070 | Layered financial fraud monitoring: risk checks, suspicious payment/refund and account activity detection, configurable scoring/rules, investigation queues, evidence, owner alerts and audit; sensitive restrictions and financial decisions require authorised human review | Selected — Option 4; provider capabilities, thresholds, privacy/legal basis and investigation procedures pending verification |
 
 ## 10. Approval gate
 
