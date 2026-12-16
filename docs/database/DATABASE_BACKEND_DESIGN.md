@@ -1211,6 +1211,22 @@ The legal test for conformity, materiality, acceptable variation, burden and sta
 
 Applicable product standards, mandatory warnings and labels, import/sale obligations, regulator notification, recall duties, customer notification and evidence-retention requirements must be verified for each relevant product category under current Nepal law and qualified legal/product-safety advice before launch. This records the business requirement only and does not authorise implementation.
 
+## Manufacturer or regulatory product recall management
+
+**Business Owner selection: Option 4 — managed recall workflow with verified notices, affected-product/customer identification, immediate protective controls, customer notification, coordinated remedies and human oversight.**
+
+- Support recall notices originating from manufacturers, suppliers, competent government or regulatory authorities, and other credible sources. Record the issuing organisation, source document or notice reference, publication/received date, affected market, reason, risk description, required actions and any stated deadlines.
+- Verify the notice and its applicability before treating it as a confirmed recall. Preserve the original notice and verification evidence. Unverified alerts must be flagged for urgent investigation and must not be presented to customers as confirmed official recalls.
+- Match affected products using reliable identifiers such as manufacturer/model, SKU, variant, batch/lot, serial-number range, production date and supplier records. Record match confidence and explicitly flag gaps where NollyJolly cannot identify affected units precisely. Do not assume every unit of a product is affected if the notice defines a narrower scope.
+- On a credible urgent risk, authorised staff can immediately place a precautionary hold on matching stock and prevent sale, reservation, picking and dispatch while verification continues. For a confirmed applicable recall, enforce the required sales/dispatch block. Record who imposed the hold, its scope, reason, time and subsequent review. No automated process may silently release recalled stock.
+- Identify affected purchase orders, receipts, inventory locations, shipments and customer order lines. Where traceability is incomplete, flag the uncertainty and escalate rather than claim that all affected customers have been found.
+- Prepare customer notifications using verified recall instructions, affected-product identifiers, clear risk information and safe next steps. Require human review and approval before external recall communications, except where a separately approved emergency procedure is legally necessary. Track notification attempts and confirmed delivery separately.
+- Coordinate supplier/manufacturer returns, customer collection, inspection, repair, replacement, refund or other remedy required by the recall and applicable law. Do not charge customers an improper fee or make statutory remedies conditional on supplier reimbursement. Refunds and material financial actions require authorised human approval.
+- Track recall milestones, deadlines, stock quarantine, customer responses, returned units, corrective actions, regulator/supplier communications and closure evidence. A recall may be closed, or stock released, only by an authorised person after verified evidence that the relevant actions are complete and release is legally and technically appropriate.
+- Link recalls to product safety incidents, complaints, warranties, returns/refunds and supplier quality records. Maintain a complete append-only audit trail, role-restricted evidence access, idempotent event processing and reporting for overdue or unresolved actions.
+
+Recall triggers, regulator reporting and deadlines, customer notification requirements, remedies, disposal/return rules, evidence retention and authority to release affected products must be verified against current Nepal law and qualified legal/product-safety advice before launch. This records the business requirement only and does not authorise implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1284,6 +1300,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-055 | Expired/invalid/unfulfilled warranty reports: preserve purchase-time warranty terms, verify supplier/manufacturer coverage, investigate disputed claims and provide authorised lawful remedies | Approved by Business Owner in Phase 3 (Option 4); statutory warranty interaction, provider obligations and detailed remedy rules pending Nepal legal/provider verification |
 | DB-056 | Product differs from advertised specifications: preserve purchase-time listing snapshot, compare order/variant/dispatch details, investigate supplier/quality issues and provide authorised lawful remedy | Approved by Business Owner in Phase 3 (Option 4); conformity standards, acceptable variation and remedy deadlines pending Nepal legal review |
 | DB-057 | Missing/incorrect product safety information: online report, verified-source checks, immediate risk escalation, proportionate stock/sales holds and authorised corrective action | Approved by Business Owner in Phase 3 (Option 4); category-specific standards, regulator duties and notification rules pending Nepal legal/product-safety verification |
+| DB-058 | Manufacturer/regulatory recalls: verify notices, trace affected products and customers, apply precautionary/confirmed recall controls, coordinate approved notifications and remedies, and retain authorised oversight | Approved by Business Owner in Phase 3 (Option 4); Nepal regulator deadlines, notification duties, remedy and release rules pending legal/product-safety verification |
 
 ## 10. Approval gate
 
