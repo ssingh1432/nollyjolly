@@ -657,6 +657,29 @@ Owner-configurable security policies must balance risk and usability. Policies c
 
 Detailed session model, policy defaults, MFA methods, risk thresholds, alert channels, account recovery verification, privacy retention periods and customer-facing security settings remain open for detailed design and provider/legal verification. This approval records the business requirement and direction only; it does not authorise changes to a live authentication project or production account settings.
 
+
+## 7.28 Customer sign-in methods and identity-provider choices (DB-028)
+
+**Business Owner selection: Option 4 — email/password, Google sign-in, phone-number OTP, and additional supported sign-in providers where justified.**
+
+NollyJolly should offer convenient sign-in choices while keeping one consistent customer account and security model. The selected direction is:
+- Support email address and password sign-in, with verified email and secure password recovery.
+- Support Google sign-in through the approved authentication platform, subject to provider configuration and current platform support.
+- Support phone-number sign-in using one-time passwords (OTP), subject to reliable Nepal delivery, provider availability, abuse prevention and a verified cost model.
+- Allow additional reputable identity providers only when they are supported by the selected authentication platform and make practical sense for NollyJolly's Nepalese customers. The owner must approve each provider before it is enabled.
+- Treat all sign-in methods as ways to authenticate the same customer identity, not as separate customer accounts by default. Account linking must use a secure, verified process that prevents an attacker from attaching their identity provider to another person's account.
+- Let customers choose from the enabled methods; do not require a customer to use a social provider or provide a phone number unless a specific, lawful business workflow genuinely requires it.
+- Keep account recovery available when a customer loses access to one sign-in method. Recovery must verify account ownership and must not allow support staff to bypass security checks informally.
+- Apply consistent rate limits, abuse detection, session controls, MFA options and security notifications across supported sign-in methods. A successful Google or OTP sign-in does not automatically remove the need for step-up verification for sensitive account changes.
+- Do not store provider passwords or OTP secrets in NollyJolly application tables. Use the authentication provider's supported secure flows; never expose provider secrets in browser code or logs.
+- Store only the minimum provider identity references and account-linking metadata required for authentication and support. Avoid collecting unnecessary social profile information.
+- Provide clear customer-facing explanations of the available methods and any phone/SMS charges or delivery limitations where applicable. Separate authentication messages from promotional marketing consent.
+- Test new-user registration, existing-account sign-in, verified account linking/unlinking, duplicate-account handling, lost-device recovery, OTP expiry/replay, rate limits, provider outage/fallback, session revocation and cross-platform behaviour before enabling each method.
+
+The additional-provider requirement is conditional, not a commitment to integrate every available provider. Before enabling a provider, verify that it is supported by the chosen Supabase Auth configuration, available to the target customer base, consistent with privacy/legal obligations, operationally supportable and cost-effective. The owner-facing settings should remain simple: enable only approved methods and show their operational status.
+
+The exact provider list, OTP delivery provider and cost limits, phone-number verification rules, account-linking rules and fallback behaviour remain open for detailed design and provider/legal verification. This decision records the business direction only; it does not authorise live authentication changes or external provider activation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -700,6 +723,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-025 | Owner-controlled product recall and safety-warning workflow with affected-product/order identification, stock quarantine and sale/dispatch blocking, supplier coordination, customer safety notifications, remedy tracking and auditable closure; urgent credible risks are escalated and stock release/closure require authorised human decisions | Approved by Business Owner on 16 December 2026 (Option 4); legal/regulatory verification and detailed schema/workflow pending |
 | DB-026 | Configurable customer complaint and dispute management with online intake, automated category/priority suggestions, assignment, response targets, escalation, linked operational cases, customer updates, review/reopen handling and complete auditable resolution history | Approved by Business Owner on 16 December 2026 (Option 4); legal verification and detailed schema/workflow pending |
 | DB-027 | Secure customer account lifecycle with registration, email verification, password recovery, MFA, configurable security policies, suspicious-login detection and alerts, customer-controlled session review/revocation, and audited account recovery | Approved by Business Owner on 16 December 2026 (Option 4); provider verification and detailed schema/workflow pending |
+| DB-028 | Offer email/password, Google sign-in, phone-number OTP and additional approved identity providers where supported and justified; maintain one secure customer identity with verified account linking and consistent recovery/security controls | Approved by Business Owner on 16 December 2026 (Option 4); provider availability, costs and detailed workflows pending |
 
 ## 10. Approval gate
 
