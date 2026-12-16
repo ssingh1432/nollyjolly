@@ -957,6 +957,24 @@ Detailed slot granularity, operating calendars, cut-off rules, capacity definiti
 Detailed delay thresholds, promised-date calculation, stale-feed rules, estimate confidence, notification cadence, courier event mappings, escalation service levels, case closure criteria and compensation policy remain open for schema/workflow design and provider/legal verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
 
 
+## 7.43 Delivery confirmation and proof of delivery (DB-043)
+
+**Selected business requirement: Option 4 — use courier delivery evidence, such as OTP or authorised proof of delivery where supported; notify the customer, allow problem reports and escalate missing or disputed confirmations to staff.**
+
+- Treat delivery confirmation as a shipment-level event. For split orders, confirm each parcel independently and mark the overall order delivered only when all required shipments have reached an appropriately verified terminal state or an authorised exception has been recorded.
+- Use the courier's authenticated delivery event and available proof of delivery where the provider supports it. Possible evidence includes a provider-verified delivery OTP, recipient acknowledgement, timestamp, delivery location or authorised proof document/photo, but collect only evidence that is necessary, lawful, proportionate and actually supported by the selected courier and contract. Do not assume every courier provides every evidence type.
+- Where a delivery OTP is used, generate or obtain it through a secure, purpose-bound process; keep it short-lived and single-use, rate-limit attempts, avoid exposing it in public tracking pages or ordinary staff notes, and store only a protected verification result or appropriately protected representation. Define a safe fallback for customers who cannot receive or use an OTP, with authorised alternative proof and staff review rather than automatic failure.
+- Notify the customer when delivery is reported as complete, identifying the relevant shipment and providing a simple way to report non-receipt, damage, missing items or delivery to the wrong person/location. Distinguish courier-reported delivery from independently verified customer acknowledgement; do not claim the customer personally received the parcel unless the evidence supports that statement.
+- Provide a clear reporting window and accessible support route, but do not use an internal reporting deadline to remove statutory consumer rights or prevent a customer from raising a legitimate later-discovered issue. Preserve the applicable returns, warranty, complaint and legal processes.
+- If courier evidence is missing, contradictory, unverifiable or disputed, or the customer reports non-receipt, create a staff exception case. Staff must investigate with the courier and customer, record evidence and outcome, and follow role permissions. Do not automatically close a dispute, deny a claim or issue a refund solely from a courier status flag.
+- Do not automatically trigger a refund, replacement, COD settlement, customer penalty or account restriction from a delivery event alone. Financial remedies and material adjustments follow the authorised approval process; COD reconciliation must use verified courier/remittance records and the approved reconciliation workflow.
+- Protect proof-of-delivery data, especially photographs, signatures, OTPs and precise location information. Restrict access to staff with a fulfilment or dispute-resolution need, protect customer access, apply retention/deletion rules reviewed for legal requirements, and avoid unnecessary collection of bystander images or sensitive information.
+- Process provider events idempotently and defend against duplicate, delayed, out-of-order, forged or contradictory callbacks. Verify provider authenticity/signatures where available; preserve provider event identifiers, verification outcome, evidence references, timestamps, notification status, customer reports, staff investigation and final resolution in an auditable history.
+- Where a courier does not provide reliable electronic evidence or an integration is unavailable, support a controlled manual confirmation workflow with the source, staff identity, time, evidence reference and review status clearly recorded. Manual entry must not be presented as a provider-verified event.
+
+Detailed OTP delivery and fallback methods, evidence types, customer reporting windows, retention periods, courier event authentication, manual verification permissions and COD reconciliation rules remain open for schema/workflow design and courier/legal/privacy verification. This decision records the business requirement and safeguards only; it does not authorise implementation.
+
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -1015,6 +1033,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-040 | Customer delivery-address changes: self-service before dispatch with delivery-area, courier and charge validation; staff/courier escalation for exceptions and post-dispatch requests | Approved by Business Owner in Phase 3; detailed cut-offs and provider verification pending |
 | DB-041 | Customer delivery date/time changes: self-service selection before dispatch with capacity, courier, location and charge validation; staff escalation for exceptions | Approved by Business Owner in Phase 3; slot rules and provider capabilities pending verification |
 | DB-042 | Delivery delays: automated detection and customer notification, reliable revised estimates, staff escalation for serious cases, and resolution tracking through delivery | Approved by Business Owner in Phase 3; thresholds and provider mappings pending verification |
+| DB-043 | Delivery confirmation: courier evidence/OTP or authorised proof where supported, customer notification and problem reporting, with staff escalation for missing or disputed proof | Approved by Business Owner in Phase 3; courier evidence and legal/privacy controls pending verification |
 
 ## 10. Approval gate
 
