@@ -2181,6 +2181,25 @@ NollyJolly will provide a central document and digital-file management capabilit
 
 **Security and governance requirements:** Documents must inherit the access restrictions of their business domain. Employee, financial, identity, legal and other sensitive records require appropriately restricted access. Public links must be time-limited and revocable where supported. Malware scanning, file-type and size limits, encryption, backup and restore testing are required. AI must not bypass permissions, make legal determinations, approve documents, apply signatures or dispose of records autonomously. Retention and deletion must preserve statutory records and active legal holds. The precise electronic-signature, privacy, retention and evidentiary requirements must be validated by qualified Nepalese legal/accounting professionals before launch.
 
+## 7.98 Central business notification and reminder management
+
+**Decision: DB-102 — Option 4 approved.**
+
+NollyJolly will provide a central notification and reminder service supporting:
+
+- Email, SMS, WhatsApp, in-website notifications and mobile push notifications where providers, devices and platform policies support them.
+- Customer, staff, supplier and owner notification audiences with role-appropriate content.
+- Event-triggered messages for orders, payments, shipments, returns, refunds, complaints, approvals, tasks, supplier activity, compliance deadlines and other approved workflows.
+- Scheduled, recurring and time-sensitive reminders, with configurable escalation rules.
+- Reusable, versioned templates with Nepali, English and Hindi content and controlled variable substitution.
+- Per-channel and per-event preferences, quiet-hour rules where appropriate, and language selection.
+- Separate transactional, security and promotional message classifications; promotional delivery requires the appropriate consent and lawful basis.
+- Delivery provider references, queued/sent/delivered/failed status where available, retry policies, fallback channels and failed-message review.
+- Rate limits, deduplication, idempotency, provider cost monitoring, delivery analytics and audit history.
+- A unified notification history linked to the relevant customer, order, shipment, staff task or business record.
+
+**Security and governance requirements:** Notification content must not disclose sensitive personal, financial or business information to an unverified recipient. Verify destination ownership where appropriate, protect OTPs and links, use short-lived single-use tokens for sensitive actions, and never include passwords or secret credentials. Respect channel-specific consent, opt-outs, provider rules and applicable Nepalese law. Retries and fallback must not create duplicate financial actions or misleading status messages. Provider availability, pricing, sender registration, WhatsApp templates, push delivery and regional restrictions must be verified before enabling each channel. Notifications inform users; they do not themselves approve payments, refunds, access changes or other controlled actions.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2298,6 +2317,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-099 | Complete meeting and appointment management: internal/external meetings, participants and availability, invitations, calendar integration, agendas, minutes, decisions, action items, approvals, attachments, recurring meetings, reminders, attendance, follow-ups and searchable history | Selected — Option 4; Nepal privacy, employment, recording/consent, evidence, electronic-signature and retention requirements require professional validation |
 | DB-100 | Complete unified business communication management: unified inbox, supported email/phone/WhatsApp/SMS/web chat/social channels, contact history, assignment, internal notes, templates, routing, response tracking, attachments, consent, escalation, analytics and audit | Selected — Option 4; provider availability/terms and Nepal privacy, consumer, telecom, marketing, employment, cross-border data and recording/consent requirements require validation |
 | DB-101 | Complete central business document and digital-file management | Option 4 | Approved; implementation and Nepal legal validation remain pending |
+| DB-102 | Central business notification and reminder management | Option 4 | Approved; provider availability, costs and legal requirements remain to be verified |
 
 ## 10. Approval gate
 
