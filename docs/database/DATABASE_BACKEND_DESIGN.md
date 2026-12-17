@@ -3493,6 +3493,108 @@ Monitoring must not create a second uncontrolled repository of personal data or 
 
 **Status:** Business requirements selected. Exact thresholds, metrics, tools, providers, backup contact, runbooks, retention schedule, baseline tuning, legal review and operational ownership remain to be specified and validated. No production monitoring, alert channel or infrastructure setting is changed by this design decision.
 
+## DB-150 — AI-recommended, human-approved database maintenance governance
+
+**Decision: Option 4 selected, with the owner's additional maintenance safety, approval tiers, pre-change validation, maintenance-window, archival, recovery, capacity, AI-guardrail and reporting requirements.**
+
+NollyJolly will use a risk-tiered maintenance model. AI may inspect permitted metadata, explain findings, recommend actions and prepare scripts or plans. It cannot independently approve or execute restricted maintenance, bypass change controls, or alter protected business records.
+
+### 1. Three maintenance risk tiers
+
+| Tier | Examples | Execution rule |
+|---|---|---|
+| Safe | Read-only health checks, statistics updates, routine VACUUM/ANALYZE where supported and appropriately configured, bounded cleanup of temporary files | May run automatically under tested, documented schedules and resource limits |
+| Controlled | Index rebuilds/reindexing, partition changes, archival jobs, material configuration changes and other operations with meaningful locking or performance impact | Run only in an approved maintenance window after staging validation; notify owner/DBA and retain a change record |
+| Restricted | Any operation that deletes, truncates, rewrites or materially changes orders, payments, refunds, inventory, customer, employee, accounting or other protected business records | Explicit approval, fresh MFA and a second authorised approver; AI must never execute independently |
+
+- Classify operations by actual impact, not merely by SQL command name. A seemingly routine operation that can block checkout or alter business meaning must be elevated to the appropriate tier.
+- Record the exact action/script and version, target environment and objects, requester, approvers, execution identity, start/end time, result, evidence and approval expiry.
+- Approval is scoped to the exact reviewed change and expires after its defined window; material changes require new approval.
+- Separate preparation, review, approval and execution privileges. No shared administrator identity.
+
+### 2. Mandatory checks before changes
+
+Before any Controlled or Restricted production maintenance:
+
+- Create a fresh backup/snapshot where supported and verify that it is restorable. A backup success message alone is not proof of recoverability.
+- Test the exact change on a staging copy using masked or synthetic data, recording results, duration, resource use and observed lock impact.
+- Produce a dry-run or impact report showing affected tables/objects, estimated row/object counts, expected duration, lock level/impact, dependencies and customer/business workflows at risk.
+- Prepare a written rollback or forward-recovery plan, including a clear stop/abort condition and maximum acceptable runtime.
+- Confirm the maintenance window, freeze-period status, required approvals, monitoring coverage and named person responsible for stopping the job.
+- If a reliable dry run, restore point or safe recovery method is not technically possible, document the limitation and require an explicit risk decision before proceeding; Restricted work must not proceed without its required safeguards.
+
+### 3. Maintenance windows and automatic pause
+
+- Choose low-traffic windows from measured traffic and workload data, not assumptions. Reassess windows as business patterns change.
+- Configure freeze periods for major sales, campaigns, Nepal festivals such as Dashain and Tihar, month-end accounting close and tax deadlines. Emergency maintenance during a freeze requires explicit owner approval and a documented reason.
+- Give customers advance notice for planned downtime when service interruption is expected, and communicate scope and expected availability honestly.
+- Automatically pause or abort eligible maintenance when checkout errors, database CPU/resource use, connection pressure, lock waits or other agreed safety signals exceed tested thresholds.
+- Do not automatically resume a paused high-risk job without checking its state and obtaining any required approval. Emergency maintenance must preserve evidence and follow the incident/change process.
+
+### 4. What routine maintenance monitors and manages
+
+- Tune VACUUM and ANALYZE settings per table, with special attention to high-churn tables such as carts, sessions and inventory/reservation records.
+- Detect table/index bloat using documented, workload-appropriate thresholds.
+- Review unused, duplicate, invalid and inefficient indexes. Do not drop or rebuild indexes solely from an AI recommendation; validate query coverage and workload impact first.
+- Generate query optimisation recommendations from slow-query and workload evidence, then test proposed changes on staging.
+- Detect long-running transactions and sessions that delay vacuuming, cleanup or other maintenance.
+- Review database engine versions, extensions, configuration and security patches on a defined schedule; assess compatibility and provider-managed maintenance notices.
+- Verify which controls are available under the selected Supabase/PostgreSQL plan. Use supported provider operations rather than assuming unrestricted host-level database access.
+
+### 5. Archival, retention and cleanup
+
+- Define retention rules by data category and purpose, consistent with applicable Nepal tax, accounting, consumer, employment, privacy and other legal requirements. Exact periods and legal bases require confirmation by a qualified Nepal accountant/lawyer.
+- Prefer encrypted, access-controlled archival to appropriate lower-cost storage over deleting historical orders, accounting records, audit evidence or other records that must remain available.
+- Preserve stable identifiers, relationships, provenance, timelines and retrieval capability for archived records. Archiving must not reactivate orders, payments, reservations, notifications or other completed operations.
+- Use soft-delete or reversible deactivation where appropriate before any eligible hard deletion. Hard deletion requires expiry of the holding period, legal-hold checks, dependency checks and the appropriate approval.
+- Schedule cleanup of expired sessions, abandoned carts and temporary data using bounded batches and a maximum row/object count per run. Monitor runtime and impact; do not run unbounded destructive jobs.
+- Automatically exclude records under legal hold, dispute, complaint, investigation, recall, security incident or other preservation requirement from routine cleanup.
+- Apply deletion/anonymisation rules consistently to replicas, exports, archives and backups as technically and legally required; document provider limitations and expiry behaviour.
+
+### 6. Recovery and post-maintenance verification
+
+- Enable point-in-time recovery where supported and affordable, and perform documented restore drills at least quarterly.
+- Retain the pre-change backup/snapshot until the change has passed verification and the defined safety-retention period has elapsed.
+- After maintenance, verify expected row/object counts, order totals, payment/refund totals, inventory balances and ledger consistency, relevant indexes/constraints, application health and a controlled checkout test.
+- Compare before/after metrics and confirm that critical jobs, webhooks and scheduled tasks are healthy. Reconcile external payment/courier state where relevant before resuming affected workflows.
+- Preserve an integrity-protected, append-only record of every maintenance recommendation, approval, script/version, execution, pause/abort, verification and recovery action outside the primary production database.
+- If verification fails, stop further dependent work, preserve evidence, alert the owner and follow the approved rollback or forward-recovery plan. Never silently patch financial or inventory history.
+
+### 7. Capacity management
+
+- Alert at 70%, 85% and 95% of applicable storage and connection limits; include memory/resource limits where the provider exposes reliable metrics.
+- Produce a monthly growth forecast covering database tables, indexes, archives, backups and object storage, with assumptions and uncertainty.
+- Track table and index growth to identify emerging capacity pressure. Recommend optimisation, lawful archival, retention review or an appropriately sized plan upgrade before limits threaten checkout or recovery.
+- Capacity recommendations are advisory; plan upgrades and paid commitments require authorised approval.
+
+### 8. AI maintenance guardrails
+
+- AI receives only schema metadata, database statistics, query plans and masked/minimised samples approved for the relevant data classification. It must not receive raw customer, employee, payment or credential data for routine maintenance analysis.
+- Every recommendation must explain the observed issue, evidence, reason, expected benefit, risk, estimated impact, proposed steps, validation plan and rollback/recovery steps.
+- A human may reject, edit or defer any recommendation. Record the decision and rationale; use rejected recommendations for controlled quality evaluation without feeding sensitive data into model training or external providers.
+- AI-generated SQL must be reviewed, version-controlled, security-checked and tested on staging before any production execution.
+- Enforce the approved AI provider/data-transfer rules and separate AI identities with least privilege. No self-granted permissions, approval bypass, or production execution of Restricted actions.
+
+### 9. Reporting and continuous improvement
+
+- Produce a monthly owner maintenance report covering jobs planned/run, approvals, outcomes, failures/aborts, space reclaimed, query/performance changes, capacity trends, restore-test status and outstanding risks/approvals.
+- Conduct a documented post-incident review whenever maintenance causes or contributes to slowdown, downtime, data inconsistency or recovery work. Record cause, impact, timeline, corrective actions, owner and due date.
+- Review risk tiers, thresholds, maintenance windows, freeze periods, scripts, provider capabilities and approval lists periodically and after material incidents.
+
+### 10. Small-business implementation priority
+
+Implement in this order:
+
+1. Automated backups with verified restore tests.
+2. Routine, bounded VACUUM/ANALYZE and read-only health checks.
+3. The three-tier maintenance and approval model.
+4. Measured maintenance windows, freeze periods and automatic pause safeguards.
+5. Storage/connection alerts and table/index growth monitoring.
+6. Staging tests, dry-run reports, explicit stop conditions and post-change verification.
+7. AI-generated recommendations, bloat analysis and archival automation only after the foundational controls are operating reliably.
+
+**Status:** Business requirements selected. Exact maintenance jobs, thresholds, windows, freeze calendars, approval identities, MFA enforcement, backup/restore capabilities, retention periods, legal requirements and provider-specific implementation remain to be specified and tested. No production maintenance job, database setting, backup configuration or data-retention action is changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -3628,6 +3730,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-117 | Customer and business data lifecycle: privacy requests, configurable retention, legal holds, secure deletion, anonymisation/pseudonymisation, dependency checks, backup-expiry handling, approval workflows, verification and preservation of legally required financial/audit records | Selected — Option 4; retention periods and legal bases require Nepal legal/accounting and provider verification |
 | DB-118 | Tamper-resistant audit history: actor/action/time/source, before-and-after values where safe, approvals, append-only access, integrity verification, protected external backups, alerts and controlled owner access | Selected — Option 4; event catalogue, retention, cryptographic controls, external storage and alert thresholds remain to be specified and tested |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
+
+| DB-150 | AI-recommended, human-approved database maintenance governance with three risk tiers, pre-change backup/restore validation, staging dry runs, controlled maintenance windows and freeze periods, bounded cleanup and archival, recovery verification, capacity management, AI guardrails and monthly reporting | Option 4 with owner's additional requirements | Approved; exact jobs, thresholds, approvals, provider capabilities, retention and Nepal legal requirements remain to be specified and tested |
 
 ## 10. Approval gate
 
