@@ -4198,6 +4198,69 @@ NollyJolly will maintain a central, protected audit and compliance evidence capa
 
 **Status:** Business requirements selected. Exact event catalogue, schemas, integrity mechanism, independent storage, evidence formats, role matrix, retention periods, legal-hold procedures, alert thresholds and evidence-pack templates remain to be specified, provider-verified and professionally validated. No audit service, storage bucket, logging configuration or production system is created or changed by this design decision.
 
+
+## DB-158 — Comprehensive disaster recovery and emergency business continuity
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use a comprehensive, tested disaster-recovery and business-continuity approach for serious incidents such as database corruption, accidental deletion, ransomware, hosting failure, regional disruption or prolonged provider outages. Recovery must protect data integrity and resume the most important business operations safely. Backups alone are not considered a complete recovery plan.
+
+### 1. Independent protected backups and recovery points
+
+- Maintain encrypted backups independent of the primary production database and, where practical, in a separate account or security boundary so a compromised production credential cannot also destroy every recovery copy.
+- Use point-in-time recovery (PITR) where the selected Supabase plan and provider capabilities support it; verify actual retention, recovery-point granularity, regional limitations, exportability and restore procedures before relying on it.
+- Keep documented backup schedules, retention tiers, encryption/key ownership, access restrictions, integrity checks and backup-failure alerts.
+- Preserve required database, object-storage/media, configuration and migration artefacts together as a recoverable system; a database backup alone may not restore the complete service.
+- Never describe a backup as recoverable until a restore has been successfully tested.
+
+### 2. Isolated recovery environment and controlled restoration
+
+- Maintain documented steps to create or use an isolated recovery environment that is separated from compromised production credentials and systems.
+- Restore and inspect data in isolation before authorising production cutover. Validate schema/migration compatibility, access controls, RLS, secrets, storage references, application compatibility and security posture.
+- Preserve the original affected environment and evidence where incident investigation or legal obligations require it.
+- Require explicit owner/authorised technical approval for major restore, failover or production cutover decisions; emergency authority and named backups must be documented.
+- Do not automatically overwrite a healthy production database with an older backup.
+
+### 3. Recovery priorities and emergency roles
+
+- Define recovery tiers for critical customer and business capabilities, including authentication and administration, catalogue, checkout/order acceptance, payment verification, inventory integrity, customer communications, fulfilment, accounting and reporting.
+- Document incident commander, business owner, technical recovery lead, communications lead and backup contacts; one person may hold multiple roles initially, but responsibilities and escalation paths must be clear.
+- Use the previously selected RPO 1 hour and RTO 8 hours as planning targets only, not guarantees. Validate whether the provider, plan, backup frequency, staffing and tested procedures can meet them; publish realistic service expectations.
+- Maintain a status/communications procedure for staff, customers, suppliers and providers, with approved message templates and privacy-conscious incident details.
+
+### 4. Transaction reconciliation and safe resumption
+
+- After restore or failover, reconcile orders, payment intents and provider transactions, gateway/bank settlements, refunds, COD collections/remittances, inventory reservations and movements, supplier payments and accounting entries against authoritative external evidence.
+- Identify transactions that may have completed externally after the restored database recovery point. Do not blindly replay queued jobs or webhooks.
+- Use idempotency keys, provider references, event/outbox state and reconciliation queues to prevent duplicate charges, refunds, notifications, stock deductions, order creation or supplier payments.
+- Keep uncertain transactions on hold for investigation; distinguish confirmed, pending, failed and unknown outcomes.
+- Resume business functions in a controlled order only after integrity checks and approval. Record all recovery actions and reconciliation adjustments in protected audit history.
+
+### 5. Incident detection, response and evidence
+
+- Connect critical backup, restore, corruption, availability and security alerts to the incident escalation process established in DB-149 and the security incident requirements in DB-143.
+- Preserve incident timeline, affected services/data, recovery points, decisions, approvals, commands/actions, evidence, communications, reconciliation results and post-incident findings.
+- AI may summarise masked telemetry, correlate events, draft runbooks and recommend recovery actions. It must not independently select a destructive recovery point, overwrite production, disable security controls, change privileged access or approve a major failover.
+- Provide safe manual procedures when automation, AI, messaging or a cloud provider is unavailable.
+
+### 6. Recovery drills and continuous improvement
+
+- Conduct regular restore and recovery drills in an isolated environment, including accidental deletion, corrupted data, unavailable hosting/provider and compromised-credential scenarios.
+- Test both database and media/configuration recovery, access-control restoration, application compatibility, reconciliation and operational communications.
+- Record measured recovery time and recovery point, failures, gaps, corrective actions, responsible owner and due dates. Increase drill frequency after major architecture or provider changes.
+- Do not run destructive drills against production. Any planned failover exercise must have explicit approval, scope, rollback plan and customer-impact assessment.
+
+### 7. Small-business implementation priority
+
+1. Verify independent backups and the actual restore/PITR capabilities of the selected provider plan.
+2. Write and assign a concise emergency contact and recovery runbook.
+3. Perform an isolated database restore and verify essential business records.
+4. Add object-storage/configuration recovery and transaction reconciliation.
+5. Test incident communications, controlled production cutover and safe queue resumption.
+6. Expand to scheduled full recovery drills, measured RPO/RTO and AI-assisted incident analysis.
+
+**Status:** Business requirements selected. Exact backup providers, retention, PITR availability, recovery-region strategy, roles/contacts, recovery sequence, service priorities, measured RPO/RTO, drill schedule and legal/provider requirements remain to be specified, verified and tested. No backup configuration, recovery environment, database, production system or live service has been created or changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4349,6 +4412,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-156 | Intelligent reporting and exports across business modules: governed metrics, custom dashboards, scheduled reports, AI-assisted explanations/forecasts, secure downloads, privacy and role-based controls | Option 4 | Approved; report catalogue, metric definitions, permissions, export approvals, schedules, retention, refresh objectives and AI evaluation remain to be specified and tested |
 
 | DB-157 | Comprehensive protected audit and compliance evidence: human/AI actor trails, before/after changes, approval links, evidence provenance, searchable timelines, investigations, integrity controls, legal holds and authorised evidence exports | Option 4 | Approved; event catalogue, integrity/storage mechanisms, role matrix, retention, legal holds, alert thresholds and evidence-pack formats remain to be specified and validated |
+
+| DB-158 | Comprehensive disaster recovery and business continuity: independent protected backups, PITR where supported, isolated recovery, documented emergency roles and priorities, transaction reconciliation, recovery drills and AI-assisted incident analysis under owner control | Option 4 | Approved; provider capabilities, retention, recovery roles, measured RPO/RTO, runbooks, drills and legal requirements remain to be specified and tested |
 
 ## 10. Approval gate
 
