@@ -2576,6 +2576,7 @@ Requirements:
 
 **Decision DB-118: Option 4 — Advanced tamper-resistant audit system.**
 | DB-119 | Central configuration management and controlled changes | Option 4 | Approved |
+| DB-120 | Bulk data import and export | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2613,6 +2614,28 @@ Requirements:
 - Test configuration validation, authorization, environment isolation, activation, rollback and failure handling.
 
 Implementation details—including the settings schema, critical-setting classification, approval thresholds, secret storage and deployment integration—remain to be specified and tested. No live configuration is changed by this design decision.
+
+### 7.116 Bulk data import and export
+
+**Decision DB-120 — Option 4 approved.**
+
+NollyJolly will provide a controlled bulk data management capability for product catalogues, variants, inventory, suppliers, orders and approved business reports.
+
+Requirements:
+- Support CSV and Excel import/export, with additional formats only where justified and safely supported.
+- Provide reusable, versioned templates and explicit field mapping; validate column names, data types, required fields, relationships and permitted values.
+- Show a preview and validation summary before any import is committed.
+- Detect likely duplicates and conflicts; provide row-level errors and downloadable correction reports.
+- Process large files in background jobs with progress, safe retry and clear completion/failure status.
+- Use staged validation and atomic or safely chunked commits so a failed import cannot leave uncontrolled partial changes.
+- Require explicit approval for sensitive bulk updates, including prices, stock adjustments, financial records, permissions and customer-data changes.
+- Enforce role-based access, server-side authorization, data minimisation and export restrictions; sensitive personal data must not be included by default.
+- Record who uploaded, reviewed, approved, exported or applied each operation, including file/template version, outcome and affected record counts.
+- Provide safe recovery through validated compensating actions or restoration procedures; never silently overwrite immutable order snapshots, financial history or append-only inventory movements.
+- Protect files with size/type limits, malware scanning, private temporary storage, controlled download links and defined retention/deletion.
+- Test malformed files, duplicate submissions, concurrency, authorization, privacy leakage, large-file handling and interrupted jobs.
+
+Implementation details—including supported file limits, exact templates, chunking strategy, retention periods and recovery procedures—remain to be specified and tested. No live business data is imported or exported by this design decision.
 
 ## 8. Current design status and audit boundary
 
