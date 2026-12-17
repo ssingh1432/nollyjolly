@@ -5043,6 +5043,32 @@ Requirements:
 
 **Status:** Approved design requirement. Provider assessment checklist, review cadence, permitted data-classification matrix, contract requirements, incident notification thresholds, model-change test suite, exit checklist and approval limits remain to be specified and verified.
 
+### DB-188 — Evidence-based AI business recommendation governance
+
+**Decision: Option 4 — Evidence-based recommendations with transparent reasoning, risk-based verification, outcome tracking and human approval for consequential decisions.**
+
+AI recommendations must be treated as decision support, not as established facts or automatic authority to commit the business. Their reliability must be assessed against evidence and actual outcomes.
+
+Requirements:
+- Every material recommendation must identify its purpose, intended decision-maker, relevant business scope and date/time of the underlying data.
+- Present supporting evidence and source provenance, including which internal records, approved external sources, calculations, models and assumptions were used. Distinguish verified facts, estimates, forecasts, opinions and missing information.
+- Explain the recommendation in clear human language, including key assumptions, confidence/uncertainty, expected benefits, estimated costs, risks, potential negative consequences and plausible alternatives.
+- Show the relevant calculation or metric definitions where practical. Financial recommendations must distinguish revenue, gross margin, contribution, operating cost, cash flow and profit; forecasts must not be presented as actual results.
+- Check data freshness, completeness, consistency and reconciliation status before generating recommendations. Flag stale, missing, conflicting or unreconciled data and reduce confidence or withhold recommendations when evidence is insufficient.
+- Apply risk-based verification. Low-risk routine suggestions may use automated consistency checks and approved rules. Medium-risk recommendations require stronger corroboration and staff review. High-impact or legally/financially sensitive recommendations require reliable primary evidence and review by the owner, authorised approver or qualified professional as appropriate.
+- Do not treat agreement between multiple AI models as proof. Independent evidence and validated calculations take priority over model consensus.
+- Compare forecasts and recommendations with actual outcomes over time. Track forecast error, recommendation usefulness, realised benefits/costs, false positives, missed risks, human corrections and adverse outcomes.
+- Maintain versioned evaluation datasets and controlled tests using appropriate historical, synthetic or anonymised data. Avoid leaking confidential live data into unapproved model evaluation services.
+- Record recommendations, evidence references, model/provider/version, relevant assumptions, confidence, review decisions, modifications, reasons for acceptance/rejection, approvals and subsequent outcomes in protected audit history.
+- Allow authorised staff and the owner to accept, reject, edit, defer or request more evidence. Capture reasons proportionately without making the review process burdensome.
+- Escalate recommendations when evidence conflicts, confidence is low, data is stale, potential harm is material, or the proposed action exceeds the decision-maker's authority.
+- AI may prepare drafts and execute only low-risk actions covered by explicit, tested and revocable owner-approved rules. It cannot approve its own recommendation or bypass existing controls for prices, discounts, purchases, supplier commitments, refunds, payments, hiring, employment actions, legal/tax decisions, access changes or production operations.
+- Monitor recommendation quality by business domain and model/provider version. Pause or restrict an affected recommendation workflow when accuracy or safety falls below approved thresholds, and require re-evaluation before reactivation.
+- Use verified corrections and outcomes to propose improvements. Material changes to prompts, models, thresholds, data sources or decision rules require testing, versioning and appropriate human approval; AI cannot change its own authority or safety limits.
+- Present uncertainty honestly. Never fabricate evidence, sources, calculations, confidence scores or predicted outcomes.
+
+**Status:** Approved design requirement. Recommendation categories and risk thresholds, confidence methodology, evidence requirements, evaluation metrics, review cadence, retention and workflow-specific approval limits remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5254,6 +5280,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-186 | Governed AI access to business databases and query execution | Option 4 — approved business-data tools and curated read-only views by default; server/database-enforced least privilege, RLS and data classification; validated read-only queries with row/time/resource limits; masked sensitive data; audit and anomaly monitoring; writes only through authorised application workflows; production migrations governed by DB-185. | Approved; views/tools, roles/grants, query limits, sensitive-field rules and exception process remain to be specified and tested |
 
 | DB-187 | AI provider security and compromise governance | Option 4 — provider/model register and documented onboarding; periodic and event-driven security/privacy reviews; task- and data-classification-scoped access; model-version evaluation; isolated credentials and secret lifecycle; response validation; approved-only failover; provider/global kill switch; incident response, exit plan and protected audit; human approval for onboarding, sensitive scope changes and reactivation. | Approved; assessment checklist, review cadence, data matrix, contract terms, incident thresholds, test suite and exit checklist remain to be specified and verified |
+
+| DB-188 | Evidence-based AI business recommendation governance | Option 4 — recommendations disclose evidence/provenance, freshness, assumptions, uncertainty, expected benefits/costs/risks and alternatives; validate source data; risk-based verification and human review; compare forecasts with actual outcomes; track decisions and outcomes; versioned evaluation and audit; no AI self-approval or bypass of protected business controls. | Approved; risk thresholds, confidence method, evidence standards, metrics, review cadence, retention and workflow approval limits remain to be specified and tested |
 
 ## 10. Approval gate
 
