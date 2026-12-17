@@ -4824,6 +4824,27 @@ Requirements:
 
 **Status:** Approved design requirement. Dashboard metrics, alert severity and routing, permission matrix, emergency-pause scope, in-flight task handling, refresh/latency targets and mobile layout remain to be specified and tested.
 
+### DB-181 — AI-provider downtime and continuity management
+
+**Decision: Option 4 — Intelligent AI continuity management with approved provider alternatives, durable queues, deterministic non-AI operation and controlled recovery.**
+
+NollyJolly must remain operational and protect transaction integrity when one or more AI providers are unavailable. AI availability must not become a single point of failure for essential business operations.
+
+Requirements:
+- Maintain a verified dependency and capability status for each approved AI provider/model, including outage, degraded-service, quota, latency and authentication failures where observable.
+- Permit automatic provider/model failover only to an explicitly pre-approved alternative that is suitable for the task, meets the required quality and capability criteria, and is authorised for the task's data classification, jurisdiction and privacy constraints.
+- Do not send restricted or confidential data to an unapproved provider or broaden data access merely to preserve AI availability. If no eligible alternative exists, queue the task or escalate it to an authorised human.
+- Use durable queues for non-urgent tasks, with bounded retries, backoff, idempotency, deadlines, priority classes and clear task states. Prevent retry storms and duplicate execution.
+- Keep essential commerce and security operations available through deterministic, tested non-AI workflows wherever designed: checkout validation, order records, payment verification, inventory integrity, authentication, backups, monitoring and recovery must not depend on an AI response.
+- Where an operation genuinely requires judgement or unavailable AI capability, pause safely, explain the limitation and route it to authorised staff; never invent an AI result or falsely report completion.
+- Preserve interrupted task context and correlation identifiers. On provider recovery, validate current business state and permissions before resuming; reconcile outcomes before retrying any action that could affect orders, payments, refunds, inventory, supplier commitments or customer communications.
+- Distinguish provider-reported status from verified task completion. An accepted API request or queued task is not proof that the business action succeeded.
+- Notify authorised operators of material outages, prolonged queues, failed failover and recovery; provide customer-facing status only when useful and accurate, without exposing internal security details.
+- Record provider health changes, failover decisions, task attempts, queue transitions, human interventions, reconciliation results and final outcomes in protected audit history.
+- Owner-approved policies define eligible alternatives, task criticality, maximum queue age, retry limits, escalation routes and any emergency operating mode. Agents cannot change these policies or approve new providers themselves.
+
+**Status:** Approved design requirement. Provider eligibility matrix, task criticality classes, queue technology/configuration, retry and timeout limits, human escalation targets, degraded-mode procedures and recovery tests remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5021,6 +5042,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-179 | Controlled continuous learning from AI-agent mistakes | Option 4 — analyse verified outcomes and corrections; propose improvements; test on historical/synthetic cases; require human approval for material changes; version, monitor and support rollback; no self-modification of permissions or safety boundaries. | Approved; learning signals, datasets, evaluation thresholds, approval roles and rollback triggers remain to be specified and tested |
 
 | DB-180 | Owner-focused AI control room | Option 4 — central owner interface for workforce status, approvals, coordination, disagreements, risks, provider health, costs, learning proposals, audit and scoped agent controls; global emergency pause preserves essential non-AI operations; simple default UI with advanced details by permission. | Approved; metrics, permissions, emergency scope and operational targets remain to be specified and tested |
+
+| DB-181 | AI-provider downtime and continuity management | Option 4 — approved task- and data-classification-aware provider failover; durable bounded queues and retries; deterministic non-AI continuity for essential operations; human escalation where needed; state reconciliation and protected audit history; no unapproved data transfers or duplicate business actions. | Approved; provider eligibility, task criticality, queue/retry limits, escalation targets and recovery tests remain to be specified and tested |
 
 ## 10. Approval gate
 
