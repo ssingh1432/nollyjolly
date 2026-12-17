@@ -4370,6 +4370,28 @@ Requirements:
 
 **Status:** Approved design requirement. The OpenAPI toolchain, documentation hosting, access model, CI validation and version/deprecation policy remain to be selected and tested during implementation planning.
 
+### DB-162 — External developer and third-party API access management
+
+**Decision: Option 4 — Complete API access management.**
+
+NollyJolly will provide a controlled process for registering external applications and granting narrowly scoped API access. Each integration receives individually issued credentials that can be monitored, expired, rotated and revoked. Access is subject to approval, quotas, rate limits, audit trails and sandbox testing.
+
+Requirements:
+- Maintain a registry of external applications, owners, business purpose, requested scopes, data classifications, provider contacts and lifecycle status.
+- Require owner-authorised approval before granting sensitive scopes or production access; record the approver, justification, scope and duration.
+- Issue unique credentials per application/environment; never share human user credentials or reuse production credentials in sandbox.
+- Use least-privilege scopes, resource restrictions and server-side authorization. No external developer or integration receives unrestricted database access.
+- Store secrets only in an approved secure secrets store; show credentials only at issuance where practical, and never log or expose them in browser code, documentation or repositories.
+- Support expiry, rotation, immediate revocation, emergency kill switches and periodic access reviews.
+- Apply per-application quotas, endpoint-specific rate limits, request-size limits, monitoring and abuse detection.
+- Provide isolated sandbox access with synthetic data and test credentials before production approval.
+- Log credential issuance, approval, scope changes, use anomalies, rotation, denial and revocation in protected audit records.
+- Require integration security and privacy review proportionate to the data and operations requested, including webhook signing, replay protection and data minimisation.
+- Define incident contacts, notification expectations, offboarding and credential revocation procedures for each integration.
+- AI agents may prepare access requests and analyse usage, but cannot approve their own scopes, create privileged credentials or disable controls.
+
+**Status:** Approved design requirement. Exact scope catalogue, credential format, approval thresholds, quotas, review intervals and developer onboarding process remain to be specified and tested during detailed API/security design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4529,6 +4551,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-160 | API standards and governance | Option 4 — versioned REST APIs, strict validation, consistent errors, pagination, server-side authorization, idempotency, rate limits, audit logging, documented contracts, backward compatibility and automated contract tests. | Approved |
 
 | DB-161 | API documentation management | Option 4 — generated OpenAPI documentation, non-production interactive testing, authentication/permission examples, version history, change logs, integration guides and deprecation notices; exclude production secrets and private customer data. | Approved |
+
+| DB-162 | External developer and third-party API access | Option 4 — registered applications, individually issued/revocable credentials, scoped permissions, approvals, quotas, rate limits, expiry/rotation, audit trails, sandbox access and emergency revocation; no unrestricted database access. | Approved |
 
 ## 10. Approval gate
 
