@@ -5099,6 +5099,33 @@ Requirements:
 
 **Status:** Approved design requirement. Content categories, approval matrix, approved source catalogue, channel rules, translation-review requirements, automated publication boundaries, correction timeframes and retention rules remain to be specified and tested.
 
+### DB-190 — 24/7 AI automation and human-unavailability continuity
+
+**Decision: Option 4 — Risk-based 24/7 continuity with bounded automation, pre-authorised protective actions, human escalation and non-AI fallback.**
+
+NollyJolly should remain operational outside normal staff hours where safe, but staff unavailability must never expand AI permissions or remove required human approval.
+
+Requirements:
+- Define operating-hour-independent automation policies by workflow, risk, data classification, agent identity and business impact. Each policy must state what may run automatically, what must be queued and what requires immediate escalation.
+- Continue routine, low-risk, pre-approved workflows 24/7, such as approved notifications, read-only monitoring, routine reporting, stock threshold alerts and validated status updates.
+- Permit only narrowly defined, reversible protective actions under explicit owner-approved rules, such as rate limiting, step-up authentication, temporary suspension of a suspicious session or placing a transaction into a review hold. Record the trigger, scope, duration and recovery conditions.
+- Never allow an agent to use staff unavailability, queue age, customer pressure or an emergency claim as authority to approve refunds, transfer money, change bank details, commit purchases, alter protected prices, sign contracts, change privileged access, make legal/tax decisions or take employment actions.
+- Queue decisions requiring human authority with durable records, priority, received time, deadline, impact, evidence, assigned role and current status. Prevent duplicate tasks and preserve ordering where business dependencies require it.
+- Define service targets by severity. Critical safety, security, suspected data exposure, payment-integrity and business-continuity incidents require immediate alerting through approved channels and escalation to the designated primary and backup contacts. High-priority matters receive defined response deadlines; routine matters remain in a normal review queue.
+- Use escalation ladders with acknowledgement tracking, repeat alerts and backup contacts. Escalation not acknowledged does not grant AI authority to execute the pending decision.
+- Provide owner-configured quiet hours for non-critical alerts only. Critical alerts bypass quiet hours. Contact details, channel availability, delivery failures and backup ownership must be periodically tested.
+- Give customers and suppliers truthful status information when a request is awaiting human review. Do not promise an approval time or outcome that cannot be guaranteed.
+- Define safe out-of-hours customer support: AI may answer from approved knowledge and verified account/order data within the user's permissions, collect information and create cases; disputes, legal issues, safety concerns, unusual payment claims and policy exceptions are escalated.
+- Maintain manual fallback procedures for essential operations when AI, model providers, messaging services, queues or integrations are unavailable. Core order, payment verification, inventory integrity and security controls must not depend on AI availability.
+- Ensure durable queues, bounded retries, idempotency, dead-letter handling, recovery reconciliation and monitoring. Never silently discard critical events or repeat a financial/stock action after retry.
+- When no authorised human is available, default to the safest reversible state: preserve evidence, prevent further unauthorised activity where pre-approved, notify affected responsible parties where appropriate, and wait for authorised review.
+- Require fresh authentication and the normal approval workflow when a human later handles a queued sensitive action. Record who reviewed it, decision, reason, evidence, timestamp and any customer/supplier communication.
+- Provide an owner dashboard showing pending approvals, overdue cases, critical alerts, backup-contact acknowledgement, agent status, failed jobs and manual fallback state without exposing unnecessary sensitive records.
+- Test out-of-hours scenarios, lost contacts, failed notifications, queue outages, provider compromise, payment uncertainty, duplicate events and recovery. Review incidents and update runbooks with human approval.
+- AI may prepare a case summary and recommended next step, but cannot approve its own recommendation or alter escalation thresholds, contact routes, approval rules or its own permissions.
+
+**Status:** Approved design requirement. Business-hour calendars, severity definitions, response targets, primary/backup contacts, alert channels, escalation timers, permitted protective actions and manual runbooks remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5314,6 +5341,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-188 | Evidence-based AI business recommendation governance | Option 4 — recommendations disclose evidence/provenance, freshness, assumptions, uncertainty, expected benefits/costs/risks and alternatives; validate source data; risk-based verification and human review; compare forecasts with actual outcomes; track decisions and outcomes; versioned evaluation and audit; no AI self-approval or bypass of protected business controls. | Approved; risk thresholds, confidence method, evidence standards, metrics, review cadence, retention and workflow approval limits remain to be specified and tested |
 
 | DB-189 | AI-generated content and communication governance | Option 4 — classify content by purpose/audience/risk; ground claims in approved records; separate draft/review/approve/publish permissions; automate only pre-approved low-risk workflows; human review for product/marketing changes and authorised/professional review for high-impact claims; preserve versions, approvals and evidence; enforce consent/channel rules; provide correction/withdrawal and escalation. | Approved; content categories, approval matrix, source catalogue, channel/translation rules, automation boundaries and retention remain to be specified and tested |
+
+| DB-190 | 24/7 AI automation and human-unavailability continuity | Option 4 — approved low-risk automation continues 24/7; only narrow reversible protective actions under owner-approved rules; sensitive decisions queue for authorised humans; severity-based alerts and acknowledgement/escalation; staff absence never grants AI authority; durable idempotent queues, manual fallback and recovery reconciliation; truthful customer status and tested runbooks. | Approved; calendars, severity/response targets, contacts, channels, escalation timers, protective-action rules and runbooks remain to be specified and tested |
 
 ## 10. Approval gate
 
