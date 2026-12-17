@@ -3741,6 +3741,101 @@ Evaluate scaling in a measured order, as justified by evidence:
 
 **Status:** Business requirements selected. Exact metrics, thresholds, service objectives, load profiles, provider capabilities, upgrade triggers, budgets and scaling procedures remain to be specified and tested. No infrastructure, database plan, architecture or production setting is changed by this design decision.
 
+## DB-153 — External service outage resilience and recovery
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use a comprehensive resilience design for failures or degraded performance in Supabase, Cloudflare, payment gateways, courier services, messaging providers, AI providers and other external dependencies. The system must distinguish a confirmed business transaction from an uncertain or failed external interaction and recover without losing confirmed work or creating duplicate effects.
+
+### 1. Dependency inventory and health monitoring
+
+- Maintain an inventory of critical external services, their purpose, owner, environment, dependencies, status endpoints or health checks where available, support contacts, contractual limits and documented fallback.
+- Classify dependencies by business criticality and identify which customer and staff workflows depend on each service.
+- Monitor availability, latency, error rates, quota exhaustion, authentication failures, webhook delays and provider-reported incidents where telemetry is available.
+- Distinguish provider outage, network failure, rate limiting, invalid credentials, customer error and NollyJolly application/database faults.
+- Alert the appropriate staff/owner using the severity and escalation rules already approved; deduplicate repeated alerts and preserve incident history.
+
+### 2. Safe retries, idempotency and durable queues
+
+- Retry transient failures using bounded exponential backoff with jitter, provider-aware rate limits and maximum attempt/age limits.
+- Do not endlessly retry permanent failures such as invalid requests, rejected credentials or unsupported operations.
+- Use durable queues for work that can safely be deferred, with priority classes, visibility into pending/failed jobs, dead-letter handling and controlled replay.
+- Use stable idempotency keys and unique event identifiers for orders, payment callbacks, refunds, stock reservations, notifications and other operations where duplicate execution would cause harm.
+- Persist the business intent and processing state before attempting external side effects, using an outbox or equivalent reliable event-publication pattern where appropriate.
+- A retry must reuse the original logical operation identity; it must not create a second order, payment, refund, stock movement or supplier commitment.
+- Reconcile uncertain outcomes with the provider before retrying an operation that may already have succeeded.
+
+### 3. Circuit breakers and graceful degradation
+
+- Use circuit breakers or equivalent protective controls to stop repeatedly calling a dependency that is failing, while allowing controlled health checks and recovery.
+- Apply timeouts, concurrency limits, bulkheads and rate limits so one failing provider cannot exhaust resources needed by checkout, order processing or other critical workflows.
+- Define workflow-specific degraded modes. Examples:
+  - If a courier API is unavailable, preserve the order and allow authorised staff to arrange dispatch manually.
+  - If a messaging provider fails, retain the notification job and use an approved alternative channel where consent, policy and provider availability allow.
+  - If an AI provider fails, queue or route eligible work to a pre-approved alternative model, or provide a manual workflow.
+  - If a payment provider is unavailable, clearly show that payment is pending/unavailable and offer only approved alternatives; never mark an unpaid order as paid.
+  - If map/geocoding services fail, allow a customer to enter or confirm an address manually.
+- Do not degrade security, authorisation, data integrity, payment verification or customer privacy to keep a feature running.
+- If the authoritative database is unavailable, do not claim that an uncommitted order, payment state or inventory reservation has succeeded. Provide a clear status and safe retry path.
+
+### 4. Payment, order and inventory recovery
+
+- Treat provider callbacks and status queries as untrusted until signature/authenticity, amount, currency, merchant reference and transaction state are verified.
+- Persist received webhook events durably before acknowledging them where the provider protocol permits; safely handle duplicate, delayed, reordered and replayed events.
+- Maintain distinct states for initiated, pending, confirmed, failed, expired, reversed and unknown outcomes as applicable to each provider's verified capabilities.
+- For timeouts or ambiguous payment results, query/reconcile with the provider before inviting another payment attempt or changing order state.
+- Preserve confirmed orders and immutable order-item snapshots. Do not silently discard them because a downstream service is unavailable.
+- Inventory reservation and release must remain atomic and idempotent. A courier or messaging outage must not release stock for a valid confirmed order.
+- Reconcile orders, payment transactions, refunds, COD collections/remittances and stock movements after an incident; discrepancies enter a controlled investigation queue.
+- Human approval remains required for refunds and other financial actions already designated as approval-controlled.
+
+### 5. Provider failover and data boundaries
+
+- Use an alternative provider only where the workflow supports it, the alternative is already approved and configured, and security, privacy, legal, quality and cost requirements are met.
+- Failover must not change payment recipient, merchant identity, currency, amount, customer terms or data destination without explicit approval and appropriate verification.
+- For AI routing, follow the approved multi-provider and data-classification rules: only send information to providers approved for that classification and purpose.
+- Do not automatically fail over to an unreviewed provider, unapproved region or lower-security service.
+- Keep provider credentials separate by environment and service; support revocation and emergency disablement.
+- Record which provider handled each attempt and the reason for fallback, without exposing secrets or unnecessary personal data in logs.
+
+### 6. Recovery and reconciliation procedure
+
+- Each critical dependency must have a documented runbook: detection, owner, impact, safe degraded mode, provider contact, recovery checks, backlog processing, reconciliation and closure criteria.
+- On recovery, restore traffic gradually; verify health and capacity before draining queues at normal speed.
+- Process backlogs with rate limits and ordering rules where business sequence matters. Prevent old events from overwriting newer authoritative state.
+- Reconcile all uncertain payments, orders, refunds, COD settlements, inventory reservations and courier events before closing a material incident.
+- Preserve incident timeline, provider evidence, decisions, retries, failed jobs, reconciliation results and corrective actions in protected audit records.
+- Conduct a post-incident review for material outages and update runbooks, monitoring and tests.
+
+### 7. Customer and staff communication
+
+- Show accurate, plain-language statuses such as pending confirmation, temporarily unavailable or awaiting courier update; do not claim success without authoritative confirmation.
+- Notify customers only when the event is meaningful and the channel is permitted; avoid duplicate messages during retries and recovery.
+- Give staff a clear exception queue with affected records, last known state, safe next action and escalation route.
+- Do not expose internal provider credentials, security details or another customer's information in outage messages.
+- Provide a manual support route for critical customer issues when self-service features are unavailable.
+
+### 8. Testing and operational readiness
+
+- Test simulated provider timeouts, outages, rate limits, invalid responses, duplicate and delayed webhooks, queue backlog, circuit-breaker opening/closing, credential revocation and recovery.
+- Test uncertain payment outcomes and duplicate callback handling without using real customer payments.
+- Test that no confirmed order, payment event or stock movement is lost or duplicated during retry and recovery scenarios.
+- Use provider sandboxes and synthetic data; production fault-injection requires a separately approved, tightly controlled plan.
+- Review provider failover eligibility, limits, costs and data-processing terms before enabling it.
+- Align outage recovery targets with the approved availability and disaster-recovery objectives; do not promise an SLA that providers or the current plan do not guarantee.
+
+### 9. Small-business implementation priority
+
+1. Document critical dependencies and manual fallback procedures.
+2. Implement bounded retries, idempotency and durable handling for orders, payment events and inventory operations.
+3. Add webhook verification, duplicate/replay protection and payment/order reconciliation.
+4. Add monitoring, alerts, staff exception queues and clear customer-facing pending states.
+5. Add circuit breakers, queue controls and safe degraded modes for each critical integration.
+6. Enable provider failover only after security, privacy, cost and operational verification.
+7. Run outage and recovery exercises before launch and after material integration changes.
+
+**Status:** Business requirements selected. Exact service inventory, provider-specific protocols, queue technology, retry limits, circuit-breaker thresholds, fallback eligibility, runbooks, recovery targets and alert routing remain to be specified and tested. No live provider, database, payment or production setting is changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -3882,6 +3977,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-151 | Intelligent cost governance across database, hosting, storage, backups, AI providers and third-party services; budget alerts, unit-cost visibility, forecasting, safe optimisation and human approval for material changes | Option 4 | Approved; budgets, thresholds, provider telemetry, allocation methods and approval limits remain to be specified and verified |
 
 | DB-152 | Intelligent, evidence-based database/application scaling: workload forecasts, performance optimisation, connection management, safe caching, load/concurrency testing, capacity planning and controlled scaling options | Option 4 | Approved; metrics, thresholds, load profiles, provider capabilities, upgrade triggers and budgets remain to be specified and tested |
+
+| DB-153 | Comprehensive external-service resilience: dependency monitoring, bounded retries, durable queues, idempotency, circuit breakers, safe degraded modes, verified provider failover, transaction reconciliation and recovery runbooks | Option 4 | Approved; provider protocols, thresholds, queue design, fallback eligibility, runbooks and recovery targets remain to be specified and tested |
 
 ## 10. Approval gate
 
