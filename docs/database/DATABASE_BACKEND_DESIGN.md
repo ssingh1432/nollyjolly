@@ -2579,6 +2579,7 @@ Requirements:
 | DB-120 | Bulk data import and export | Option 4 | Approved |
 | DB-121 | Database performance, scalability and growth management | Option 4 | Approved |
 | DB-122 | Database migration governance and controlled schema changes | Option 4 | Approved |
+| DB-123 | Database security, integrity and business-workflow testing | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2683,6 +2684,30 @@ Requirements:
 - Test migration behaviour with realistic data volume, concurrency and provider-supported capabilities before production use.
 
 Implementation details—including migration tooling, CI/CD gates, approval roles, lock/timeout strategy, backfill patterns and recovery runbooks—remain to be selected and verified. No migration is executed against a live database by this design decision.
+
+### 7.119 Database security, integrity and business-workflow testing
+
+**Decision DB-123 — Option 4 approved.**
+
+NollyJolly will use a comprehensive automated and manual verification strategy for its database, authorization boundaries and critical business workflows.
+
+Requirements:
+- Test primary/foreign keys, unique and check constraints, nullability, transaction boundaries and data-integrity invariants.
+- Test RLS and server-side authorization for customers, owner, managers, staff, service integrations and AI agents, including negative tests proving unauthorized access is denied.
+- Verify exposed schemas, grants, views, functions, triggers and privileged execution paths; ensure no client can obtain or use privileged server credentials.
+- Test inventory reservations, concurrent checkout, stock movements, cancellations, returns and reconciliation to prevent overselling or ledger corruption.
+- Test order, payment, COD, refund, invoice, supplier purchasing and accounting workflows, including duplicate, delayed, out-of-order and failed events.
+- Test webhook signatures, idempotency keys, retries, replay protection, dead-letter handling and manual recovery.
+- Test privacy requests, retention schedules, legal holds, anonymisation/deletion boundaries, export permissions and sensitive-data leakage.
+- Test migrations on representative synthetic datasets, including upgrade paths, compatibility, failure handling and recovery/forward-fix procedures.
+- Run concurrency, load, query-performance and resource-limit tests for critical workloads.
+- Include integration and end-to-end regression tests in GitHub Actions; block production release on defined critical failures.
+- Use synthetic or anonymised non-production data; never copy live customer or payment-sensitive data into development or staging.
+- Keep test fixtures deterministic, secrets protected and test reports linked to the relevant commit and migration version.
+- Include periodic manual security review and recovery exercises; automated tests do not replace independent review.
+- Classify findings by severity, assign owners and require verified fixes before release when critical or high-risk controls fail.
+
+Implementation details—including test frameworks, coverage thresholds, test environments, security scanning tools and release-blocking criteria—remain to be specified and validated. No live tests or production changes are performed by this design decision.
 
 ## 8. Current design status and audit boundary
 
