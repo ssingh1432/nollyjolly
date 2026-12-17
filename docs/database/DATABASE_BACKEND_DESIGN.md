@@ -2575,6 +2575,7 @@ Requirements:
 ### 7.114 Tamper-resistant audit history and integrity controls
 
 **Decision DB-118: Option 4 — Advanced tamper-resistant audit system.**
+| DB-119 | Central configuration management and controlled changes | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2592,6 +2593,26 @@ Requirements:
 - Include automated tests for append-only permissions, completeness of critical events, redaction, integrity verification, backup recovery and alerting.
 
 **Design boundary:** Exact event catalogue, retention periods, cryptographic construction/key management, external storage provider and alert thresholds remain to be specified and tested. Audit logs must not become a secondary store of unnecessary sensitive data. Tamper resistance does not make logs absolutely immutable against every infrastructure-level administrator; independent copies and integrity verification provide additional detection and recovery.
+
+### 7.115 Central configuration management and controlled changes
+
+**Decision DB-119 — Option 4 approved.**
+
+NollyJolly will use a central configuration-management capability for business and technical settings, including delivery charges, order limits, tax rules, notification templates, AI permissions, security thresholds and operational policies.
+
+Requirements:
+- Maintain environment-separated configuration for development, staging and production; production secrets and credentials must never be copied into non-production environments.
+- Provide typed, validated settings with documented defaults, allowed ranges, dependencies and safe failure behaviour.
+- Apply role-based access and server-side authorization. Editing a setting does not automatically grant permission to approve or activate it.
+- Maintain version history, actor/source attribution, reason for change, approval evidence and effective timestamps.
+- Require approval for critical settings, with stronger verification for security, financial, tax, AI-permission and access-control changes.
+- Support scheduled activation where safe, pre-activation validation and impact checks, and controlled rollback to a previously approved version.
+- Keep secrets in an appropriate secret-management facility, not ordinary configuration records or client-visible settings.
+- Allow AI agents to inspect permitted settings and prepare recommendations or draft changes, but not raise their own permissions, disable safeguards or bypass human approval.
+- Record configuration reads or changes where security and privacy risk warrants it; protect audit history against unauthorised alteration.
+- Test configuration validation, authorization, environment isolation, activation, rollback and failure handling.
+
+Implementation details—including the settings schema, critical-setting classification, approval thresholds, secret storage and deployment integration—remain to be specified and tested. No live configuration is changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
