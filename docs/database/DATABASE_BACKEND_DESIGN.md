@@ -2590,6 +2590,7 @@ Requirements:
 | DB-131 | Comprehensive transaction and concurrency management using atomic operations, appropriate isolation, targeted locking, safe conflict/deadlock retries, idempotency and concurrency testing across critical workflows | Option 4 | Approved; workflow-specific isolation, lock patterns, retry limits, idempotency lifecycle and performance thresholds remain to be specified and tested |
 | DB-132 | Central data-integrity management with continuous validation, duplicate/inconsistency detection, reconciliation, severity-based alerts, investigation and correction workflows, audit history and AI-assisted recommendations | Option 4 | Approved; validation rules, matching thresholds, reconciliation schedules, severity levels and permitted automated corrections remain to be specified and tested |
 | DB-133 | Advanced historical data lifecycle and archiving with searchable archives, complete record timelines, controlled restoration, preserved identities/relationships, legal holds, secure deletion controls and backup integration | Option 4 | Approved with explicit requirement that archived records remain traceable on a timeline and recoverable when authorised; retention, archive tiers, restore permissions and recovery objectives remain to be specified and tested |
+| DB-134 | Full database schema-change governance with version-controlled migrations, automated tests, dependency/security checks, staging validation, explicit production approval, backup/recovery planning, rollback or forward-fix, migration history and post-deployment verification | Option 4 | Approved; tooling, CI gates, approver roles, backup prerequisites and change-specific recovery procedures remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2921,6 +2922,31 @@ Requirements:
 - Keep owner-facing controls simple: authorised users should be able to find a record, view its timeline, see its archive status and request or perform approved restoration without needing database-level access.
 
 Implementation details—including retention schedules, archive storage tiers, searchable-index design, timeline event catalogue, restoration permissions, legal-hold controls, deletion rules and recovery objectives—remain to be specified and tested. This decision does not archive, restore or delete any live records.
+
+### 7.129 Full database schema-change governance and release control
+
+**Decision DB-134 — Option 4 approved.**
+
+All NollyJolly database schema and database-logic changes will follow a controlled, versioned migration and release process.
+
+Requirements:
+
+- Store schema changes as ordered, immutable, version-controlled SQL migrations in the GitHub repository, including tables, columns, constraints, indexes, functions, triggers, grants, RLS policies and related database objects.
+- Maintain migration history separately for each environment, recording migration identifier, checksum/version, execution status, timestamp, deployment identity and relevant release reference.
+- Require code review and automated checks for SQL correctness, security, data integrity, dependency impact, performance and compatibility before a migration is eligible for release.
+- Apply migrations first to isolated development/test environments and then staging, using synthetic or appropriately anonymised data; never use production customer data in routine development/testing.
+- Validate application/database compatibility and critical workflows in staging, including authentication, RLS, checkout, inventory, payments, refunds, accounting, integrations and background jobs as relevant to the change.
+- Require explicit authorised human approval before production migrations. AI may explain, draft or review migrations but must not approve or independently deploy production database changes.
+- Assess migration risk, expected duration, locks, table rewrites, data backfills, resource usage and customer impact. Use staged or backward-compatible expand-and-contract changes for changes that could disrupt a running application.
+- Confirm an appropriate, independently recoverable backup or point-in-time recovery capability before high-risk production changes; verify actual provider support and backup freshness rather than assuming protection exists.
+- Define a recovery plan for each production migration. Use rollback only when technically and data-safe; otherwise use a tested forward-fix or restore procedure. Never promise that destructive data migrations can always be reversed.
+- Prevent concurrent or duplicate migration execution through controlled deployment locks and migration-history checks.
+- Capture migration logs, approvals, test evidence, before/after verification and release references in protected audit history.
+- Perform post-migration smoke tests and integrity checks; monitor errors, latency, locks and business workflows. Stop or recover the rollout when critical verification fails.
+- Keep production credentials and privileged database access outside client applications and ordinary developer workflows; use least-privilege deployment identities and secure secret management.
+- Document emergency migration procedures, incident escalation, recovery responsibilities and periodic restore/migration exercises.
+
+Implementation details—including migration tooling, SQL review rules, CI pipeline stages, production approver roles, backup prerequisites, lock thresholds and per-change recovery plans—remain to be specified and tested. This decision does not run migrations or modify any database.
 
 ## 8. Current design status and audit boundary
 
