@@ -4772,6 +4772,31 @@ Requirements:
 
 **Status:** Approved design requirement. Knowledge taxonomy, memory stores, retrieval/indexing approach, source-of-truth hierarchy, review cadence, retention periods, agent working-memory boundaries and human approval roles remain to be specified and tested.
 
+### DB-179 — Controlled continuous learning from AI-agent mistakes
+
+**Decision: Option 4 — Controlled continuous learning with testing, human governance and reversible improvements.**
+
+NollyJolly's agents will learn from completed tasks, verified errors, staff corrections, customer feedback and measured business outcomes. Learning must improve future performance without allowing agents to silently rewrite their own authority, safety rules or core operating policies.
+
+Requirements:
+- Capture useful learning signals from task outcomes, verified incidents, corrections, rejected recommendations, customer feedback and supplier/product performance, with provenance and appropriate privacy controls.
+- Distinguish confirmed mistakes from disputed complaints, noisy feedback, changing circumstances, incomplete evidence and legitimate differences in judgement. A single negative event must not automatically become a permanent rule.
+- Analyse recurring patterns, root causes, contributing factors and potential improvements. Identify the affected agent, workflow, model/version, knowledge item or business rule.
+- Agents may draft proposed changes to prompts, instructions, retrieval sources, evaluation cases, workflow recommendations or bounded low-risk configuration. They may not silently activate material changes.
+- Test proposed improvements against representative historical cases, regression suites, safety/permission tests, language quality and relevant business metrics before release.
+- Use staged evaluation or shadow mode where practical; compare the candidate with the currently approved version and define success, failure and rollback criteria.
+- Require authorised human review and approval before activating material changes to agent behaviour, prompts, models, routing, business rules, risk thresholds or automated actions. Changes to permissions, security boundaries, financial controls or legal/compliance policies require the relevant elevated approval and must not be self-approved by an agent.
+- Maintain version history, change rationale, evidence, test results, approver, activation time, affected workflows and rollback path. Preserve the previously approved version.
+- Monitor post-release quality, factual reliability, completion, human corrections, customer/business outcomes, safety incidents, cost and regressions. Automatically pause or roll back only under explicitly pre-approved protective rules; otherwise escalate.
+- Allow staff to correct inaccurate knowledge and submit feedback. Apply DB-178 provenance, classification, freshness and approval rules to durable memory updates.
+- Prevent data poisoning, feedback manipulation, reward hacking and unsafe learning from unverified user instructions. Do not treat user feedback as authority to change protected policy.
+- Respect consent, data minimisation, retention, legal holds and external AI-provider restrictions when using interactions or records for evaluation or learning. Do not send sensitive data to a provider without an approved lawful and security-reviewed basis.
+- Separate learning from production execution: model training or prompt optimisation must occur in controlled non-production workflows using approved datasets; never experiment on live customer transactions or production permissions.
+- Provide an owner-visible learning register showing proposed, tested, approved, rejected, deployed and rolled-back improvements, with reasons and measurable results.
+- Agents cannot change their own core safety boundaries, permissions, approval rules, audit settings or evaluation thresholds, and cannot suppress evidence of their own failures.
+
+**Status:** Approved design requirement. Learning-signal taxonomy, datasets, evaluation benchmarks, approval roles, release thresholds, privacy/retention rules and rollback triggers remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4965,6 +4990,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-177 | AI-agent disagreement and conflict resolution | Option 4 — evidence-based comparison and rule checks; bounded resolution for unambiguous low-risk conflicts; unresolved/material/high-risk disagreements escalated to authorised humans; majority voting cannot override evidence, permissions, legal duties or approvals; protected audit history. | Approved; conflict taxonomy, evidence standards, deadlines and escalation matrix remain to be specified and tested |
 
 | DB-178 | Governed shared business knowledge and AI-agent memory | Option 4 — shared permission-controlled business knowledge plus agent-specific working memory; provenance, versioning, freshness, classification, human approval for authoritative updates, privacy/retention controls and conflict escalation. | Approved; taxonomy, stores, source hierarchy, review cadence and retention remain to be specified and tested |
+
+| DB-179 | Controlled continuous learning from AI-agent mistakes | Option 4 — analyse verified outcomes and corrections; propose improvements; test on historical/synthetic cases; require human approval for material changes; version, monitor and support rollback; no self-modification of permissions or safety boundaries. | Approved; learning signals, datasets, evaluation thresholds, approval roles and rollback triggers remain to be specified and tested |
 
 ## 10. Approval gate
 
