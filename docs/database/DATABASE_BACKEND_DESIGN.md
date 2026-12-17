@@ -4460,6 +4460,29 @@ Requirements:
 
 **Status:** Approved design requirement. Exact version format, support window, notice periods, client telemetry, emergency sunset authority and compatibility matrix remain to be specified and tested.
 
+### DB-166 — External provider API change management
+
+**Decision: Option 4 — Complete integration lifecycle management.**
+
+NollyJolly will manage external API changes proactively so provider updates do not unexpectedly break payments, courier operations, messaging, AI services or other integrations. Provider announcements and status information will be monitored, changes tested in sandbox environments, and production migrations controlled through review and approval.
+
+Requirements:
+- Maintain an integration register with provider, business owner, technical owner, API versions, authentication method, scopes, dependencies, support contacts, status-page/documentation links, renewal dates and known deprecation deadlines.
+- Monitor provider release notes, developer notices, security advisories, status pages and announced end-of-life dates where reliable feeds or notifications are available.
+- Record each provider change, affected workflows, urgency, compatibility impact, required actions, deadlines and responsible owner.
+- Use isolated sandbox/test credentials and synthetic data to validate provider changes before production.
+- Maintain provider-specific adapters behind stable internal interfaces so changes in one provider do not unnecessarily affect core commerce workflows.
+- Run contract, integration, webhook, authentication, error-handling, retry and reconciliation tests against supported provider versions.
+- Detect breaking changes through scheduled checks, sandbox tests, contract drift and production telemetry; alert responsible staff before deadlines.
+- Prepare migration plans, rollback/forward-fix procedures and manual fallback instructions for critical services.
+- Require human review and authorised approval before production credential, permission, provider configuration, code or API-version changes.
+- Preserve idempotency and reconciliation protections during migrations; never create duplicate payments, refunds, orders or stock movements.
+- Maintain provider outage and deprecation runbooks, including customer/staff communication where service impact is material.
+- AI may summarise announcements, assess impact and prepare code or migration recommendations, but cannot approve or deploy production changes.
+- Verify provider support, regional availability, contractual terms, pricing and data-processing implications before adopting replacement APIs or providers.
+
+**Status:** Approved design requirement. Exact monitoring sources, alert thresholds, adapter standards, test cadence, provider support windows and approval roles remain to be specified and verified.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4627,6 +4650,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-164 | API security testing and assurance | Option 4 — continuous authentication/authorization, validation, injection, rate-limit, webhook and dependency security tests; independent penetration testing before launch and periodically; critical findings block release; human review of fixes. | Approved |
 
 | DB-165 | API version lifecycle and client compatibility | Option 4 — backward-compatible multiple versions as needed, client-version tracking, migration guidance, deprecation notices and sunset dates, compatibility testing, impact monitoring and authorised retirement. | Approved |
+
+| DB-166 | External provider API change management | Option 4 — provider release/status monitoring, version/deprecation tracking, sandbox testing, breaking-change detection, adapter-based isolation, controlled migration/rollback and human production approval; AI may analyse and prepare but not deploy. | Approved |
 
 ## 10. Approval gate
 
