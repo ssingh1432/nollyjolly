@@ -2600,6 +2600,7 @@ Requirements:
 | DB-141 | Advanced customer-data access governance: granular least-privilege permissions, role and resource scopes, sensitive-field protections, temporary approved access, periodic reviews, emergency revocation, protected audit trails and AI-assisted risk alerts under human oversight | Selected — Option 4; permission catalogue, data scopes, approval thresholds, review frequency and Nepal legal validation remain pending |
 | DB-142 | Comprehensive customer/business data export governance: purpose-based permissions, sensitive-data approvals, field minimisation and masking, volume/rate limits, private expiring and revocable links, appropriate watermarking, short-lived export retention, complete audit history and anomaly alerts | Selected — Option 4; export catalogue, approval thresholds, retention, provider capabilities and incident duties remain to be specified and professionally validated |
 | DB-143 | Advanced incident response, evidence preservation and data-exfiltration prevention (Option 4 plus explicit prohibition on unauthorised data export/transfer) | Selected; detailed controls and legal validation pending |
+| DB-144 | Comprehensive cross-border data transfer governance, approved destinations/providers, data minimisation, safeguards, transfer logs and legal review | Selected; provider, destination and legal controls pending detailed design |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3178,6 +3179,34 @@ No technical control can guarantee that data will never be copied by an authoris
 Security monitoring must itself respect data minimisation, access restrictions and applicable Nepalese privacy, consumer, employment and cybersecurity requirements. Exact retention periods, incident reporting thresholds, notification deadlines, evidence requirements and processor obligations require qualified Nepal legal and security review before launch.
 
 **Status:** Business requirement selected. Detailed incident schema, event taxonomy, permission model, detection rules, retention schedule, response playbooks, notification thresholds and tests remain to be designed and validated. No production system is authorised by this decision.
+
+## DB-144 — Comprehensive cross-border data transfer governance
+
+**Decision: Option 4 selected.**
+
+NollyJolly will apply comprehensive governance to any transfer, remote access, processing, storage, backup or onward disclosure of business or personal data outside Nepal, including transfers to hosting, AI, payment, messaging, analytics, support and other service providers.
+
+### Required capabilities
+
+- Maintain an approved register of providers, subprocessors, destination countries/regions, data categories, transfer purposes, service dependencies and responsible business owners.
+- Assess each provider and destination before enabling a transfer, including security controls, access model, encryption, retention/deletion capability, incident handling, subcontracting, data-use restrictions and relevant legal/contractual safeguards.
+- Classify data before transfer. Apply stricter rules to highly restricted customer, employee, authentication, financial, identity, location, complaint and security-incident data.
+- Minimise the data sent: disclose only fields and records necessary for the approved purpose; prefer aggregated, masked, pseudonymised or de-identified data when practical.
+- Require owner or appropriately delegated approval before onboarding a provider, enabling a new destination, expanding data scope, changing a transfer purpose or allowing a new subprocessor.
+- Keep transfer and access records, including provider, destination, data category, purpose, initiating service/actor, approval reference, timestamp, scope and outcome, subject to privacy and security controls.
+- Require encryption in transit and at rest where supported, secure credential handling, least-privilege provider permissions, separate production/non-production credentials, retention limits, deletion/return commitments and a process to revoke access.
+- Apply the same classification and approval rules to AI providers and models. Do not send confidential or highly restricted data to a model/provider unless that specific use, destination, contractual terms and safeguards have been assessed and approved. Provider fallback must not silently change the permitted destination or data classification.
+- Review providers and transfers periodically and when there is a material change to ownership, subprocessors, location, security posture, terms, incident history or intended use. Support suspension and orderly migration/revocation if a provider becomes unacceptable.
+- Maintain documented exceptions with purpose, scope, risk, approver, expiry and compensating controls. No permanent blanket exception or AI self-approval.
+- Include automated tests and monitoring for unapproved destinations, excessive disclosure, unauthorised API calls, disabled safeguards and configuration drift.
+
+### Legal and operational boundaries
+
+A provider being reputable or encrypted does not by itself make a transfer lawful. Before launch, qualified Nepal legal/privacy counsel must verify applicable requirements for international transfers, data-controller/processor roles, consent or other legal bases, notices, contracts, retention, government access, breach notification and sector-specific records. Requirements in destination countries and provider terms must also be assessed where relevant.
+
+The system must block or hold a transfer when required approval, legal basis, destination assessment or safeguards are missing. If a provider cannot meet the required controls, use a safer alternative, minimise the data further or do not send the data.
+
+**Status:** Business requirement selected. Provider register, data/destination matrix, legal transfer assessment, approval thresholds, contract clauses, retention rules, monitoring and tests remain to be specified and professionally validated. No production provider or transfer is authorised by this decision.
 
 ## 8. Current design status and audit boundary
 
