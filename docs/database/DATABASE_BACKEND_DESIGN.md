@@ -2430,6 +2430,28 @@ Requirements include:
 
 For Nepal launch, the system must prioritise the laws, licences, registrations and filings relevant to the actual business model and operating locations. International legal registers remain inactive until the relevant country is approved for operation. Legal sources, applicability, effective dates and interpretations must be verified with qualified Nepal professionals and, for future markets, qualified professionals in those jurisdictions. A stored document or AI-generated summary is not proof of legal compliance.
 
+## 7.108 PostgreSQL schema organisation and module boundaries
+
+**Decision: DB-112 — Option 4 approved.**
+
+NollyJolly will use one PostgreSQL database per environment, organised through domain-specific schemas and a controlled API-facing layer. This preserves the approved modular-monolith architecture while separating business domains and limiting exposure.
+
+Requirements include:
+
+- Define domain schemas around cohesive business capabilities, such as identity/access, catalogue, inventory, orders/fulfilment, payments/refunds, finance/accounting, suppliers/procurement, customer support, workforce, compliance/documents, notifications and AI governance. Final schema names and boundaries will be documented in the detailed domain model.
+- Keep internal implementation tables, sensitive records, audit/security data, integration credentials and privileged workflow state in non-exposed schemas wherever possible.
+- Expose only deliberately selected tables, views or RPC functions through the Supabase API-facing schema layer. Do not expose every domain schema by default.
+- Apply least-privilege database grants independently of RLS. Enable and test RLS on every API-exposed table; do not treat schema separation or hidden API exposure as a substitute for authorization.
+- Keep privileged server-only operations behind trusted server code and narrowly scoped database functions where justified. Never expose service-role credentials or other secrets to clients.
+- Define explicit ownership of each table and authoritative write paths. Cross-domain relationships must use documented foreign keys or controlled interfaces; avoid circular dependencies and duplicated sources of truth.
+- Document permitted cross-schema reads/writes, transaction boundaries, event/outbox patterns and dependency direction. Keep critical consistency operations transactional where possible.
+- Treat views, materialized views, functions, triggers and RPCs as security-sensitive objects; review invoker/definer behaviour, grants and RLS interaction before use.
+- Maintain schema migration ordering, dependency checks, naming conventions, indexes, constraints, rollback/forward-fix plans and automated tests in version control.
+- Use separate non-production and production Supabase projects as already approved. Each environment receives the same reviewed schema structure through controlled migrations, with no production customer data copied into development or staging.
+- Validate the final schema boundaries against Supabase platform constraints, generated API behaviour, Auth integration, backup/restore procedures and operational complexity before implementation.
+
+The final schema catalogue, exposed-schema configuration, grants, RLS policies, ownership map and cross-domain dependency diagram remain deliverables of Phase 3. This decision approves the organisational approach, not the creation of database objects or production configuration changes.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2557,6 +2579,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-109 | Advanced backup, disaster recovery and business continuity | Option 4 | Approved; RPO/RTO targets and provider capabilities must be validated and proven through restore tests |
 | DB-110 | Multi-currency and international business capability | Option 4 | Approved; Nepal is the initial market and each additional country requires an owner-approved legal and operational readiness assessment |
 | DB-111 | Dedicated legal and regulatory document management with jurisdiction-specific registers, official records, deadlines, evidence, professional review, alerts and AI-assisted research under human oversight | Option 4 | Approved; legal applicability, source verification, retention and professional review requirements remain jurisdiction-specific and must be validated |
+| DB-112 | Advanced modular PostgreSQL organisation using domain-specific schemas, a controlled API-facing layer, private internal schemas, strict grants/RLS, documented cross-module dependencies and migration controls within one database per environment | Option 4 | Approved; exact schema boundaries, exposed objects, grants, policies and dependency rules remain to be specified and tested in Phase 3 |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
