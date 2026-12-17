@@ -4506,6 +4506,30 @@ Requirements:
 
 **Status:** Approved design requirement. Provider-specific retry limits, circuit-breaker thresholds, failover eligibility, queue service, alert routing and reconciliation procedures remain to be specified and tested. DB-153 remains the shared resilience baseline.
 
+### DB-168 — Webhook security and lifecycle management
+
+**Decision: Option 4 — Complete webhook security and lifecycle management.**
+
+NollyJolly will treat inbound webhooks as untrusted external events until their authenticity and integrity are verified. Verified events will be durably recorded and processed idempotently, with replay protection, asynchronous handling, ordering safeguards, retries, reconciliation, monitoring and protected audit history.
+
+Requirements:
+- Maintain a registry of webhook providers, event types, signing methods, endpoint ownership, environment and supported versions.
+- Verify provider signatures using the documented algorithm and securely managed secrets before accepting an event as authentic; use constant-time comparison where applicable.
+- Validate timestamps and provider event identifiers, enforce replay windows and reject malformed, expired or unauthenticated events.
+- Keep sandbox and production webhook endpoints, secrets and event stores separate.
+- Persist verified event envelopes and processing metadata durably before acknowledging receipt where provider protocols permit; minimise stored payload data and protect sensitive fields.
+- Enforce idempotency using provider event IDs and appropriate business-operation keys so duplicate delivery cannot create duplicate payments, refunds, orders, stock movements or shipment transitions.
+- Process events asynchronously through durable queues with bounded retries, backoff, dead-letter handling and monitored staff recovery.
+- Handle out-of-order and delayed events using provider timestamps, sequence/version information where available, valid state transitions and authoritative provider-state reconciliation; never blindly overwrite newer state with stale events.
+- A webhook is evidence of a provider-reported event, not automatically proof that the related business transaction is complete; verify current provider state for consequential or ambiguous events.
+- Apply strict schema validation, payload-size limits, rate limits, endpoint isolation and safe error handling; never expose secrets or internal details in responses or logs.
+- Record receipt, verification result, event identity, processing attempts, state changes, failures, replay/duplicate detection and reconciliation outcomes in protected audit history.
+- Alert on signature failures, unusual volume, replay attempts, repeated failures, queue age and unexplained state discrepancies.
+- Provide provider-specific reconciliation jobs and manual investigation workflows when webhook delivery is missing, delayed or contradictory.
+- AI may summarise webhook incidents and recommend investigation steps, but cannot bypass verification, alter event evidence or independently approve financial corrections.
+
+**Status:** Approved design requirement. Exact provider signature schemes, replay windows, acknowledgement timing, event retention, ordering rules and reconciliation schedules remain to be specified against each provider's current documentation and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4677,6 +4701,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-166 | External provider API change management | Option 4 — provider release/status monitoring, version/deprecation tracking, sandbox testing, breaking-change detection, adapter-based isolation, controlled migration/rollback and human production approval; AI may analyse and prepare but not deploy. | Approved |
 
 | DB-167 | External integration failure handling | Option 4 — bounded retries, durable queues, circuit breakers, only pre-approved alternative providers, controlled manual fallback, reconciliation, incident alerts and recovery monitoring; complements DB-153 shared resilience framework. | Approved |
+
+| DB-168 | Webhook security and lifecycle management | Option 4 — authenticity/signature verification, replay protection, durable event storage, idempotent asynchronous processing, ordering safeguards, retries, reconciliation, monitoring and protected audit history; unverified events cannot trigger sensitive actions. | Approved |
 
 ## 10. Approval gate
 
