@@ -3836,6 +3836,95 @@ NollyJolly will use a comprehensive resilience design for failures or degraded p
 
 **Status:** Business requirements selected. Exact service inventory, provider-specific protocols, queue technology, retry limits, circuit-breaker thresholds, fallback eligibility, runbooks, recovery targets and alert routing remain to be specified and tested. No live provider, database, payment or production setting is changed by this design decision.
 
+## DB-154 — Intelligent scheduled jobs and background-work orchestration
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use a central, observable job-orchestration design for scheduled tasks, asynchronous workflows and routine maintenance. Jobs must be reliable, prioritised, cost-aware, recoverable and governed by the same security and approval boundaries as interactive operations.
+
+### 1. Central job catalogue and ownership
+
+- Maintain a documented catalogue of scheduled and background jobs, including purpose, owning module, business criticality, trigger, schedule, expected duration, dependencies, required permissions, data classification, retry policy, cost profile and failure procedure.
+- Classify jobs by priority, at minimum: critical commerce, high-priority operational, standard, and non-essential/best-effort.
+- Examples include payment and order event processing, inventory reservation expiry, customer notifications, supplier document reminders, scheduled reports, analytics refreshes, data-quality checks, backups and routine maintenance.
+- Each job must have an accountable module or operational owner and an identified escalation route.
+- Keep schedule configuration and job execution history separate from the business records being processed.
+
+### 2. Scheduling and dependency management
+
+- Support one-time, recurring, event-triggered and condition-triggered jobs with explicit time zone, calendar, start/end, pause and expiry semantics.
+- Use the approved UTC event-time strategy and Asia/Kathmandu for Nepal-local schedules; preserve daylight-saving and jurisdictional calendar handling for future regions.
+- Express dependencies and ordering requirements explicitly. A dependent task must not run as if its prerequisite succeeded when that prerequisite is still pending or failed.
+- Prevent overlapping executions where concurrent runs could cause duplicate or conflicting work. Use distributed coordination or database-backed claiming appropriate to the chosen job technology.
+- Use bounded concurrency and workload limits so a report, bulk export or AI batch cannot starve checkout, payment, inventory or security workflows.
+- Allow authorised operators to pause, resume, cancel or reschedule eligible jobs with an audit record and a clear impact preview.
+
+### 3. Reliable execution and recovery
+
+- Persist job intent and execution state durably; do not rely solely on an in-memory timer or a process that may restart.
+- Use unique job identifiers, idempotency keys, safe checkpoints and atomic state transitions where appropriate.
+- Record queued, claimed, running, succeeded, retrying, failed, cancelled, expired and dead-letter states as applicable.
+- Apply job-specific timeouts, bounded retries, exponential backoff with jitter and maximum age/attempt limits.
+- Separate transient failures from permanent failures; route exhausted or ambiguous jobs to a monitored exception/dead-letter queue.
+- Support controlled replay after investigation. Replaying a job must not duplicate an order, payment, refund, stock movement, supplier commitment or customer message.
+- Preserve ordering for event streams and business processes where later events depend on earlier events.
+- Provide safe shutdown and restart behaviour so in-progress work can be recovered without falsely marking it complete.
+
+### 4. Priority and resource governance
+
+- Reserve capacity for critical commerce, payment, inventory, security and recovery jobs.
+- Apply configurable queue concurrency, per-module quotas, rate limits, execution time limits and resource budgets.
+- Defer or slow non-essential work during traffic peaks, campaigns, checkout pressure, provider outages, month-end or other approved freeze windows.
+- Prevent low-priority bulk tasks from blocking critical work; use fair scheduling within priority classes to avoid permanent starvation.
+- Permit emergency priority changes only to authorised people, with reason, duration and audit history.
+- Never silently discard a critical event because a queue is full or a resource limit is reached; alert and apply a documented safe fallback.
+
+### 5. Job monitoring and owner visibility
+
+- Provide an operational view of queue depth, oldest pending job, running jobs, success/failure rates, retry counts, execution duration, resource use, provider dependency and estimated cost.
+- Alert on critical job failure, unusual backlog, repeated retries, missed schedules, stuck jobs, excessive runtime, duplicate suppression and dead-letter growth.
+- Include job name/ID, priority, environment, affected module or business reference, failure category, last attempt, evidence and safe next action in alerts; mask secrets and sensitive customer data.
+- Provide searchable execution history and protected audit records for manual interventions, configuration changes, replay and cancellation.
+- Track job service objectives and trends; distinguish a delayed job from a failed business transaction.
+
+### 6. AI-assisted scheduling and operations
+
+- AI may analyse workload patterns, recommend schedules, identify dependencies, forecast queue demand, explain failures and prepare job configuration changes.
+- AI may recommend lower-cost execution windows for non-critical work and suggest resource or retry adjustments.
+- AI cannot grant itself permissions, increase its budget, remove approval requirements, disable monitoring or change production schedules outside explicitly authorised low-risk rules.
+- Production changes to critical job definitions, permissions, priorities, financial workflows or destructive maintenance require authorised human approval and audit.
+- AI-generated job code or SQL must be reviewed, tested in non-production and released through the approved migration/deployment process.
+- AI provider outages must not stop essential non-AI jobs; eligible AI tasks can be queued, safely routed to an approved provider or handled manually.
+
+### 7. Security, privacy and approvals
+
+- Run jobs under dedicated least-privilege service identities; do not use shared human accounts or expose privileged credentials to job payloads.
+- Re-check authorisation at execution time for sensitive actions; a queued request must not preserve obsolete permissions after access is revoked.
+- Validate job payloads and treat external events and uploaded content as untrusted input.
+- Restrict access to job payloads, logs and outputs according to data classification; avoid copying full customer, employee or financial records into general-purpose queues.
+- Require human approval for financial transfers, refunds, supplier commitments, privileged access changes, destructive data operations and other protected actions already identified in this design.
+- Separate transactional messages from promotional communications and enforce consent and customer preferences at send time.
+
+### 8. Maintenance windows and operational safeguards
+
+- Coordinate database maintenance, backups, archival, index operations, bulk imports/exports and other resource-intensive jobs with the approved maintenance and freeze-window policy.
+- Check current system health and business activity before starting eligible maintenance; pause or abort safely if checkout, database pressure, locks or error rates exceed approved limits.
+- Require pre-change backup/restore validation, dry-run evidence, impact estimates and approvals for controlled or restricted maintenance.
+- Do not run destructive cleanup against orders, payments, refunds, inventory, accounting or legally retained records as an unattended routine job.
+- Ensure scheduled backups and restore verification are monitored as critical recovery workflows, not ordinary disposable jobs.
+
+### 9. Small-business implementation priority
+
+1. Catalogue all essential jobs and assign priorities, owners and failure procedures.
+2. Implement durable queueing, idempotent execution and bounded retries for orders, payments, inventory and notifications.
+3. Add job monitoring, backlog/failure alerts and a simple owner/staff exception view.
+4. Add concurrency limits, dependency handling, safe replay and dead-letter recovery.
+5. Schedule routine reports, reminders, analytics and maintenance around business workload.
+6. Add cost forecasts and AI-assisted schedule recommendations after reliable operational telemetry exists.
+7. Test restart, outage, duplicate execution, permission revocation, queue backlog and recovery before launch.
+
+**Status:** Business requirements selected. Exact scheduler/queue technology, job catalogue, priority thresholds, concurrency limits, schedules, retry policies, service objectives, alert routing and provider capabilities remain to be specified and tested. No scheduler, database job, production task or live system is created or changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -3979,6 +4068,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-152 | Intelligent, evidence-based database/application scaling: workload forecasts, performance optimisation, connection management, safe caching, load/concurrency testing, capacity planning and controlled scaling options | Option 4 | Approved; metrics, thresholds, load profiles, provider capabilities, upgrade triggers and budgets remain to be specified and tested |
 
 | DB-153 | Comprehensive external-service resilience: dependency monitoring, bounded retries, durable queues, idempotency, circuit breakers, safe degraded modes, verified provider failover, transaction reconciliation and recovery runbooks | Option 4 | Approved; provider protocols, thresholds, queue design, fallback eligibility, runbooks and recovery targets remain to be specified and tested |
+
+| DB-154 | Central intelligent job orchestration: durable scheduling and queues, dependencies, priority/resource limits, idempotent execution, retries/recovery, monitoring, cost controls and AI-assisted recommendations under approval governance | Option 4 | Approved; scheduler/queue technology, job catalogue, thresholds, concurrency, retry policies, service objectives and alert routing remain to be specified and tested |
 
 ## 10. Approval gate
 
