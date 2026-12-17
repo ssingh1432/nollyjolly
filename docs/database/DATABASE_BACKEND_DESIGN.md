@@ -2522,6 +2522,33 @@ Requirements include:
 
 The detailed schema will specify which entities use translation tables, which fields are locale-specific, and the publication/fallback rules. This decision approves the multilingual architecture, not the publication of unreviewed translations.
 
+## 7.112 Product media and digital asset management
+
+**Decision: DB-116 — Option 4 approved.**
+
+NollyJolly will use Cloudflare R2 as the approved object-storage direction for product images, videos and other media, while PostgreSQL stores structured metadata, ownership, relationships and processing status. Large binary media files will not be stored directly in relational database rows.
+
+Requirements include:
+
+- Store original uploads and approved derivatives in controlled R2 buckets with environment separation and least-privilege access.
+- Keep media metadata in PostgreSQL, including stable asset identity, object key, media type, MIME type, byte size, checksum, dimensions/duration, upload source, owner, processing status, created/updated timestamps, licence/rights information where applicable and retention state.
+- Link assets to products, variants, categories, brands, reviews, support cases and other authorised records through explicit relationship tables and roles (for example, primary image, gallery image, size-chart image, video or evidence attachment).
+- Support ordered galleries, alt text, captions, language-specific metadata, product-level media approval and publication status.
+- Validate file signatures and actual content, not only file extensions or client-supplied MIME types. Enforce configurable file-size, dimension, duration and format limits.
+- Reject unsafe or unsupported formats and run malware scanning or equivalent content-safety checks before files become available to public users. Quarantine suspicious uploads for restricted review.
+- Use secure upload flows with short-lived, purpose-bound upload authorisation; verify ownership and permissions server-side; prevent arbitrary object-key writes, path confusion and unauthorised overwrites.
+- Process images into appropriate responsive derivatives and modern formats where supported, including thumbnails, listing images and detail images. Preserve originals according to the approved retention policy.
+- Generate video previews/posters and transcode only where technically and economically justified; define duration, size and playback limits. Do not assume every device/browser supports every codec.
+- Use Cloudflare CDN delivery with cache policies and versioned object keys so changed media does not leave stale customer-facing content.
+- Support media replacement/version history, safe rollback, duplicate detection by checksum where appropriate, and explicit deletion workflows that check references, legal holds, order evidence and retention requirements before removal.
+- Apply stricter access controls to private material such as customer-uploaded return evidence, warranty documents, identity documents and internal files. Use private buckets and short-lived signed access where appropriate; never make private evidence publicly addressable.
+- Maintain audit history for upload, review, approval, publication, replacement, access to sensitive evidence and deletion requests.
+- Back up critical originals, metadata and object manifests independently of the primary application host. Test object restoration and verify checksums; define recovery priorities for public catalogue media versus legally or operationally important evidence.
+- Monitor storage, egress, transformation, scanning and CDN costs; apply quotas, rate limits and abuse protection to uploads.
+- Require rights/permission checks for supplier, manufacturer, customer and staff media. AI image generation or editing must not create unsupported product attributes or misrepresent the actual item; generated/edited media must be labelled and reviewed under owner-approved rules.
+
+The detailed design will define bucket names, object-key conventions, file limits, derivative profiles, processing jobs, retention classes, public/private delivery rules, scanning providers and restore procedures. Provider capabilities and pricing must be verified before implementation. This decision approves the media architecture, not live bucket creation or configuration.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2653,6 +2680,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-113 | UUID internal primary keys plus unique human-readable business references, immutable identity, concurrency-safe numbering, secure public lookup tokens and scoped external provider identifiers | Option 4 | Approved; per-entity formats, numbering scopes, sequence rules and public-token lifecycles remain to be specified and tested |
 | DB-114 | Global date/time strategy using UTC event timestamps, IANA time zones, date-only fields, local recurring schedules, jurisdictional calendars, daylight-saving handling and audited provider timestamps | Option 4 | Approved; per-entity temporal semantics, calendar policies and scheduling rules remain to be specified and tested |
 | DB-115 | Structured multilingual content and translation management with locale registry, linked translation records, workflow states, AI drafts, human approval, version history, fallback rules and SEO localisation | Option 4 | Approved; entity-by-entity translatable fields, fallback policy, locale formats and publication permissions remain to be specified and tested |
+| DB-116 | Cloudflare R2-based media management with PostgreSQL metadata, secure uploads, validation/scanning, responsive derivatives, CDN delivery, private evidence access, versioning, backups and cost monitoring | Option 4 | Approved; bucket design, processing limits, scanning, retention, delivery and restoration controls remain to be specified and provider-verified |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
