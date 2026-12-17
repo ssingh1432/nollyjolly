@@ -2595,6 +2595,7 @@ Requirements:
 | DB-136 | Comprehensive data protection: encryption at rest and in transit, field-level protection where justified, secure key management and rotation, masking, controlled exports, access monitoring, privacy-aware AI processing and tested recovery | Selected — Option 4; exact sensitive fields, key-management capabilities, provider controls, retention and verification tests remain to be specified and validated |
 | DB-137 | Privacy-controlled analytics: aggregated/de-identified data by default; restricted individual-level analysis for legitimate authorised purposes; permissions, audit logs, retention limits and AI privacy safeguards | Selected — Option 4; datasets, de-identification thresholds, role matrix, retention, export controls and AI provider safeguards remain to be specified and validated |
 | DB-138 | Comprehensive consent and privacy preferences: purpose-specific records, channel preferences, cookie controls, consent evidence and history, withdrawal, privacy requests, retention and AI-assisted compliance monitoring under human oversight | Selected — Option 4; legal bases, consent purposes, notice versions, defaults, provider synchronisation and retention remain to be specified and legally/provider-validated |
+| DB-139 | Comprehensive customer data-rights management: verified access/correction/deletion requests, anonymisation where appropriate, legal holds and retention checks, approval controls, processor propagation, backup-expiry handling, audit history and customer status updates | Selected — Option 4; request deadlines, identity verification, legal retention matrix, processor inventory, backup suppression and approval rules remain to be specified and legally/provider-validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3051,6 +3052,33 @@ Requirements:
 - Keep customer controls simple and understandable, with plain-language descriptions and an easy way to revisit preferences. Provide equivalent accessible information in supported website languages.
 
 Implementation details—including the purpose/legal-basis register, consent event schema, preference defaults, cookie categories, notice templates and translations, withdrawal propagation, provider synchronisation, retention periods and Nepal legal review—remain to be specified and validated. Consent is not assumed where the law permits or requires another lawful basis; the business must document the applicable basis for each processing purpose. This decision does not collect or change any live customer consent.
+
+### 7.134 Comprehensive customer data-rights request and fulfilment management
+
+**Decision DB-139 — Option 4 approved.**
+
+NollyJolly will provide a controlled process for receiving, verifying, assessing, fulfilling and tracking customer privacy/data-rights requests. The process will support access, correction, deletion, objection or restriction where applicable, and anonymisation where that is a lawful and appropriate alternative. Requests must be handled consistently without deleting records that must be retained.
+
+Requirements:
+
+- Provide clear channels for customers to submit privacy/data-rights requests and a simple way to track their status. Support requests from guest customers where identity and relevant order records can be verified.
+- Record each request with a unique reference, request type, requester identity or guest linkage, submission date, scope, communication channel, verification status, applicable deadlines, assigned reviewer, decisions, actions and completion evidence.
+- Verify the requester proportionately before disclosing or changing personal information. Do not disclose records merely because a requester knows an order number, email address or phone number; use a secure verification process and avoid collecting excessive identity documents.
+- Support access and copy requests, correction of inaccurate information, deletion where applicable, objection/restriction where applicable, and anonymisation or pseudonymisation where that meets the lawful purpose. Provide clear explanations where a request cannot be fully granted.
+- Search across relevant systems and data stores, including customer profiles, addresses, orders, support conversations, marketing preferences, consent records, analytics datasets, media/object storage, communication providers and authorised processors, as applicable.
+- Before deletion or alteration, check legal/accounting retention obligations, consumer disputes, payment and refund evidence, tax records, warranty/recall/safety records, fraud investigations, active claims, contractual obligations and legal holds. Retain only the information and duration that are justified; restrict retained information to the permitted purpose.
+- Where records must be retained, separate or restrict the necessary fields and prevent their reuse for optional marketing, profiling or unrelated purposes. Explain the reason and scope of any partial refusal or restricted deletion to the requester as legally appropriate.
+- Use anonymisation only where re-identification is not reasonably possible for the intended use. Pseudonymised information remains personal data where it can still be linked back and must retain appropriate protections.
+- Require authorised human review for complex, disputed, high-impact or legally uncertain requests. AI may help locate records, classify requests, draft responses and identify retention dependencies, but it must not make final legal determinations or autonomously disclose or erase sensitive records.
+- Apply approval controls to high-impact deletion, bulk changes and actions affecting financial, legal, audit, safety or employee records. Record the requester, reviewer, approver, legal/operational basis, affected systems and outcome.
+- Propagate approved changes to relevant processors and connected services through reliable, idempotent jobs. Track acknowledgements, retries and failures; escalate incomplete propagation rather than reporting completion prematurely.
+- Handle backups and archives realistically. Mark eligible data for expiry or removal through documented backup lifecycle controls; do not claim immediate physical erasure from immutable backups if the provider cannot perform it. Prevent restored backups from reintroducing deleted or corrected personal data by replaying an authorised deletion/suppression register before restored systems become operational.
+- Preserve immutable request and decision evidence without retaining unnecessary copies of the personal data that was deleted. Protect the request log itself with role-based access, retention limits and audit controls.
+- Send the customer a clear status update and outcome, including any partial fulfilment, lawful retention explanation, expected next step and available escalation/complaint route, without exposing internal security details.
+- Measure request volumes, completion times, overdue cases, exceptions and processor propagation failures. Provide owner alerts for overdue or blocked requests.
+- Test identity verification, cross-system discovery, retention/legal-hold conflicts, anonymisation, partial deletion, processor propagation, backup restoration/suppression, audit integrity and customer notifications before launch and after material changes.
+
+Implementation details—including the request-type catalogue, identity verification method, jurisdiction-specific deadlines, legal retention matrix, system/processor inventory, approval thresholds, backup expiry and restore-suppression mechanism, and customer response templates—remain to be specified and validated with qualified Nepal legal/accounting advice and relevant providers. This decision does not inspect, disclose, alter or delete any live customer information.
 
 ## 8. Current design status and audit boundary
 
