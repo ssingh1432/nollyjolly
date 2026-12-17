@@ -4392,6 +4392,29 @@ Requirements:
 
 **Status:** Approved design requirement. Exact scope catalogue, credential format, approval thresholds, quotas, review intervals and developer onboarding process remain to be specified and tested during detailed API/security design.
 
+### DB-163 — API usage monitoring and cost governance
+
+**Decision: Option 4 — Intelligent API usage and cost governance.**
+
+NollyJolly will monitor API usage and costs across providers and individual integrations. It will support configurable quotas, budget alerts, anomaly detection, rate limiting, usage forecasting and owner approval before increasing paid usage limits or changing provider plans.
+
+Requirements:
+- Track request counts, successful/failed responses, latency, retries, data volume and provider-reported billable units where available.
+- Attribute measured costs by provider, integration/application, environment, endpoint or workflow where reliable; clearly label estimates and shared-cost allocations.
+- Maintain provider pricing, currency, billing period, included quotas, overage rules and subscription/contract details with source and last-verified date.
+- Configure per-integration and global quotas, rate limits, request-size limits and budget thresholds.
+- Alert the owner before expected usage reaches configured limits and when unusual spikes, retry loops or unexpected billing occur.
+- Forecast likely monthly spend using recent usage and known pricing; distinguish actual invoices, provider usage estimates and forecasts.
+- Provide dashboards and downloadable reports with usage, cost, errors, latency, quota consumption and trends.
+- Apply safe protective controls when limits are reached: reject or defer non-essential requests, use only pre-approved fallback providers where data classification and permissions allow, and preserve critical commerce/security events for retry or reconciliation.
+- Never silently drop payment, order, inventory, security or audit events to enforce a quota.
+- Require explicit owner approval before paid quota increases, plan upgrades, enabling a billable provider or accepting material overage commitments.
+- Do not automatically switch providers or transfer data to a new provider solely to reduce cost; provider security, privacy, location and contractual suitability must first be reviewed and approved.
+- Keep cost records and usage evidence for reconciliation against provider invoices; record adjustments and discrepancies.
+- AI may explain usage patterns and recommend savings, but cannot raise budgets, purchase plans or disable essential controls.
+
+**Status:** Approved design requirement. Exact budgets, alert thresholds, metering sources, cost-allocation rules, quota behaviour and provider-specific billing integrations remain to be specified and verified.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4553,6 +4576,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-161 | API documentation management | Option 4 — generated OpenAPI documentation, non-production interactive testing, authentication/permission examples, version history, change logs, integration guides and deprecation notices; exclude production secrets and private customer data. | Approved |
 
 | DB-162 | External developer and third-party API access | Option 4 — registered applications, individually issued/revocable credentials, scoped permissions, approvals, quotas, rate limits, expiry/rotation, audit trails, sandbox access and emergency revocation; no unrestricted database access. | Approved |
+
+| DB-163 | API usage monitoring and cost governance | Option 4 — per-provider/integration usage and cost attribution, quotas, budget alerts, anomaly detection, rate limits, forecasting and owner approval before paid usage increases or provider-plan changes. | Approved |
 
 ## 10. Approval gate
 
