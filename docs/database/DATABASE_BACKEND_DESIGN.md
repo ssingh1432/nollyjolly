@@ -4261,6 +4261,73 @@ NollyJolly will use a comprehensive, tested disaster-recovery and business-conti
 
 **Status:** Business requirements selected. Exact backup providers, retention, PITR availability, recovery-region strategy, roles/contacts, recovery sequence, service priorities, measured RPO/RTO, drill schedule and legal/provider requirements remain to be specified, verified and tested. No backup configuration, recovery environment, database, production system or live service has been created or changed by this design decision.
 
+
+## DB-159 — Intelligent degraded operation and safe order continuity
+
+**Decision: Option 4 selected.**
+
+When a critical dependency is unavailable or unreliable, NollyJolly should preserve safe customer and staff functions where practical instead of presenting an unexplained failure. Degraded operation must never misrepresent an order, payment, stock position or external action as completed when it has not been verified.
+
+### 1. Detect and communicate degraded service
+
+- Monitor availability and health of the application, database, authentication, payment gateways, courier integrations, messaging and media services.
+- Distinguish partial degradation from full outage and show customers a clear, current service notice describing affected functions without exposing internal security details.
+- Keep unaffected, safe functions available where possible, such as browsing cached public catalogue content or viewing previously confirmed order information, subject to freshness and privacy controls.
+- Display when information may be stale. Do not present cached stock, prices, delivery estimates or payment states as guaranteed current.
+- Provide staff with a service-status view and incident reference linked to the incident process in DB-143, DB-149 and DB-158.
+
+### 2. Safe customer order and checkout behaviour
+
+- If the database cannot safely commit an order, do not display a successful order confirmation or issue a final order reference as if the order were accepted.
+- If a request can be durably queued without creating ambiguity, record it as a clearly labelled pending request with a unique idempotency/correlation key and explain that acceptance is not yet confirmed.
+- Do not collect or store raw card details or sensitive payment credentials as an outage workaround.
+- If payment provider status is unknown, show payment as pending verification and reconcile with the provider before retrying or asking the customer to pay again.
+- Do not promise stock availability, reserve inventory, apply a discount or guarantee a delivery slot unless the authoritative system has safely committed and validated that action.
+- If safe durable queuing is unavailable, stop the affected checkout path and provide clear instructions for trying again later or contacting support.
+
+### 3. Controlled staff-assisted/manual order capture
+
+- Provide an authorised staff procedure or restricted interface for recording customer enquiries and order requests during an outage, with a unique temporary reference, timestamp, staff identity, customer contact details minimised to what is necessary, requested items/quantities and an explicit unconfirmed status.
+- Manual capture is a request record, not proof of accepted order, payment, stock reservation or supplier commitment.
+- Restrict access to named staff, require appropriate authentication, preserve audit history and protect any offline notes or temporary records from unauthorised access.
+- Avoid uncontrolled personal spreadsheets, messaging accounts or devices as shadow order systems. If a documented emergency paper/offline fallback is unavoidable, define custody, secure storage, transfer, verification and secure disposal steps.
+- Require staff to communicate the provisional status and obtain customer confirmation before finalising any material changes after recovery.
+
+### 4. Recovery, reconciliation and duplicate prevention
+
+- On restoration, import or re-enter queued/manual requests through a controlled, idempotent workflow; search for matching existing orders and payment/provider references before creating anything.
+- Revalidate current prices, promotions, tax treatment, delivery availability, customer consent and stock. Obtain customer agreement where the recovered terms differ from the original request.
+- Reconcile payment intents and gateway/bank records, inventory reservations and movements, COD status, courier requests and customer notifications against authoritative evidence.
+- Keep ambiguous records in a review queue. Never automatically charge again, refund, reserve stock, dispatch goods or send duplicate notifications merely because a retry occurred.
+- Record the original request, each processing attempt, final outcome, reason for any change, staff/agent actor and approvals in the protected audit trail.
+- Resume automated jobs in controlled priority order with rate limits and monitoring so recovery traffic does not overload services.
+
+### 5. Automation, permissions and operational safeguards
+
+- Use health-based circuit breakers, bounded retries, durable queues and idempotency controls; stop retry storms and prevent cascading failures.
+- Define which read-only or low-risk operations may continue and which actions must pause when dependencies are unavailable.
+- AI may classify the incident, explain service impact, draft customer/staff messages and recommend recovery steps using authorised, appropriately masked data.
+- AI must not invent confirmations, bypass payment verification, grant itself access, override order/stock rules or independently approve refunds, financial actions or major service changes.
+- Require authorised human approval for manual order finalisation, material customer-impacting exceptions, payment/refund corrections and restoration of restricted functions.
+
+### 6. Testing and customer protection
+
+- Test database outage, payment-gateway timeout, authentication outage, courier outage, queue backlog and interrupted recovery scenarios using synthetic data.
+- Verify truthful customer messaging, staff access restrictions, request durability, idempotency, reconciliation, audit evidence, privacy and safe return to normal operation.
+- Document runbooks, customer-support scripts, fallback contacts, queue limits, expiry rules and conditions for disabling degraded mode.
+- Review incidents and customer complaints to improve the fallback process. Do not silently discard queued requests; notify affected customers if a request cannot be processed.
+
+### 7. Small-business implementation priority
+
+1. Define truthful customer-facing service states and safe checkout stop conditions.
+2. Implement monitoring and controlled staff incident procedures.
+3. Add durable request queues, unique references and idempotent processing.
+4. Add payment/order/inventory reconciliation and duplicate detection.
+5. Test provider outages, manual capture, recovery and customer communications.
+6. Add AI-assisted incident summaries and operational recommendations after core safeguards are tested.
+
+**Status:** Business requirements selected. Exact service-state catalogue, queue technology, retention/expiry, staff roles, manual fallback forms, customer messaging, provider-specific behaviour, reconciliation rules and test criteria remain to be specified and validated. No application, database, queue, payment integration or production service has been created or changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4414,6 +4481,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-157 | Comprehensive protected audit and compliance evidence: human/AI actor trails, before/after changes, approval links, evidence provenance, searchable timelines, investigations, integrity controls, legal holds and authorised evidence exports | Option 4 | Approved; event catalogue, integrity/storage mechanisms, role matrix, retention, legal holds, alert thresholds and evidence-pack formats remain to be specified and validated |
 
 | DB-158 | Comprehensive disaster recovery and business continuity: independent protected backups, PITR where supported, isolated recovery, documented emergency roles and priorities, transaction reconciliation, recovery drills and AI-assisted incident analysis under owner control | Option 4 | Approved; provider capabilities, retention, recovery roles, measured RPO/RTO, runbooks, drills and legal requirements remain to be specified and tested |
+
+| DB-159 | Intelligent degraded operation: safe read-only service where possible, truthful status, durable pending requests, controlled staff-assisted order capture, idempotent recovery and payment/order/inventory reconciliation | Option 4 | Approved; service states, queue rules, staff procedures, retention, provider behaviour and recovery tests remain to be specified and validated |
 
 ## 10. Approval gate
 
