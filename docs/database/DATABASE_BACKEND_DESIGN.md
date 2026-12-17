@@ -5126,6 +5126,29 @@ Requirements:
 
 **Status:** Approved design requirement. Business-hour calendars, severity definitions, response targets, primary/backup contacts, alert channels, escalation timers, permitted protective actions and manual runbooks remain to be specified and tested.
 
+## DB-191 — AI-agent error management, accountability and recovery
+
+**Decision:** Option 4 — complete AI-agent quality and accountability management.
+
+NollyJolly must treat repeated AI mistakes as measurable operational and security risks. Corrections must be evidence-based, proportionate to severity and traceable. An agent must never be allowed to conceal its mistakes, rewrite its own safety rules or independently grant itself more authority.
+
+- Maintain a durable record of agent errors, near misses, corrections, severity, affected workflows, evidence, consequences and responsible model/version/configuration.
+- Classify incidents by impact and risk, including factual errors, unsafe recommendations, unauthorised actions, privacy/security events, repeated low-quality outputs and failures to follow approved workflows.
+- Detect repeated patterns across tasks, agents, providers and model versions; distinguish a model issue from bad source data, unclear instructions, integration failures or human-approved configuration.
+- Apply graduated, risk-based controls: warning and increased sampling for low-impact issues; narrower task limits and mandatory review for recurring issues; suspension of the affected workflow or agent for serious or persistent failures.
+- Immediately contain credible high-impact safety, privacy, security or unauthorised-action failures using pre-approved controls; preserve evidence and alert authorised humans.
+- Route investigation and remediation to an authorised human. The agent under investigation cannot approve its own remediation, close its own incident or change its own permissions.
+- Permit proposed prompt, tool, model, knowledge or workflow corrections only through versioned change control, isolated testing and human approval appropriate to risk.
+- Test corrective changes against reproducible incident cases, regression suites and synthetic/historical data with appropriate privacy controls before reactivation.
+- Support rollback to a previously approved model, prompt, tool configuration or workflow when quality or safety regresses.
+- Monitor post-correction performance, recurrence rates, false positives, task quality, human correction rates, safety outcomes, latency and cost; report material trends to the owner.
+- Preserve incident history and audit evidence even when an agent is suspended, replaced or retired; apply approved retention and privacy rules.
+- Provide an owner-visible status for active, restricted, suspended, under-review and retired agents, with clear reasons and authorised reactivation controls.
+- Do not assume that a fixed number of mistakes is a safe universal suspension threshold; thresholds must reflect severity, workflow risk and observed evidence.
+- Keep essential non-AI business operations available where safe while an affected agent or workflow is paused.
+
+**Status:** Approved design requirement. Error taxonomy, severity thresholds, sampling rates, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5343,6 +5366,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-189 | AI-generated content and communication governance | Option 4 — classify content by purpose/audience/risk; ground claims in approved records; separate draft/review/approve/publish permissions; automate only pre-approved low-risk workflows; human review for product/marketing changes and authorised/professional review for high-impact claims; preserve versions, approvals and evidence; enforce consent/channel rules; provide correction/withdrawal and escalation. | Approved; content categories, approval matrix, source catalogue, channel/translation rules, automation boundaries and retention remain to be specified and tested |
 
 | DB-190 | 24/7 AI automation and human-unavailability continuity | Option 4 — approved low-risk automation continues 24/7; only narrow reversible protective actions under owner-approved rules; sensitive decisions queue for authorised humans; severity-based alerts and acknowledgement/escalation; staff absence never grants AI authority; durable idempotent queues, manual fallback and recovery reconciliation; truthful customer status and tested runbooks. | Approved; calendars, severity/response targets, contacts, channels, escalation timers, protective-action rules and runbooks remain to be specified and tested |
+| DB-191 | AI-agent repeated mistakes, accountability and recovery | Option 4 — record and classify errors/near misses with provenance and impact; detect recurring patterns; apply severity-based warning, restriction or suspension; contain serious incidents; require authorised human investigation and approval of corrective changes; regression-test and monitor fixes; support rollback and controlled reactivation; preserve audit history; agents cannot self-investigate, self-approve remediation or elevate their permissions. | Approved; error taxonomy, severity thresholds, sampling, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested |
+
 
 ## 10. Approval gate
 
