@@ -2572,6 +2572,27 @@ Requirements:
 
 **Design boundary:** Exact retention periods, lawful bases, response deadlines, exceptions, anonymisation standards and cross-border processor obligations require current Nepal legal/accounting review and provider-contract verification before launch. This decision does not authorise deletion of production data or establish final legal retention periods.
 
+### 7.114 Tamper-resistant audit history and integrity controls
+
+**Decision DB-118: Option 4 — Advanced tamper-resistant audit system.**
+
+NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
+
+Requirements:
+
+- Record the actor (individual user, service identity or AI agent), action, affected entity/record, timestamp, outcome, reason or approval reference where applicable, and relevant request/source context.
+- For changes where meaningful and safe, retain before-and-after values or a structured change summary. Exclude passwords, authentication secrets, payment-card data and other prohibited sensitive values; redact or minimise personal data.
+- Record approval requests, approver identity, decision, delegated authority, timestamps and execution result. Distinguish an AI recommendation/draft from a human approval and from the actual executed action.
+- Use append-only audit-event interfaces for application roles. Ordinary users, staff and AI agents must not be able to edit or delete audit history through the application.
+- Protect integrity using cryptographic chaining or equivalent verifiable controls, with keys and verification processes separated from ordinary application write access. Periodically verify integrity and alert on gaps or failed checks.
+- Export or replicate critical audit records to separately protected storage/account boundaries, with encryption, access controls, retention schedules and restore/verification tests.
+- Provide owner-facing search, filters, timelines and reports without exposing raw database internals. Restrict detailed audit access by role and log access to sensitive audit records.
+- Detect and alert on suspicious patterns such as privilege changes, unusual exports, repeated failed approvals, disabled logging, unexpected service identities or integrity failures.
+- Ensure logging failure does not silently permit high-risk operations: define fail-closed behaviour for critical actions and a safe, observable fallback for low-risk actions.
+- Include automated tests for append-only permissions, completeness of critical events, redaction, integrity verification, backup recovery and alerting.
+
+**Design boundary:** Exact event catalogue, retention periods, cryptographic construction/key management, external storage provider and alert thresholds remain to be specified and tested. Audit logs must not become a secondary store of unnecessary sensitive data. Tamper resistance does not make logs absolutely immutable against every infrastructure-level administrator; independent copies and integrity verification provide additional detection and recovery.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2704,6 +2725,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-114 | Global date/time strategy using UTC event timestamps, IANA time zones, date-only fields, local recurring schedules, jurisdictional calendars, daylight-saving handling and audited provider timestamps | Option 4 | Approved; per-entity temporal semantics, calendar policies and scheduling rules remain to be specified and tested |
 | DB-115 | Structured multilingual content and translation management with locale registry, linked translation records, workflow states, AI drafts, human approval, version history, fallback rules and SEO localisation | Option 4 | Approved; entity-by-entity translatable fields, fallback policy, locale formats and publication permissions remain to be specified and tested |
 | DB-116 | Cloudflare R2-based media management with PostgreSQL metadata, secure uploads, validation/scanning, responsive derivatives, CDN delivery, private evidence access, versioning, backups and cost monitoring | Option 4 | Approved; bucket design, processing limits, scanning, retention, delivery and restoration controls remain to be specified and provider-verified |
+| DB-117 | Customer and business data lifecycle: privacy requests, configurable retention, legal holds, secure deletion, anonymisation/pseudonymisation, dependency checks, backup-expiry handling, approval workflows, verification and preservation of legally required financial/audit records | Selected — Option 4; retention periods and legal bases require Nepal legal/accounting and provider verification |
+| DB-118 | Tamper-resistant audit history: actor/action/time/source, before-and-after values where safe, approvals, append-only access, integrity verification, protected external backups, alerts and controlled owner access | Selected — Option 4; event catalogue, retention, cryptographic controls, external storage and alert thresholds remain to be specified and tested |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
@@ -2711,4 +2734,3 @@ A genuine implementation audit must be performed after the relevant application 
 At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
 
 Approval of an individual design decision in this document does not waive the final Phase 3 approval gate or separately required approvals for infrastructure, production changes, external services or spending.
-| DB-117 | Customer and business data lifecycle: privacy requests, configurable retention, legal holds, secure deletion, anonymisation/pseudonymisation, dependency checks, backup-expiry handling, approval workflows, verification and preservation of legally required financial/audit records | Selected — Option 4; retention periods and legal bases require Nepal legal/accounting and provider verification |
