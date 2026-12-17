@@ -4554,6 +4554,30 @@ Requirements:
 
 **Status:** Approved design requirement. The specific secrets manager, identity integration, rotation intervals, emergency procedures and provider-specific capabilities remain to be selected, documented and tested.
 
+### DB-170 — API access logging and activity audit
+
+**Decision: Option 4 — Complete API observability and audit management.**
+
+NollyJolly will maintain structured, searchable API activity and security logs that identify the acting customer, staff member, service or integration; the attempted action; its outcome; and relevant timing and performance information. Logging will be privacy-aware, protected against unauthorised alteration and connected to the wider audit and monitoring controls.
+
+Requirements:
+- Record appropriate request metadata, timestamp, environment, API/version, route or operation, outcome, status code, latency, request/correlation ID and relevant provider trace ID.
+- Identify the authenticated actor or service/integration using stable internal identity references; distinguish human, AI-agent, scheduled-job and external-provider activity.
+- Record security-relevant authorization outcomes, denied attempts, rate-limit events, validation failures, webhook verification results and privileged API actions.
+- Link consequential operations to business references such as order, payment, refund, shipment or inventory movement IDs where appropriate, without copying full sensitive payloads.
+- Use correlation IDs to trace a workflow across application services, queues, webhooks and external providers.
+- Mask or exclude passwords, API keys, access/refresh tokens, webhook secrets, payment credentials, full payment details and unnecessary personal/customer data.
+- Do not log complete request or response bodies by default; allow only narrowly justified, reviewed and redacted diagnostic fields.
+- Restrict log access by role and purpose, protect logs against alteration/deletion by ordinary application users, and send critical security/audit records to an independent protected destination where feasible.
+- Apply documented retention, legal-hold, archival and secure-disposal rules consistent with the data lifecycle policy.
+- Provide searchable investigations and dashboards with filters for actor, integration, endpoint, outcome, time range, correlation ID and severity.
+- Detect and alert on suspicious patterns such as unusual access volume, repeated denials, privilege misuse, unexpected export activity, abnormal integration behaviour and sensitive endpoint probing.
+- Keep operational telemetry distinct from legally significant audit evidence while linking them where necessary.
+- Monitor logging pipeline health, delivery failures, clock consistency and storage capacity; critical audit events must not be silently lost.
+- AI may analyse masked telemetry and summarise anomalies, but must not alter, suppress or independently close audit findings.
+
+**Status:** Approved design requirement. Exact event catalogue, logging pipeline, storage destination, retention periods, alert thresholds, access roles and monitoring tools remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4729,6 +4753,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-168 | Webhook security and lifecycle management | Option 4 — authenticity/signature verification, replay protection, durable event storage, idempotent asynchronous processing, ordering safeguards, retries, reconciliation, monitoring and protected audit history; unverified events cannot trigger sensitive actions. | Approved |
 
 | DB-169 | API credentials and secrets lifecycle management | Option 4 — centralised encrypted secret storage, environment separation, least privilege, rotation/expiry, emergency revocation, access auditing, secret scanning and redaction; AI and ordinary staff cannot reveal raw production secrets. | Approved |
+
+| DB-170 | API access logging and activity audit | Option 4 — structured searchable logs, actor/integration identity, action/outcome, correlation IDs, anomaly alerts, privacy masking, protected retention and investigations; never log credentials or unnecessary customer data. | Approved |
 
 ## 10. Approval gate
 
