@@ -2582,6 +2582,7 @@ Requirements:
 | DB-123 | Database security, integrity and business-workflow testing | Option 4 | Approved |
 | DB-124 | Database availability, outage handling and resilience | Option 4 | Approved |
 | DB-125 | External integration identity and access security | Option 4 | Approved |
+| DB-126 | Adaptive rate limits and resource-consumption controls | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2756,6 +2757,29 @@ Requirements:
 - Review integration permissions periodically and whenever a provider, business purpose or data flow changes.
 
 Implementation details—including credential storage, supported OAuth or signing methods, rotation schedules, network controls, provider-specific scopes and monitoring thresholds—remain to be selected and verified against each provider. No external integration is granted access by this design decision.
+
+### 7.122 Adaptive rate limits and resource-consumption controls
+
+**Decision DB-126 — Option 4 approved.**
+
+NollyJolly will use layered, configurable rate and resource controls to protect availability, security, customer experience and operating costs.
+
+Requirements:
+- Apply endpoint-specific limits based on risk and workload rather than one blanket limit.
+- Support policy dimensions such as account/customer, authenticated role, IP/network signal, integration identity, device/session risk and operation type, while avoiding reliance on IP alone.
+- Define distinct policies for customers, staff, owner, background jobs, AI agents and external integrations; privileged roles do not receive unlimited access.
+- Protect login, OTP, password recovery, account creation, checkout, search, uploads, reviews, webhooks and administrative operations against brute force, scraping, spam and abuse.
+- Apply database and API resource budgets, query timeouts, result limits, concurrency controls and workload isolation for expensive reports, imports, exports and AI-assisted operations.
+- Apply AI provider/model request, token, concurrency and monetary budgets by task, agent, provider and environment; alert before configured thresholds and stop or route safely when limits are reached.
+- Use adaptive controls and step-up verification when risk increases; temporary restrictions must be proportionate, time-limited where appropriate and reviewable.
+- Preserve fair customer access through sensible burst allowances, retry guidance and safeguards against shared-IP false positives; return clear retry timing where applicable.
+- Coordinate edge, application and provider-level limits so controls cannot be bypassed by calling an alternate route.
+- Provide owner-controlled policy settings, emergency pause controls and protected exceptions with expiry and audit history.
+- Monitor limit events, false positives, resource consumption, provider costs and unusual patterns; alert on sustained spikes or repeated abuse.
+- Ensure rate limiting does not silently drop payment, inventory or order events; use durable idempotent processing for critical asynchronous work.
+- Test concurrent traffic, distributed abuse, trusted integrations, shared networks, limit bypass and recovery after temporary restrictions.
+
+Implementation details—including exact thresholds, algorithms, storage, edge/application responsibilities, burst policy and alert budgets—remain to be measured, tuned and tested. No live rate limits are changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
