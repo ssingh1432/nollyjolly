@@ -2584,6 +2584,7 @@ Requirements:
 | DB-125 | External integration identity and access security | Option 4 | Approved |
 | DB-126 | Adaptive rate limits and resource-consumption controls | Option 4 | Approved |
 | DB-127 | Data classification, sensitivity and protection | Option 4 | Approved |
+| DB-128 | Master data governance and cross-module record relationships | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2804,6 +2805,27 @@ Requirements:
 - Test unauthorized access, field leakage, log exposure, export controls, AI prompt/data paths and non-production data handling.
 
 Implementation details—including the classification matrix by entity/field, encryption configuration, key-management approach, provider-specific AI data rules and retention mapping—remain to be specified, legally reviewed where required and tested. No live data is reclassified or moved by this design decision.
+
+### 7.124 Master data governance and cross-module record relationships
+
+**Decision DB-128 — Option 4 approved.**
+
+NollyJolly will use governed master data and explicit ownership rules so that connected business modules refer to consistent, authoritative records.
+
+Requirements:
+- Define authoritative ownership for core entities such as customers, products, variants, suppliers, employees, business locations, currencies, tax classifications and other shared reference data.
+- Give each core entity a stable internal identity and enforce appropriate unique constraints and validated relationships.
+- Document which module is the system of record for each entity and which modules may create, read, propose changes to or update it.
+- Route cross-module changes through approved server-side services or documented domain operations; modules must not silently overwrite records owned by another domain.
+- Preserve historical order, invoice, accounting and operational snapshots when master data changes; current master data must not rewrite historical facts.
+- Detect likely duplicates using safe matching rules and provide a controlled review and merge workflow with authorization, audit history and reversible/compensating actions where feasible.
+- Define merge rules for references, conflicting fields, identity aliases and external provider identifiers; never merge customer or employee identities solely on weak matching evidence.
+- Apply data-quality validation, referential-integrity checks and periodic reconciliation across dependent modules.
+- Maintain source/provenance, change history and effective dates for important master-data attributes where business or legal traceability requires them.
+- Provide owner-facing visibility and controlled conflict resolution without exposing unnecessary database complexity.
+- Test concurrent updates, duplicate creation, merge safety, referential integrity, cross-module authorization and preservation of historical snapshots.
+
+Implementation details—including the complete master-entity catalogue, domain ownership matrix, duplicate matching thresholds, merge rules and data-quality controls—remain to be specified and tested. No live records are merged or modified by this design decision.
 
 ## 8. Current design status and audit boundary
 
