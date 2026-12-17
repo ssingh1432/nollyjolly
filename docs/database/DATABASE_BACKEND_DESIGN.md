@@ -4014,6 +4014,91 @@ NollyJolly will provide a controlled financial reconciliation capability that co
 
 **Status:** Business requirements selected. Exact source-of-truth rules, matching keys and tolerances, provider/bank data access, COD formats, schedules, escalation thresholds, approval limits, accounting mappings and retention periods remain to be specified and validated. Nepal accounting, tax, banking, payment-provider and privacy requirements require qualified professional/provider verification. No live financial integration, account, transaction or production system is changed by this design decision.
 
+## DB-156 — Intelligent business reporting, dashboards and data exports
+
+**Decision: Option 4 selected.**
+
+NollyJolly will provide a governed reporting and export capability across approved business modules. Reports should help the owner and authorised staff understand performance, identify exceptions and make informed decisions without exposing data beyond their permissions or treating estimates as confirmed financial facts.
+
+### 1. Central reporting catalogue
+
+- Maintain a catalogue of standard and custom reports with a clear purpose, business owner, source modules, metric definitions, refresh frequency, data classification, permitted audiences and export formats.
+- Cover sales, orders, customers, products, inventory, suppliers, purchasing, delivery, returns, refunds, payments, COD, accounting, expenses, cash flow, profitability, marketing, staff operations, projects, compliance, security and AI operations as those modules are implemented.
+- Define each metric consistently, including numerator/denominator, date basis, currency, tax treatment, exclusions, time zone, refresh time and source-of-truth.
+- Distinguish gross sales, net sales, collected cash, recognised revenue, refunds, taxes, costs, gross profit and net profit; never present them as interchangeable measures.
+- Label every value as actual, pending, estimated, forecast or reconciled where relevant. Show data freshness and known limitations.
+
+### 2. Custom dashboards and analysis
+
+- Allow authorised users to create dashboards from approved datasets, widgets, filters, date ranges, comparisons, groupings and drill-down paths.
+- Support owner-level business overview and role-specific operational dashboards without granting access to underlying restricted records.
+- Provide comparisons across periods, products, categories, channels, suppliers, campaigns, locations and other approved dimensions.
+- Allow users to save personal or shared dashboard layouts according to role permissions.
+- Ensure dashboard totals can be traced to authorised source records and metric definitions.
+- Apply consistent currency conversion and display source currency, exchange-rate date and conversion method when reporting across NPR, INR, USD or future currencies.
+
+### 3. Scheduled and event-driven reports
+
+- Support on-demand, recurring and event-triggered reports with configurable recipients, schedule, time zone, format and delivery channel.
+- Provide daily operational summaries, weekly performance reports, monthly management reports and period-end accountant-ready outputs where appropriate.
+- Use the approved durable job orchestration, priority controls, retry policies and delivery tracking for scheduled reports.
+- Prevent duplicate deliveries during retries; record generated report version, execution time, data cutoff and delivery status.
+- Allow authorised users to pause, resume, reschedule or cancel report subscriptions with an audit trail.
+- Avoid sending sensitive report attachments through unapproved channels; use access-controlled, expiring links where appropriate.
+
+### 4. AI-assisted reporting and business intelligence
+
+- AI may summarise report findings, explain trends, identify anomalies, compare periods, suggest likely causes and produce plain-language answers from approved datasets.
+- AI may prepare forecasts and scenarios for sales, inventory, cash flow, supplier performance, marketing returns and operational workload.
+- Every AI-generated insight must identify its reporting period, data freshness, relevant evidence, assumptions, uncertainty and whether it is an observation, estimate or recommendation.
+- AI must not invent missing data, present correlation as proven causation or disguise incomplete reconciliation.
+- AI must respect the user's existing permissions and data classification; natural-language questions must use approved reporting interfaces, not unrestricted SQL or privileged database access.
+- AI recommendations remain advisory. It cannot approve spending, refunds, accounting corrections, staffing decisions, legal/tax filings or other protected actions.
+- Record model/provider, report/data version and relevant generation metadata for material AI-generated reports, while avoiding unnecessary retention of sensitive prompts or data.
+
+### 5. Export formats and controlled delivery
+
+- Support practical formats such as CSV, Excel-compatible spreadsheets and PDF, with machine-readable exports where a documented integration requires them.
+- Provide preview, filters, selected columns, date range, row counts and data classification before generating an export.
+- Use asynchronous jobs for large reports, with progress, expiry and safe cancellation.
+- Store exports in private storage; use short-lived, revocable links and enforce access checks at download time.
+- Apply field minimisation, masking, watermarking where appropriate, volume limits and export rate limits.
+- Log who requested, approved, generated, viewed, downloaded, shared or revoked an export, including purpose and scope where required.
+- Prevent public bucket exposure and do not place confidential export files in public website directories or source control.
+- Respect retention schedules and legal holds; automatically expire temporary export copies only when permitted.
+
+### 6. Permissions, approvals and privacy
+
+- Enforce role, module, resource and field-level access in the reporting service and at the data source; hiding a dashboard widget is not an authorisation control.
+- Provide aggregated or de-identified views by default where individual-level details are not needed.
+- Require additional approval for sensitive bulk exports, financial statements, payroll/personnel reports, customer-level datasets and security/audit evidence according to an owner-approved permission matrix.
+- Separate permission to view a report from permission to export its underlying records.
+- Restrict report subscriptions and recipients; re-check access when a scheduled report is generated and delivered, not only when the subscription was created.
+- Record access, export approvals, denials, downloads and exceptional overrides in protected audit history.
+- Apply customer privacy preferences, employee confidentiality, data retention, legal holds and cross-border data rules already approved in this design.
+
+### 7. Data quality, performance and reliability
+
+- Use documented reporting views, controlled read models or other approved query interfaces rather than allowing arbitrary dashboard queries against operational tables.
+- Keep heavy analytics and large exports from degrading checkout, payment, inventory and other critical transactional workloads.
+- Use bounded query time, pagination, concurrency limits, caching with clear freshness rules and asynchronous generation for expensive reports.
+- Display whether a report is live, cached, delayed or based on a defined historical snapshot.
+- Monitor report latency, failures, queue depth, storage, export volume and resource cost.
+- Validate key financial and inventory totals against reconciled source records; flag data-quality issues instead of silently presenting misleading totals.
+- Test role access, row/field masking, export security, large datasets, scheduled delivery, retries and report consistency.
+
+### 8. Small-business implementation priority
+
+1. Define trusted metrics and build essential owner dashboards for orders, sales, inventory, payments, COD and exceptions.
+2. Add role-based staff reports and reliable date/currency definitions.
+3. Implement scheduled daily/weekly/monthly reports using the central job system.
+4. Add secure CSV/Excel/PDF exports with audit history and expiring access.
+5. Add cross-module profitability, supplier, marketing and operational analysis as source data becomes reliable.
+6. Introduce AI summaries, anomaly explanations and forecasts after metric definitions and data quality are validated.
+7. Add custom dashboard building and advanced analytics as actual business needs justify them.
+
+**Status:** Business requirements selected. Exact report catalogue, metric definitions, data models/views, dashboard permissions, export approval thresholds, formats, schedules, retention periods, refresh objectives and AI evaluation criteria remain to be specified and tested. Nepal accounting, tax, employment, privacy and record-retention requirements require qualified professional validation. No report service, export, dashboard or production data access is created or changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4161,6 +4246,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-154 | Central intelligent job orchestration: durable scheduling and queues, dependencies, priority/resource limits, idempotent execution, retries/recovery, monitoring, cost controls and AI-assisted recommendations under approval governance | Option 4 | Approved; scheduler/queue technology, job catalogue, thresholds, concurrency, retry policies, service objectives and alert routing remain to be specified and tested |
 
 | DB-155 | Intelligent financial reconciliation across orders, gateways, bank settlements, COD, refunds and accounting; evidence-based matching, discrepancy detection, investigation, AI explanations and human-approved financial corrections | Option 4 | Approved; source-of-truth rules, matching tolerances, provider/bank access, schedules, thresholds, approval limits, accounting mappings and retention remain to be specified and validated |
+
+| DB-156 | Intelligent reporting and exports across business modules: governed metrics, custom dashboards, scheduled reports, AI-assisted explanations/forecasts, secure downloads, privacy and role-based controls | Option 4 | Approved; report catalogue, metric definitions, permissions, export approvals, schedules, retention, refresh objectives and AI evaluation remain to be specified and tested |
 
 ## 10. Approval gate
 
