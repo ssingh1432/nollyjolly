@@ -4578,6 +4578,29 @@ Requirements:
 
 **Status:** Approved design requirement. Exact event catalogue, logging pipeline, storage destination, retention periods, alert thresholds, access roles and monitoring tools remain to be specified and tested.
 
+### DB-171 — AI-agent API access permissions and governance
+
+**Decision: Option 4 — Complete AI-agent permission governance.**
+
+Every AI agent will have an individual, identifiable service identity and only the permissions needed for its assigned tasks. Agent access will be governed independently from human staff permissions and from the permissions of the AI provider's underlying API credentials.
+
+Requirements:
+- Register each agent with a stable identity, owner, purpose, responsible business module, approved provider/model where relevant, environment, status and documented permission profile.
+- Apply least-privilege, task-specific scopes. An agent assigned to customer support must not inherit finance, HR, supplier-payment or privileged administration access.
+- Separate capabilities explicitly: read, draft, recommend, submit for human review and execute. Possessing one capability must not imply the next.
+- Permit execution only for narrowly defined, low-risk actions that the owner has explicitly authorised through documented rules, with limits, validation, monitoring and an immediate stop mechanism.
+- Require human approval for consequential actions and preserve the existing prohibitions on autonomous money movement, refund approval/execution, privileged-access changes, contracts, legal/tax decisions, employee termination, significant spending and protected price/product changes.
+- Enforce permissions server-side at the point of every operation; never rely on prompts, UI hiding or an agent's self-description as authorization.
+- Restrict each agent by environment, data classification, module, resource, action, purpose, time window and applicable cost/usage limits. High-restriction data must not be sent to a model/provider unless explicitly approved for that classification and purpose.
+- Use separate identities and credentials for agents, integrations and environments. Agents must not receive raw production secrets or broad database credentials.
+- Require explicit owner/delegated-authority approval to create agents, change scopes, enable execution capabilities, connect providers or expand access. Agents cannot grant, elevate or approve their own permissions.
+- Support temporary, expiring access where appropriate, periodic permission reviews, immediate revocation, pause/kill switches and emergency containment.
+- Log agent identity, model/provider, task, requested and granted scopes, data class, tool/action, approval chain, execution result, resource use and any denied or exceptional access in protected audit records.
+- Test that agents cannot cross module boundaries, bypass approval gates, access another environment, expose restricted data or continue after revocation.
+- AI may recommend permission changes and prepare a review request, but cannot approve or apply its own permission changes.
+
+**Status:** Approved design requirement. The agent registry, permission catalogue, default scopes, execution allowlist, approval thresholds, review cadence and enforcement tests remain to be specified and tested during detailed schema/API design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4755,6 +4778,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-169 | API credentials and secrets lifecycle management | Option 4 — centralised encrypted secret storage, environment separation, least privilege, rotation/expiry, emergency revocation, access auditing, secret scanning and redaction; AI and ordinary staff cannot reveal raw production secrets. | Approved |
 
 | DB-170 | API access logging and activity audit | Option 4 — structured searchable logs, actor/integration identity, action/outcome, correlation IDs, anomaly alerts, privacy masking, protected retention and investigations; never log credentials or unnecessary customer data. | Approved |
+
+| DB-171 | AI-agent API access governance | Option 4 — individual agent identities, task-specific least-privilege scopes, separate read/draft/recommend/submit/execute capabilities, data-classification and environment restrictions, approval gates, temporary access, monitoring, audit and emergency revocation; agents cannot elevate their own permissions. | Approved; detailed scopes, controls and tests remain to be specified |
 
 ## 10. Approval gate
 
