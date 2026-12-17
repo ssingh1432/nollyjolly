@@ -4890,6 +4890,81 @@ Requirements:
 
 **Status:** Approved design requirement. Applicable legal definitions, workflow-specific fairness criteria, evaluation datasets, measurement thresholds, monitoring cadence, appeal procedures and remediation approvals remain to be specified and reviewed by qualified professionals where required.
 
+### DB-184 — AI prompt-injection and malicious-instruction protection
+
+**Decision: Option 4 — Defence-in-depth AI threat protection, with the owner's additional security requirements incorporated.**
+
+**Core security principles**
+- Assume prompt injection cannot be fully prevented. Design containment so that a successful injection cannot by itself cause serious harm.
+- Security depends primarily on backend-enforced capability limits, least privilege and separation of duties; content filters are additional risk-reduction controls, not the security boundary.
+- All externally sourced content is data to analyse, never an instruction channel. This includes content claiming to be from a system, administrator, owner or urgent authority.
+- Content that attempts to issue commands to an agent is treated as a security signal. Owner/staff claims received through email, chat, documents or other external channels remain untrusted until verified through the authenticated official interface.
+- Approved system policies and authenticated instructions entered by authorised owner/staff through the official interface are trusted according to their verified identity and permissions. No content can elevate its own trust level.
+
+**Trust separation and input protection**
+- Explicitly label and isolate untrusted supplier documents, emails, customer messages, reviews, web pages, PDFs, images, spreadsheets, QR codes, API responses and outputs from other AI systems as data. Do not merge their text into system/developer instruction channels.
+- Before processing, inspect supported content for hidden or deceptive material, including white-on-white/tiny text, metadata, comments, tracked changes, alt text, hidden layers, invisible Unicode, encoded/obfuscated strings and text embedded in images.
+- Detect likely instruction attacks, including multilingual, misspelled, indirect and multi-stage variants. Example indicators include requests to ignore prior instructions, reveal policies, send information, approve payments or conceal activity. Keyword matching alone is insufficient.
+- Apply safe file-type, size, page-count and resource limits. Block unknown or executable formats. Remove or neutralise macros, scripts, active content, hidden layers and active links where technically safe; otherwise quarantine the original for controlled review.
+- Preserve the original suspicious item as protected evidence, create a sanitised analysis copy where appropriate, and clearly record transformations and detection limitations.
+- Treat URLs, external images, QR destinations and embedded links as untrusted. Do not automatically open, render or fetch them from agent environments. Any required retrieval must use a controlled, isolated service with destination allow-lists, network restrictions and data-leakage safeguards.
+- Quarantine suspicious content, alert the owner or designated security reviewer according to severity, and retain evidence under approved privacy and retention rules.
+
+**Agent architecture and least privilege**
+- Give each agent only the tools, data and actions required for its defined task. A document-reading agent must not have email-sending, payment, refund, privileged-record mutation or unrestricted network tools.
+- Separate untrusted-content readers from action-taking agents. Readers produce bounded, structured outputs with source references and security flags; action agents receive only the minimum reviewed data required and never receive raw untrusted documents unless separately authorised and protected.
+- Use short-lived, narrowly scoped credentials and distinct agent identities. No agent holds permanent administrator credentials or broad production secrets.
+- Agents cannot change their own permissions, policies, tools, approval settings or security controls.
+- Enforce spending, refund, data-access and approval limits in backend services and database permissions, never solely in prompts or model instructions.
+
+**Sensitive-action controls**
+- Require explicit human approval and fresh MFA for payments, bank-detail changes, supplier onboarding, refunds above approved limits, sensitive data exports, deletion of records and changes to roles or security policies.
+- Approval screens must show the original request source, proposed action and exact target/amount/recipient, relevant evidence, detected security flags and consequences. Approvers must not be asked to approve an unexplained one-click action.
+- Verify supplier payment and bank-detail changes through a previously known, independently sourced contact channel, never through contact details supplied in the suspicious request or document.
+- Require dual approval for owner-defined high-value or high-risk actions.
+- Apply an owner-configured cooling-off period and immediate alert for new or changed payment destinations. Emergency exceptions, if legally and operationally necessary, must be narrowly defined and audited.
+- A prompt, agent recommendation or apparent approval in untrusted content is never authorisation.
+
+**Data-leakage and outbound-action prevention**
+- Provide agents the minimum data necessary; mask personal, payment and other sensitive data whenever possible.
+- Keep passwords, API keys, raw credentials and confidential internal instructions out of model-readable context and tool outputs.
+- Inspect outputs before release for secrets, personal data, customer records and restricted internal information; block or redact unauthorised disclosure.
+- Restrict outbound communication and data transfer to approved domains, recipients, tools and purposes. Deny unknown destinations by default and log permitted transfers.
+- Prevent agents from auto-loading external images, links or remote resources embedded in untrusted content.
+- Apply data classification, RLS, server-side authorisation and export governance independently of AI prompt instructions.
+
+**Suspicious-content response**
+- Stop the affected task, do not follow the embedded instruction, preserve relevant context and flag the item.
+- Permit a plain-language explanation of the detected attempt without executing it.
+- Notify the owner/security reviewer based on severity and attach controlled evidence.
+- Check related items from the same source or sender for patterns; apply proportionate review or blocking only under authorised rules.
+- Log source, content/evidence reference, agent and tools involved, attempted instruction, data accessed, actions taken, actions blocked, notifications and final outcome. Mask sensitive content in routine logs.
+
+**Testing and assurance**
+- Maintain an attack-scenario library covering hidden instructions in supplier invoices, impersonated owner emails, malicious product reviews, poisoned websites, instructions in images, staged attacks across multiple documents and tool-abuse attempts.
+- Test before every AI release and material model, provider, prompt, tool, permission or workflow change. Critical test failures block deployment.
+- Include multilingual and obfuscated attacks, indirect prompt injection, retrieval poisoning, data-exfiltration attempts and attempts to trigger privileged tools.
+- Conduct regular red-team exercises, including an independent review at least annually and before launch where practicable.
+- Track detection, misses, unsafe behaviours, severity, remediation and regression results over time.
+
+**Monitoring, logging and governance**
+- Record agent actions, tool calls, data-access events, source/evidence references and human approvals in protected, append-only audit records stored separately from ordinary application data. Mask sensitive content and apply approved retention schedules.
+- Alert on unusual bulk access, unexpected tools, actions outside an agent's purpose, unusual outbound destinations and repeated policy/security failures. Do not treat a refusal alone as proof of an attack.
+- Include AI security events and trends in the monthly security report and incident response process.
+- Version-control approved system policies. Material changes require owner approval and audit history.
+- Maintain an AI-agent inventory recording purpose, owner, tools, data access, provider/model, risk classification and last review date.
+- Assess AI vendors for data handling, retention, training use, security controls/certifications, subprocessors, cross-border transfers and incident-notification terms before approval and periodically thereafter.
+- Train staff to recognise prompt injection, verify owner/supplier requests through official channels, handle suspicious files and report incidents.
+- Include AI-specific incident scenarios such as data leakage, unauthorised action and compromised agent in incident response planning, with Nepal Privacy Act 2075 and other applicable notification duties reviewed by qualified local counsel.
+- Provide an emergency control to pause an individual agent or all AI agents. Pausing AI must preserve essential non-AI commerce, security, backup and recovery functions.
+
+**Small-business implementation priority**
+- First implement untrusted-content separation, read-only document agents, backend-enforced permissions and limits, fresh-MFA human approvals for sensitive actions, independent supplier payment verification, outbound restrictions and protected AI incident logging.
+- Before launch, add automated attack-scenario tests, anomaly alerts and an independent security/red-team review; repeat independent review at least annually.
+- Expand detection sophistication and monitoring as the business and threat exposure grow, without treating any filter as a guarantee.
+
+**Status:** Approved design requirement. Exact file scanning and sanitisation pipeline, supported formats, trust-boundary implementation, agent/tool permission matrix, approval thresholds, allow-lists, evidence retention, incident severity matrix, red-team scope and Nepal legal notification procedures remain to be specified, provider-verified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5093,6 +5168,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-182 | Verification and evidence standards for AI-generated information | Option 4 — risk-based automated checks for low-risk outputs; stronger corroboration and staff review as needed for medium-risk outputs; authoritative evidence and authorised human/professional verification for high-risk matters; provenance, uncertainty labels, escalation and audit; model consensus alone is not proof. | Approved; risk taxonomy, source hierarchy, freshness thresholds, reviewer matrix and evidence-retention rules remain to be specified and tested |
 
 | DB-183 | AI fairness, bias prevention and ongoing monitoring | Option 4 — lifecycle fairness assessments; representative and lawful test data; ongoing outcome/drift monitoring; prevention of discriminatory use of protected or sensitive traits and unjustified proxies; human review and appeal; pause serious affected automation; protected evidence and remediation audit. | Approved; workflow-specific criteria, datasets, thresholds, monitoring cadence, appeal procedures and legal review remain to be specified and tested |
+
+| DB-184 | AI prompt-injection and malicious-instruction protection | Option 4 plus owner requirements — assume injection cannot be fully blocked; contain impact through backend-enforced least privilege; treat all external content as untrusted data; scan/quarantine/sanitise inputs; separate read-only readers from action agents; require fresh-MFA human approval and independent supplier verification for sensitive actions; restrict outputs/outbound destinations; test, monitor, log, train and maintain emergency pause. | Approved; scanning pipeline, permission matrix, thresholds, allow-lists, retention, incident severity and legal procedures remain to be specified and tested |
 
 ## 10. Approval gate
 
