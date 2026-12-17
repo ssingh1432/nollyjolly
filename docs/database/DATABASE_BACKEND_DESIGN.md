@@ -2596,6 +2596,7 @@ Requirements:
 | DB-137 | Privacy-controlled analytics: aggregated/de-identified data by default; restricted individual-level analysis for legitimate authorised purposes; permissions, audit logs, retention limits and AI privacy safeguards | Selected — Option 4; datasets, de-identification thresholds, role matrix, retention, export controls and AI provider safeguards remain to be specified and validated |
 | DB-138 | Comprehensive consent and privacy preferences: purpose-specific records, channel preferences, cookie controls, consent evidence and history, withdrawal, privacy requests, retention and AI-assisted compliance monitoring under human oversight | Selected — Option 4; legal bases, consent purposes, notice versions, defaults, provider synchronisation and retention remain to be specified and legally/provider-validated |
 | DB-139 | Comprehensive customer data-rights management: verified access/correction/deletion requests, anonymisation where appropriate, legal holds and retention checks, approval controls, processor propagation, backup-expiry handling, audit history and customer status updates | Selected — Option 4; request deadlines, identity verification, legal retention matrix, processor inventory, backup suppression and approval rules remain to be specified and legally/provider-validated |
+| DB-140 | Comprehensive category-specific data retention: documented purposes and schedules, event-based triggers, expiry reviews, legal/operational holds, authorised deletion or anonymisation, restricted retention exceptions, archive/backup lifecycle controls, restore-time deletion suppression, audit history and owner alerts | Selected — Option 4; exact periods, legal bases, jurisdictional exceptions, provider capabilities and approval thresholds remain to be specified and professionally validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3079,6 +3080,28 @@ Requirements:
 - Test identity verification, cross-system discovery, retention/legal-hold conflicts, anonymisation, partial deletion, processor propagation, backup restoration/suppression, audit integrity and customer notifications before launch and after material changes.
 
 Implementation details—including the request-type catalogue, identity verification method, jurisdiction-specific deadlines, legal retention matrix, system/processor inventory, approval thresholds, backup expiry and restore-suppression mechanism, and customer response templates—remain to be specified and validated with qualified Nepal legal/accounting advice and relevant providers. This decision does not inspect, disclose, alter or delete any live customer information.
+
+### DB-140 — Comprehensive customer data retention management
+
+**Business Owner selection: Option 4 — comprehensive, category-specific data lifecycle management.**
+
+NollyJolly must define and enforce retention rules for each data category and processing purpose. Retention must be based on a documented legal, contractual, operational or security need, not an arbitrary universal period.
+
+Requirements:
+
+- Maintain a retention schedule identifying each data category, purpose, responsible owner, applicable jurisdiction, retention trigger, retention period, legal basis or business justification, and final disposition.
+- Support configurable rules for customer profiles, addresses, communications, consent evidence, orders, payments, refunds, invoices, tax/accounting records, inventory, supplier records, employee records, security logs, support cases, uploaded media, analytics and backups.
+- Distinguish event-based triggers (for example, account closure, order completion, contract expiry or case resolution) from fixed calendar periods. Apply the correct time zone and preserve the original trigger/effective date.
+- Run scheduled expiry reviews and flag records approaching or exceeding their retention date. Automated deletion or anonymisation may proceed only for pre-approved categories and rules after dependency, legal-hold and exception checks.
+- Support legal, regulatory, dispute, investigation, safety, warranty, contractual and operational holds. Holds must identify their authority, scope, owner, start date, review date and release approval; they must suspend only the affected disposition.
+- Where retention is mandatory, preserve only the required records and fields, restrict access and prohibit unrelated reuse such as optional marketing or profiling.
+- Use secure deletion or effective anonymisation when the retention purpose ends and no hold or other lawful basis requires continued identification. Pseudonymised data remains protected personal data where re-identification is possible.
+- Treat archives and backups as part of the lifecycle. Apply documented expiry schedules and provider-supported deletion processes; do not promise immediate erasure from immutable backups where that is technically unavailable. On restoration, apply the authorised deletion/suppression register before restored data is made available for normal use.
+- Require authorised review for exceptions, bulk deletion, disputed cases and records with financial, legal, safety, employment or audit significance. AI may identify candidates and recommend actions but cannot decide legal retention obligations or override holds and approvals.
+- Record policy versions, rule changes, expiry reviews, holds, approvals, deletion/anonymisation jobs, failures, exceptions and verification results in protected audit history.
+- Provide owner alerts and reports for overdue reviews, expired records, active holds, deletion failures and backup lifecycle exceptions. Test the rules and restore behaviour before launch and after material changes.
+
+Exact retention periods, legal bases, statutory exceptions, jurisdictional schedules, archive/backup capabilities and approval thresholds must be validated with qualified Nepal legal/accounting professionals and relevant service providers before implementation. This design does not authorise deletion or alteration of any live data.
 
 ## 8. Current design status and audit boundary
 
