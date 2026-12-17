@@ -4965,6 +4965,32 @@ Requirements:
 
 **Status:** Approved design requirement. Exact file scanning and sanitisation pipeline, supported formats, trust-boundary implementation, agent/tool permission matrix, approval thresholds, allow-lists, evidence retention, incident severity matrix, red-team scope and Nepal legal notification procedures remain to be specified, provider-verified and tested.
 
+### DB-185 — AI-assisted software engineering and controlled production changes
+
+**Decision: Option 4 — Controlled AI software engineering with isolated development, automated assurance and explicit human production approval.**
+
+NollyJolly may use AI agents to accelerate research, implementation, testing and maintenance, but AI must not bypass software delivery governance or independently change production systems.
+
+Requirements:
+- AI agents may analyse requirements, inspect authorised repositories, propose designs, write code, prepare database migrations, generate tests, review changes and explain risks within their assigned repository and environment permissions.
+- Perform AI-generated development work in isolated, access-controlled development environments. Use synthetic or appropriately anonymised test data; do not expose production credentials or unrestricted production customer data to development agents.
+- Require version-controlled changes through GitHub pull requests with clear scope, rationale, affected modules, dependencies, migration impact, test evidence and rollback or forward-fix plan.
+- Run required CI checks before merge, including formatting/linting, strict type checks, unit/integration/end-to-end tests as applicable, dependency and secret scanning, security checks and build verification. Failed or skipped mandatory checks block merge.
+- Require human review and approval under branch protection. The authoring AI agent cannot approve its own changes, satisfy required independent review or alter branch protection to bypass controls.
+- Apply additional database migration checks: schema and dependency review, RLS/grant/policy validation, data-integrity and backward-compatibility checks, staging execution, performance/locking assessment, backup/recovery readiness and post-migration verification.
+- Test migrations against representative synthetic data and supported application versions. Prefer backward-compatible expand/migrate/contract changes where appropriate. Destructive or irreversible changes require explicit risk assessment and a documented recovery/forward-fix strategy.
+- Production code deployments and production database migrations require explicit approval by an authorised human with appropriate permissions and fresh authentication as defined by the release policy. AI may prepare and recommend a release but cannot authorise or execute the protected production release independently.
+- Separate development, staging and production credentials, secrets, deployment identities and permissions. AI agents must not obtain production secrets merely because they can prepare a release.
+- Use least-privilege, short-lived CI/deployment credentials; protect signing keys and secrets; record who or what initiated each workflow and each approval.
+- Verify deployments with smoke tests, health checks, migration checks, monitoring and business-critical workflow validation. If verification fails, invoke the approved rollback or forward-fix procedure and preserve evidence.
+- Prohibit AI from disabling mandatory tests, weakening security controls, modifying audit evidence, bypassing approvals, force-merging protected branches or concealing failed checks.
+- Require emergency hotfixes to use a documented, narrowly scoped human-authorised exception process with retrospective review and complete audit history; emergency status is not an AI bypass.
+- Maintain traceability from requirement and issue to commit, pull request, reviewer, CI run, migration, deployment and verification result.
+- AI may recommend dependency updates, refactors and security fixes, but material architecture, provider, licence, cost or production access changes require the appropriate human approval.
+- Owner-approved policies define repository access, required reviewers, protected branches, CI gates, migration classes, release authority and emergency procedures. AI agents cannot modify these governance settings themselves.
+
+**Status:** Approved design requirement. Repository/branch protection settings, agent scopes, CI check catalogue, reviewer matrix, migration risk classes, deployment approvals, credential design, release windows and recovery criteria remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5170,6 +5196,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-183 | AI fairness, bias prevention and ongoing monitoring | Option 4 — lifecycle fairness assessments; representative and lawful test data; ongoing outcome/drift monitoring; prevention of discriminatory use of protected or sensitive traits and unjustified proxies; human review and appeal; pause serious affected automation; protected evidence and remediation audit. | Approved; workflow-specific criteria, datasets, thresholds, monitoring cadence, appeal procedures and legal review remain to be specified and tested |
 
 | DB-184 | AI prompt-injection and malicious-instruction protection | Option 4 plus owner requirements — assume injection cannot be fully blocked; contain impact through backend-enforced least privilege; treat all external content as untrusted data; scan/quarantine/sanitise inputs; separate read-only readers from action agents; require fresh-MFA human approval and independent supplier verification for sensitive actions; restrict outputs/outbound destinations; test, monitor, log, train and maintain emergency pause. | Approved; scanning pipeline, permission matrix, thresholds, allow-lists, retention, incident severity and legal procedures remain to be specified and tested |
+
+| DB-185 | AI-assisted software engineering and controlled production changes | Option 4 — AI may research, code, test and prepare pull requests/migrations in isolated environments; mandatory CI, security and migration checks; human review and protected branch controls; explicit human approval for production deployment and migrations; traceability, verification and recovery; no AI bypass or self-approval. | Approved; repository protections, CI gates, agent scopes, migration classes, release authority and recovery criteria remain to be specified and tested |
 
 ## 10. Approval gate
 
