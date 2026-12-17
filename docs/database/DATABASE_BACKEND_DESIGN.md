@@ -2474,6 +2474,29 @@ Requirements include:
 
 The final per-entity identifier catalogue, reference formats and numbering scopes remain to be specified in the detailed schema and workflow designs. This decision approves the identity strategy, not any live database changes.
 
+## 7.110 Date, time and time-zone management
+
+**Decision: DB-114 — Option 4 approved.**
+
+NollyJolly will use a consistent global time strategy: store event timestamps as UTC instants, retain the relevant IANA time-zone identifier for local interpretation, and display dates and times according to the customer's, employee's or business location's approved context.
+
+Requirements include:
+
+- Store event timestamps using PostgreSQL `timestamptz` semantics and generate authoritative timestamps server-side. Do not store local wall-clock timestamps as though they were UTC.
+- Use IANA time-zone identifiers (for example, `Asia/Kathmandu`) rather than fixed UTC offsets. Nepal's initial operating time zone is `Asia/Kathmandu`; other locations use their verified IANA zone.
+- Keep date-only business concepts (such as a birthday, statutory holiday, accounting date or all-day leave date) in date fields rather than converting them into midnight UTC timestamps.
+- Store local scheduled times and the applicable time-zone identifier when a recurring task, shift, delivery window or business opening schedule is defined in local civil time.
+- Resolve daylight-saving transitions explicitly for future jurisdictions: define behaviour for nonexistent or repeated local times and retain the intended local schedule and zone.
+- Distinguish event occurrence time, record creation/update time, provider-reported time and business-effective date where they have different meanings.
+- Preserve source timestamps and provider time-zone/offset metadata where needed for audit, courier tracking, payment settlement, imports and dispute investigations.
+- Use UTC for internal event ordering, integrations, logs, audit trails, queues and cross-location comparisons; render local time for user-facing experiences.
+- Define business calendars, public holidays, working days, cut-off times, accounting periods and payroll rules by jurisdiction/location, with versioned policy and effective dates.
+- Schedule recurring jobs using an explicit time zone and documented daylight-saving behaviour. Ensure retries and duplicate deliveries are safe and idempotent.
+- Keep system clocks synchronised, validate provider timestamps, monitor clock drift and avoid relying on client-device time for authoritative financial, security or audit events.
+- Test boundaries around midnight, month/year changes, Nepal's UTC+5:45 offset, daylight-saving transitions in future markets, leap days and cross-zone reporting.
+
+The detailed schema will distinguish timestamp, date, local schedule and time-zone fields by business meaning. This decision approves the strategy, not live configuration or code changes.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2603,6 +2626,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-111 | Dedicated legal and regulatory document management with jurisdiction-specific registers, official records, deadlines, evidence, professional review, alerts and AI-assisted research under human oversight | Option 4 | Approved; legal applicability, source verification, retention and professional review requirements remain jurisdiction-specific and must be validated |
 | DB-112 | Advanced modular PostgreSQL organisation using domain-specific schemas, a controlled API-facing layer, private internal schemas, strict grants/RLS, documented cross-module dependencies and migration controls within one database per environment | Option 4 | Approved; exact schema boundaries, exposed objects, grants, policies and dependency rules remain to be specified and tested in Phase 3 |
 | DB-113 | UUID internal primary keys plus unique human-readable business references, immutable identity, concurrency-safe numbering, secure public lookup tokens and scoped external provider identifiers | Option 4 | Approved; per-entity formats, numbering scopes, sequence rules and public-token lifecycles remain to be specified and tested |
+| DB-114 | Global date/time strategy using UTC event timestamps, IANA time zones, date-only fields, local recurring schedules, jurisdictional calendars, daylight-saving handling and audited provider timestamps | Option 4 | Approved; per-entity temporal semantics, calendar policies and scheduling rules remain to be specified and tested |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
