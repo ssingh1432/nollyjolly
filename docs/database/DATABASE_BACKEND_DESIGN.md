@@ -2581,6 +2581,7 @@ Requirements:
 | DB-122 | Database migration governance and controlled schema changes | Option 4 | Approved |
 | DB-123 | Database security, integrity and business-workflow testing | Option 4 | Approved |
 | DB-124 | Database availability, outage handling and resilience | Option 4 | Approved |
+| DB-125 | External integration identity and access security | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2732,6 +2733,29 @@ Requirements:
 - Provide safe manual operating procedures for essential customer and staff support without bypassing financial, privacy or authorization controls.
 
 Implementation details—including monitoring stack, alert thresholds, queue technology, provider-specific fallback, failover topology and validated recovery objectives—remain to be designed and tested. No production infrastructure or failover configuration is changed by this decision.
+
+### 7.121 External integration identity and access security
+
+**Decision DB-125 — Option 4 approved.**
+
+Every external integration connected to NollyJolly will have a separately managed identity, credentials and narrowly scoped permissions.
+
+Requirements:
+- Assign a distinct integration identity to each provider, environment and purpose; do not share owner, staff or database-owner credentials.
+- Grant only the minimum permissions and data fields required for the documented integration function; prefer approved server-side APIs over direct database access.
+- Store secrets in an appropriate server-side secret manager or protected deployment environment, never in browser code, source control, ordinary logs or exposed configuration tables.
+- Support credential expiry, rotation and immediate revocation where provider capabilities allow; document emergency disable and replacement procedures.
+- Keep sandbox/test and production credentials, webhook endpoints and data strictly separate.
+- Verify webhook signatures and provider identity, validate payloads, enforce timestamps/replay protection and idempotency, and safely handle retries and out-of-order events.
+- Apply authentication, authorization, schema validation, rate limits, request-size limits and network protections to integration endpoints.
+- Restrict access to personal, financial and operational data by purpose; minimise fields, mask sensitive values in logs and record permitted access.
+- Maintain integration-specific audit history for credential creation, approval, use where feasible, permission changes, failures, suspension and revocation.
+- Monitor unusual request volume, access patterns, authentication failures and unexpected data scope; alert responsible operators.
+- Require explicit owner or delegated-authority approval before granting sensitive scopes or enabling production access.
+- Provide provider-specific failure handling and a controlled kill switch without corrupting orders, payments, inventory or accounting records.
+- Review integration permissions periodically and whenever a provider, business purpose or data flow changes.
+
+Implementation details—including credential storage, supported OAuth or signing methods, rotation schedules, network controls, provider-specific scopes and monitoring thresholds—remain to be selected and verified against each provider. No external integration is granted access by this design decision.
 
 ## 8. Current design status and audit boundary
 
