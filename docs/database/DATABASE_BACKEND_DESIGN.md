@@ -5069,6 +5069,36 @@ Requirements:
 
 **Status:** Approved design requirement. Recommendation categories and risk thresholds, confidence methodology, evidence requirements, evaluation metrics, review cadence, retention and workflow-specific approval limits remain to be specified and tested.
 
+### DB-189 — AI-generated content and communication governance
+
+**Decision: Option 4 — Risk-based content governance with approved factual sources, human review for consequential content, controlled automation and correction/withdrawal workflows.**
+
+AI may draft and assist with business content across NollyJolly, but publication and communication authority must depend on content purpose, risk, audience and the permissions of the responsible business role.
+
+Requirements:
+- Classify generated content by channel, purpose, audience, factual sensitivity and potential impact. Cover product descriptions/specifications, translations, SEO, advertising, social posts, customer support replies, supplier communications, internal reports, legal/financial/safety/warranty statements and contractual documents.
+- Maintain approved sources of truth for product attributes, prices, stock, availability, shipping, returns, warranties, supplier claims, business policies and regulatory statements. AI must not invent specifications, certifications, origin, safety claims, stock status, discounts, delivery promises or warranty coverage.
+- Require content to identify relevant source records and versions where practical. Preserve the product/order/policy facts that were in effect when a customer-facing claim or agreement was made.
+- Use risk-based workflow permissions:
+  - Low-risk internal drafts and routine formatting may be automated under explicit rules.
+  - Routine customer-facing content may be published or sent automatically only when its template, data source, audience, channel and boundaries have been pre-approved and tested.
+  - New or materially changed product descriptions, specifications, translations, promotional claims and ordinary marketing content require designated staff review before publication.
+  - Legal, tax, financial, safety, product-origin, warranty, refund-rights, employment, privacy, contractual and other high-impact communications require authorised human review and qualified professional review where appropriate.
+- Separate draft, review, approve, schedule, publish/send, amend, withdraw and archive permissions. Creating or editing content must not automatically grant publication or sending authority.
+- Preserve version history, author/agent identity, source evidence, language/locale, reviewer, approver, publication destination, scheduled/published timestamps and subsequent corrections or withdrawals.
+- Require translations to preserve meaning and material qualifications. Nepali, English and Hindi content must be reviewed by competent human reviewers for critical legal, safety, warranty, payment and consumer-rights statements.
+- Apply channel-specific checks for character limits, platform policies, prohibited claims, links, image rights, consent, audience targeting and advertising disclosures where applicable.
+- Respect customer communication preferences and lawful consent. Keep transactional/security/service messages distinct from promotional marketing. Do not use customer data for targeting beyond approved purposes.
+- AI customer-support agents may answer from current approved policies and order records within the customer's verified access scope. They must disclose uncertainty, avoid unsupported promises and escalate complaints, disputes, safety concerns, legal issues and exceptions.
+- Supplier and third-party communications that could create orders, contractual commitments, price agreements, payment instructions or changes to bank details must be drafted for authorised human review; AI cannot independently commit NollyJolly or change payment destinations.
+- Prevent prompt injection and untrusted instructions embedded in customer messages, supplier documents, web pages, uploaded files or platform content from changing system rules or triggering privileged actions.
+- Use pre-publication validation for factual consistency, price/stock accuracy, duplicate content, broken links, unsafe claims, privacy leakage, prohibited material and formatting. Record failed checks and route uncertain content to review.
+- Provide correction, unpublish, withdrawal and customer-notification workflows. Preserve prior versions and evidence; do not silently rewrite historical customer-facing content or order snapshots.
+- Monitor complaints, corrections, returns linked to misleading content, translation defects, engagement quality and policy violations. Use these outcomes to improve templates and checks, with human approval for material changes.
+- AI may recommend content strategy and prepare drafts, but cannot approve its own high-risk content, expand its publication permissions, waive legal review or override owner-approved brand and compliance policies.
+
+**Status:** Approved design requirement. Content categories, approval matrix, approved source catalogue, channel rules, translation-review requirements, automated publication boundaries, correction timeframes and retention rules remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5282,6 +5312,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-187 | AI provider security and compromise governance | Option 4 — provider/model register and documented onboarding; periodic and event-driven security/privacy reviews; task- and data-classification-scoped access; model-version evaluation; isolated credentials and secret lifecycle; response validation; approved-only failover; provider/global kill switch; incident response, exit plan and protected audit; human approval for onboarding, sensitive scope changes and reactivation. | Approved; assessment checklist, review cadence, data matrix, contract terms, incident thresholds, test suite and exit checklist remain to be specified and verified |
 
 | DB-188 | Evidence-based AI business recommendation governance | Option 4 — recommendations disclose evidence/provenance, freshness, assumptions, uncertainty, expected benefits/costs/risks and alternatives; validate source data; risk-based verification and human review; compare forecasts with actual outcomes; track decisions and outcomes; versioned evaluation and audit; no AI self-approval or bypass of protected business controls. | Approved; risk thresholds, confidence method, evidence standards, metrics, review cadence, retention and workflow approval limits remain to be specified and tested |
+
+| DB-189 | AI-generated content and communication governance | Option 4 — classify content by purpose/audience/risk; ground claims in approved records; separate draft/review/approve/publish permissions; automate only pre-approved low-risk workflows; human review for product/marketing changes and authorised/professional review for high-impact claims; preserve versions, approvals and evidence; enforce consent/channel rules; provide correction/withdrawal and escalation. | Approved; content categories, approval matrix, source catalogue, channel/translation rules, automation boundaries and retention remain to be specified and tested |
 
 ## 10. Approval gate
 
