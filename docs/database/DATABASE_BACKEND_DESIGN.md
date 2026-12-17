@@ -2604,6 +2604,7 @@ Requirements:
 | DB-145 | Comprehensive cybersecurity vulnerability management with severity deadlines, asset inventory, risk acceptance, disclosure, scanning/SBOM/secrets, WAF/TLS, backups, safe deployment, vendor/staff controls and monthly owner metrics | Selected with detailed owner requirements; tooling, legal and operational details pending design/validation |
 | DB-146 | Advanced granular access governance with custom roles, module/action/resource scopes, temporary access, approvals, separation of duties, expiry, reviews and audit | Selected; detailed permission catalogue, scopes, RLS and approval rules pending design and tests |
 | DB-147 | Comprehensive database resilience, independent backups, PITR where supported, corruption detection, integrity reconciliation, isolated restore and disaster-recovery exercises | Selected; provider capabilities, recovery objectives and operational procedures pending verification and detailed design |
+| DB-148 | Complete database schema evolution governance, consolidated with DB-122 and DB-134 into one controlled migration lifecycle | Selected; confirms existing migration-governance requirements without creating duplicate processes |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3363,6 +3364,38 @@ Quarterly restoration tests are required at minimum, alongside the more frequent
 No automated process may silently overwrite production data, discard conflicting financial/inventory history or declare recovery complete solely because a database starts successfully. High-impact production restoration requires authorised human approval and documented validation. AI may assist with diagnosis, runbook guidance and reconciliation summaries only within its permissions; it cannot approve a production restore or alter evidence.
 
 **Status:** Business requirement selected. Backup/PITR provider capabilities, retention, schedules, recovery architecture, reconciliation rules, test cadence, RPO/RTO feasibility and operational ownership remain to be verified and specified. No production database, backup configuration or live system is changed by this design decision.
+
+## DB-148 — Complete database schema evolution governance
+
+**Decision: Option 4 selected.**
+
+This decision confirms and strengthens the schema-change governance already approved under DB-122 (migration governance) and DB-134 (comprehensive schema-change governance). It is a consolidated requirement, not a separate competing migration process. The detailed design must implement one consistent migration lifecycle across all modules and environments.
+
+### Required lifecycle
+
+1. **Prepare:** Create a reviewed, version-controlled SQL migration with a unique ordered identifier, purpose, affected schemas/objects, dependencies, expected impact, data/backfill plan and author.
+2. **Automated review:** Check SQL correctness, dependency ordering, naming/standards, security and grants, RLS coverage, destructive operations, lock/downtime risk, data volume impact and compatibility with the currently deployed application.
+3. **Test:** Apply migrations to a disposable or resettable development database and the shared non-production environment. Run schema, data-integrity, RLS/permission, workflow, concurrency and performance tests relevant to the change.
+4. **Stage:** Validate the release against a production-like schema and synthetic data. Confirm operational runbooks, monitoring, recovery plan and any required maintenance window.
+5. **Prepare production:** Confirm a usable backup/recovery point and provider recovery capability. Identify whether the migration is reversible; define a forward-fix plan for changes that cannot safely be rolled back.
+6. **Approve:** Require explicit authorised human approval before production migration. AI may draft, explain, test and recommend migrations but cannot approve or deploy production changes.
+7. **Deploy safely:** Apply migrations through a controlled, authenticated deployment identity with least privilege. Prefer backward-compatible expand-and-contract changes so old and new application versions can coexist during rollout.
+8. **Verify:** Check migration history, schema state, application health, critical workflows, permissions, data integrity, logs and monitoring after deployment.
+9. **Recover:** If verification fails, stop further rollout and follow the approved rollback or forward-fix plan. Do not blindly reverse destructive changes or restore an old backup over newer valid transactions.
+10. **Record:** Preserve author, reviewers, approvals, migration checksum/version, environment, start/end time, outcome, deployment identity, verification evidence and recovery actions in protected audit history.
+
+### Additional controls
+
+- Keep migration files in GitHub and never make undocumented manual production schema changes. Emergency manual changes must be authorised, logged and reconciled into a reviewed migration immediately afterwards.
+- Maintain separate migration histories and credentials for development, staging and production.
+- Use explicit dependency ordering and prevent concurrent conflicting migration runs.
+- Require special review for destructive changes, large table rewrites, new exposed tables/views/functions, permission changes, data retention/deletion changes and changes affecting financial or inventory history.
+- Use additive/backward-compatible migrations first; deploy application compatibility; migrate/backfill data in controlled batches; remove old structures only after verification and a separate approved release.
+- Ensure migration execution is observable and safely resumable or fails clearly. Avoid assuming every SQL migration is transaction-safe or automatically reversible.
+- Keep schema documentation, ERD, table catalogue, RLS matrix and API contracts aligned with the resulting schema.
+- Block production deployment when critical migration, security, integrity or compatibility tests fail.
+
+**Status:** Option 4 selected. This decision consolidates DB-122 and DB-134 into the single schema-evolution lifecycle; implementation details, migration tooling, approval roles, test gates and recovery runbooks remain to be specified and verified. No database schema or production environment is changed by this decision.
 
 ## 8. Current design status and audit boundary
 
