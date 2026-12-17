@@ -5197,6 +5197,30 @@ AI experimentation must improve NollyJolly without turning customers, money, pro
 
 **Status:** Approved design requirement. Experiment categories, approval matrix, allowed data/action scopes, success and guardrail metrics, sample-size rules, stop thresholds, budget limits, customer notice/consent rules, retention and promotion checklist remain to be specified and tested.
 
+## DB-194 — AI-assisted strategic planning and business decision governance
+
+**Decision:** Option 4 — complete AI-assisted strategic planning and governance.
+
+AI agents may help NollyJolly analyse its position, develop strategic alternatives and coordinate owner-approved plans. Strategic analysis is advisory: it does not itself authorise spending, contracts, market entry, staffing changes or other material commitments.
+
+- Analyse approved business information, including sales, margins, cash flow, inventory, supplier performance, customer feedback, marketing results, operational capacity and relevant market/competitor information.
+- Clearly identify source provenance, publication date, data freshness, assumptions, uncertainty and gaps. Separate verified internal facts, external evidence, estimates, forecasts and AI hypotheses.
+- Produce more than one viable strategic option where practical, including a do-nothing or defer option when relevant; explain trade-offs rather than presenting a single answer as inevitable.
+- For each proposal, show objectives, expected customer/business value, cost and cash requirements, resource and staffing needs, dependencies, implementation timeline, operational impact, legal/compliance checks, risks and measurable success criteria.
+- Provide realistic financial scenarios (best, base and downside), sensitivity analysis and explicit assumptions; distinguish revenue, gross profit, net profit, cash flow and committed spend.
+- Compare proposals with the owner's approved strategy, budget, risk appetite, legal obligations, customer commitments and current business capacity. Flag conflicts and missing approvals.
+- Allow specialised agents to research, challenge and review proposals independently within their permissions. Record disagreements, evidence, conflicts of interest, uncertainty and unresolved issues; agent consensus or majority vote is not proof.
+- Use qualified local legal, tax, accounting or other professional review when a proposal depends on specialist or jurisdiction-specific requirements. AI cannot certify compliance or replace professional advice.
+- Present a concise, human-readable owner report with an executive summary, alternatives, evidence, assumptions, scenario analysis, risks, required decisions and recommended next steps.
+- Require explicit owner approval for major strategic decisions, new market/country entry, significant product/category expansion, material supplier or warehouse commitments, staffing structure changes, contracts, borrowing, capital expenditure, material advertising increases and changes to approved risk appetite.
+- Permit agents to prepare plans, task lists, budgets, forecasts and draft communications after approval, but require the normal delegated permissions and separate approvals for commitments, purchases, payments, contracts and protected operational changes.
+- Maintain a versioned strategy register recording proposal, evidence, reviewers, owner decision, conditions, approved budget/scope, implementation milestones, changes and outcomes.
+- Track implementation against approved objectives, milestones, budgets and forecasts; report variances, emerging risks and whether expected benefits materialised.
+- Reassess strategy when material assumptions change, while requiring human approval before changing the approved plan or its commitments.
+- Do not let an AI agent approve its own proposal, commit company funds, sign agreements, enter markets, appoint suppliers or staff, alter protected prices/permissions or override legal and safety controls.
+
+**Status:** Approved design requirement. Strategy taxonomy, materiality/spending thresholds, owner approval matrix, source standards, scenario assumptions, professional-review triggers, reporting cadence and outcome metrics remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5417,6 +5441,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-191 | AI-agent repeated mistakes, accountability and recovery | Option 4 — record and classify errors/near misses with provenance and impact; detect recurring patterns; apply severity-based warning, restriction or suspension; contain serious incidents; require authorised human investigation and approval of corrective changes; regression-test and monitor fixes; support rollback and controlled reactivation; preserve audit history; agents cannot self-investigate, self-approve remediation or elevate their permissions. | Approved; error taxonomy, severity thresholds, sampling, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested |
 | DB-192 | AI-agent lifecycle, replacement and retirement | Option 4 — maintain an owner-visible agent registry and controlled lifecycle states; evaluate candidates for quality, safety, security, privacy, compatibility and cost; test in isolated environments; compare under controlled conditions; require human approval for production replacement and retirement; transfer only authorised versioned knowledge/configuration; stage rollout with monitoring and rollback; drain work and revoke credentials on retirement; preserve audit history and non-AI continuity; agents cannot appoint successors or alter lifecycle authority. | Approved; registry fields, transition matrix, benchmarks, rollout thresholds, approval roles, knowledge-transfer rules, retirement checklist and review cadence remain to be specified and tested |
 | DB-193 | Governed AI-agent experimentation and testing | Option 4 — separate dev/staging/simulation/production experiments; use synthetic or anonymised data; register purpose, scope, owner, budget, duration, metrics and stop/rollback plan; require human approval for scope and real-world impact; prohibit unauthorised changes to prices, orders, payments, refunds, customer/staff decisions and permissions; use controlled fair/privacy-conscious testing; enforce backend limits and automatic stop conditions; preserve evidence and audit history; require human approval to promote results; agents cannot approve or expand their own experiments. | Approved; experiment taxonomy, approval matrix, scopes, metrics, sample rules, stop thresholds, budgets, customer notice/consent, retention and promotion checklist remain to be specified and tested |
+| DB-194 | AI-assisted strategic planning and business decision governance | Option 4 — analyse approved business/market data with provenance and freshness; generate alternatives with assumptions, scenarios, costs, benefits, resource needs, risks and measurable outcomes; allow specialised agents to challenge proposals with evidence; escalate legal/tax/accounting questions to qualified professionals; deliver human-readable owner reports; require owner approval for material strategic decisions and commitments; agents may coordinate only approved plans within delegated authority; track implementation and actual outcomes; no autonomous capital commitments, contracts, market entry or protected changes. | Approved; strategy taxonomy, materiality thresholds, approval matrix, source standards, scenario assumptions, professional-review triggers, reporting cadence and outcome metrics remain to be specified and tested |
+
 
 
 
