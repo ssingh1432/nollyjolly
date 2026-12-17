@@ -2587,6 +2587,7 @@ Requirements:
 | DB-128 | Master data governance and cross-module record relationships | Option 4 | Approved |
 | DB-129 | Unified intelligent, multilingual, permission-aware search across authorised business modules, with typo tolerance, relevance ranking, filters, contextual suggestions, AI-assisted natural-language queries and privacy-conscious analytics | Option 4 | Approved; indexing, language analysis, ranking, query controls and search-provider choices remain to be specified and tested |
 | DB-130 | Unified real-time event and background-job system with durable priority queues, retries, idempotency, failure recovery, monitoring, audit history and permission-aware AI-assisted operational alerts | Option 4 | Approved; event catalogue, queue design, delivery guarantees, retention, realtime channels and provider limits remain to be specified and tested |
+| DB-131 | Comprehensive transaction and concurrency management using atomic operations, appropriate isolation, targeted locking, safe conflict/deadlock retries, idempotency and concurrency testing across critical workflows | Option 4 | Approved; workflow-specific isolation, lock patterns, retry limits, idempotency lifecycle and performance thresholds remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2850,6 +2851,28 @@ Requirements:
 - Test duplicate events, out-of-order delivery, concurrent workers, provider outages, retry exhaustion, replay safety, permission boundaries and recovery before production use.
 
 Implementation details—including the event catalogue, queue technology, delivery guarantees, retention, alert thresholds, realtime channel design and provider-specific limits—remain to be specified, tested and verified. This decision does not create queues, subscriptions, database objects or live integrations.
+
+### 7.126 Comprehensive transaction and concurrency management
+
+**Decision DB-131 — Option 4 approved.**
+
+NollyJolly will use comprehensive transaction and concurrency controls to preserve data integrity when customers, staff, background workers, integrations and AI-assisted workflows operate at the same time.
+
+Requirements:
+
+- Define transaction boundaries for critical workflows, including checkout, stock reservation/release, order changes, payment recording, refunds, supplier receiving, accounting postings and other balance-affecting operations.
+- Use atomic database operations and appropriate transaction isolation for each workflow; choose stronger isolation only where required and test its performance and retry implications.
+- Prevent overselling through concurrency-safe, server-authoritative stock checks and reservations. For the final available unit, only one competing reservation may succeed.
+- Use row-level locking or other narrowly scoped coordination where justified; keep transactions short and avoid unnecessary locks across network calls or long-running work.
+- Handle deadlocks, serialization failures, lock timeouts and transient conflicts through bounded, safe retries with backoff. Retry only operations designed to be repeatable and idempotent.
+- Enforce unique constraints, conditional updates, idempotency keys and valid state transitions so concurrent or repeated requests cannot create duplicate orders, reservations, payments, refunds or accounting effects.
+- Keep external provider calls outside long-running database transactions. Use durable event/outbox patterns and reconciliation to coordinate database commits with asynchronous payment, courier and notification processing.
+- Define consistent lock ordering and transaction patterns to reduce deadlocks; record conflict metrics and alert on repeated failures or unusual contention.
+- Preserve exact monetary values, ledger integrity, order snapshots and append-only inventory/accounting history when correcting or reconciling concurrent operations.
+- Test simultaneous checkout, last-unit stock contention, duplicate webhooks, repeated client requests, competing staff edits, concurrent refunds, worker retries, deadlocks and recovery using realistic synthetic workloads.
+- Provide clear user-facing outcomes when an operation loses a concurrency race; never report success until the authoritative transaction has committed.
+
+Implementation details—including per-workflow isolation levels, lock scope/order, retry limits, idempotency-key lifecycle, outbox design and load-test thresholds—remain to be specified and tested. No live transactions or database configuration are changed by this decision.
 
 ## 8. Current design status and audit boundary
 
