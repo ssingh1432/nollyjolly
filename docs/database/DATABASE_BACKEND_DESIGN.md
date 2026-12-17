@@ -2591,6 +2591,7 @@ Requirements:
 | DB-132 | Central data-integrity management with continuous validation, duplicate/inconsistency detection, reconciliation, severity-based alerts, investigation and correction workflows, audit history and AI-assisted recommendations | Option 4 | Approved; validation rules, matching thresholds, reconciliation schedules, severity levels and permitted automated corrections remain to be specified and tested |
 | DB-133 | Advanced historical data lifecycle and archiving with searchable archives, complete record timelines, controlled restoration, preserved identities/relationships, legal holds, secure deletion controls and backup integration | Option 4 | Approved with explicit requirement that archived records remain traceable on a timeline and recoverable when authorised; retention, archive tiers, restore permissions and recovery objectives remain to be specified and tested |
 | DB-134 | Full database schema-change governance with version-controlled migrations, automated tests, dependency/security checks, staging validation, explicit production approval, backup/recovery planning, rollback or forward-fix, migration history and post-deployment verification | Option 4 | Approved; tooling, CI gates, approver roles, backup prerequisites and change-specific recovery procedures remain to be specified and tested |
+| DB-135 | Zero-trust database and privileged technical access with individual identities, least privilege, MFA, environment separation, time-limited elevation, audited administration, emergency access and regular reviews | Option 4 | Approved; identity configuration, role/grant design, elevation workflow, review cadence and emergency-access procedures remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2947,6 +2948,29 @@ Requirements:
 - Document emergency migration procedures, incident escalation, recovery responsibilities and periodic restore/migration exercises.
 
 Implementation details—including migration tooling, SQL review rules, CI pipeline stages, production approver roles, backup prerequisites, lock thresholds and per-change recovery plans—remain to be specified and tested. This decision does not run migrations or modify any database.
+
+### 7.130 Zero-trust database and privileged technical access management
+
+**Decision DB-135 — Option 4 approved.**
+
+NollyJolly will use a zero-trust approach for database and technical administration. No person or service receives broad access solely because they are a developer, technical lead, employee or trusted operator.
+
+Requirements:
+
+- Assign an individually attributable identity to each developer, administrator, deployment process and service integration. Shared human administrator accounts are prohibited.
+- Enforce least-privilege access through role-based permissions and, where appropriate, attribute/context checks. Grant access only to the specific environment, database objects, records and actions required for an approved task.
+- Require MFA for all privileged human access, with stronger phishing-resistant methods for owner and high-impact administrative access where supported.
+- Keep development, staging and production identities, credentials, secrets and permissions separate. Development access must not imply production access.
+- Provide time-limited, task-scoped elevation for exceptional privileged work, requiring documented purpose, authorised approval, expiry and automatic revocation.
+- Prefer controlled deployment identities and reviewed migration pipelines over direct interactive production database access. Restrict direct production access to documented break-glass or approved maintenance cases.
+- Log authentication, access grants, privilege changes, administrative queries/actions where feasible, data exports, policy changes, emergency access and revocation events in protected audit history. Avoid recording secrets or unnecessary personal data.
+- Provide emergency access with strong identity verification, narrowly scoped permissions, alerts to the owner/authorised security contacts, session recording or equivalent evidence where lawful and practical, and mandatory post-use review.
+- Review user, service and integration access periodically and after role changes, incidents, contractor offboarding or suspected compromise. Revoke access promptly when no longer justified.
+- Protect credentials using approved secret storage, rotation, revocation and environment-specific handling. Never expose service-role keys or privileged database secrets in browser code, public repositories, mobile apps or ordinary logs.
+- Separate business approval from technical execution for sensitive financial, identity, security and production changes. Technical ability to execute an action does not constitute business authority to approve it.
+- Test privilege escalation resistance, environment separation, MFA enforcement, expired elevation, revoked sessions, audit completeness and emergency-access recovery.
+
+Implementation details—including the identity provider configuration, database roles/grants, privileged-access workflow, elevation duration, access-review cadence, emergency approvers and audit evidence—remain to be specified and tested. This decision does not grant, revoke or change any live account or database permission.
 
 ## 8. Current design status and audit boundary
 
