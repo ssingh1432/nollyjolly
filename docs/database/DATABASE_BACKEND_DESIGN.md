@@ -2599,6 +2599,7 @@ Requirements:
 | DB-140 | Comprehensive category-specific data retention: documented purposes and schedules, event-based triggers, expiry reviews, legal/operational holds, authorised deletion or anonymisation, restricted retention exceptions, archive/backup lifecycle controls, restore-time deletion suppression, audit history and owner alerts | Selected — Option 4; exact periods, legal bases, jurisdictional exceptions, provider capabilities and approval thresholds remain to be specified and professionally validated |
 | DB-141 | Advanced customer-data access governance: granular least-privilege permissions, role and resource scopes, sensitive-field protections, temporary approved access, periodic reviews, emergency revocation, protected audit trails and AI-assisted risk alerts under human oversight | Selected — Option 4; permission catalogue, data scopes, approval thresholds, review frequency and Nepal legal validation remain pending |
 | DB-142 | Comprehensive customer/business data export governance: purpose-based permissions, sensitive-data approvals, field minimisation and masking, volume/rate limits, private expiring and revocable links, appropriate watermarking, short-lived export retention, complete audit history and anomaly alerts | Selected — Option 4; export catalogue, approval thresholds, retention, provider capabilities and incident duties remain to be specified and professionally validated |
+| DB-143 | Advanced incident response, evidence preservation and data-exfiltration prevention (Option 4 plus explicit prohibition on unauthorised data export/transfer) | Selected; detailed controls and legal validation pending |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3150,6 +3151,33 @@ Requirements:
 - Test direct-link access, expiry, revocation, permission changes, masking, row limits, audit completeness, storage isolation and restore/retention behaviour before launch.
 
 Exact approval thresholds, exportable fields, retention periods, encryption and scanning capabilities, watermarking limits, and incident notification duties remain to be specified and validated with relevant providers and qualified Nepal privacy/legal advice. This design does not export or disclose any live customer data.
+
+## DB-143 — Advanced security incident response and data-exfiltration prevention
+
+**Decision: Option 4 selected, with an explicit business requirement to preserve security records and prevent unauthorised data extraction or transfer.**
+
+NollyJolly must implement an advanced, auditable security incident response capability covering detection, investigation, containment, recovery and post-incident review.
+
+### Required capabilities
+
+- Maintain protected, durable records for security events and incidents, including detection source, timestamps, affected systems/data categories, severity, actors where reliably known, investigation steps, decisions, containment actions, recovery actions and closure review.
+- Preserve relevant evidence and audit history with integrity protections, restricted access, reliable timestamps and independent backup where appropriate. Routine users, staff and AI agents must not be able to silently alter or erase incident evidence.
+- Detect and alert on suspicious access, bulk reads, unusual exports, downloads, API extraction, unauthorised sharing, credential misuse and attempts to bypass access controls.
+- Prevent data from being exported, copied, downloaded, shared or transferred outside authorised channels unless the actor, purpose, destination, data scope and permission are valid under policy. Enforce controls server-side and at applicable storage, application, API and integration boundaries; hiding a button in the interface is not sufficient.
+- Apply least privilege, data classification, field-level restrictions, purpose-based access, approval for sensitive/high-volume exports, short-lived and revocable sharing links, rate/volume limits, and logging of permitted as well as denied access/export attempts.
+- Provide configurable severity levels, incident ownership, investigation workflow, evidence handling, containment, recovery plans, escalation, customer/regulatory notification workflow, and post-incident lessons and corrective actions.
+- Permit only proportionate, pre-approved automated containment (for example, rate limiting, revoking a suspicious session or temporarily holding a risky export). Preserve critical business evidence and avoid destructive or irreversible automated actions.
+- Require authorised human review for customer/regulatory notifications, public statements, permanent account restrictions, material business interruption and other high-impact decisions. AI may assist with detection, summaries and recommendations but cannot approve its own actions or bypass permissions.
+- Include a documented emergency/break-glass process with strong authentication, narrow scope, time limits, alerts and immutable audit records.
+- Test data-exfiltration controls and incident procedures regularly, including attempts to access records across roles, bulk export, direct API access, expired links, revoked permissions, compromised credentials and provider outages.
+
+### Security and legal boundaries
+
+No technical control can guarantee that data will never be copied by an authorised person who can legitimately view it, photographed from a screen, or extracted from a compromised endpoint. NollyJolly must therefore use layered prevention, monitoring, least privilege, staff controls, incident response and proportionate safeguards rather than promise absolute prevention.
+
+Security monitoring must itself respect data minimisation, access restrictions and applicable Nepalese privacy, consumer, employment and cybersecurity requirements. Exact retention periods, incident reporting thresholds, notification deadlines, evidence requirements and processor obligations require qualified Nepal legal and security review before launch.
+
+**Status:** Business requirement selected. Detailed incident schema, event taxonomy, permission model, detection rules, retention schedule, response playbooks, notification thresholds and tests remain to be designed and validated. No production system is authorised by this decision.
 
 ## 8. Current design status and audit boundary
 
