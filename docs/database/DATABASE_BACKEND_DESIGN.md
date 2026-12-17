@@ -4991,6 +4991,31 @@ Requirements:
 
 **Status:** Approved design requirement. Repository/branch protection settings, agent scopes, CI check catalogue, reviewer matrix, migration risk classes, deployment approvals, credential design, release windows and recovery criteria remain to be specified and tested.
 
+### DB-186 — Governed AI access to business databases and query execution
+
+**Decision: Option 4 — Governed AI database access using approved business-data tools, restricted read-only access by default and controlled write workflows.**
+
+AI agents may analyse authorised business information, but they must not receive unrestricted database access or use generated SQL to bypass application controls.
+
+Requirements:
+- Provide approved, purpose-specific business-data tools and reporting interfaces as the default AI access path. Prefer curated views, functions and semantic metrics over direct access to underlying tables.
+- Use read-only database roles and restricted views for analytical tasks wherever possible. Separate operational application credentials from AI analytics identities.
+- Enforce permissions server-side and at the database layer, including RLS, grants, schema boundaries and field-level restrictions where appropriate. A prompt instruction or model-generated filter is not an access-control boundary.
+- Scope every query by the agent identity, task purpose, environment, user authority and data classification. Do not let an agent broaden its own scope or impersonate an owner/staff user.
+- Mask or exclude personal, payment, employee, credential and other sensitive fields by default. Require separately authorised access for legitimate, specific purposes and log that access.
+- Validate generated SQL before execution. Permit only the approved read-only query forms and objects; reject writes, DDL, privileged functions, unsafe extensions, cross-tenant access and unapproved schemas. Parameterise values and defend against injection and query manipulation.
+- Apply configurable row/result limits, execution timeouts, concurrency limits, query-cost/resource budgets and cancellation controls. Prevent unrestricted full-table scans and uncontrolled exports.
+- Use approved query templates, curated reporting views and precomputed aggregates for recurring or high-volume analysis. Clearly label freshness and aggregation limits.
+- Restrict bulk exports and outbound transfer through the separate data-export approval and destination controls. A read permission does not automatically grant permission to export or share.
+- Record agent identity, requesting human or workflow, purpose, approved data scope, query/template identifier, execution metadata, result volume, outcome and any approval in protected audit logs. Mask sensitive query parameters and result content in logs.
+- Monitor unusual access patterns, repeated denied queries, unexpected tables/fields, high-volume reads and resource exhaustion. Alert and revoke or pause access under pre-approved protective rules.
+- Any business-data modification must go through authorised application services and domain workflows with their own validation, permissions, idempotency, approvals and audit history. AI-generated direct SQL writes are prohibited.
+- Schema changes and production migrations remain governed by DB-185: version-controlled migrations, staging tests and explicit human production approval. AI may draft and validate migration proposals but cannot deploy them independently.
+- Keep development, staging and production access separate. Development agents use synthetic or anonymised data; production access is exceptional, narrowly scoped, time-limited and human-authorised.
+- Owner-approved policies define approved views/tools, agent scopes, query limits, sensitive-data rules, monitoring thresholds and export permissions. AI agents cannot change these policies.
+
+**Status:** Approved design requirement. Exact reporting views and semantic catalogue, agent/database roles, RLS and grants, allowed SQL grammar, query budgets, sensitive-field matrix, monitoring thresholds and production-access exception process remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5198,6 +5223,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-184 | AI prompt-injection and malicious-instruction protection | Option 4 plus owner requirements — assume injection cannot be fully blocked; contain impact through backend-enforced least privilege; treat all external content as untrusted data; scan/quarantine/sanitise inputs; separate read-only readers from action agents; require fresh-MFA human approval and independent supplier verification for sensitive actions; restrict outputs/outbound destinations; test, monitor, log, train and maintain emergency pause. | Approved; scanning pipeline, permission matrix, thresholds, allow-lists, retention, incident severity and legal procedures remain to be specified and tested |
 
 | DB-185 | AI-assisted software engineering and controlled production changes | Option 4 — AI may research, code, test and prepare pull requests/migrations in isolated environments; mandatory CI, security and migration checks; human review and protected branch controls; explicit human approval for production deployment and migrations; traceability, verification and recovery; no AI bypass or self-approval. | Approved; repository protections, CI gates, agent scopes, migration classes, release authority and recovery criteria remain to be specified and tested |
+
+| DB-186 | Governed AI access to business databases and query execution | Option 4 — approved business-data tools and curated read-only views by default; server/database-enforced least privilege, RLS and data classification; validated read-only queries with row/time/resource limits; masked sensitive data; audit and anomaly monitoring; writes only through authorised application workflows; production migrations governed by DB-185. | Approved; views/tools, roles/grants, query limits, sensitive-field rules and exception process remain to be specified and tested |
 
 ## 10. Approval gate
 
