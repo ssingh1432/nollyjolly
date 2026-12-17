@@ -4438,6 +4438,28 @@ Requirements:
 
 **Status:** Approved design requirement. Exact tools, CI gates, test frequency, penetration-test scope, severity thresholds and independent assessor arrangements remain to be selected and verified during implementation planning.
 
+### DB-165 — API version lifecycle and client compatibility
+
+**Decision: Option 4 — Full backward-compatible API lifecycle management.**
+
+NollyJolly will manage API versions so that the website, Android/iOS apps, future desktop clients and approved integrations can be updated at different times without unnecessary customer disruption. Multiple supported versions may coexist where needed, with documented migration periods, client-version visibility, deprecation notices and planned sunset dates.
+
+Requirements:
+- Define a consistent API versioning strategy and identify which changes are backward-compatible versus breaking.
+- Maintain a supported-version policy for public/client APIs and separately govern private internal interfaces.
+- Track client application versions and API versions through privacy-conscious telemetry; do not collect unnecessary personal data.
+- Publish migration guides, release notes, deprecation notices and sunset dates with adequate notice based on risk and customer impact.
+- Maintain compatibility tests for supported versions and critical customer journeys.
+- Use feature flags and staged rollout where appropriate; avoid forcing all clients to update simultaneously unless a serious security or legal risk requires it.
+- Monitor active usage, errors and affected customers before retiring an older version.
+- Provide upgrade prompts and clear customer guidance for outdated applications; preserve safe access to essential account, order and support functions where feasible.
+- Retire versions only after compatibility, usage, support, security and legal impacts are reviewed and an authorised decision is recorded.
+- Permit emergency deprecation for actively exploited or seriously unsafe interfaces, with owner/security approval, documented rationale and customer-impact mitigation.
+- Keep integrations informed of changes and provide sandbox validation before planned cutovers.
+- Do not allow old versions to bypass current authentication, authorization, privacy or security controls.
+
+**Status:** Approved design requirement. Exact version format, support window, notice periods, client telemetry, emergency sunset authority and compatibility matrix remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4603,6 +4625,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-163 | API usage monitoring and cost governance | Option 4 — per-provider/integration usage and cost attribution, quotas, budget alerts, anomaly detection, rate limits, forecasting and owner approval before paid usage increases or provider-plan changes. | Approved |
 
 | DB-164 | API security testing and assurance | Option 4 — continuous authentication/authorization, validation, injection, rate-limit, webhook and dependency security tests; independent penetration testing before launch and periodically; critical findings block release; human review of fixes. | Approved |
+
+| DB-165 | API version lifecycle and client compatibility | Option 4 — backward-compatible multiple versions as needed, client-version tracking, migration guidance, deprecation notices and sunset dates, compatibility testing, impact monitoring and authorised retirement. | Approved |
 
 ## 10. Approval gate
 
