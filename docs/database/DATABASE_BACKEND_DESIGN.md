@@ -2597,6 +2597,7 @@ Requirements:
 | DB-138 | Comprehensive consent and privacy preferences: purpose-specific records, channel preferences, cookie controls, consent evidence and history, withdrawal, privacy requests, retention and AI-assisted compliance monitoring under human oversight | Selected — Option 4; legal bases, consent purposes, notice versions, defaults, provider synchronisation and retention remain to be specified and legally/provider-validated |
 | DB-139 | Comprehensive customer data-rights management: verified access/correction/deletion requests, anonymisation where appropriate, legal holds and retention checks, approval controls, processor propagation, backup-expiry handling, audit history and customer status updates | Selected — Option 4; request deadlines, identity verification, legal retention matrix, processor inventory, backup suppression and approval rules remain to be specified and legally/provider-validated |
 | DB-140 | Comprehensive category-specific data retention: documented purposes and schedules, event-based triggers, expiry reviews, legal/operational holds, authorised deletion or anonymisation, restricted retention exceptions, archive/backup lifecycle controls, restore-time deletion suppression, audit history and owner alerts | Selected — Option 4; exact periods, legal bases, jurisdictional exceptions, provider capabilities and approval thresholds remain to be specified and professionally validated |
+| DB-141 | Advanced customer-data access governance: granular least-privilege permissions, role and resource scopes, sensitive-field protections, temporary approved access, periodic reviews, emergency revocation, protected audit trails and AI-assisted risk alerts under human oversight | Selected — Option 4; permission catalogue, data scopes, approval thresholds, review frequency and Nepal legal validation remain pending |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3102,6 +3103,29 @@ Requirements:
 - Provide owner alerts and reports for overdue reviews, expired records, active holds, deletion failures and backup lifecycle exceptions. Test the rules and restore behaviour before launch and after material changes.
 
 Exact retention periods, legal bases, statutory exceptions, jurisdictional schedules, archive/backup capabilities and approval thresholds must be validated with qualified Nepal legal/accounting professionals and relevant service providers before implementation. This design does not authorise deletion or alteration of any live data.
+
+### DB-141 — Customer data access governance
+
+**Business Owner selection: Option 4 — advanced access governance with granular permissions and continuous oversight.**
+
+NollyJolly must enforce access according to each person's job, assigned responsibilities, data sensitivity and legitimate business purpose. Access must be denied by default and granted only to the minimum scope required.
+
+Requirements:
+
+- Define permissions at module, resource, action and data-scope levels. Distinguish viewing, creating, editing, approving, exporting, deleting and administering; one permission must not implicitly grant another.
+- Support role-based permission bundles with controlled individual exceptions where justified. Enforce permissions in server-side operations and PostgreSQL RLS; hiding a screen or button is never an authorization control.
+- Scope access by relevant business context, such as assigned cases, orders, locations, warehouses or teams. Customer accounts must remain isolated from other customers.
+- Classify sensitive customer fields and records. Apply stricter permissions, masking or redaction to identity, contact, address/location, payment-related, complaint, privacy-request and other restricted information.
+- Require explicit, time-limited, purpose-bound temporary access for exceptional work. Record requester, scope, reason, approver, start and expiry; automatically revoke access at expiry.
+- Use approval workflows for privileged access, sensitive exports and exceptional access to restricted records. The requester must not approve their own request where separation of duties is required.
+- Provide rapid emergency revocation for compromised accounts, staff departures, role changes or suspected misuse. Revoke sessions and relevant credentials/tokens, alert authorised personnel and preserve the audit trail.
+- Conduct periodic access reviews and event-triggered reviews after role changes, transfers, contract end or security incidents. Owners or authorised reviewers must confirm, reduce or revoke access and record the outcome.
+- Keep immutable or tamper-resistant records of grants, changes, approvals, access to especially sensitive records, exports, denials, emergency revocations and review outcomes. Avoid logging unnecessary personal content.
+- AI agents and service identities must have their own scoped permissions, separate from human accounts. An agent cannot grant itself access, expand its scope or bypass approval requirements.
+- AI-assisted monitoring may flag unusual access patterns and recommend review. Risk alerts are not proof of misconduct and must not trigger punitive employment or customer decisions without human investigation.
+- Test direct API access, RLS isolation, privilege escalation, temporary-access expiry, revocation, export controls, service identities and cross-module access boundaries before launch and after material changes.
+
+The detailed permission catalogue, sensitive-field classification, approval thresholds, review frequency, emergency procedure and audit retention schedule remain to be specified and tested. Nepal privacy/employment requirements and any applicable contractual duties must be professionally validated before implementation. This design does not grant access or change any live account.
 
 ## 8. Current design status and audit boundary
 
