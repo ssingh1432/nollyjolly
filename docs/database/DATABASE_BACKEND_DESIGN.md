@@ -2577,6 +2577,7 @@ Requirements:
 **Decision DB-118: Option 4 — Advanced tamper-resistant audit system.**
 | DB-119 | Central configuration management and controlled changes | Option 4 | Approved |
 | DB-120 | Bulk data import and export | Option 4 | Approved |
+| DB-121 | Database performance, scalability and growth management | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2636,6 +2637,28 @@ Requirements:
 - Test malformed files, duplicate submissions, concurrency, authorization, privacy leakage, large-file handling and interrupted jobs.
 
 Implementation details—including supported file limits, exact templates, chunking strategy, retention periods and recovery procedures—remain to be specified and tested. No live business data is imported or exported by this design decision.
+
+### 7.117 Database performance, scalability and growth management
+
+**Decision DB-121 — Option 4 approved.**
+
+NollyJolly will use a measured, staged database performance and scalability strategy. The initial design should remain simple and cost-conscious, with more advanced measures introduced only when workload evidence justifies them.
+
+Requirements:
+- Establish baseline performance targets and monitor query latency, throughput, errors, connection use, CPU, memory, storage growth and database resource limits.
+- Design appropriate indexes for actual access patterns; review index usefulness and write overhead rather than indexing every column.
+- Use query plans and representative workload tests to identify slow or expensive queries; alert on regressions and investigate before adding infrastructure.
+- Use supported connection pooling and sensible workload limits to protect the database from connection spikes.
+- Introduce caching only for suitable data, with explicit freshness, invalidation and authorization rules; never let stale cache bypass stock, price, payment or permission checks.
+- Monitor table, index, media-metadata and audit-log growth; apply retention and archival policies only where legally and operationally appropriate.
+- Use load and stress tests for launch-critical journeys and expected growth; maintain capacity forecasts and scale based on measured demand.
+- Consider partitioning or other advanced database structures only when measured table size, query patterns and maintenance needs justify the complexity.
+- Restrict AI-generated queries and analytics through approved server-side query paths, row/column permissions, query timeouts, result limits, resource budgets and auditability; AI must not receive unrestricted production SQL access.
+- Provide owner-friendly performance dashboards and operational alerts without exposing database internals unnecessarily.
+- Test performance under concurrent checkout, stock reservation, payment callbacks, imports, reporting and background-agent workloads.
+- Document safe degradation and manual fallback when database capacity or dependent services are constrained.
+
+Implementation details—including numeric service-level targets, alert thresholds, cache technology, pool settings, archival tiers and any partitioning—remain to be measured, provider-verified and tested. No production tuning or infrastructure changes are made by this design decision.
 
 ## 8. Current design status and audit boundary
 
