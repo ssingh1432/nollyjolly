@@ -2594,6 +2594,7 @@ Requirements:
 | DB-135 | Zero-trust database and privileged technical access with individual identities, least privilege, MFA, environment separation, time-limited elevation, audited administration, emergency access and regular reviews | Option 4 | Approved; identity configuration, role/grant design, elevation workflow, review cadence and emergency-access procedures remain to be specified and tested |
 | DB-136 | Comprehensive data protection: encryption at rest and in transit, field-level protection where justified, secure key management and rotation, masking, controlled exports, access monitoring, privacy-aware AI processing and tested recovery | Selected — Option 4; exact sensitive fields, key-management capabilities, provider controls, retention and verification tests remain to be specified and validated |
 | DB-137 | Privacy-controlled analytics: aggregated/de-identified data by default; restricted individual-level analysis for legitimate authorised purposes; permissions, audit logs, retention limits and AI privacy safeguards | Selected — Option 4; datasets, de-identification thresholds, role matrix, retention, export controls and AI provider safeguards remain to be specified and validated |
+| DB-138 | Comprehensive consent and privacy preferences: purpose-specific records, channel preferences, cookie controls, consent evidence and history, withdrawal, privacy requests, retention and AI-assisted compliance monitoring under human oversight | Selected — Option 4; legal bases, consent purposes, notice versions, defaults, provider synchronisation and retention remain to be specified and legally/provider-validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3022,6 +3023,34 @@ Requirements:
 - Make owner-facing analytics clear about metric definitions, data freshness and whether figures are aggregated, estimated or forecast. Do not reveal restricted source records through drill-down unless the viewer is authorised.
 
 Implementation details—including analytics datasets and event definitions, de-identification methods, minimum cohort thresholds, role matrix, retention periods, export controls, audit events, AI provider allowlists and lawful bases—remain to be specified, provider-verified and tested. This decision does not access, profile or export live customer data.
+
+### 7.133 Comprehensive customer consent and privacy preference management
+
+**Decision DB-138 — Option 4 approved.**
+
+NollyJolly will provide a central, understandable privacy-preference system that records customer choices by purpose and channel, supports withdrawal and changes, preserves evidence, and helps the business meet applicable privacy and communication obligations.
+
+Requirements:
+
+- Maintain a clear purpose register that distinguishes transactional/service communications, account and security notices, marketing/promotional communications, analytics, personalisation, cookies or similar technologies, and other processing purposes where consent is the appropriate legal basis.
+- Record communication preferences separately by channel, including email, SMS, WhatsApp and other channels added later. A preference for one channel must not be interpreted as permission for every channel.
+- Keep optional marketing consent separate from account creation, checkout, payment, delivery and other necessary service functions. Do not make marketing consent a condition of purchasing where it is not legally required.
+- Provide an accessible customer preference centre where customers can review and change available choices, update channel preferences, withdraw consent and access relevant privacy information.
+- Record consent evidence with the customer or guest identity where available, purpose, channel, choice, timestamp, source/context, notice or policy version and relevant evidence metadata. Do not store unnecessary device or location data merely to prove consent.
+- Preserve a history of consent grants, changes and withdrawals. Do not overwrite earlier evidence; append a new event and apply the latest valid preference to future processing.
+- Make withdrawal and preference changes effective promptly across connected communication and marketing systems. Use reliable synchronisation, retry and failure alerts so a provider outage does not silently restore a withdrawn preference.
+- Apply suppression checks before sending optional marketing messages, including queued and scheduled campaigns. A later withdrawal must prevent a queued campaign from sending where operationally possible.
+- Keep necessary transactional, payment, delivery, account-security and legal notices distinct from promotional content. Do not add promotional material to a service message in a way that bypasses the customer's marketing choice or applicable law.
+- Design cookie and tracking controls to distinguish strictly necessary technologies from optional analytics, advertising or personalisation technologies. Respect the customer's recorded choices and applicable consent requirements before optional technologies are activated.
+- Maintain privacy notices and policy versions, effective dates, language versions and evidence of which notice was presented when a choice was made. Material changes must be reviewed and communicated as legally required; do not silently treat a new policy as fresh consent.
+- Support privacy requests such as access, correction, objection, withdrawal and deletion where applicable. Verify identity proportionately, track request status and deadlines, preserve lawful retention obligations and legal holds, and record the outcome.
+- Keep consent records and preference changes subject to role-based access, RLS/server-side controls, audit logging, retention rules and secure export restrictions.
+- Allow AI to identify missing records, inconsistent preferences, overdue requests and possible compliance issues, but require human review for legal interpretations, disputed consent, exceptions and consequential decisions. AI must not invent consent or reactivate withdrawn permissions.
+- Ensure external AI, messaging, analytics, advertising and customer-support providers receive only the data and permissions required for an approved purpose. Verify provider contracts, regional availability, data handling, retention, security and applicable legal basis before activation.
+- Test consent capture, notice versioning, channel separation, withdrawal propagation, queued campaign suppression, cookie preference enforcement, privacy-request handling, provider failures, audit history and recovery before launch and after material changes.
+- Keep customer controls simple and understandable, with plain-language descriptions and an easy way to revisit preferences. Provide equivalent accessible information in supported website languages.
+
+Implementation details—including the purpose/legal-basis register, consent event schema, preference defaults, cookie categories, notice templates and translations, withdrawal propagation, provider synchronisation, retention periods and Nepal legal review—remain to be specified and validated. Consent is not assumed where the law permits or requires another lawful basis; the business must document the applicable basis for each processing purpose. This decision does not collect or change any live customer consent.
 
 ## 8. Current design status and audit boundary
 
