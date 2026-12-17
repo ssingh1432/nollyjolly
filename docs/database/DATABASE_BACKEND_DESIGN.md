@@ -2601,6 +2601,7 @@ Requirements:
 | DB-142 | Comprehensive customer/business data export governance: purpose-based permissions, sensitive-data approvals, field minimisation and masking, volume/rate limits, private expiring and revocable links, appropriate watermarking, short-lived export retention, complete audit history and anomaly alerts | Selected — Option 4; export catalogue, approval thresholds, retention, provider capabilities and incident duties remain to be specified and professionally validated |
 | DB-143 | Advanced incident response, evidence preservation and data-exfiltration prevention (Option 4 plus explicit prohibition on unauthorised data export/transfer) | Selected; detailed controls and legal validation pending |
 | DB-144 | Comprehensive cross-border data transfer governance, approved destinations/providers, data minimisation, safeguards, transfer logs and legal review | Selected; provider, destination and legal controls pending detailed design |
+| DB-145 | Comprehensive cybersecurity vulnerability management with severity deadlines, asset inventory, risk acceptance, disclosure, scanning/SBOM/secrets, WAF/TLS, backups, safe deployment, vendor/staff controls and monthly owner metrics | Selected with detailed owner requirements; tooling, legal and operational details pending design/validation |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3207,6 +3208,93 @@ A provider being reputable or encrypted does not by itself make a transfer lawfu
 The system must block or hold a transfer when required approval, legal basis, destination assessment or safeguards are missing. If a provider cannot meet the required controls, use a safer alternative, minimise the data further or do not send the data.
 
 **Status:** Business requirement selected. Provider register, data/destination matrix, legal transfer assessment, approval thresholds, contract clauses, retention rules, monitoring and tests remain to be specified and professionally validated. No production provider or transfer is authorised by this decision.
+
+## DB-145 — Comprehensive cybersecurity vulnerability management
+
+**Decision: Option 4 selected, with the owner's additional process, technical, people, third-party, metrics and small-business prioritisation requirements.**
+
+NollyJolly will operate a continuous, risk-based vulnerability management programme covering its own assets, software, infrastructure, staff access and material third-party services.
+
+### 1. Vulnerability severity and remediation deadlines
+
+Use severity-based target remediation deadlines:
+
+| Severity | Target remediation deadline |
+|---|---:|
+| Critical | Within 24–72 hours |
+| High | Within 7 days |
+| Medium | Within 30 days |
+| Low | Within 90 days |
+
+- The security workflow must record discovery time, severity, affected assets, owner, remediation plan, status, verification evidence and closure time.
+- Critical issues require immediate triage and protective action while a permanent fix is prepared. The 24–72-hour window is a maximum target range, not permission to wait when active exploitation or serious exposure exists.
+- Overdue findings automatically escalate to the business owner and remain visible until verified as fixed or formally risk-accepted.
+- Risk acceptance must record the authorised decision-maker, reason, affected assets/data, compensating controls, expiry/recheck date and residual risk. Acceptance must be time-limited and reviewed; it does not erase the finding.
+- Severity definitions and any stricter response deadlines must be documented and reviewed as the business grows.
+
+### 2. Asset inventory and attack-surface visibility
+
+Maintain a live, owner-controlled inventory of domains, DNS records, servers, applications, repositories, databases, storage buckets, admin tools, endpoints, service accounts, integrations, third-party services and responsible owners. Record environment, purpose, criticality, data classification, exposure, provider/location, dependencies and lifecycle status. Reconcile the inventory against cloud/provider accounts and deployment configuration regularly so unknown or abandoned assets are identified and retired safely.
+
+### 3. Scanning, testing and disclosure
+
+- Run automated vulnerability scanning across dependencies, application code, containers/build artefacts where used, infrastructure configuration, exposed services and web security configuration.
+- Monitor security advisories and use a software bill of materials (SBOM) to identify affected components quickly.
+- Pin and review dependency versions; use controlled, tested updates rather than blindly accepting unreviewed changes.
+- Conduct penetration testing and independent security reviews before public launch and at least annually thereafter, plus after material architecture or exposure changes where risk warrants.
+- Provide a public `security.txt` file and a monitored security-reporting email address. Publish clear, good-faith safe-harbour terms for researchers who follow the reporting policy and avoid accessing, altering or disclosing other people's data. The exact wording and legal scope require legal review.
+- Track reports through acknowledgement, triage, remediation, researcher communication and closure without exposing sensitive details.
+
+### 4. Secure development, secrets and deployment
+
+- Scan commits and pull requests for API keys, passwords, tokens, certificates and other secrets; block merges/deployments when a secret is detected. Treat an exposed secret as compromised: revoke/rotate it promptly, investigate use and remove it safely from active code/history where appropriate.
+- Rotate credentials on a documented schedule and immediately when compromise is suspected, a staff member with access leaves, or access scope materially changes. Prefer managed secret storage and short-lived credentials where supported.
+- Generate and retain SBOMs for released software; pin dependency versions and monitor them for newly disclosed vulnerabilities.
+- Use a web application firewall (WAF) and DDoS protection in front of public services, with rate limits and appropriate origin protection.
+- Enforce security headers and strict TLS, including a carefully tested Content Security Policy (CSP) and HTTP Strict Transport Security (HSTS). Automated deployment checks must detect missing or weakened settings.
+- Use staged deployments, health checks and a tested rollback procedure. A one-click rollback may be provided where technically safe; database migrations and irreversible data changes require separate backward-compatibility and recovery planning, not blind rollback.
+- Keep encrypted offsite backups protected from ordinary production credentials and unauthorised alteration/deletion. Test restoration at least quarterly, in addition to the more frequent backup and recovery verification requirements elsewhere in this design.
+- Keep production and non-production secrets separate; no secrets in browser code, source control or public repository history.
+
+### 5. Incident readiness and legal response
+
+Maintain a documented incident response plan with named roles and deputies, severity classification, contact paths, triage, containment/isolation steps, evidence preservation, recovery, internal escalation, customer communications and post-incident review. Rehearse the plan at least twice each year and record lessons and corrective actions.
+
+The plan must include privacy and security incident assessment, including whether personal data was accessed, disclosed, altered, lost or made unavailable. Customer, regulator and other notifications must follow verified legal obligations and approved decision paths. Nepal's Privacy Act, 2075 and other applicable laws must be reviewed by qualified Nepal counsel to determine the actual notification duties, recipients, thresholds and deadlines; this design does not assume a specific statutory deadline.
+
+### 6. Staff and third-party security
+
+- Perform proportionate security due diligence on payment gateways, hosting, courier, email/messaging, analytics, AI and other material vendors. Assess security practices, access and data handling, subcontractors, incident notification terms, retention/deletion, audit evidence and exit arrangements.
+- Keep a vendor risk register with approval, review date, residual risk and suspension/exit path.
+- Provide phishing and secure-data-handling awareness training to all staff at onboarding and periodically thereafter, with completion records and practical refreshers.
+- Use a formal offboarding checklist. Revoke application, repository, email, VPN, cloud, database, MFA/session, API and physical access promptly—target within hours of departure or access termination—and rotate shared/service credentials where the departing person could know or access them. Preserve required business records and audit evidence.
+
+### 7. Owner-reviewed security metrics
+
+Review at least monthly:
+- Time to remediate by severity.
+- Number of open critical findings.
+- Percentage of overdue findings.
+- Asset and vulnerability scan coverage.
+
+Also retain trends, accepted risks, recurring causes, vendor findings, penetration-test remediation and backup restore-test outcomes so the owner can see whether security is improving rather than merely counting scans.
+
+### 8. Small-business implementation priority
+
+Prioritise in this order, while addressing any active critical threat immediately:
+
+1. Automated vulnerability and dependency scanning with clear severity deadlines.
+2. Secret scanning and secure credential rotation.
+3. Protected offsite backups and verified restoration.
+4. A practical, rehearsed incident response plan.
+5. WAF/DDoS protection, TLS and security-header checks, asset inventory and staff offboarding controls.
+6. Penetration testing and independent security review before launch, then at least annually.
+
+### Governance and boundaries
+
+Security automation may scan, alert, create tickets, block unsafe releases, apply approved protective controls and escalate overdue work. It must not silently accept risk, waive remediation deadlines, suppress findings or approve its own exceptions. High-impact service isolation or other disruptive action must follow a documented, proportionate emergency policy with authorised oversight and audit records.
+
+**Status:** Business requirements selected. Exact severity scoring, tooling, scanning frequency, asset inventory source, safe-harbour wording, legal notification matrix, vendor assessment criteria, training schedule and operational ownership remain to be specified and validated. No production infrastructure or security settings are changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
