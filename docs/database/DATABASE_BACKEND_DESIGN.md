@@ -5149,6 +5149,30 @@ NollyJolly must treat repeated AI mistakes as measurable operational and securit
 
 **Status:** Approved design requirement. Error taxonomy, severity thresholds, sampling rates, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested.
 
+## DB-192 — AI-agent lifecycle, replacement and retirement
+
+**Decision:** Option 4 — governed AI-agent lifecycle management.
+
+AI agents, models and providers must be replaceable without losing business continuity, institutional knowledge, accountability or security. A newer or cheaper model is not automatically a safer or better replacement.
+
+- Maintain a central, owner-visible registry of agents and their purpose, owner, provider/model/version, approved tasks, data classifications, permissions, dependencies, cost limits and lifecycle status.
+- Use explicit lifecycle states such as proposed, testing, approved, active, restricted, suspended, retiring and retired, with authorised transitions and audit history.
+- Evaluate replacement candidates against the current agent using task quality, factual reliability, safety, privacy, security, language support, latency, availability, compatibility and total cost.
+- Require provider/model security and data-processing approval before a candidate receives business data or production credentials.
+- Test candidates in isolated non-production environments with synthetic or appropriately anonymised data, representative evaluation cases and regression/security tests.
+- Use controlled side-by-side or shadow comparisons where appropriate; prevent test agents from independently changing live records, contacting customers or committing business actions.
+- Require explicit authorised human approval before production activation, traffic migration, permission changes or retirement of an existing agent.
+- Transfer only approved prompts, tools, configuration and knowledge through versioned, validated processes. Preserve provenance, access controls, retention rules and human-readable records; do not blindly copy private working memory or credentials.
+- Use a staged rollout with monitoring, defined success/failure thresholds, rollback criteria and a known-good fallback. Avoid simultaneous replacement of multiple critical agents when that would make failures difficult to isolate.
+- Keep essential non-AI workflows and manual fallback available during replacement or provider outages.
+- On retirement, stop new assignments, safely drain or cancel queued work, reconcile in-flight tasks, preserve required audit and business records, revoke credentials/tokens and remove permissions and scheduled jobs.
+- Verify that retired agents cannot reconnect, receive new data, execute queued actions or retain access through shared credentials.
+- Record who proposed, evaluated, approved, activated, restricted or retired each agent and why.
+- An agent cannot nominate or approve its own successor, grant replacement permissions, alter its own lifecycle controls or retire another agent.
+- Review lifecycle status periodically and after material provider, model, security, cost or business changes.
+
+**Status:** Approved design requirement. Agent registry fields, lifecycle transition matrix, evaluation benchmarks, rollout thresholds, approval roles, knowledge-transfer rules, retirement checklist and review cadence remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5367,6 +5391,8 @@ A genuine implementation audit must be performed after the relevant application 
 
 | DB-190 | 24/7 AI automation and human-unavailability continuity | Option 4 — approved low-risk automation continues 24/7; only narrow reversible protective actions under owner-approved rules; sensitive decisions queue for authorised humans; severity-based alerts and acknowledgement/escalation; staff absence never grants AI authority; durable idempotent queues, manual fallback and recovery reconciliation; truthful customer status and tested runbooks. | Approved; calendars, severity/response targets, contacts, channels, escalation timers, protective-action rules and runbooks remain to be specified and tested |
 | DB-191 | AI-agent repeated mistakes, accountability and recovery | Option 4 — record and classify errors/near misses with provenance and impact; detect recurring patterns; apply severity-based warning, restriction or suspension; contain serious incidents; require authorised human investigation and approval of corrective changes; regression-test and monitor fixes; support rollback and controlled reactivation; preserve audit history; agents cannot self-investigate, self-approve remediation or elevate their permissions. | Approved; error taxonomy, severity thresholds, sampling, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested |
+| DB-192 | AI-agent lifecycle, replacement and retirement | Option 4 — maintain an owner-visible agent registry and controlled lifecycle states; evaluate candidates for quality, safety, security, privacy, compatibility and cost; test in isolated environments; compare under controlled conditions; require human approval for production replacement and retirement; transfer only authorised versioned knowledge/configuration; stage rollout with monitoring and rollback; drain work and revoke credentials on retirement; preserve audit history and non-AI continuity; agents cannot appoint successors or alter lifecycle authority. | Approved; registry fields, transition matrix, benchmarks, rollout thresholds, approval roles, knowledge-transfer rules, retirement checklist and review cadence remain to be specified and tested |
+
 
 
 ## 10. Approval gate
