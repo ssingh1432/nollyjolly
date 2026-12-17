@@ -2589,6 +2589,7 @@ Requirements:
 | DB-130 | Unified real-time event and background-job system with durable priority queues, retries, idempotency, failure recovery, monitoring, audit history and permission-aware AI-assisted operational alerts | Option 4 | Approved; event catalogue, queue design, delivery guarantees, retention, realtime channels and provider limits remain to be specified and tested |
 | DB-131 | Comprehensive transaction and concurrency management using atomic operations, appropriate isolation, targeted locking, safe conflict/deadlock retries, idempotency and concurrency testing across critical workflows | Option 4 | Approved; workflow-specific isolation, lock patterns, retry limits, idempotency lifecycle and performance thresholds remain to be specified and tested |
 | DB-132 | Central data-integrity management with continuous validation, duplicate/inconsistency detection, reconciliation, severity-based alerts, investigation and correction workflows, audit history and AI-assisted recommendations | Option 4 | Approved; validation rules, matching thresholds, reconciliation schedules, severity levels and permitted automated corrections remain to be specified and tested |
+| DB-133 | Advanced historical data lifecycle and archiving with searchable archives, complete record timelines, controlled restoration, preserved identities/relationships, legal holds, secure deletion controls and backup integration | Option 4 | Approved with explicit requirement that archived records remain traceable on a timeline and recoverable when authorised; retention, archive tiers, restore permissions and recovery objectives remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2897,6 +2898,29 @@ Requirements:
 - Test duplicate detection, false positives, reconciliation accuracy, concurrent changes during reconciliation, provider delays, recovery after failures and preservation of historical records.
 
 Implementation details—including entity-specific validation rules, matching thresholds, reconciliation schedules, severity levels, approved auto-correction catalogue and retention—remain to be specified and tested. This decision does not alter live records or run reconciliation against a production system.
+
+### 7.128 Historical record archiving, timelines and controlled restoration
+
+**Decision DB-133 — Option 4 approved, including the Business Owner's explicit requirement for historical timelines and recoverability.**
+
+NollyJolly will use an advanced data lifecycle approach that keeps the active operational database efficient while preserving authorised access to important historical records.
+
+Requirements:
+
+- Define archiving eligibility and retention by record category, access patterns, business need and legally reviewed obligations. Archiving must remain distinct from deletion.
+- Maintain a searchable archive for authorised users, with appropriate indexes or retrieval services and clear indication when a record is archived rather than active.
+- Preserve a reliable historical timeline for each applicable record, including creation, material changes, status transitions, approvals, related events, archive date/location and restoration history.
+- Preserve stable record identifiers, relationships, source references, timestamps, versions and audit provenance through archiving and restoration.
+- Provide controlled restoration for legitimate operational, customer-service, audit, legal or accounting needs, with role checks, reason capture, approval where sensitive, integrity verification and an auditable result.
+- Distinguish restoring a record for historical viewing from reactivating an operational process. Restoration must not automatically reopen completed orders, re-trigger payments/refunds, recreate stock reservations, resend customer notifications or repeat external actions.
+- Where operational reactivation is legitimately needed, require a separate explicit workflow with current-state validation, authorised approval and idempotency safeguards.
+- Support legal holds and investigation holds that suspend applicable archiving/deletion actions until authorised release.
+- Apply secure deletion or anonymisation only after retention obligations, legal holds, dependencies and backup-expiry implications have been checked and the action is authorised.
+- Include archived database records, object-storage media, metadata, audit evidence and required dependencies in backup, integrity verification and disaster-recovery planning.
+- Define restoration targets, archive formats, compatibility/version migration, access logging, retrieval monitoring and periodic restore tests. Do not promise recovery until the relevant archive and backup restoration process has been tested.
+- Keep owner-facing controls simple: authorised users should be able to find a record, view its timeline, see its archive status and request or perform approved restoration without needing database-level access.
+
+Implementation details—including retention schedules, archive storage tiers, searchable-index design, timeline event catalogue, restoration permissions, legal-hold controls, deletion rules and recovery objectives—remain to be specified and tested. This decision does not archive, restore or delete any live records.
 
 ## 8. Current design status and audit boundary
 
