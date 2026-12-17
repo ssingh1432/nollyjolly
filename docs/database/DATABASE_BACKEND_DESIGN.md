@@ -4328,6 +4328,29 @@ When a critical dependency is unavailable or unreliable, NollyJolly should prese
 
 **Status:** Business requirements selected. Exact service-state catalogue, queue technology, retention/expiry, staff roles, manual fallback forms, customer messaging, provider-specific behaviour, reconciliation rules and test criteria remain to be specified and validated. No application, database, queue, payment integration or production service has been created or changed by this design decision.
 
+### DB-160 — API standards and governance
+
+**Decision: Option 4 — Complete API governance.**
+
+NollyJolly will use versioned REST APIs with strict input and output validation, consistent response and error formats, pagination, authentication, server-side authorization and permission checks, idempotency for retryable operations, rate limits, audit logging, documented API contracts, backward-compatibility rules and automated contract testing.
+
+Requirements:
+- Publish and maintain versioned API contracts for customer, staff/admin, integration and approved AI-agent interfaces.
+- Validate request inputs and response shapes at trusted server boundaries; reject malformed or unauthorized requests safely.
+- Use consistent success, validation, authentication, authorization, conflict, rate-limit and server-error responses without leaking secrets or sensitive internal details.
+- Apply pagination, filtering and bounded result sizes to collection endpoints.
+- Enforce authentication and resource/action permissions server-side; never trust client-supplied roles or permissions.
+- Use idempotency keys and durable event handling for operations that may be retried, especially orders, payments, refunds, inventory and external callbacks.
+- Apply endpoint-specific rate limits, abuse protection, request-size limits and timeouts.
+- Record security-relevant API actions and integration activity in protected audit trails, with sensitive values masked.
+- Document ownership, purpose, schemas, permissions, error behaviour, limits, versioning and deprecation for each API.
+- Preserve backward compatibility where practical; breaking changes require a new version, migration plan, testing and controlled rollout.
+- Test API contracts, authorization boundaries, validation, retries, concurrency, rate limits and compatibility in CI using synthetic data.
+- External providers and AI agents receive narrowly scoped interfaces; no unrestricted database access.
+- Production API changes remain subject to review, testing and controlled deployment approval.
+
+**Status:** Approved design requirement. Exact endpoint catalogue, schemas, versioning policy, authentication scopes, error codes and deprecation windows remain to be specified and tested during detailed API design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4483,6 +4506,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-158 | Comprehensive disaster recovery and business continuity: independent protected backups, PITR where supported, isolated recovery, documented emergency roles and priorities, transaction reconciliation, recovery drills and AI-assisted incident analysis under owner control | Option 4 | Approved; provider capabilities, retention, recovery roles, measured RPO/RTO, runbooks, drills and legal requirements remain to be specified and tested |
 
 | DB-159 | Intelligent degraded operation: safe read-only service where possible, truthful status, durable pending requests, controlled staff-assisted order capture, idempotent recovery and payment/order/inventory reconciliation | Option 4 | Approved; service states, queue rules, staff procedures, retention, provider behaviour and recovery tests remain to be specified and validated |
+
+| DB-160 | API standards and governance | Option 4 — versioned REST APIs, strict validation, consistent errors, pagination, server-side authorization, idempotency, rate limits, audit logging, documented contracts, backward compatibility and automated contract tests. | Approved |
 
 ## 10. Approval gate
 
