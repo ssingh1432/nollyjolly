@@ -2603,6 +2603,7 @@ Requirements:
 | DB-144 | Comprehensive cross-border data transfer governance, approved destinations/providers, data minimisation, safeguards, transfer logs and legal review | Selected; provider, destination and legal controls pending detailed design |
 | DB-145 | Comprehensive cybersecurity vulnerability management with severity deadlines, asset inventory, risk acceptance, disclosure, scanning/SBOM/secrets, WAF/TLS, backups, safe deployment, vendor/staff controls and monthly owner metrics | Selected with detailed owner requirements; tooling, legal and operational details pending design/validation |
 | DB-146 | Advanced granular access governance with custom roles, module/action/resource scopes, temporary access, approvals, separation of duties, expiry, reviews and audit | Selected; detailed permission catalogue, scopes, RLS and approval rules pending design and tests |
+| DB-147 | Comprehensive database resilience, independent backups, PITR where supported, corruption detection, integrity reconciliation, isolated restore and disaster-recovery exercises | Selected; provider capabilities, recovery objectives and operational procedures pending verification and detailed design |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3327,6 +3328,41 @@ The business owner remains the highest business authority, but even owner access
 The exact permission catalogue, system roles, custom-role limits, scope model, approval thresholds, access-review frequency, RLS policies and emergency procedures remain to be specified in the detailed design and tested before production use.
 
 **Status:** Business requirement selected. No production roles, policies, database grants or application permissions are created or changed by this design decision.
+
+## DB-147 — Comprehensive database resilience, corruption detection and recovery
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use a comprehensive database resilience and recovery programme designed to restore trustworthy business records after database failure, accidental changes, corruption, provider outage, security incident or regional disruption.
+
+### Required capabilities
+
+- Maintain encrypted, independent backups of database data and required configuration, with backup access separated from ordinary production credentials and protected against unauthorised alteration or deletion.
+- Use point-in-time recovery (PITR) where the selected Supabase plan and configuration support it. Verify actual retention, restore options, regional limitations, cost and recovery behaviour before relying on it. A backup or PITR feature must never be assumed available without verification.
+- Preserve appropriate backups of related object storage and essential deployment/configuration artefacts so database records can be reconciled with product media, customer evidence, invoices and other stored files.
+- Monitor database availability, replication/backup health where exposed by the provider, storage capacity, connection saturation, query failures, integrity constraints, unusual write patterns and recovery readiness. Alert responsible staff and the owner on actionable failures.
+- Run automated integrity checks and domain-level reconciliation for orders, order items, payment attempts, verified payments, refunds, COD remittances, inventory ledger balances, reservations, supplier receipts, accounting entries and other critical linked records.
+- Detect corruption, missing relationships, duplicate external events, inconsistent totals, invalid state transitions and unexpected gaps. Preserve evidence and quarantine affected workflows where necessary rather than silently rewriting records.
+- Use transactional constraints, idempotency keys, append-only financial/inventory histories and outbox/reconciliation patterns to reduce partial updates and duplicate processing.
+- Maintain documented recovery procedures with recovery priorities, responsible roles, provider contacts, credential access, decision points, communication steps and validation criteria.
+- Provide a separate recovery environment or isolated restore target where feasible. Validate a restored copy before replacing or reconnecting production services.
+- Require controlled restoration: identify the recovery point, assess data loss, preserve current evidence, obtain authorised approval, restore in isolation, run integrity and reconciliation checks, resolve discrepancies through audited correction/reversal procedures, and perform post-restore smoke tests before reopening workflows.
+- Prevent a restore from unintentionally re-triggering payment captures, refunds, supplier payments, emails/SMS, order fulfilment, stock reservations or other external side effects. Reconcile provider state and use idempotency/outbox controls before resuming queued work.
+- Maintain a recovery log recording incident, selected backup/recovery point, approvals, operators, actions, validation results, data-loss window, unresolved issues and service restoration decision.
+- Conduct scheduled restore tests and disaster-recovery exercises, including provider outage and corruption scenarios. Record evidence, duration, gaps and corrective actions. Test the actual recovery path, not merely whether a backup file exists.
+- Preserve legal holds, audit history and deletion/retention requirements during backup restoration. Reapply valid deletion suppression and access restrictions so restored data does not improperly resurrect records that should remain deleted or restricted.
+
+### Recovery objectives and verification
+
+The existing planning targets are **RPO of 1 hour** and **RTO of 8 hours**, but these are objectives, not guarantees. They must be measured in realistic restore exercises and checked against the selected provider plan, PITR availability, backup frequency, database size, storage recovery, staffing and cost. If the targets cannot be achieved affordably, the owner must approve realistic revised targets and understand the residual risk.
+
+Quarterly restoration tests are required at minimum, alongside the more frequent backup verification and recovery checks established elsewhere in this design. Test records must identify what was restored, from where, how long it took, which integrity checks passed, and what needs correction.
+
+### Governance and safety boundaries
+
+No automated process may silently overwrite production data, discard conflicting financial/inventory history or declare recovery complete solely because a database starts successfully. High-impact production restoration requires authorised human approval and documented validation. AI may assist with diagnosis, runbook guidance and reconciliation summaries only within its permissions; it cannot approve a production restore or alter evidence.
+
+**Status:** Business requirement selected. Backup/PITR provider capabilities, retention, schedules, recovery architecture, reconciliation rules, test cadence, RPO/RTO feasibility and operational ownership remain to be verified and specified. No production database, backup configuration or live system is changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
