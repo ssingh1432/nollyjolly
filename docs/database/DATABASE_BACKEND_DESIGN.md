@@ -2578,6 +2578,7 @@ Requirements:
 | DB-119 | Central configuration management and controlled changes | Option 4 | Approved |
 | DB-120 | Bulk data import and export | Option 4 | Approved |
 | DB-121 | Database performance, scalability and growth management | Option 4 | Approved |
+| DB-122 | Database migration governance and controlled schema changes | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2659,6 +2660,29 @@ Requirements:
 - Document safe degradation and manual fallback when database capacity or dependent services are constrained.
 
 Implementation details—including numeric service-level targets, alert thresholds, cache technology, pool settings, archival tiers and any partitioning—remain to be measured, provider-verified and tested. No production tuning or infrastructure changes are made by this design decision.
+
+### 7.118 Database migration governance and controlled schema changes
+
+**Decision DB-122 — Option 4 approved.**
+
+All database schema and policy changes for NollyJolly will follow a version-controlled migration process.
+
+Requirements:
+- Store every schema, index, constraint, function, trigger, grant and RLS-policy change as a reviewed, versioned SQL migration in GitHub.
+- Maintain independent migration histories and credentials for development, staging and production.
+- Apply migrations in development first, then staging with representative synthetic data and automated checks; production deployment requires explicit approval.
+- Validate migration ordering, repeatability safeguards, expected preconditions and post-deployment schema state.
+- Review impact on existing data, API contracts, background jobs, integrations, permissions, query performance and concurrent application versions.
+- Prefer backward-compatible expand-and-contract changes: add compatible structures first, deploy compatible application code, migrate/backfill data safely, then remove obsolete structures only in a separately reviewed change.
+- Require explicit review and approval for destructive or data-transforming migrations; prohibit unreviewed production schema changes through dashboards or ad hoc SQL.
+- Check verified backups and recovery readiness before high-risk production migrations; define recovery actions and decision owners in advance.
+- Do not assume every migration can be rolled back safely. Use a tested rollback only where data-preserving and technically safe; otherwise use a reviewed forward-fix or restore procedure.
+- Record migration identity, source commit, environment, operator/approver, execution result, duration and verification outcome.
+- Run post-migration checks for schema state, RLS and grants, critical queries, core workflows and application health.
+- Keep emergency database changes exceptional, time-limited, documented, reviewed after the incident and reconciled into GitHub migrations.
+- Test migration behaviour with realistic data volume, concurrency and provider-supported capabilities before production use.
+
+Implementation details—including migration tooling, CI/CD gates, approval roles, lock/timeout strategy, backfill patterns and recovery runbooks—remain to be selected and verified. No migration is executed against a live database by this design decision.
 
 ## 8. Current design status and audit boundary
 
