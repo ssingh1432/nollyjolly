@@ -5016,6 +5016,33 @@ Requirements:
 
 **Status:** Approved design requirement. Exact reporting views and semantic catalogue, agent/database roles, RLS and grants, allowed SQL grammar, query budgets, sensitive-field matrix, monitoring thresholds and production-access exception process remain to be specified and tested.
 
+### DB-187 — AI provider security and compromise governance
+
+**Decision: Option 4 — Complete AI-provider security governance with continuous assessment, scoped access, controlled model changes and incident-response capability.**
+
+NollyJolly must treat every external AI provider, model, endpoint, integration and update as a managed third-party dependency. Provider reputation or previous approval does not guarantee that a provider, model version or service remains safe.
+
+Requirements:
+- Maintain an AI-provider and model register covering provider identity, approved services/models, endpoints, business purpose, data classifications permitted, regions, subprocessors where known, contract and retention terms, security evidence, owner, credentials, costs and review dates.
+- Perform documented onboarding checks before enabling a provider: security and privacy practices, data use/training terms, retention and deletion, breach notification, subprocessors, data residency/cross-border transfers, access controls, encryption, incident history where verifiable, service availability, contractual protections and applicable legal requirements.
+- Approve providers and permitted data/task classes explicitly. A provider approved for public product research is not automatically approved for confidential financial, customer, employee, security or legal data.
+- Reassess providers periodically and when material events occur, including security incidents, ownership changes, new subprocessors, policy/contract changes, model or endpoint changes, region changes and significant service behaviour changes.
+- Track model and endpoint versions where the provider exposes them. Treat silent or material model changes as a potential change-control event; evaluate quality, security, privacy, instruction-following, prompt-injection resistance, language performance and cost before production activation.
+- Use isolated provider adapters and centrally managed credentials. Apply least privilege, separate development/staging/production credentials, secret storage, rotation, expiry, revocation and access auditing. Never expose provider secrets to browsers, prompts, logs or repositories.
+- Minimise and classify data before sending it externally. Mask or exclude sensitive fields, use synthetic or anonymised data for development/testing, and prohibit sending restricted data unless an explicitly approved legal, contractual and technical basis exists.
+- Require approved contracts and documented cross-border transfer review where applicable. Consumer AI subscriptions do not establish API rights, enterprise privacy terms or permission to transmit business data.
+- Validate provider responses as untrusted external output. Do not allow model output, tool calls or provider-side instructions to grant permissions, change system policy, bypass human approvals or execute privileged actions.
+- Route tasks only to providers/models approved for the task's data classification and risk. Failover may use only pre-approved alternatives with equivalent or stricter data permissions; never silently send restricted data to a cheaper or less-reviewed provider.
+- Maintain provider health, security notices, service status, latency, error rates, usage and cost monitoring. Distinguish provider-reported incidents from independently verified facts.
+- Establish an incident playbook: pause affected agents/integrations, revoke or rotate credentials, block affected endpoints/model versions, stop sensitive data transfers, preserve protected evidence, assess exposure and affected records, use approved alternatives or non-AI workflows, notify the owner and obtain qualified legal/privacy advice on required notifications.
+- Provide a provider-level and global AI kill switch. Pausing an AI provider must not disable essential non-AI checkout, order, payment verification, inventory integrity, security controls or customer access to support.
+- Maintain a tested exit plan for provider outage, compromise, unacceptable policy changes or termination: export NollyJolly-owned configuration and logs where contractually permitted, remove credentials, verify deletion requests/contractual data disposition, migrate approved workloads and reconcile queued tasks.
+- Record provider onboarding, review, approval, model-version evaluation, data transfers, exceptions, incidents, suspension, credential rotation and offboarding in protected audit history.
+- AI agents may gather evidence and recommend provider actions, but cannot approve their own provider, expand their own data permissions, change provider security policy, accept legal terms or reactivate a suspended provider.
+- The business owner or explicitly authorised human approver must approve provider onboarding, sensitive data-classification changes, material contract/region changes, high-risk model activation and provider reactivation after a security incident.
+
+**Status:** Approved design requirement. Provider assessment checklist, review cadence, permitted data-classification matrix, contract requirements, incident notification thresholds, model-change test suite, exit checklist and approval limits remain to be specified and verified.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5225,6 +5252,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-185 | AI-assisted software engineering and controlled production changes | Option 4 — AI may research, code, test and prepare pull requests/migrations in isolated environments; mandatory CI, security and migration checks; human review and protected branch controls; explicit human approval for production deployment and migrations; traceability, verification and recovery; no AI bypass or self-approval. | Approved; repository protections, CI gates, agent scopes, migration classes, release authority and recovery criteria remain to be specified and tested |
 
 | DB-186 | Governed AI access to business databases and query execution | Option 4 — approved business-data tools and curated read-only views by default; server/database-enforced least privilege, RLS and data classification; validated read-only queries with row/time/resource limits; masked sensitive data; audit and anomaly monitoring; writes only through authorised application workflows; production migrations governed by DB-185. | Approved; views/tools, roles/grants, query limits, sensitive-field rules and exception process remain to be specified and tested |
+
+| DB-187 | AI provider security and compromise governance | Option 4 — provider/model register and documented onboarding; periodic and event-driven security/privacy reviews; task- and data-classification-scoped access; model-version evaluation; isolated credentials and secret lifecycle; response validation; approved-only failover; provider/global kill switch; incident response, exit plan and protected audit; human approval for onboarding, sensitive scope changes and reactivation. | Approved; assessment checklist, review cadence, data matrix, contract terms, incident thresholds, test suite and exit checklist remain to be specified and verified |
 
 ## 10. Approval gate
 
