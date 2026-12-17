@@ -2598,6 +2598,7 @@ Requirements:
 | DB-139 | Comprehensive customer data-rights management: verified access/correction/deletion requests, anonymisation where appropriate, legal holds and retention checks, approval controls, processor propagation, backup-expiry handling, audit history and customer status updates | Selected — Option 4; request deadlines, identity verification, legal retention matrix, processor inventory, backup suppression and approval rules remain to be specified and legally/provider-validated |
 | DB-140 | Comprehensive category-specific data retention: documented purposes and schedules, event-based triggers, expiry reviews, legal/operational holds, authorised deletion or anonymisation, restricted retention exceptions, archive/backup lifecycle controls, restore-time deletion suppression, audit history and owner alerts | Selected — Option 4; exact periods, legal bases, jurisdictional exceptions, provider capabilities and approval thresholds remain to be specified and professionally validated |
 | DB-141 | Advanced customer-data access governance: granular least-privilege permissions, role and resource scopes, sensitive-field protections, temporary approved access, periodic reviews, emergency revocation, protected audit trails and AI-assisted risk alerts under human oversight | Selected — Option 4; permission catalogue, data scopes, approval thresholds, review frequency and Nepal legal validation remain pending |
+| DB-142 | Comprehensive customer/business data export governance: purpose-based permissions, sensitive-data approvals, field minimisation and masking, volume/rate limits, private expiring and revocable links, appropriate watermarking, short-lived export retention, complete audit history and anomaly alerts | Selected — Option 4; export catalogue, approval thresholds, retention, provider capabilities and incident duties remain to be specified and professionally validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3126,6 +3127,29 @@ Requirements:
 - Test direct API access, RLS isolation, privilege escalation, temporary-access expiry, revocation, export controls, service identities and cross-module access boundaries before launch and after material changes.
 
 The detailed permission catalogue, sensitive-field classification, approval thresholds, review frequency, emergency procedure and audit retention schedule remain to be specified and tested. Nepal privacy/employment requirements and any applicable contractual duties must be professionally validated before implementation. This design does not grant access or change any live account.
+
+### DB-142 — Customer data export governance
+
+**Business Owner selection: Option 4 — comprehensive, purpose-based export governance.**
+
+Customer and business data exports must be treated as controlled disclosures, not ordinary downloads. Access is limited to a documented, legitimate business purpose and the minimum information needed.
+
+Requirements:
+
+- Apply granular export permissions by role, module, record scope, field sensitivity, export format and intended purpose. Viewing a record does not automatically grant permission to export it.
+- Require a stated purpose and, for sensitive or bulk exports, approval by an authorised reviewer. Apply separation of duties for high-impact requests; the requester must not approve their own request.
+- Minimise exported fields by default. Mask or omit sensitive identifiers, contact details, addresses, location data and other restricted fields unless specifically necessary and authorised.
+- Support configurable row, volume, frequency and time-window limits. Apply rate limits and stronger controls to bulk, repeated or unusual exports.
+- Generate exports through controlled server-side jobs. Use private storage and secure, unpredictable, expiring download links; links must be revocable where the delivery mechanism supports it. Never expose public object URLs for restricted exports.
+- Protect exported files in transit and at rest. Use encryption and malware scanning where applicable; apply file-size and format controls. Do not place sensitive data in filenames, URLs or notification previews.
+- Apply visible user/request identifiers, purpose and generation time as watermark or metadata where appropriate and technically reliable. Watermarks are deterrents and evidence aids, not a substitute for access controls.
+- Record requester, approver, purpose, filters, data categories/fields, record count, generation and download events, expiry, revocation and outcome in protected audit history. Avoid copying the exported personal data into audit logs.
+- Set short, configurable retention for generated export files and automatically expire them. Do not retain duplicate exports indefinitely; legal holds or documented business needs require explicit review.
+- Alert authorised personnel to unusual export volumes, repeated failures, out-of-hours patterns or other risk signals. Alerts require investigation and must not be treated as proof of misuse.
+- Provide emergency revocation for pending jobs and active links where supported, and procedures for suspected disclosure incidents, including containment, investigation and legally required notifications.
+- Test direct-link access, expiry, revocation, permission changes, masking, row limits, audit completeness, storage isolation and restore/retention behaviour before launch.
+
+Exact approval thresholds, exportable fields, retention periods, encryption and scanning capabilities, watermarking limits, and incident notification duties remain to be specified and validated with relevant providers and qualified Nepal privacy/legal advice. This design does not export or disclose any live customer data.
 
 ## 8. Current design status and audit boundary
 
