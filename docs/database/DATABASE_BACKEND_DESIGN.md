@@ -2605,6 +2605,7 @@ Requirements:
 | DB-146 | Advanced granular access governance with custom roles, module/action/resource scopes, temporary access, approvals, separation of duties, expiry, reviews and audit | Selected; detailed permission catalogue, scopes, RLS and approval rules pending design and tests |
 | DB-147 | Comprehensive database resilience, independent backups, PITR where supported, corruption detection, integrity reconciliation, isolated restore and disaster-recovery exercises | Selected; provider capabilities, recovery objectives and operational procedures pending verification and detailed design |
 | DB-148 | Complete database schema evolution governance, consolidated with DB-122 and DB-134 into one controlled migration lifecycle | Selected; confirms existing migration-governance requirements without creating duplicate processes |
+| DB-149 | Comprehensive database observability and owner alerting with severity routing, deduplication, escalation, security/business signals, baselines, capacity forecasts, protected logs, AI-assisted explanations and runbooks | Selected with detailed owner requirements; telemetry/provider capabilities, thresholds and operations pending verification and design |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3396,6 +3397,101 @@ This decision confirms and strengthens the schema-change governance already appr
 - Block production deployment when critical migration, security, integrity or compatibility tests fail.
 
 **Status:** Option 4 selected. This decision consolidates DB-122 and DB-134 into the single schema-evolution lifecycle; implementation details, migration tooling, approval roles, test gates and recovery runbooks remain to be specified and verified. No database schema or production environment is changed by this decision.
+
+## DB-149 — Comprehensive database monitoring, observability and owner alerting
+
+**Decision: Option 4 selected, with the owner's additional alert-design, monitoring, anomaly-detection, capacity, privacy, AI-assistance, response and small-business prioritisation requirements.**
+
+NollyJolly will provide comprehensive database and business-service observability. Monitoring must help detect technical failures, security threats, capacity risks and failures that directly affect orders or revenue, while protecting the data contained in logs and dashboards.
+
+### 1. Alert severity, routing and acknowledgement
+
+Use four alert levels with configurable routing:
+
+| Severity | Default notification route |
+|---|---|
+| Critical | Immediate call/SMS plus email |
+| High | Telegram and email |
+| Medium | Daily digest |
+| Low | Weekly report |
+
+- Critical alerts must bypass quiet hours. Quiet hours may apply only to low-severity notifications and other explicitly approved non-urgent alerts.
+- If the owner has not acknowledged a critical alert within 15 minutes, escalate to a designated backup contact. The backup contact, channel, acknowledgement mechanism and on-call coverage must be configured and tested before relying on this escalation.
+- Deduplicate and group repeated events by incident, affected service and root-cause fingerprint. Repeated signals update the same incident rather than sending hundreds of identical alerts. Escalate if severity, scope or duration increases.
+- Every actionable alert must state what happened, severity, affected system/environment, time detected, business impact where known, relevant evidence and the first recommended safe action.
+- Test alert channels monthly using clearly labelled synthetic alerts. Record delivery and acknowledgement results; a failed channel test must itself be escalated.
+- Notification providers, delivery costs, regional availability and backup routing must be verified before production.
+
+### 2. Database, security and infrastructure signals
+
+Monitor, where the selected provider exposes reliable telemetry:
+
+- Slow queries, query volume, missing or ineffective indexes, lock waits, deadlocks, query errors and resource-intensive operations.
+- Connection pool utilisation, connection spikes, exhaustion, queueing and failed connections.
+- Failed logins, authentication anomalies, failed queries, permission-denied events and repeated access-control failures.
+- Unusual data access, including large exports, bulk customer-data reads, unusual access times, new or unexpected IP addresses/countries for privileged accounts and access outside normal role or workload patterns.
+- Schema, database grant, RLS, role or permission changes outside an approved deployment or change window.
+- Backup failures, restore-test failures, replication lag where applicable, storage growth and provider availability.
+- Honeytoken access: any confirmed access to a correctly deployed decoy record or credential that no legitimate workflow should use is always Critical, triggers immediate containment triage and preserves evidence. Honeytokens must never contain real customer data or grant access to production resources.
+- Correlate database signals with application-level checkout failures, order-write errors, payment callback failures, inventory reservation failures and other business-critical workflows. A database fault that stops orders is a business incident, not merely a technical metric.
+
+### 3. Baselines and anomaly detection
+
+- Establish normal operating baselines over an initial 2–4-week observation period, including traffic by hour/day, query and read/write volume, error rates, connection use and normal administrative activity.
+- After baseline collection, flag meaningful deviations and sudden changes, such as a fivefold increase in reads against customer data, while accounting for workload, sample size and known campaigns.
+- Provide a planned-event mode for sales, festivals and marketing campaigns. It may tune expected traffic/performance thresholds but must not disable security monitoring, access logging, honeytoken alerts or critical safeguards.
+- Treat anomaly scores as indicators for investigation, not proof of wrongdoing. Keep thresholds explainable, configurable and reviewable; avoid automatic accusations or permanent restrictions based solely on an anomaly.
+
+### 4. Capacity and business health
+
+- Alert at 70%, 85% and 95% of applicable storage, memory and connection limits, using provider-supported metrics and clearly identifying the actual limit being measured.
+- Produce a monthly capacity forecast showing observed growth, estimated time to capacity, uncertainty, likely bottlenecks and options such as optimisation, retention review or plan upgrade.
+- Track database and business-service health together, including checkout completion/failure, order persistence errors, payment callback processing, stock reservation failures and delayed critical jobs.
+- Define service response and recovery objectives for critical workflows and measure actual incident acknowledgement, mitigation, restoration and data recovery against them. Existing RPO/RTO targets remain subject to provider verification and recovery testing.
+
+### 5. Monitoring privacy, integrity and access
+
+- Mask or redact personal data, passwords, authentication tokens, API secrets, payment credentials and other sensitive fields from logs, traces, query samples and alert payloads. Do not log raw request bodies or full customer records by default.
+- Use role-based access to monitoring dashboards and logs. Staff see only the operational and security information required for their responsibilities; highly restricted incident evidence remains separately controlled.
+- Keep monitoring and security-event records append-only or otherwise integrity-protected, with copies stored separately from the primary production database and protected from ordinary production administrators.
+- Use initial retention targets of 90 days for readily searchable (“hot”) monitoring logs and one year for archived logs, subject to legal, privacy, cost and incident-evidence requirements. The final retention schedule must be approved and documented; legal holds and required records take precedence over routine expiry.
+- Protect monitoring platforms with MFA, least-privilege accounts, separate credentials, access reviews, audit logging and secure integration configuration. Monitoring systems themselves are high-value targets because they reveal the system's structure and activity.
+
+### 6. AI-assisted incident explanations
+
+- AI may summarise an incident in plain language, explain what changed, identify plausible causes, correlate permitted telemetry and suggest diagnostic or remediation steps.
+- Send only masked, minimised telemetry and approved technical context to AI providers. Never send raw customer records, passwords, secrets, payment data or unrestricted production query results.
+- Apply the approved provider/destination and data-classification rules from DB-106, DB-127 and DB-144. Provider fallback must not silently broaden data disclosure.
+- AI recommendations are advisory. Any production configuration, permission, schema, data or infrastructure change requires the appropriate authorised human approval and controlled deployment process.
+- Record the model/provider, permitted input scope, generated recommendation, reviewer decision and resulting action where appropriate, without retaining unnecessary sensitive prompt data.
+
+### 7. Response runbooks and continuous improvement
+
+- Maintain short, actionable runbooks for common events, including slow database/query degradation, storage pressure, connection exhaustion, failed backups/restores, suspected data exfiltration, unusual privileged access, honeytoken access and payment/order processing failures.
+- Each runbook must state triage steps, safe containment options, escalation contacts, evidence to preserve, recovery/verification steps and actions that require approval.
+- Conduct a documented post-incident review for every Critical alert/incident, recording root cause or current uncertainty, impact, timeline, corrective action, owner and due date. Avoid blame-focused reporting.
+- Review alert quality quarterly to remove noisy or duplicate alerts, adjust thresholds, identify blind spots and confirm that escalation contacts and runbooks remain current.
+
+### 8. Small-business implementation priority
+
+Start with the highest-value controls:
+
+1. Failed-backup and failed-restore-test alerts.
+2. Storage and database connection thresholds.
+3. Slow-query tracking and basic performance visibility.
+4. Failed-login and unusual bulk-export/access alerts.
+5. Honeytoken alerts with Critical severity.
+6. A tested Critical alert path to the owner using SMS/call and email; Telegram may be used for High alerts and as an additional channel where reliable.
+7. Checkout, order-write and payment-callback failure monitoring.
+8. Runbooks, monthly channel tests and critical incident reviews.
+
+Add baseline-driven anomaly detection and AI explanations after foundational monitoring, alert routing and incident handling operate reliably.
+
+### Governance and implementation boundaries
+
+Monitoring must not create a second uncontrolled repository of personal data or secrets. Provider telemetry availability, alert delivery guarantees, IP/country visibility, query insights, replication metrics, log export, immutability, retention and pricing must be verified for the selected Supabase, hosting, Cloudflare and notification plans. If a metric is unavailable, document the gap and implement a proportionate application-level alternative where possible.
+
+**Status:** Business requirements selected. Exact thresholds, metrics, tools, providers, backup contact, runbooks, retention schedule, baseline tuning, legal review and operational ownership remain to be specified and validated. No production monitoring, alert channel or infrastructure setting is changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
