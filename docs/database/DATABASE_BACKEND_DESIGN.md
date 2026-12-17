@@ -2452,6 +2452,28 @@ Requirements include:
 
 The final schema catalogue, exposed-schema configuration, grants, RLS policies, ownership map and cross-domain dependency diagram remain deliverables of Phase 3. This decision approves the organisational approach, not the creation of database objects or production configuration changes.
 
+## 7.109 Record identity and business reference strategy
+
+**Decision: DB-113 — Option 4 approved.**
+
+NollyJolly will use stable internal UUID identifiers for database records, with separate human-readable business references where people need to recognise, communicate or reconcile a record.
+
+Requirements include:
+
+- Use UUID primary keys for major business entities and records, including customers, products, variants, suppliers, purchase orders, orders, shipments, payments, refunds, invoices, accounting entries, support cases, employees, documents and audit events, unless a documented technical reason justifies another internal key.
+- Internal primary keys are immutable and are not intended to be customer-facing identifiers.
+- Generate separate human-readable reference numbers for relevant workflows, such as orders, invoices, purchase orders, shipments, returns, support cases and accounting documents.
+- Business references must be unique within their defined issuing scope, generated safely under concurrency, and protected by database uniqueness constraints. Do not rely on a read-then-increment application routine that can race.
+- Define reference prefixes, issuing entity/location scope, financial-year or calendar-year rules, sequence allocation, reset rules (if any), voided numbers and correction handling in the relevant domain specifications.
+- Never reuse an issued business reference, including one belonging to a cancelled or voided record, where numbering rules require traceability.
+- Public lookup references must not act as authentication or authorisation secrets. Use separate high-entropy, purpose-limited tokens for guest order access, verification links and other sensitive public actions, with expiry/revocation and rate limiting.
+- Avoid exposing sequential internal IDs or sensitive UUIDs unnecessarily in URLs, logs, messages and external integrations. Public APIs should return only the identifiers needed for the workflow.
+- Preserve external provider identifiers separately with provider and environment context, uniqueness constraints scoped to the provider/account where appropriate, and idempotency controls.
+- Maintain foreign-key integrity, immutable identity and audit history. Corrections change business state through authorised transitions; they do not replace record identity.
+- Document identifier formats and migration/retention rules before implementation. Reference generation must be tested for concurrency, retries, imports, multi-location issuance and future multi-country operation.
+
+The final per-entity identifier catalogue, reference formats and numbering scopes remain to be specified in the detailed schema and workflow designs. This decision approves the identity strategy, not any live database changes.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2580,6 +2602,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-110 | Multi-currency and international business capability | Option 4 | Approved; Nepal is the initial market and each additional country requires an owner-approved legal and operational readiness assessment |
 | DB-111 | Dedicated legal and regulatory document management with jurisdiction-specific registers, official records, deadlines, evidence, professional review, alerts and AI-assisted research under human oversight | Option 4 | Approved; legal applicability, source verification, retention and professional review requirements remain jurisdiction-specific and must be validated |
 | DB-112 | Advanced modular PostgreSQL organisation using domain-specific schemas, a controlled API-facing layer, private internal schemas, strict grants/RLS, documented cross-module dependencies and migration controls within one database per environment | Option 4 | Approved; exact schema boundaries, exposed objects, grants, policies and dependency rules remain to be specified and tested in Phase 3 |
+| DB-113 | UUID internal primary keys plus unique human-readable business references, immutable identity, concurrency-safe numbering, secure public lookup tokens and scoped external provider identifiers | Option 4 | Approved; per-entity formats, numbering scopes, sequence rules and public-token lifecycles remain to be specified and tested |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
