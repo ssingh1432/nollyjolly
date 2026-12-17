@@ -4601,6 +4601,31 @@ Requirements:
 
 **Status:** Approved design requirement. The agent registry, permission catalogue, default scopes, execution allowlist, approval thresholds, review cadence and enforcement tests remain to be specified and tested during detailed schema/API design.
 
+### DB-172 — AI-agent failure handling and recovery
+
+**Decision: Option 4 — Complete AI-agent failure management.**
+
+NollyJolly will detect and classify AI-agent failures, retry only safe and eligible tasks, prevent duplicate or conflicting actions, and route unresolved work to a monitored human workflow. Provider/model failover is restricted to alternatives that have already been approved for the relevant task and data classification.
+
+Requirements:
+- Give every agent task a durable task ID, requesting actor, agent identity, purpose, input/data classification, permitted capabilities, status, timestamps, attempt history and correlation ID.
+- Detect and classify failures such as provider outage, timeout, rate limit, invalid response, malformed tool call, permission denial, policy violation, low-confidence result, partial completion and suspected unsafe output.
+- Use bounded retries with backoff and jitter only for transient, retryable failures. Do not repeatedly retry permanent errors, denied permissions, policy violations or invalid inputs.
+- Enforce idempotency and check authoritative business state before retrying any task that may have partially completed. Never duplicate an order, payment, refund, stock movement, notification or external commitment.
+- Separate task preparation from execution. A failed or interrupted agent must not leave an ambiguous action in an approved or completed state.
+- Preserve task inputs and outputs only as permitted by data classification and retention rules; redact secrets and unnecessary personal information. Record failure reason, evidence, retry decisions and recovery outcome in protected logs.
+- Send exhausted, ambiguous, high-risk or policy-violating tasks to a visible recovery queue with clear status, impact, evidence and recommended next steps for authorised staff.
+- Provide manual fallback procedures for essential workflows so staff can continue safely when AI providers or agents are unavailable.
+- Allow failover only to a provider/model explicitly pre-approved for the same task, data class, region, privacy/security requirements and capability. Do not automatically send restricted data to an unapproved alternative.
+- Preserve human approval gates during retries and failover. A replacement model cannot inherit authority that the original agent did not have.
+- Alert responsible staff/owner based on severity, group duplicate alerts and escalate unresolved critical failures according to the incident and monitoring policies.
+- Support pausing an agent, disabling a tool, revoking credentials or stopping a workflow immediately when failures suggest compromise or unsafe behaviour.
+- After recovery, reconcile the authoritative state of affected business workflows before marking tasks complete; keep the original failure and recovery history.
+- Monitor failure rates, retry counts, queue age, provider/model reliability, fallback frequency, recovery time and cost. Use these metrics to improve prompts, tools and provider selection under review.
+- AI may classify failures and propose recovery steps, but cannot approve its own consequential recovery, bypass permissions or change production/provider settings.
+
+**Status:** Approved design requirement. Failure taxonomy, retry limits, queue implementation, failover allowlist, escalation thresholds, manual runbooks and recovery tests remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4780,6 +4805,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-170 | API access logging and activity audit | Option 4 — structured searchable logs, actor/integration identity, action/outcome, correlation IDs, anomaly alerts, privacy masking, protected retention and investigations; never log credentials or unnecessary customer data. | Approved |
 
 | DB-171 | AI-agent API access governance | Option 4 — individual agent identities, task-specific least-privilege scopes, separate read/draft/recommend/submit/execute capabilities, data-classification and environment restrictions, approval gates, temporary access, monitoring, audit and emergency revocation; agents cannot elevate their own permissions. | Approved; detailed scopes, controls and tests remain to be specified |
+
+| DB-172 | AI-agent failure handling and recovery | Option 4 — durable task history, failure classification, bounded safe retries, idempotency, pre-approved same-classification provider/model failover, human recovery queue, manual fallback, alerts, reconciliation and emergency pause/revocation; no bypass of approvals. | Approved; retry limits, failover allowlist, queues, escalation and tests remain to be specified |
 
 ## 10. Approval gate
 
