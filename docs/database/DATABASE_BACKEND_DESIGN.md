@@ -4746,6 +4746,32 @@ Requirements:
 
 **Status:** Approved design requirement. Conflict categories, evidence-quality rules, confidence handling, deadlines, escalation matrix and human reviewer roles remain to be specified and tested.
 
+### DB-178 — Governed shared business knowledge and AI-agent memory
+
+**Decision: Option 4 — Governed shared business knowledge with agent-specific working memory.**
+
+NollyJolly will maintain a trusted, permission-controlled business knowledge system that agents can consult, while allowing each agent to keep limited task or role-specific working context. Memory is a reference to governed information, not automatic authority to act.
+
+Requirements:
+- Maintain shared, searchable business knowledge for approved policies, decisions, procedures, product and supplier facts, historical events, lessons learned, operational guidance and supporting evidence.
+- Maintain agent-specific working memory for relevant task context, preferences and intermediate reasoning summaries, isolated by agent/task permissions and retention rules. Do not let one agent read another agent's restricted working memory by default.
+- Every durable knowledge item must include its source/provenance, owner or responsible role, creation and review timestamps, applicable business scope, classification, status and version where relevant.
+- Distinguish verified facts, approved policies, historical records, estimates, forecasts, assumptions, opinions and AI-generated suggestions. Agents must not present an unverified memory as an established fact.
+- Preserve approved decisions and their effective dates. When a policy or fact changes, retain the historical version for audit but clearly mark which version is currently effective.
+- Apply role-based and resource-level access controls, data classification, privacy rules, legal holds and retention schedules to memory retrieval and storage. Search and AI retrieval must enforce the same permissions as direct record access.
+- Never place passwords, API keys, payment credentials, unnecessary sensitive customer data or unrestricted confidential records in general agent memory. Use secure references to authorised source records where appropriate.
+- Prevent memory poisoning and unsupported additions: agents may propose knowledge updates, but trusted policies, legal/compliance guidance, financial facts and other critical knowledge require authorised human verification and approval before becoming authoritative.
+- Allow authorised users to correct, supersede, expire or withdraw inaccurate/outdated knowledge without erasing required audit history. Record who changed it, why, when and what evidence supports the change.
+- Show freshness and review status. Flag stale, conflicting, incomplete or low-confidence knowledge; require source revalidation before consequential decisions.
+- Retrieval must be task-relevant and least-privilege. Do not indiscriminately share all memories with every agent or external AI provider.
+- When using external AI providers, apply DB-106/DB-127/DB-144 data-classification and cross-border rules; send only the minimum authorised context needed for the task.
+- Support human-readable summaries in the configured business languages. Preserve original source wording where legally or operationally important and identify translations as translations.
+- Log material memory reads, additions, updates, approvals and use in consequential workflows, subject to privacy minimisation. Keep provenance links so a reviewer can inspect the underlying source.
+- Memory must never override current system-of-record data, current permissions, effective policy or a fresh human instruction. If sources conflict, surface the conflict and escalate where material.
+- Provide backup, recovery, retention and deletion controls consistent with DB-117, DB-133, DB-139 and DB-140. Archiving a memory does not silently make it current or permanently delete its source.
+
+**Status:** Approved design requirement. Knowledge taxonomy, memory stores, retrieval/indexing approach, source-of-truth hierarchy, review cadence, retention periods, agent working-memory boundaries and human approval roles remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4937,6 +4963,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-176 | Governed multi-agent coordination and communication language | Option 4 — central task/event coordination, least-privilege agent roles, task ownership, conflict handling and audit; human languages selected by task (initially Nepali, English and Hindi); all proposals and approvals human-readable; optional machine-native internal representation only if useful, owner-approved, auditable and accompanied by faithful human-language rendering. | Approved; coordination schema, language rules, translation provider and any optional machine-native protocol remain to be specified and tested |
 
 | DB-177 | AI-agent disagreement and conflict resolution | Option 4 — evidence-based comparison and rule checks; bounded resolution for unambiguous low-risk conflicts; unresolved/material/high-risk disagreements escalated to authorised humans; majority voting cannot override evidence, permissions, legal duties or approvals; protected audit history. | Approved; conflict taxonomy, evidence standards, deadlines and escalation matrix remain to be specified and tested |
+
+| DB-178 | Governed shared business knowledge and AI-agent memory | Option 4 — shared permission-controlled business knowledge plus agent-specific working memory; provenance, versioning, freshness, classification, human approval for authoritative updates, privacy/retention controls and conflict escalation. | Approved; taxonomy, stores, source hierarchy, review cadence and retention remain to be specified and tested |
 
 ## 10. Approval gate
 
