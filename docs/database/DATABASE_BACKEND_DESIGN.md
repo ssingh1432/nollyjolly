@@ -4722,6 +4722,30 @@ Communication and language requirements:
 
 **Status:** Approved design requirement. Exact coordination service, message schema, language-selection rules, translation providers, any optional machine-native protocol, retention and performance standards remain to be specified, tested and owner-approved before implementation.
 
+### DB-177 — AI-agent disagreement and conflict resolution
+
+**Decision: Option 4 — Evidence-based conflict resolution with risk-based human escalation.**
+
+When agents disagree, NollyJolly must preserve the competing views and resolve the issue using evidence, business rules, risk and authorised human oversight. A coordinator may facilitate resolution but must not acquire authority to override protected controls.
+
+Requirements:
+- Capture each material agent position with its role, task, model/version, evidence references, assumptions, confidence/uncertainty, expected impact and proposed action.
+- Identify the exact disagreement: conflicting facts, data freshness, forecasts, objectives, policy interpretation, resource constraints or recommendations.
+- Check authoritative data sources, freshness, provenance, applicable business rules, permissions and approval thresholds before attempting resolution.
+- The coordinator may request clarification, additional evidence or a bounded reassessment from relevant agents. Prevent circular debate, unlimited retries and duplicate work with deadlines and escalation.
+- Resolve routine low-risk conflicts automatically only when documented rules and reliable evidence provide an unambiguous permitted outcome.
+- Route material, unresolved or high-impact conflicts to an authorised human reviewer. Financial commitments, protected prices, legal/tax matters, employment decisions, security/access changes, contracts and significant supplier or strategic commitments must follow their existing human approval requirements.
+- Present a human-readable comparison of the positions, supporting evidence, assumptions, uncertainty, risks, alternatives and the reason for any proposed resolution. Use the appropriate configured human language for the reviewer.
+- Majority voting or agent consensus may be shown as one signal, but must never override verified facts, business constraints, permissions, legal obligations or required approvals.
+- Do not treat agent agreement as independent confirmation when agents share the same model, source data or underlying assumptions. Record relevant dependencies and common sources.
+- If evidence is insufficient, contradictory or stale, do not manufacture consensus. Preserve the issue as unresolved and request human review or a documented manual investigation.
+- A human decision must identify the authorised decision-maker, scope, rationale and any conditions. Re-check permissions and current state before execution.
+- Record the disagreement, evidence, agent responses, resolution path, human decisions, overrides, execution outcome and subsequent corrections in protected audit history.
+- Do not penalise an agent merely for raising a good-faith disagreement or safety concern. Monitor repeated unsupported or low-quality recommendations through the evaluation process, not by suppressing dissent.
+- No agent may change its own permissions, downgrade a conflict's risk classification, suppress another agent's evidence or bypass the approval workflow.
+
+**Status:** Approved design requirement. Conflict categories, evidence-quality rules, confidence handling, deadlines, escalation matrix and human reviewer roles remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4911,6 +4935,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-175 | Risk-based AI business decision governance | Option 4 — AI analyses and prepares actions; bounded reversible low-risk actions may execute automatically, medium-risk actions require authorised staff approval, and high-risk decisions require owner/designated senior human approval; evidence, server-side checks, audit, expiry and safe fallback. | Approved; risk taxonomy, thresholds, approver matrix and action catalogue remain to be specified and tested |
 
 | DB-176 | Governed multi-agent coordination and communication language | Option 4 — central task/event coordination, least-privilege agent roles, task ownership, conflict handling and audit; human languages selected by task (initially Nepali, English and Hindi); all proposals and approvals human-readable; optional machine-native internal representation only if useful, owner-approved, auditable and accompanied by faithful human-language rendering. | Approved; coordination schema, language rules, translation provider and any optional machine-native protocol remain to be specified and tested |
+
+| DB-177 | AI-agent disagreement and conflict resolution | Option 4 — evidence-based comparison and rule checks; bounded resolution for unambiguous low-risk conflicts; unresolved/material/high-risk disagreements escalated to authorised humans; majority voting cannot override evidence, permissions, legal duties or approvals; protected audit history. | Approved; conflict taxonomy, evidence standards, deadlines and escalation matrix remain to be specified and tested |
 
 ## 10. Approval gate
 
