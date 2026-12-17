@@ -2583,6 +2583,7 @@ Requirements:
 | DB-124 | Database availability, outage handling and resilience | Option 4 | Approved |
 | DB-125 | External integration identity and access security | Option 4 | Approved |
 | DB-126 | Adaptive rate limits and resource-consumption controls | Option 4 | Approved |
+| DB-127 | Data classification, sensitivity and protection | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2780,6 +2781,29 @@ Requirements:
 - Test concurrent traffic, distributed abuse, trusted integrations, shared networks, limit bypass and recovery after temporary restrictions.
 
 Implementation details—including exact thresholds, algorithms, storage, edge/application responsibilities, burst policy and alert budgets—remain to be measured, tuned and tested. No live rate limits are changed by this design decision.
+
+### 7.123 Data classification, sensitivity and protection
+
+**Decision DB-127 — Option 4 approved.**
+
+NollyJolly will define a formal data-classification framework and apply protections according to the sensitivity, purpose and legal obligations of each data category.
+
+Requirements:
+- Establish documented classification levels: public, internal, confidential and highly restricted, with clear handling rules and examples.
+- Maintain a data inventory and assign classification, purpose, owner, permitted users/processors, retention rule and lawful handling requirements to relevant data domains and sensitive fields.
+- Apply field-level controls where table-level permissions are insufficient, especially for identity, contact, financial, employee, authentication and security information.
+- Encrypt data in transit and at rest using provider-supported controls; manage encryption keys and secrets separately from application data, with restricted access and rotation procedures.
+- Mask or redact sensitive fields in dashboards, logs, exports, support tools, analytics and test data unless full values are demonstrably required and access is authorized.
+- Restrict highly sensitive authentication secrets, payment credentials and security material to dedicated protected systems; do not store raw passwords, card data or unnecessary identity documents.
+- Enforce least-privilege access for customers, staff, owner, integrations and AI agents, with server-side authorization and RLS where applicable.
+- Apply explicit AI data-access and provider-routing rules based on classification, purpose, provider security/privacy assessment, approved contract terms and data residency requirements; minimise or redact data before external processing.
+- Prevent AI agents from escalating their own data permissions or sending restricted data to unapproved models/providers.
+- Control exports and sharing through purpose limitation, approvals for sensitive datasets, access expiry, audit records and secure delivery.
+- Link classification to retention, legal holds, anonymisation, deletion and backup-expiry policies; statutory preservation requirements take precedence over ordinary deletion schedules.
+- Review classifications and access periodically and whenever a new data flow, integration, AI provider or business process is introduced.
+- Test unauthorized access, field leakage, log exposure, export controls, AI prompt/data paths and non-production data handling.
+
+Implementation details—including the classification matrix by entity/field, encryption configuration, key-management approach, provider-specific AI data rules and retention mapping—remain to be specified, legally reviewed where required and tested. No live data is reclassified or moved by this design decision.
 
 ## 8. Current design status and audit boundary
 
