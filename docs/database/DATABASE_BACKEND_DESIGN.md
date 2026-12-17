@@ -3595,6 +3595,76 @@ Implement in this order:
 
 **Status:** Business requirements selected. Exact maintenance jobs, thresholds, windows, freeze calendars, approval identities, MFA enforcement, backup/restore capabilities, retention periods, legal requirements and provider-specific implementation remain to be specified and tested. No production maintenance job, database setting, backup configuration or data-retention action is changed by this design decision.
 
+## DB-151 — Intelligent database, infrastructure and operating-cost governance
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use central cost observability and optimisation across the database, hosting, storage, backups, AI providers, messaging, payments, courier integrations and other third-party services. Cost optimisation must not silently weaken security, privacy, data integrity, customer experience, recovery capability or service availability.
+
+### 1. Cost visibility and allocation
+
+- Maintain an inventory of paid services, plans, usage-based charges, renewal dates, billing currencies, contract commitments, quotas and responsible business owner.
+- Attribute costs to service/provider and, where reliable usage data permits, environment, business module, workflow, AI agent, model/provider and business activity.
+- Separate fixed, variable, one-time, committed and forecast costs. Distinguish actual invoices from estimates and forecasts.
+- Report total operating cost and useful unit economics, including infrastructure/AI cost per order, per customer interaction, per AI task and per module where measurable.
+- Avoid false precision: shared infrastructure costs must be allocated using documented assumptions and shown as estimated allocations rather than directly measured charges.
+- Reconcile provider usage reports and invoices where available; identify currency conversion, tax, credits, refunds and billing-period differences.
+
+### 2. Budgets, thresholds and owner alerts
+
+- Allow the owner to configure monthly and, where useful, per-provider, per-environment, per-module and per-AI-agent budgets.
+- Provide forecast alerts before a budget is exceeded, plus configurable threshold alerts (for example, 70%, 85% and 100% of budget) and unusual spending-spike alerts.
+- Alert on unexpected usage growth, sudden token/request increases, storage/egress growth, backup cost changes, overage risk, plan quota pressure, failed billing and upcoming renewals.
+- Alerts must show the provider/service, actual spend or usage, budget, forecast, billing period, likely driver and recommended safe next step.
+- Provide a consolidated owner dashboard and scheduled monthly cost report with trends, forecasts, major changes, savings and unresolved risks.
+- Verify provider billing-data availability, update frequency, alert capabilities and currency handling before relying on automated thresholds.
+
+### 3. AI and third-party provider cost governance
+
+- Track AI usage by provider, model, agent, task category, token/input-output usage where exposed, retries, fallback calls, latency and quality outcome.
+- Set configurable per-agent and global AI spending limits, rate limits, task budgets and approval thresholds for unusually expensive workloads.
+- Route eligible tasks among approved providers/models based on quality, security/data classification, privacy, availability, latency and total cost—not price alone.
+- Prevent retry loops, duplicate requests and uncontrolled fallback chains; use idempotency, bounded retries, caching where safe and human escalation for repeated failures.
+- Distinguish consumer subscriptions from API billing. Provider subscriptions do not imply included API credits or usage rights.
+- Any new paid provider, plan, model, materially expanded API scope or spending commitment requires owner approval under the relevant procurement and security controls.
+
+### 4. Cost optimisation recommendations
+
+- Recommend database query/index optimisation, efficient connection pooling, appropriate caching, storage lifecycle policies, media compression/derivatives, sensible backup retention, and right-sized infrastructure based on measured workload.
+- Identify unused resources, duplicate services, over-provisioning, unnecessary egress, expensive recurring jobs and low-value AI calls.
+- Compare provider or plan alternatives using total cost of ownership, reliability, security, privacy, migration effort, support, data location, contractual terms and lock-in—not headline price alone.
+- Show each recommendation's evidence, expected savings range, confidence, implementation cost, risks, customer/business impact and rollback plan.
+- Test performance- or architecture-affecting changes in non-production and measure before/after results.
+- Keep backup, restore, security monitoring, essential fraud controls and legally required records protected from cost-cutting actions.
+
+### 5. Safe automated controls and human approval
+
+- AI and automation may analyse costs, forecast usage, recommend optimisations, prepare configuration changes and apply only explicitly pre-approved, low-risk controls within documented limits.
+- Do not automatically disable production databases, backups, security controls, monitoring, payment processing, customer notifications required for transactions, or other critical services merely to stay within budget.
+- Do not automatically downgrade plans, delete data, shorten legally required retention, remove recovery points, change data regions or terminate providers.
+- Paid upgrades, provider changes, material service reductions, contract commitments and changes that could affect availability, privacy, security or recovery require explicit authorised human approval.
+- Emergency spend limits may pause or queue non-essential AI tasks and optional analytics jobs, with owner alerts and a safe manual fallback. Core order, payment, security and recovery workflows must follow separately approved continuity rules.
+- Record recommendations, approvals/rejections, configuration changes, actual savings and any service impact in the audit history.
+
+### 6. Forecasting and business-aware cost control
+
+- Forecast monthly and annual spend using actual trends, seasonality, planned campaigns, expected order volume, storage growth, backup requirements and AI automation adoption.
+- Provide low/base/high scenarios and clearly state assumptions and uncertainty.
+- Compare operating cost with revenue, gross margin and contribution margin where reliable accounting data exists. Do not label revenue as profit or assume that increased automation automatically creates savings.
+- Highlight when cost per order or customer interaction rises, when an AI workflow costs more than its business value, or when a provider's pricing changes materially.
+- Keep financial reporting consistent with the accounting module; forecasts and allocations must not be posted as actual accounting transactions without authorised review.
+
+### 7. Small-business implementation priority
+
+1. Record all paid providers, plans, renewal dates and billing owners.
+2. Set a consolidated monthly budget and basic provider-level usage alerts.
+3. Monitor Supabase/database, VPS, Cloudflare R2/egress, backup and AI API spending.
+4. Add AI-agent budgets, retry/fallback controls and cost-per-task visibility before broad automation is enabled.
+5. Produce a monthly owner report and usage forecast.
+6. Introduce automated optimisation recommendations and provider comparisons after reliable usage and invoice data are available.
+
+**Status:** Business requirements selected. Exact budgets, alert thresholds, allocation formulas, provider telemetry, billing integrations, currencies, approval limits and automation permissions remain to be specified and verified. No paid plan, provider, budget, production setting or billing commitment is changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -3732,6 +3802,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 | DB-150 | AI-recommended, human-approved database maintenance governance with three risk tiers, pre-change backup/restore validation, staging dry runs, controlled maintenance windows and freeze periods, bounded cleanup and archival, recovery verification, capacity management, AI guardrails and monthly reporting | Option 4 with owner's additional requirements | Approved; exact jobs, thresholds, approvals, provider capabilities, retention and Nepal legal requirements remain to be specified and tested |
+
+| DB-151 | Intelligent cost governance across database, hosting, storage, backups, AI providers and third-party services; budget alerts, unit-cost visibility, forecasting, safe optimisation and human approval for material changes | Option 4 | Approved; budgets, thresholds, provider telemetry, allocation methods and approval limits remain to be specified and verified |
 
 ## 10. Approval gate
 
