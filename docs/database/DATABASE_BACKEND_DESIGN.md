@@ -5173,6 +5173,30 @@ AI agents, models and providers must be replaceable without losing business cont
 
 **Status:** Approved design requirement. Agent registry fields, lifecycle transition matrix, evaluation benchmarks, rollout thresholds, approval roles, knowledge-transfer rules, retirement checklist and review cadence remain to be specified and tested.
 
+## DB-193 — Governed AI-agent experimentation and testing
+
+**Decision:** Option 4 — governed experimentation framework.
+
+AI experimentation must improve NollyJolly without turning customers, money, production data or business operations into uncontrolled test subjects. Experiments must be scoped, measurable, reversible where possible and subject to controls proportionate to their impact.
+
+- Separate development, staging, simulation/sandbox and production experiment environments. Keep production credentials and live customer data out of development and test environments; use synthetic or appropriately anonymised datasets wherever possible.
+- Register each experiment with a clear purpose, hypothesis, owner, participating agents/models, affected workflow, data classification, environment, scope, start/end time, budget, success metrics, risk assessment and rollback/stop plan.
+- Require an authorised human to approve experiment creation and any expansion of scope. Approval must identify exactly what the experiment may read, draft, recommend or execute.
+- Permit low-risk offline evaluations and simulations within pre-approved limits. Do not let experiments independently alter live prices, product claims, inventory, orders, payments, refunds, customer eligibility, staff decisions, permissions or legal/compliance settings.
+- Require explicit approval and appropriate customer/legal review before any experiment affects real customers, customer-facing content, pricing, checkout, communications, personal data processing or business operations.
+- Use controlled A/B or staged testing only where the test design is fair, privacy-conscious, legally appropriate and does not withhold required customer rights, safety information or essential service.
+- Define measurable success and guardrail metrics before testing, including quality, accuracy, customer impact, complaints, conversion where relevant, cost, latency, security and fairness.
+- Set hard limits for duration, traffic/sample size, spend, model/API usage, data access and action volume. Enforce limits in backend controls, not only in prompts.
+- Automatically stop, pause or quarantine an experiment when predefined safety, privacy, security, fairness, reliability or cost thresholds are breached; alert the responsible human and preserve evidence.
+- Maintain isolation between experiment outputs and authoritative production records. Test agents must not share unrestricted credentials or queues with live action agents.
+- Record experiment configuration and versions, inputs/data provenance, approvals, execution events, outcomes, incidents, deviations and conclusions in protected audit history.
+- Label results as exploratory, simulated or validated. Do not treat a small sample, correlation or model-generated explanation as proof of causation.
+- Require authorised human review before an experiment is promoted into a production workflow, model routing rule, pricing/marketing policy, database change or automation permission.
+- Support rollback, experiment cancellation, data cleanup under retention rules and post-test reconciliation without deleting required evidence.
+- Preserve manual/non-AI operations and safe fallback during experiments. AI cannot approve its own experiment, raise its own budget, broaden its permissions, disable guardrails or promote its own result.
+
+**Status:** Approved design requirement. Experiment categories, approval matrix, allowed data/action scopes, success and guardrail metrics, sample-size rules, stop thresholds, budget limits, customer notice/consent rules, retention and promotion checklist remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5392,6 +5416,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-190 | 24/7 AI automation and human-unavailability continuity | Option 4 — approved low-risk automation continues 24/7; only narrow reversible protective actions under owner-approved rules; sensitive decisions queue for authorised humans; severity-based alerts and acknowledgement/escalation; staff absence never grants AI authority; durable idempotent queues, manual fallback and recovery reconciliation; truthful customer status and tested runbooks. | Approved; calendars, severity/response targets, contacts, channels, escalation timers, protective-action rules and runbooks remain to be specified and tested |
 | DB-191 | AI-agent repeated mistakes, accountability and recovery | Option 4 — record and classify errors/near misses with provenance and impact; detect recurring patterns; apply severity-based warning, restriction or suspension; contain serious incidents; require authorised human investigation and approval of corrective changes; regression-test and monitor fixes; support rollback and controlled reactivation; preserve audit history; agents cannot self-investigate, self-approve remediation or elevate their permissions. | Approved; error taxonomy, severity thresholds, sampling, suspension triggers, investigation ownership, test datasets, reactivation criteria and reporting cadence remain to be specified and tested |
 | DB-192 | AI-agent lifecycle, replacement and retirement | Option 4 — maintain an owner-visible agent registry and controlled lifecycle states; evaluate candidates for quality, safety, security, privacy, compatibility and cost; test in isolated environments; compare under controlled conditions; require human approval for production replacement and retirement; transfer only authorised versioned knowledge/configuration; stage rollout with monitoring and rollback; drain work and revoke credentials on retirement; preserve audit history and non-AI continuity; agents cannot appoint successors or alter lifecycle authority. | Approved; registry fields, transition matrix, benchmarks, rollout thresholds, approval roles, knowledge-transfer rules, retirement checklist and review cadence remain to be specified and tested |
+| DB-193 | Governed AI-agent experimentation and testing | Option 4 — separate dev/staging/simulation/production experiments; use synthetic or anonymised data; register purpose, scope, owner, budget, duration, metrics and stop/rollback plan; require human approval for scope and real-world impact; prohibit unauthorised changes to prices, orders, payments, refunds, customer/staff decisions and permissions; use controlled fair/privacy-conscious testing; enforce backend limits and automatic stop conditions; preserve evidence and audit history; require human approval to promote results; agents cannot approve or expand their own experiments. | Approved; experiment taxonomy, approval matrix, scopes, metrics, sample rules, stop thresholds, budgets, customer notice/consent, retention and promotion checklist remain to be specified and tested |
+
 
 
 
