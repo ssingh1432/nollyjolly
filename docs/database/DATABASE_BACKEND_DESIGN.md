@@ -4099,6 +4099,105 @@ NollyJolly will provide a governed reporting and export capability across approv
 
 **Status:** Business requirements selected. Exact report catalogue, metric definitions, data models/views, dashboard permissions, export approval thresholds, formats, schedules, retention periods, refresh objectives and AI evaluation criteria remain to be specified and tested. Nepal accounting, tax, employment, privacy and record-retention requirements require qualified professional validation. No report service, export, dashboard or production data access is created or changed by this design decision.
 
+## DB-157 — Comprehensive audit and compliance evidence management
+
+**Decision: Option 4 selected.**
+
+NollyJolly will maintain a central, protected audit and compliance evidence capability across business modules, infrastructure, staff activity, integrations and AI agents. Records must support accountability, investigation, legal and professional review, and reliable reconstruction of important events without exposing unnecessary personal or confidential information.
+
+### 1. Audit event coverage
+
+- Record security-relevant and business-significant actions, including authentication and session events, access grants/denials, permission changes, customer-data access/export, product and price changes, order/payment/refund actions, inventory movements, supplier and purchase-order decisions, accounting entries, staff/HR actions, configuration changes, approvals, migrations, maintenance, AI tasks and external integrations.
+- Capture actor identity and actor type: customer, staff member, owner, service identity, integration or AI agent; include the effective user or delegated authority where an agent acts on a human-approved request.
+- Record event time in UTC, correlation/request/job identifiers, environment, affected entity and stable reference, action/outcome, reason or approval reference where relevant, and source system.
+- For important changes, preserve before/after values or a safe structured difference, excluding secrets and masking or minimising sensitive fields.
+- Distinguish an attempted action, a denied action, an accepted request, a committed transaction and a completed external side effect. A log entry that a request was accepted is not proof that the business operation completed.
+- Include provider/webhook references and evidence provenance where they help reconstruct a transaction or incident.
+
+### 2. Integrity and tamper resistance
+
+- Treat audit events as append-only through ordinary application and staff interfaces; users must not be able to edit or delete historical audit events.
+- Restrict database-level and infrastructure-level audit access to separately authorised technical roles, with changes themselves audited and independently monitored.
+- Use integrity controls such as cryptographic chaining or signed batches where appropriate, and protect copies in an independent storage/account boundary where supported.
+- Monitor gaps, unexpected sequence changes, disabled logging, unusual audit access and attempts to alter or remove evidence.
+- Do not claim that a hash chain alone makes logs impossible to tamper with; protect signing keys, permissions, storage and verification procedures separately.
+- Ensure audit logging failures for critical operations cause a safe, documented response rather than silently proceeding without required evidence.
+
+### 3. Evidence attachments and provenance
+
+- Allow authorised users to attach relevant supporting documents, statements, screenshots, provider notices, approvals and investigation files to a business event or case.
+- Store evidence in private, access-controlled object storage with encryption, malware scanning, content validation, checksums, upload metadata and version history where appropriate.
+- Record who supplied or collected evidence, when it was received, its source, associated case/transaction, verification status and any transformations.
+- Preserve original evidence where legally and operationally required; label generated summaries, redactions and derived copies so they cannot be mistaken for originals.
+- Prevent public sharing by default; use scoped, expiring access and log views, downloads, exports and revocations.
+- Avoid collecting unrelated personal information or retaining sensitive evidence beyond a justified purpose and approved schedule.
+
+### 4. Search, timelines and investigation
+
+- Provide authorised search and filters by time range, actor, role, module, action, entity reference, outcome, severity, approval, integration and incident/case.
+- Present a chronological timeline for important records, including creation, edits, status transitions, approvals, external events, archive/restore and relevant access history.
+- Correlate events across order, payment, inventory, shipment, refund, accounting, supplier and customer-support workflows without merging distinct records or implying causation where none is established.
+- Support investigation cases with owner, assigned reviewer, issue classification, timeline, evidence, findings, corrective actions, resolution and closure approval.
+- Preserve the distinction between raw events, system-generated interpretations, AI summaries and human conclusions.
+- Restrict searches and drill-downs to the user's current permissions; search must not become a route around row- or field-level access controls.
+
+### 5. Approval and accountability evidence
+
+- Link approval-controlled actions to the request, approver identity, permission at the time, decision, reason, timestamp, relevant evidence and executed result.
+- Record rejected, expired, withdrawn and delegated approvals as well as successful approvals.
+- Preserve separation of duties where required; the requester must not be able to fabricate or alter the approval record for their own protected action.
+- Require fresh authentication or additional verification for high-impact actions according to the approved security and access model.
+- Keep AI recommendation, human review, approval and final execution as separate auditable stages.
+- An approval record does not override law, policy, financial limits or provider verification requirements.
+
+### 6. AI and automated-agent audit
+
+- Record the AI agent/service identity, approved task purpose, provider/model and version where available, workflow/correlation ID, data classification, tools or capabilities invoked, recommendation or action category, approval state and outcome.
+- Record enough input/output evidence to explain material decisions while masking secrets and minimising personal or confidential content; do not indiscriminately store full prompts, customer records or model traces.
+- Distinguish read, draft, recommend, submit-for-review and execute capabilities.
+- Record the human approver and the exact action approved; a later changed payload must require a new approval.
+- Detect attempts to exceed permissions, bypass approval, access unapproved data or change audit controls; alert and preserve evidence.
+- AI may help classify events, summarise timelines and suggest investigation steps, but cannot alter, suppress or close its own audit findings or change retention/permission rules.
+
+### 7. Retention, legal holds and privacy
+
+- Apply the approved data classification, retention schedule, privacy request, archival, backup and deletion governance decisions to audit records and attachments.
+- Define retention by record category and legal purpose after qualified Nepal legal/accounting review; do not invent one universal retention period.
+- Support legal holds and investigation holds that suspend eligible disposal until authorised release.
+- Preserve records needed for financial, tax, employment, consumer, security or other legally required evidence, subject to validated obligations.
+- Where a lawful deletion or correction request applies, assess the audit/evidence basis, minimise or redact personal data where permitted and record the handling decision without silently destroying required evidence.
+- Restrict sensitive HR, health, financial, identity and security evidence to explicitly authorised roles; log sensitive access and exports.
+- Ensure backup expiry and restoration do not unintentionally resurrect records that were lawfully disposed of or override active legal holds.
+
+### 8. Compliance registers and evidence packs
+
+- Link audit evidence to applicable obligations, internal policies, control requirements, licences, inspections, reviews, incidents and corrective actions.
+- Maintain versioned policy/control references and the period during which each version applied.
+- Provide evidence packs for authorised owner, accountant, auditor, legal adviser or regulator review, scoped to the stated purpose and permitted records.
+- Include evidence index, source references, date range, export creator, approvals, integrity/checksum information where available and any known gaps.
+- Clearly label incomplete, unavailable, unverified or AI-generated material; never imply that an evidence pack proves compliance merely because it was generated.
+- Record each evidence-pack request, approval, generation, access, download, recipient and revocation.
+
+### 9. Monitoring, alerts and operational safeguards
+
+- Alert on missing critical audit events, unexpected logging interruption, suspicious privileged access, unusual bulk searches/exports, attempted evidence alteration, expired or bypassed approvals and legal-hold conflicts.
+- Use severity-based escalation and deduplication under the approved monitoring and owner-alert design.
+- Keep security/audit telemetry protected from the application administrators whose activity it is intended to monitor, as far as provider and account capabilities permit.
+- Test audit event completeness for critical workflows, integrity verification, access restrictions, export controls, retention, restore behaviour and incident investigations.
+- Document provider limitations and compensating controls; do not claim independent immutability unless it has been configured and tested.
+
+### 10. Small-business implementation priority
+
+1. Define the critical audit-event catalogue and actor identity model.
+2. Implement protected append-only records for authentication, permissions, approvals, orders, payments, refunds, inventory and accounting.
+3. Add event correlation and searchable timelines for customer orders and financial transactions.
+4. Add protected evidence attachments and investigation cases.
+5. Add role-restricted audit dashboards, alerts and authorised evidence exports.
+6. Extend coverage to HR, compliance, AI agents, infrastructure and integrations as those modules are implemented.
+7. Add integrity verification, independent audit storage and formal evidence-pack generation after provider capabilities and legal retention rules are verified.
+
+**Status:** Business requirements selected. Exact event catalogue, schemas, integrity mechanism, independent storage, evidence formats, role matrix, retention periods, legal-hold procedures, alert thresholds and evidence-pack templates remain to be specified, provider-verified and professionally validated. No audit service, storage bucket, logging configuration or production system is created or changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4248,6 +4347,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-155 | Intelligent financial reconciliation across orders, gateways, bank settlements, COD, refunds and accounting; evidence-based matching, discrepancy detection, investigation, AI explanations and human-approved financial corrections | Option 4 | Approved; source-of-truth rules, matching tolerances, provider/bank access, schedules, thresholds, approval limits, accounting mappings and retention remain to be specified and validated |
 
 | DB-156 | Intelligent reporting and exports across business modules: governed metrics, custom dashboards, scheduled reports, AI-assisted explanations/forecasts, secure downloads, privacy and role-based controls | Option 4 | Approved; report catalogue, metric definitions, permissions, export approvals, schedules, retention, refresh objectives and AI evaluation remain to be specified and tested |
+
+| DB-157 | Comprehensive protected audit and compliance evidence: human/AI actor trails, before/after changes, approval links, evidence provenance, searchable timelines, investigations, integrity controls, legal holds and authorised evidence exports | Option 4 | Approved; event catalogue, integrity/storage mechanisms, role matrix, retention, legal holds, alert thresholds and evidence-pack formats remain to be specified and validated |
 
 ## 10. Approval gate
 
