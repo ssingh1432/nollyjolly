@@ -4530,6 +4530,30 @@ Requirements:
 
 **Status:** Approved design requirement. Exact provider signature schemes, replay windows, acknowledgement timing, event retention, ordering rules and reconciliation schedules remain to be specified against each provider's current documentation and tested.
 
+### DB-169 — API credentials and secrets lifecycle management
+
+**Decision: Option 4 — Complete secrets lifecycle management.**
+
+NollyJolly will manage API keys, database credentials, payment secrets, courier credentials, AI provider keys and webhook signing secrets through centralised encrypted storage and a controlled lifecycle. Secrets will be separated by environment, least-privilege access, rotation and expiry controls, emergency revocation, access auditing and automated exposure detection.
+
+Requirements:
+- Use an approved secrets manager or secure platform secret store; never hardcode production secrets in source code, client bundles, database seed files, documentation or repositories.
+- Maintain separate credentials for development, staging and production; never reuse production credentials in non-production.
+- Grant access only to the specific service identity and operation that requires a secret; humans use approved, audited access rather than shared credentials.
+- Prefer short-lived credentials, workload identity and automatic rotation where the provider supports them safely.
+- Track secret owner, purpose, provider, environment, creation/expiry dates, rotation status, dependencies and emergency revocation procedure without storing secret values in the inventory.
+- Monitor expiry and rotation deadlines; alert responsible owners before expiry and on unusual or denied access.
+- Support immediate revocation and replacement after suspected exposure, staff departure, provider compromise or security incident.
+- Scan commits, pull requests, build artifacts, logs and relevant storage for accidental secrets; block detected exposures and treat committed secrets as compromised until rotated.
+- Redact credentials, tokens, personal data and sensitive webhook payload fields from application logs, error reports, analytics and support tools.
+- Do not place raw production secrets into AI prompts, model context, support tickets or ordinary staff-visible interfaces. AI integrations receive narrowly scoped, mediated capabilities rather than raw secret access.
+- Ensure browser/mobile clients never receive server-side credentials, Supabase service-role keys or payment-provider secrets.
+- Audit secret access, issuance, rotation, permission changes and revocation without logging the secret value itself.
+- Document secure recovery and break-glass access with MFA, limited duration, owner/security notification and post-use review.
+- Verify provider-specific storage, rotation, revocation and access-logging capabilities before enabling each integration.
+
+**Status:** Approved design requirement. The specific secrets manager, identity integration, rotation intervals, emergency procedures and provider-specific capabilities remain to be selected, documented and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4703,6 +4727,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-167 | External integration failure handling | Option 4 — bounded retries, durable queues, circuit breakers, only pre-approved alternative providers, controlled manual fallback, reconciliation, incident alerts and recovery monitoring; complements DB-153 shared resilience framework. | Approved |
 
 | DB-168 | Webhook security and lifecycle management | Option 4 — authenticity/signature verification, replay protection, durable event storage, idempotent asynchronous processing, ordering safeguards, retries, reconciliation, monitoring and protected audit history; unverified events cannot trigger sensitive actions. | Approved |
+
+| DB-169 | API credentials and secrets lifecycle management | Option 4 — centralised encrypted secret storage, environment separation, least privilege, rotation/expiry, emergency revocation, access auditing, secret scanning and redaction; AI and ordinary staff cannot reveal raw production secrets. | Approved |
 
 ## 10. Approval gate
 
