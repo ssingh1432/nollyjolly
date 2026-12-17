@@ -4415,6 +4415,29 @@ Requirements:
 
 **Status:** Approved design requirement. Exact budgets, alert thresholds, metering sources, cost-allocation rules, quota behaviour and provider-specific billing integrations remain to be specified and verified.
 
+### DB-164 — API security testing and assurance
+
+**Decision: Option 4 — Continuous API security testing and assurance.**
+
+NollyJolly will continuously test API security through automated checks, targeted manual review and periodic independent assessment. Critical security findings must block release until resolved or formally handled through an authorised risk process. AI may assist discovery and remediation, but a qualified human must review and approve security fixes before production deployment.
+
+Requirements:
+- Test authentication, session handling, server-side authorization, role/resource scopes and tenant/resource isolation on every relevant API.
+- Test input/output validation, injection resistance, unsafe deserialization, file handling, sensitive-data exposure and error-message leakage.
+- Test rate limits, abuse controls, request-size limits, concurrency, idempotency and safe retry behaviour.
+- Verify webhook signature validation, timestamp/replay protection, event authenticity and duplicate delivery handling.
+- Scan dependencies, containers/build artifacts and exposed secrets; maintain vulnerability ownership and remediation deadlines consistent with the security vulnerability policy.
+- Run API contract and security regression tests in CI using synthetic data and isolated test credentials.
+- Use staging for dynamic security tests and pre-release verification; do not run destructive tests against production without explicit authorisation and safeguards.
+- Conduct an independent penetration test before public launch and periodically thereafter, with scope, findings, remediation evidence and retesting recorded.
+- Classify findings by severity and business impact; block release for unresolved critical vulnerabilities and apply the approved risk-acceptance process for exceptions.
+- Require human review of security-sensitive code changes, migration/policy changes and AI-generated fixes; test fixes before controlled deployment.
+- Maintain a security findings register with evidence, owner, severity, target date, remediation, exception approval and retest status.
+- Protect test reports and exploit details; disclose vulnerabilities only to authorised personnel and approved reporting channels.
+- Include API security coverage and unresolved findings in owner-facing security reporting.
+
+**Status:** Approved design requirement. Exact tools, CI gates, test frequency, penetration-test scope, severity thresholds and independent assessor arrangements remain to be selected and verified during implementation planning.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4578,6 +4601,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-162 | External developer and third-party API access | Option 4 — registered applications, individually issued/revocable credentials, scoped permissions, approvals, quotas, rate limits, expiry/rotation, audit trails, sandbox access and emergency revocation; no unrestricted database access. | Approved |
 
 | DB-163 | API usage monitoring and cost governance | Option 4 — per-provider/integration usage and cost attribution, quotas, budget alerts, anomaly detection, rate limits, forecasting and owner approval before paid usage increases or provider-plan changes. | Approved |
+
+| DB-164 | API security testing and assurance | Option 4 — continuous authentication/authorization, validation, injection, rate-limit, webhook and dependency security tests; independent penetration testing before launch and periodically; critical findings block release; human review of fixes. | Approved |
 
 ## 10. Approval gate
 
