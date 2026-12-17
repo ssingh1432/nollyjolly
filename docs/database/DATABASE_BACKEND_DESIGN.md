@@ -4351,6 +4351,25 @@ Requirements:
 
 **Status:** Approved design requirement. Exact endpoint catalogue, schemas, versioning policy, authentication scopes, error codes and deprecation windows remain to be specified and tested during detailed API design.
 
+### DB-161 — API documentation management
+
+**Decision: Option 4 — Complete API documentation management.**
+
+NollyJolly will maintain automatically generated API documentation from approved API definitions, using OpenAPI where suitable. Documentation will include interactive testing in non-production environments, authentication and permission examples, version history, change logs, integration guides and clear deprecation notices.
+
+Requirements:
+- Keep API definitions as version-controlled source material and generate published documentation from the approved definitions to reduce drift.
+- Document endpoint purpose, request/response schemas, authentication, authorization scopes, validation, errors, pagination, idempotency, rate limits and compatibility expectations.
+- Provide interactive API exploration/testing only against non-production environments with synthetic data and test credentials.
+- Include practical examples for customer, staff/admin and approved integration use cases, with least-privilege permission guidance.
+- Never include production secrets, access tokens, private keys, real customer data or sensitive operational details in documentation, examples or generated test fixtures.
+- Maintain version history, release notes, breaking-change notices, deprecation dates and migration guidance.
+- Validate documentation against API contracts in CI so undocumented or inconsistent API changes can be caught before release.
+- Restrict internal/private API documentation to authorised users; publish only intentionally public interfaces.
+- Assign ownership and review responsibilities for documentation updates when APIs change.
+
+**Status:** Approved design requirement. The OpenAPI toolchain, documentation hosting, access model, CI validation and version/deprecation policy remain to be selected and tested during implementation planning.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4508,6 +4527,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-159 | Intelligent degraded operation: safe read-only service where possible, truthful status, durable pending requests, controlled staff-assisted order capture, idempotent recovery and payment/order/inventory reconciliation | Option 4 | Approved; service states, queue rules, staff procedures, retention, provider behaviour and recovery tests remain to be specified and validated |
 
 | DB-160 | API standards and governance | Option 4 — versioned REST APIs, strict validation, consistent errors, pagination, server-side authorization, idempotency, rate limits, audit logging, documented contracts, backward compatibility and automated contract tests. | Approved |
+
+| DB-161 | API documentation management | Option 4 — generated OpenAPI documentation, non-production interactive testing, authentication/permission examples, version history, change logs, integration guides and deprecation notices; exclude production secrets and private customer data. | Approved |
 
 ## 10. Approval gate
 
