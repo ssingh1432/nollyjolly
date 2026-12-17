@@ -4868,6 +4868,28 @@ Requirements:
 
 **Status:** Approved design requirement. Risk taxonomy, authoritative source registries, freshness thresholds, corroboration rules, reviewer matrix, evidence retention and automated test criteria remain to be specified and tested.
 
+### DB-183 — AI fairness, bias prevention and ongoing monitoring
+
+**Decision: Option 4 — Continuous AI fairness and bias governance across the AI lifecycle.**
+
+NollyJolly must assess AI systems for unfair or discriminatory outcomes before deployment and throughout their use. Human approval alone does not make an unfair recommendation acceptable.
+
+Requirements:
+- Conduct documented fairness and bias assessments before an agent, model, material prompt/workflow change or consequential automated decision path is deployed.
+- Use representative, relevant and lawfully obtained evaluation data; document gaps, limitations and cases where reliable fairness testing is not possible.
+- Monitor outcomes after deployment for material disparities, drift, proxy discrimination and unexpected effects across relevant customer, supplier, recruitment, employment, support, marketing and other workflows.
+- Do not use protected or sensitive personal characteristics, or unjustified proxies for them, to make discriminatory decisions. Any collection or use of sensitive attributes for lawful fairness testing requires a documented purpose, strict access controls, minimisation and legal review.
+- Keep AI recommendations explainable enough for affected people and authorised reviewers to understand the relevant factors, evidence, limitations and available human review or appeal route.
+- Require meaningful human review for consequential decisions affecting individuals or businesses; reviewers must be able to reject, correct or escalate recommendations without pressure to follow the model.
+- Establish severity thresholds and response procedures. When credible evidence of serious unfairness appears, pause the affected automated decision path, preserve evidence, investigate, notify appropriate internal stakeholders and resume only after authorised validation.
+- Track incidents, complaints, corrections, appeal outcomes, model/provider versions, evaluation results and remediation in protected audit history.
+- Reassess fairness after changes to models, prompts, data, business rules, providers, user populations or operating conditions, and at owner-approved periodic intervals.
+- Do not infer that an agent is fair merely because it passes a single test, has high overall accuracy, or agrees with other models.
+- Apply privacy, data classification, retention, access and human-language communication requirements to fairness testing and reporting.
+- Owner-approved policies define affected workflows, evaluation methods, acceptable thresholds, review roles, incident severity and suspension/resumption authority. Agents cannot waive fairness controls or approve their own remediation.
+
+**Status:** Approved design requirement. Applicable legal definitions, workflow-specific fairness criteria, evaluation datasets, measurement thresholds, monitoring cadence, appeal procedures and remediation approvals remain to be specified and reviewed by qualified professionals where required.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5069,6 +5091,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-181 | AI-provider downtime and continuity management | Option 4 — approved task- and data-classification-aware provider failover; durable bounded queues and retries; deterministic non-AI continuity for essential operations; human escalation where needed; state reconciliation and protected audit history; no unapproved data transfers or duplicate business actions. | Approved; provider eligibility, task criticality, queue/retry limits, escalation targets and recovery tests remain to be specified and tested |
 
 | DB-182 | Verification and evidence standards for AI-generated information | Option 4 — risk-based automated checks for low-risk outputs; stronger corroboration and staff review as needed for medium-risk outputs; authoritative evidence and authorised human/professional verification for high-risk matters; provenance, uncertainty labels, escalation and audit; model consensus alone is not proof. | Approved; risk taxonomy, source hierarchy, freshness thresholds, reviewer matrix and evidence-retention rules remain to be specified and tested |
+
+| DB-183 | AI fairness, bias prevention and ongoing monitoring | Option 4 — lifecycle fairness assessments; representative and lawful test data; ongoing outcome/drift monitoring; prevention of discriminatory use of protected or sensitive traits and unjustified proxies; human review and appeal; pause serious affected automation; protected evidence and remediation audit. | Approved; workflow-specific criteria, datasets, thresholds, monitoring cadence, appeal procedures and legal review remain to be specified and tested |
 
 ## 10. Approval gate
 
