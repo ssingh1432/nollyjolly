@@ -4699,6 +4699,29 @@ Requirements:
 
 **Status:** Approved design requirement. The detailed risk taxonomy, monetary thresholds, approver matrix, action catalogue, evidence standards, approval expiry and review cadence remain to be specified and tested. Legal and employment decisions require qualified human/professional review.
 
+### DB-176 — Governed multi-agent coordination and communication language
+
+**Decision: Option 4 — Central governed coordination, with the owner's language and transparency requirements.**
+
+NollyJolly will coordinate specialised AI agents through a governed task/event system. Agents must have defined responsibilities, permissions, task ownership, deadlines, shared context only where authorised, conflict detection, escalation paths and protected audit history.
+
+Communication and language requirements:
+- Agents should communicate using ordinary human languages selected according to the task, audience and accuracy needs. Initial supported business languages are Nepali, English and Hindi; additional languages may be added after validation.
+- Use the most suitable language for a task, but preserve meaning when handing work between agents. Where agents use different languages, provide reliable translation or a clearly linked human-readable equivalent.
+- The default inter-agent communication format must be understandable and inspectable by people. Do not use opaque neural/latent representations or private machine-only language as the sole means of agent communication.
+- A machine-native or non-human-readable internal representation may be considered only as an optional efficiency mechanism if it is demonstrably useful, owner-approved and governed. It must not hide the substance of decisions, evidence, instructions or proposed actions from authorised human reviewers.
+- Any such internal representation must have a faithful, accessible human-language rendering, traceable links to its source and destination messages, versioning, validation and auditability. It must not become a way to bypass permissions, safety rules, approvals or monitoring.
+- All proposals, recommendations, approval requests, explanations, escalations and decision summaries presented to staff or the owner must be written in clear human language. Use the recipient's configured language where practical, with the original and translation available for material decisions.
+- Use structured machine-readable fields for reliable task routing, identifiers, status, permissions and validation where needed. These fields are metadata/data formats, not a replacement for understandable explanations.
+- Each agent must identify its role, task, relevant evidence, assumptions, uncertainty, requested action and handoff status. Agents must not impersonate another agent or a human.
+- Central coordination must enforce least privilege and check permissions at execution time. An agent cannot obtain another agent's access merely by requesting information or passing a task.
+- Detect conflicting recommendations, missing information, circular delegation, duplicate work and stalled tasks; route unresolved conflicts or material uncertainty to an authorised human.
+- Preserve task correlation, message provenance, agent/model/version, timestamps, handoffs, approvals and outcomes in protected audit records. Minimise sensitive content in logs.
+- The coordinator may assign, pause, cancel or re-route tasks only within its own approved authority. It cannot approve restricted business actions or override human approval requirements.
+- If coordination or translation fails, preserve the task and route it to a safe retry or human review rather than silently dropping or misrepresenting it.
+
+**Status:** Approved design requirement. Exact coordination service, message schema, language-selection rules, translation providers, any optional machine-native protocol, retention and performance standards remain to be specified, tested and owner-approved before implementation.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4886,6 +4909,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-174 | AI-agent cost and budget governance | Option 4 — global/provider/model/agent/module/task budgets, usage attribution, forecasts, alerts, supported hard limits, retry-loop protection, safe pausing/queuing of non-essential work, protected essential operations and owner approval for budget/provider/plan changes. | Approved; budget values, thresholds, billing telemetry and protected workloads remain to be specified and verified |
 
 | DB-175 | Risk-based AI business decision governance | Option 4 — AI analyses and prepares actions; bounded reversible low-risk actions may execute automatically, medium-risk actions require authorised staff approval, and high-risk decisions require owner/designated senior human approval; evidence, server-side checks, audit, expiry and safe fallback. | Approved; risk taxonomy, thresholds, approver matrix and action catalogue remain to be specified and tested |
+
+| DB-176 | Governed multi-agent coordination and communication language | Option 4 — central task/event coordination, least-privilege agent roles, task ownership, conflict handling and audit; human languages selected by task (initially Nepali, English and Hindi); all proposals and approvals human-readable; optional machine-native internal representation only if useful, owner-approved, auditable and accompanied by faithful human-language rendering. | Approved; coordination schema, language rules, translation provider and any optional machine-native protocol remain to be specified and tested |
 
 ## 10. Approval gate
 
