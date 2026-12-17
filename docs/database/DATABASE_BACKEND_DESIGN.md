@@ -2602,6 +2602,7 @@ Requirements:
 | DB-143 | Advanced incident response, evidence preservation and data-exfiltration prevention (Option 4 plus explicit prohibition on unauthorised data export/transfer) | Selected; detailed controls and legal validation pending |
 | DB-144 | Comprehensive cross-border data transfer governance, approved destinations/providers, data minimisation, safeguards, transfer logs and legal review | Selected; provider, destination and legal controls pending detailed design |
 | DB-145 | Comprehensive cybersecurity vulnerability management with severity deadlines, asset inventory, risk acceptance, disclosure, scanning/SBOM/secrets, WAF/TLS, backups, safe deployment, vendor/staff controls and monthly owner metrics | Selected with detailed owner requirements; tooling, legal and operational details pending design/validation |
+| DB-146 | Advanced granular access governance with custom roles, module/action/resource scopes, temporary access, approvals, separation of duties, expiry, reviews and audit | Selected; detailed permission catalogue, scopes, RLS and approval rules pending design and tests |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -3295,6 +3296,37 @@ Prioritise in this order, while addressing any active critical threat immediatel
 Security automation may scan, alert, create tickets, block unsafe releases, apply approved protective controls and escalate overdue work. It must not silently accept risk, waive remediation deadlines, suppress findings or approve its own exceptions. High-impact service isolation or other disruptive action must follow a documented, proportionate emergency policy with authorised oversight and audit records.
 
 **Status:** Business requirements selected. Exact severity scoring, tooling, scanning frequency, asset inventory source, safe-harbour wording, legal notification matrix, vendor assessment criteria, training schedule and operational ownership remain to be specified and validated. No production infrastructure or security settings are changed by this design decision.
+
+## DB-146 — Advanced application and database access permission governance
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use a granular, centrally governed permission system across application modules, database-facing operations, sensitive records, staff, owners, AI agents and external integrations.
+
+### Required capabilities
+
+- Define permissions by module, resource, action and scope rather than relying only on broad job titles. Actions may include view, create, edit, submit, approve, publish, export, delete, restore, configure and administer, as applicable.
+- Support owner-managed custom roles built from approved permission sets, while retaining protected system roles and critical owner-only capabilities.
+- Enforce least privilege and deny-by-default access. A role or job title alone must not grant access to unrelated modules, all customer records, financial data, security evidence or production infrastructure.
+- Apply authorisation on the server and at the database boundary. UI hiding is not security. Supabase Row Level Security must protect exposed tables; server-side checks must validate the actor, requested action, record scope, current permission and relevant business rules.
+- Define scope restrictions such as own records, assigned cases, assigned location, team, module, business-wide records and explicitly approved exceptional scope. Cross-module access must be explicitly granted and justified.
+- Support temporary, purpose-bound access with an approver, scope, start/end time, reason and automatic expiry. Emergency/break-glass access must be time-limited, alerted and fully audited.
+- Require approval workflows and separation of duties for sensitive operations, including refunds, financial postings, supplier payments, bank/payment configuration, bulk exports, permission changes, production access, data deletion/restoration and critical system configuration. The person requesting a consequential action must not approve their own request where separation is required.
+- Require fresh authentication/MFA for designated sensitive actions, and revoke sessions or permissions promptly when access is removed or compromise is suspected.
+- Maintain a permission catalogue, role-to-permission matrix, ownership, approval history, effective dates, change history and periodic access-review records. Alert on unusual privilege escalation, dormant privileged accounts and excessive access.
+- Provide the owner with a clear access-review and approval dashboard that describes business permissions in understandable terms rather than exposing raw database internals.
+- Keep individual identities for every human, AI agent, service and integration. No shared human administrator accounts. AI agents and integrations receive only explicitly approved, narrowly scoped permissions, with separate credentials, budgets, logs and revocation controls.
+- Ensure AI agents cannot grant themselves permissions, change their own policy, approve their own high-impact actions, impersonate a human approver or bypass approval and separation-of-duty rules.
+- Preserve protected audit records for grants, changes, denials, temporary elevation, approvals, expiry, revocation and sensitive access. Access to audit records must itself be permission-controlled and audited.
+- Test permissions across roles, record ownership, locations, modules, API routes, direct database access, exports, background jobs, webhooks and AI identities. Include negative tests to prove that unauthorised access is denied.
+
+### Governance and design boundaries
+
+The business owner remains the highest business authority, but even owner access must use an individual strongly authenticated identity and auditable procedures. Where a legal, accounting, privacy or security control requires independent review, the application must not treat owner status as a substitute for that control.
+
+The exact permission catalogue, system roles, custom-role limits, scope model, approval thresholds, access-review frequency, RLS policies and emergency procedures remain to be specified in the detailed design and tested before production use.
+
+**Status:** Business requirement selected. No production roles, policies, database grants or application permissions are created or changed by this design decision.
 
 ## 8. Current design status and audit boundary
 
