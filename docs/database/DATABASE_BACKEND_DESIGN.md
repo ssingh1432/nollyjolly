@@ -4845,6 +4845,29 @@ Requirements:
 
 **Status:** Approved design requirement. Provider eligibility matrix, task criticality classes, queue technology/configuration, retry and timeout limits, human escalation targets, degraded-mode procedures and recovery tests remain to be specified and tested.
 
+### DB-182 — Verification and evidence standards for AI-generated information
+
+**Decision: Option 4 — Risk-based verification, proportionate to the consequence of using the information.**
+
+NollyJolly must not treat model reputation, fluent wording, confidence scores or agreement between multiple AI providers as proof that a claim is true. Verification requirements depend on the risk and intended use of the output.
+
+Requirements:
+- Classify AI-generated information by intended use and potential impact, using low-, medium- and high-risk verification paths.
+- For low-risk information, perform proportionate automated checks such as source availability, freshness, internal consistency, format validation and comparison with authoritative business records where applicable.
+- For medium-risk information, require stronger source checks and corroboration. Route uncertain, contradictory or consequential findings to authorised staff for review before operational use.
+- For high-risk information—including legal, tax, financial, product-safety, regulatory, employment and material strategic matters—require reliable primary or otherwise authoritative evidence and authorised human verification. Obtain qualified professional review where the subject requires it.
+- Record source identity, URL or document reference where available, retrieval/observation date, relevant passage or evidence pointer, jurisdiction and effective date where relevant, and the claim each source supports.
+- Clearly distinguish verified facts, estimates, forecasts, assumptions, opinions and unresolved questions. State material limitations, uncertainty and missing evidence in human-readable language.
+- Preserve provenance and verification history for important outputs, including model/provider and version, task context, checks performed, reviewer, decision, approval and subsequent corrections.
+- Use independent sources where appropriate; multiple AI models repeating the same unsupported claim do not constitute independent evidence. Cross-model comparison may identify disagreement but cannot replace authoritative verification.
+- Check time-sensitive information against current sources before relying on it. Prefer official laws, regulators, provider documentation, supplier records and other primary evidence appropriate to the subject.
+- Prevent unverified AI claims from automatically becoming product specifications, public claims, legal policies, accounting entries, supplier facts or authoritative business knowledge.
+- Define escalation and abstention behaviour: if evidence is unavailable, contradictory, stale or insufficient for the risk level, the agent must say so and request human review rather than inventing certainty.
+- Apply source-access permissions, privacy classification, retention and audit requirements to evidence retrieval and storage. Do not expose restricted source material to an unauthorised agent or provider.
+- Owner-approved policies define risk categories, acceptable source hierarchies, verification thresholds, reviewer roles and any permitted automated use. Agents cannot lower their own verification requirements.
+
+**Status:** Approved design requirement. Risk taxonomy, authoritative source registries, freshness thresholds, corroboration rules, reviewer matrix, evidence retention and automated test criteria remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5044,6 +5067,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-180 | Owner-focused AI control room | Option 4 — central owner interface for workforce status, approvals, coordination, disagreements, risks, provider health, costs, learning proposals, audit and scoped agent controls; global emergency pause preserves essential non-AI operations; simple default UI with advanced details by permission. | Approved; metrics, permissions, emergency scope and operational targets remain to be specified and tested |
 
 | DB-181 | AI-provider downtime and continuity management | Option 4 — approved task- and data-classification-aware provider failover; durable bounded queues and retries; deterministic non-AI continuity for essential operations; human escalation where needed; state reconciliation and protected audit history; no unapproved data transfers or duplicate business actions. | Approved; provider eligibility, task criticality, queue/retry limits, escalation targets and recovery tests remain to be specified and tested |
+
+| DB-182 | Verification and evidence standards for AI-generated information | Option 4 — risk-based automated checks for low-risk outputs; stronger corroboration and staff review as needed for medium-risk outputs; authoritative evidence and authorised human/professional verification for high-risk matters; provenance, uncertainty labels, escalation and audit; model consensus alone is not proof. | Approved; risk taxonomy, source hierarchy, freshness thresholds, reviewer matrix and evidence-retention rules remain to be specified and tested |
 
 ## 10. Approval gate
 
