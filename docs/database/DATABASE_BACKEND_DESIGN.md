@@ -4483,6 +4483,29 @@ Requirements:
 
 **Status:** Approved design requirement. Exact monitoring sources, alert thresholds, adapter standards, test cadence, provider support windows and approval roles remain to be specified and verified.
 
+### DB-167 — External integration failure handling
+
+**Decision: Option 4 — Intelligent integration failure management.**
+
+NollyJolly will handle external integration failures through bounded retries, durable queues, circuit breakers, approved alternative providers where suitable, controlled manual fallback, automatic reconciliation, incident alerts and recovery monitoring. This decision extends the shared external-service resilience framework in DB-153; it does not create a competing retry or failover system.
+
+Requirements:
+- Use a common integration reliability framework with provider-specific policies for retryability, timeouts, rate limits, idempotency and recovery.
+- Retry only eligible transient failures, with bounded exponential backoff and jitter; do not endlessly retry permanent errors or invalid requests.
+- Persist important pending work in durable queues with idempotency keys, attempt history, deadlines, priority and terminal failure handling.
+- Use circuit breakers and health monitoring to prevent repeated calls to unavailable or unhealthy providers.
+- Send failed or exhausted jobs to a monitored recovery/dead-letter queue with evidence and safe staff replay controls.
+- Use alternative providers only when explicitly approved for that workflow and compatible with data classification, customer consent, contracts, security, region, pricing and operational requirements.
+- Never silently switch payment providers or route sensitive data to an unapproved provider.
+- Provide safe manual fallback instructions for critical workflows, including recording reference IDs and later reconciliation.
+- Reconcile provider state before retrying ambiguous payment, refund, order, shipment or inventory operations; never assume a timeout means the provider did not process the request.
+- Never falsely mark an order paid, duplicate a charge/refund, duplicate stock movement or lose a critical event.
+- Alert responsible staff/owner according to severity, group duplicate alerts and provide provider, affected workflow, time, impact, evidence and recommended first action.
+- Monitor recovery, queue age, retry rates, provider health and unresolved discrepancies; close incidents only after verification.
+- AI may classify incidents, explain evidence and recommend recovery steps, but cannot authorise unapproved failover, financial corrections or production configuration changes.
+
+**Status:** Approved design requirement. Provider-specific retry limits, circuit-breaker thresholds, failover eligibility, queue service, alert routing and reconciliation procedures remain to be specified and tested. DB-153 remains the shared resilience baseline.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4652,6 +4675,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-165 | API version lifecycle and client compatibility | Option 4 — backward-compatible multiple versions as needed, client-version tracking, migration guidance, deprecation notices and sunset dates, compatibility testing, impact monitoring and authorised retirement. | Approved |
 
 | DB-166 | External provider API change management | Option 4 — provider release/status monitoring, version/deprecation tracking, sandbox testing, breaking-change detection, adapter-based isolation, controlled migration/rollback and human production approval; AI may analyse and prepare but not deploy. | Approved |
+
+| DB-167 | External integration failure handling | Option 4 — bounded retries, durable queues, circuit breakers, only pre-approved alternative providers, controlled manual fallback, reconciliation, incident alerts and recovery monitoring; complements DB-153 shared resilience framework. | Approved |
 
 ## 10. Approval gate
 
