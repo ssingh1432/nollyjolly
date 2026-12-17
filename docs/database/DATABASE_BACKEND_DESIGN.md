@@ -4650,6 +4650,30 @@ Requirements:
 
 **Status:** Approved design requirement. Agent-specific metrics, benchmark datasets, minimum thresholds, review cadence, sampling methods, provider comparison methodology and pause criteria remain to be specified and validated.
 
+### DB-174 — AI-agent cost and budget governance
+
+**Decision: Option 4 — Comprehensive AI cost governance.**
+
+NollyJolly will control and report AI expenditure across the business, including global, provider, model, agent, module and task-level budgets. Cost controls must prevent waste and surprise bills without silently disabling essential commerce, security, recovery or compliance functions.
+
+Requirements:
+- Maintain configurable budgets and spending limits at global, provider, model, agent, business-module and task/workflow levels, with clear ownership and approval authority.
+- Track usage and cost by provider/model/agent/task where supported, including tokens, requests, tool calls, retries, fallback usage, latency and applicable fixed or subscription charges.
+- Distinguish actual provider-reported charges from estimates, internal allocations, forecasts, taxes, credits and committed subscription costs; show source, currency and reporting period.
+- Provide current-period usage, historical comparisons, cost per completed task/order/workflow where meaningful, and low/base/high spending forecasts.
+- Configure owner-approved warning and action thresholds, such as approaching, reaching or exceeding a budget. Alerts must identify the scope, amount, period, trend and recommended response.
+- Apply hard limits where provider and platform capabilities support them; otherwise use conservative internal metering, usage caps, frequent reconciliation and explicit warnings that provider billing may be delayed.
+- Prevent retry loops, runaway agents and uncontrolled tool calls through bounded retries, task deadlines, token/request limits, concurrency controls, circuit breakers and idempotency.
+- When a limit is reached, pause, defer or route non-essential AI work to a human queue according to pre-approved rules. Do not silently discard tasks or lose customer/business events.
+- Protect essential security monitoring, incident response, backups/recovery coordination, payment/order integrity and legally required operations from ordinary AI budget shutdown rules; if AI is unavailable, use deterministic systems and manual procedures.
+- Permit lower-cost model routing only to pre-approved alternatives that meet the same task quality, security, privacy, data-classification and regional requirements. Cost alone must not justify sending sensitive data to an unsuitable provider.
+- Do not automatically increase budgets, purchase subscriptions/credits, change paid plans, or adopt a new provider. These changes require explicit owner approval.
+- Keep consumer AI subscriptions separate from API billing; a consumer subscription does not imply API credits or business API entitlement.
+- Record budget changes, alerts, limit actions, model-routing decisions, overrides, approvals and exceptions in protected audit history.
+- AI may forecast expenditure and recommend savings, but cannot raise its own budget, bypass limits or disable essential controls.
+
+**Status:** Approved design requirement. Budget amounts, threshold percentages, provider billing telemetry, currency/FX treatment, hard-limit capabilities, protected workload catalogue and owner approval rules remain to be specified and verified.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4833,6 +4857,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-172 | AI-agent failure handling and recovery | Option 4 — durable task history, failure classification, bounded safe retries, idempotency, pre-approved same-classification provider/model failover, human recovery queue, manual fallback, alerts, reconciliation and emergency pause/revocation; no bypass of approvals. | Approved; retry limits, failover allowlist, queues, escalation and tests remain to be specified |
 
 | DB-173 | AI-agent performance evaluation and quality governance | Option 4 — measure quality, factual reliability, task completion, human corrections/approvals, customer and business outcomes, safety, latency, reliability and cost; use controlled testing, versioned evidence, thresholds, alerts and human governance. | Approved; agent-specific metrics, benchmarks, thresholds and review cadence remain to be specified |
+
+| DB-174 | AI-agent cost and budget governance | Option 4 — global/provider/model/agent/module/task budgets, usage attribution, forecasts, alerts, supported hard limits, retry-loop protection, safe pausing/queuing of non-essential work, protected essential operations and owner approval for budget/provider/plan changes. | Approved; budget values, thresholds, billing telemetry and protected workloads remain to be specified and verified |
 
 ## 10. Approval gate
 
