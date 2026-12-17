@@ -2593,6 +2593,7 @@ Requirements:
 | DB-134 | Full database schema-change governance with version-controlled migrations, automated tests, dependency/security checks, staging validation, explicit production approval, backup/recovery planning, rollback or forward-fix, migration history and post-deployment verification | Option 4 | Approved; tooling, CI gates, approver roles, backup prerequisites and change-specific recovery procedures remain to be specified and tested |
 | DB-135 | Zero-trust database and privileged technical access with individual identities, least privilege, MFA, environment separation, time-limited elevation, audited administration, emergency access and regular reviews | Option 4 | Approved; identity configuration, role/grant design, elevation workflow, review cadence and emergency-access procedures remain to be specified and tested |
 | DB-136 | Comprehensive data protection: encryption at rest and in transit, field-level protection where justified, secure key management and rotation, masking, controlled exports, access monitoring, privacy-aware AI processing and tested recovery | Selected — Option 4; exact sensitive fields, key-management capabilities, provider controls, retention and verification tests remain to be specified and validated |
+| DB-137 | Privacy-controlled analytics: aggregated/de-identified data by default; restricted individual-level analysis for legitimate authorised purposes; permissions, audit logs, retention limits and AI privacy safeguards | Selected — Option 4; datasets, de-identification thresholds, role matrix, retention, export controls and AI provider safeguards remain to be specified and validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2996,6 +2997,31 @@ Requirements:
 - Keep owner-facing security controls understandable: show meaningful protection status, sensitive export events and actionable alerts without requiring the owner to manage cryptographic internals.
 
 Implementation details—including data-classification mapping, exact sensitive fields, encryption/key-management services, rotation schedule, masking rules, export approvals, monitoring thresholds, AI provider allowlists and recovery procedures—remain to be specified, provider-verified and tested. This decision does not configure encryption, change credentials, export data or modify any live database.
+
+### 7.132 Privacy-controlled customer and business analytics
+
+**Decision DB-137 — Option 4 approved.**
+
+NollyJolly will provide comprehensive analytics while protecting customer and employee privacy. Aggregated and appropriately de-identified data is the default for business intelligence; access to identifiable or individual-level records is restricted to legitimate, specifically authorised purposes.
+
+Requirements:
+
+- Prefer aggregated, anonymised or appropriately pseudonymised datasets for sales trends, product performance, customer cohorts, marketing effectiveness, demand forecasting, inventory planning and routine management dashboards.
+- Do not expose names, phone numbers, email addresses, precise delivery addresses or other direct identifiers in ordinary analytics unless a documented business purpose requires them.
+- Permit individual-level analysis only for defined legitimate purposes such as customer support, fraud investigation, fulfilment, consented personalisation or a specifically authorised operational review. Enforce least-privilege permissions and purpose-appropriate access.
+- Separate analytics permissions from general customer-service, marketing and administration permissions. Access to an aggregate dashboard must not grant unrestricted access to underlying customer records.
+- Apply RLS and server-side authorization to source data and analytics endpoints. Ensure derived tables, materialised views, exports, caches, search indexes and AI tools do not become alternate paths around source permissions.
+- Apply minimum-group thresholds or other disclosure controls where appropriate to reduce re-identification risk in small cohorts, rare categories or filtered reports.
+- Record access to sensitive individual-level analytics, bulk queries, exports and changes to analytics permissions. Monitor unusual access patterns and provide owner/security alerts proportionate to risk.
+- Provide controlled export permissions, data minimisation, masking, purpose capture for sensitive exports, secure delivery and expiry, and audit history.
+- Apply retention schedules to analytics datasets and event-level behavioural data. Retain only what is needed for a defined purpose and lawful obligation; support deletion, aggregation or de-identification when identifiable detail is no longer needed.
+- Use privacy-aware AI analytics. Send only the minimum necessary data to an approved AI provider; prefer aggregated or de-identified inputs. Individual-level or restricted data may be processed only after provider, contractual, security, retention, training-use, regional and legal-basis checks plus explicit authorisation for the use.
+- Do not use analytics or AI-generated risk scores alone to make consequential decisions about an identifiable customer, employee or supplier. Provide explainable evidence and human review for material actions.
+- Keep marketing consent and communication preferences separate from analytics processing permissions. Do not treat a customer's purchase as blanket consent for promotional profiling or messaging.
+- Test aggregation, de-identification, permission boundaries, small-cohort disclosure, RLS, export controls, audit events, retention/deletion and AI data minimisation before launch and after material changes.
+- Make owner-facing analytics clear about metric definitions, data freshness and whether figures are aggregated, estimated or forecast. Do not reveal restricted source records through drill-down unless the viewer is authorised.
+
+Implementation details—including analytics datasets and event definitions, de-identification methods, minimum cohort thresholds, role matrix, retention periods, export controls, audit events, AI provider allowlists and lawful bases—remain to be specified, provider-verified and tested. This decision does not access, profile or export live customer data.
 
 ## 8. Current design status and audit boundary
 
