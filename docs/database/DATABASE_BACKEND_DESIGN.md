@@ -4626,6 +4626,30 @@ Requirements:
 
 **Status:** Approved design requirement. Failure taxonomy, retry limits, queue implementation, failover allowlist, escalation thresholds, manual runbooks and recovery tests remain to be specified and tested.
 
+### DB-173 — AI-agent performance evaluation and quality governance
+
+**Decision: Option 4 — Comprehensive AI-agent performance evaluation.**
+
+NollyJolly will evaluate AI agents using measurable quality, safety, operational and business-outcome indicators—not task volume alone. Results will be compared over time and, where useful, across approved providers and models using controlled, representative tests.
+
+Requirements:
+- Define an evaluation profile for each agent and task type, with clear success criteria, expected outputs, risk level and accountable owner.
+- Measure task completion, correctness, factual reliability, instruction/policy compliance, human correction and rework rates, approval/rejection rates, escalation rates and unresolved-task rates.
+- Track operational performance including response time, latency, availability, timeout/failure rates, retry and fallback frequency, queue age and recovery time.
+- Track cost and efficiency by provider, model, agent, task and workflow where reliable, including tokens, tool calls, retries and estimated/actual cost; distinguish measured from allocated or estimated cost.
+- Assess customer and business impact where measurable, including customer-support resolution quality, response usefulness, order/operational accuracy, staff time saved and workflow outcomes. Do not treat correlation as proof of causation.
+- Monitor safety and governance indicators such as permission denials, data-classification violations, unauthorised tool attempts, approval bypass attempts, sensitive-data exposure and security incidents. Serious safety failures must not be hidden by a high average quality score.
+- Use representative test sets, synthetic test data where possible, human-reviewed samples and regression tests before material prompt, tool, model or provider changes.
+- Compare providers/models on equivalent tasks and data classifications, with documented evaluation methods, sample sizes, uncertainty and known limitations. Do not rank providers using incomparable workloads or cost alone.
+- Maintain versioned evaluation results so changes in prompts, tools, models, policies or data can be linked to changes in performance.
+- Provide role-appropriate dashboards and alerts for declining quality, unusual costs, increased failures, repeated corrections and safety regressions.
+- Establish minimum quality and safety thresholds by task risk. Agents that fail critical safety or authorization checks must be paused or restricted regardless of overall score.
+- Permit predefined, reversible safeguards—such as pausing a failing task type or routing it to human review—only under owner-approved rules. Material changes to permissions, providers, models, budgets or production configuration require authorised human approval.
+- AI may summarise evaluation evidence and recommend improvements, but cannot certify its own performance, suppress negative results or approve its own deployment.
+- Review evaluation criteria periodically and after significant incidents, provider changes or material business-process changes. Preserve audit evidence and record owner decisions.
+
+**Status:** Approved design requirement. Agent-specific metrics, benchmark datasets, minimum thresholds, review cadence, sampling methods, provider comparison methodology and pause criteria remain to be specified and validated.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4807,6 +4831,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-171 | AI-agent API access governance | Option 4 — individual agent identities, task-specific least-privilege scopes, separate read/draft/recommend/submit/execute capabilities, data-classification and environment restrictions, approval gates, temporary access, monitoring, audit and emergency revocation; agents cannot elevate their own permissions. | Approved; detailed scopes, controls and tests remain to be specified |
 
 | DB-172 | AI-agent failure handling and recovery | Option 4 — durable task history, failure classification, bounded safe retries, idempotency, pre-approved same-classification provider/model failover, human recovery queue, manual fallback, alerts, reconciliation and emergency pause/revocation; no bypass of approvals. | Approved; retry limits, failover allowlist, queues, escalation and tests remain to be specified |
+
+| DB-173 | AI-agent performance evaluation and quality governance | Option 4 — measure quality, factual reliability, task completion, human corrections/approvals, customer and business outcomes, safety, latency, reliability and cost; use controlled testing, versioned evidence, thresholds, alerts and human governance. | Approved; agent-specific metrics, benchmarks, thresholds and review cadence remain to be specified |
 
 ## 10. Approval gate
 
