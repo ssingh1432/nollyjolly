@@ -2592,6 +2592,7 @@ Requirements:
 | DB-133 | Advanced historical data lifecycle and archiving with searchable archives, complete record timelines, controlled restoration, preserved identities/relationships, legal holds, secure deletion controls and backup integration | Option 4 | Approved with explicit requirement that archived records remain traceable on a timeline and recoverable when authorised; retention, archive tiers, restore permissions and recovery objectives remain to be specified and tested |
 | DB-134 | Full database schema-change governance with version-controlled migrations, automated tests, dependency/security checks, staging validation, explicit production approval, backup/recovery planning, rollback or forward-fix, migration history and post-deployment verification | Option 4 | Approved; tooling, CI gates, approver roles, backup prerequisites and change-specific recovery procedures remain to be specified and tested |
 | DB-135 | Zero-trust database and privileged technical access with individual identities, least privilege, MFA, environment separation, time-limited elevation, audited administration, emergency access and regular reviews | Option 4 | Approved; identity configuration, role/grant design, elevation workflow, review cadence and emergency-access procedures remain to be specified and tested |
+| DB-136 | Comprehensive data protection: encryption at rest and in transit, field-level protection where justified, secure key management and rotation, masking, controlled exports, access monitoring, privacy-aware AI processing and tested recovery | Selected — Option 4; exact sensitive fields, key-management capabilities, provider controls, retention and verification tests remain to be specified and validated |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2971,6 +2972,30 @@ Requirements:
 - Test privilege escalation resistance, environment separation, MFA enforcement, expired elevation, revoked sessions, audit completeness and emergency-access recovery.
 
 Implementation details—including the identity provider configuration, database roles/grants, privileged-access workflow, elevation duration, access-review cadence, emergency approvers and audit evidence—remain to be specified and tested. This decision does not grant, revoke or change any live account or database permission.
+
+### 7.131 Comprehensive database information protection and privacy-aware handling
+
+**Decision DB-136 — Option 4 approved.**
+
+NollyJolly will use comprehensive protection for personal, financial, employee and confidential business information. Protection must cover data storage, transmission, access, use, export, AI processing, backup and recovery—not encryption alone.
+
+Requirements:
+
+- Encrypt database storage, backups and other supported persistent storage at rest, and encrypt network traffic in transit using current, provider-supported secure protocols. Verify actual Supabase, hosting, storage and integration capabilities rather than assuming every layer has identical controls.
+- Use field-level encryption or equivalent application/database protection for particularly sensitive fields where justified by a documented threat and access assessment. Do not apply custom encryption indiscriminately where it would break search, indexing, integrity or operational workflows.
+- Keep encryption keys and secrets separate from protected data, in an appropriate managed secret/key service where available. Restrict key access, record key use where supported, define rotation and revocation procedures, and plan recovery so key loss does not make legitimate business records unrecoverable.
+- Apply least-privilege access, RLS, server-side authorization and purpose-specific permissions to sensitive records and fields. Encryption does not replace authorization.
+- Mask or redact sensitive values in admin screens, support views, logs, test data, analytics and exports when the full value is not required for the task. Reveal full values only to specifically authorised users for a legitimate purpose.
+- Control exports through role permissions, purpose capture for high-risk exports, step-up verification where appropriate, limits, audit records and secure delivery/expiry. Prevent bulk export from becoming an unmonitored route around normal access controls.
+- Monitor and alert on unusual access, repeated denied access, privileged reads, bulk downloads, sensitive exports, permission changes and suspicious data-access patterns. Monitoring must be proportionate, access-controlled and privacy-aware.
+- Classify data and apply provider-specific AI processing rules. Do not send restricted personal, employee, payment or confidential business data to an external AI provider unless the provider, contractual terms, retention/training settings, region, security controls and lawful basis have been reviewed and the specific use is authorised. Minimise or redact data and prefer approved private/local processing where suitable; local processing is not automatically secure.
+- Keep development and test environments synthetic or appropriately anonymised. Do not copy production personal data into ordinary development, staging, AI evaluation or debugging workflows.
+- Include encrypted backups, protected key recovery, access restrictions and tested restore procedures. A backup is not recoverable if its required encryption keys are unavailable.
+- Define data-class-specific retention, deletion, legal-hold and incident-response procedures; preserve records that must legally or operationally be retained.
+- Test encryption configuration, transport security, key access and rotation, masking, export controls, access monitoring, AI data boundaries, backup restoration and failure/recovery scenarios before launch and after material changes.
+- Keep owner-facing security controls understandable: show meaningful protection status, sensitive export events and actionable alerts without requiring the owner to manage cryptographic internals.
+
+Implementation details—including data-classification mapping, exact sensitive fields, encryption/key-management services, rotation schedule, masking rules, export approvals, monitoring thresholds, AI provider allowlists and recovery procedures—remain to be specified, provider-verified and tested. This decision does not configure encryption, change credentials, export data or modify any live database.
 
 ## 8. Current design status and audit boundary
 
