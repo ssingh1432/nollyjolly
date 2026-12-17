@@ -3925,6 +3925,95 @@ NollyJolly will use a central, observable job-orchestration design for scheduled
 
 **Status:** Business requirements selected. Exact scheduler/queue technology, job catalogue, priority thresholds, concurrency limits, schedules, retry policies, service objectives, alert routing and provider capabilities remain to be specified and tested. No scheduler, database job, production task or live system is created or changed by this design decision.
 
+## DB-155 — Intelligent financial reconciliation and discrepancy management
+
+**Decision: Option 4 selected.**
+
+NollyJolly will provide a controlled financial reconciliation capability that compares business transactions with payment-provider, bank, courier/COD and accounting records. The system should detect mismatches early, preserve evidence and make investigation straightforward. Automated matching and AI explanations are advisory; financial corrections and other protected actions remain subject to authorised human approval.
+
+### 1. Reconciliation scope and authoritative records
+
+- Reconcile customer orders, order totals, discounts, taxes, delivery charges, payment attempts, successful/failed/reversed transactions, refunds, bank settlements, COD collections/remittances, supplier payments, fees and accounting journal entries.
+- Maintain clear distinctions between an order, a payment attempt, a provider transaction, a settlement/payout, a bank statement entry and an accounting posting. These are related records, not interchangeable statuses.
+- Record source system, provider reference, merchant reference, currency, amount, event/settlement date, received/imported date, status and evidence provenance for each reconciliation item.
+- Preserve immutable transaction and order snapshots. Correct accounting errors through authorised reversing/adjusting entries rather than silently editing posted financial history.
+- Define the authoritative source for each financial fact and the point at which it is considered confirmed. A provider callback alone must not be treated as verified settlement into the business bank account.
+
+### 2. Automated matching and reconciliation
+
+- Match records using reliable identifiers first, including internal order/payment IDs, provider transaction references, merchant references, payout/settlement IDs and bank statement references.
+- Where exact identifiers are unavailable, use controlled secondary matching based on amount, currency, dates, fees and counterparty, with a visible confidence score and explanation.
+- Support one-to-one, one-to-many and many-to-one matches where legitimate, such as a settlement containing multiple payments or a payment covering permitted grouped items.
+- Detect duplicates, missing records, partial settlements, unexpected fees, amount/currency differences, timing differences, reversals, chargebacks, repeated callbacks and unmatched bank credits/debits.
+- Do not force a match solely because amounts are equal. Ambiguous or low-confidence matches must enter an exception queue for staff review.
+- Preserve the matching rule/version, evidence, confidence, reviewer decision and timestamp so results can be reproduced and audited.
+
+### 3. Reconciliation workflows and schedules
+
+- Support event-triggered checks for incoming payment callbacks and scheduled reconciliation for provider settlements, bank statements, COD remittances and accounting periods.
+- Provide configurable daily operational reconciliation and more detailed period-end checks, with time zones and cut-off rules explicitly defined.
+- Track each reconciliation run through states such as queued, running, completed, completed with exceptions, failed, reviewed and closed.
+- Make runs idempotent and safe to repeat; rerunning a statement or provider file must not create duplicate transactions or journal entries.
+- Support secure imports and provider APIs where available, with manual statement upload or controlled entry as a fallback.
+- Retain the original source file or provider evidence securely where permitted, together with import metadata, checksum, parser/version and row-level processing results.
+
+### 4. Exception management and investigation
+
+- Create a central exception queue grouped by severity, age, value, financial exposure, source and affected module.
+- Examples include payment received but order not marked paid, order marked paid without verified provider transaction, duplicate charge, missing settlement, unexpected bank amount, COD shortfall, refund not reflected, unexplained fee and accounting mismatch.
+- Show authorised reviewers the relevant order/payment/settlement/bank/accounting references, evidence, timeline, matching explanation and safe next steps.
+- Assign owners, due dates, investigation notes, evidence attachments, escalation and resolution outcomes.
+- Distinguish timing differences and provider delays from genuine discrepancies; do not label an unresolved difference as fraud or wrongdoing without evidence.
+- Escalate high-value, repeated, aged or potentially fraudulent discrepancies according to owner-approved thresholds.
+- Preserve the complete investigation and decision history, including dismissed exceptions and reasons.
+
+### 5. AI assistance and human financial control
+
+- AI may summarise discrepancies, explain likely causes, compare masked records, suggest candidate matches, identify unusual patterns and draft investigation notes.
+- AI must show the evidence and uncertainty behind each recommendation; it must not invent transaction references or claim that a payment settled without authoritative evidence.
+- AI may auto-classify or auto-match only narrowly defined, tested, high-confidence cases under owner-approved rules, with full traceability and a reversible reconciliation decision where appropriate.
+- AI cannot independently issue refunds, transfer funds, alter bank details, write off balances, approve supplier payments, change posted accounting entries or close material/high-risk exceptions.
+- Financial corrections, write-offs, refunds and other protected actions require authorised human approval, fresh verification where required and an audit record.
+- Separate the ability to view a reconciliation report from the authority to approve or execute financial corrections.
+
+### 6. Reports and owner visibility
+
+- Provide dashboards for matched/unmatched totals, pending settlements, bank differences, COD outstanding, refunds pending, fees, duplicate candidates, exception age and period-end reconciliation status.
+- Provide drill-down from summary totals to the underlying order, provider transaction, settlement, bank entry and journal references, subject to permissions.
+- Distinguish confirmed, pending, estimated and disputed amounts. Show currency and reporting period clearly.
+- Support daily, weekly and monthly summaries and accountant-ready exports with source references and reconciliation status.
+- Show reconciliation completeness, unresolved exposure, oldest exception, time to resolution and repeat discrepancy patterns.
+- Mask sensitive bank/customer details in general dashboards and exports; apply least-privilege access and audit all sensitive views and downloads.
+
+### 7. COD and courier reconciliation
+
+- Compare COD orders and shipment delivery evidence with courier collection reports, remittance statements, bank deposits and expected amounts.
+- Track delivered-but-not-yet-remitted, partially remitted, short-paid, overpaid, disputed, returned and failed-delivery cases separately.
+- Account for agreed courier fees, delivery charges, returns and other documented adjustments without silently netting unexplained differences.
+- Reconcile at shipment and order level so split shipments do not create false matches or duplicate collection expectations.
+- Require evidence and authorised review before closing COD shortages or recording write-offs.
+
+### 8. Security, integrity and retention
+
+- Use dedicated least-privilege identities for provider imports and reconciliation jobs; protect credentials and separate sandbox from production.
+- Verify provider signatures and file provenance where supported; validate imported data and protect against replay, malformed files and duplicate imports.
+- Encrypt sensitive evidence, restrict access by financial role, log access/export and avoid storing unnecessary bank or payment credentials.
+- Preserve original evidence and reconciliation history according to a professionally validated Nepal accounting, tax, legal and privacy retention schedule.
+- Apply legal holds and backup-expiry controls; archive rather than delete records required for financial audit.
+- Record every manual match, override, approval, correction and closure with actor, time, reason and before/after references.
+
+### 9. Small-business implementation priority
+
+1. Establish reliable order/payment/provider identifiers and transaction status history.
+2. Build daily reconciliation for payment transactions and provider settlements.
+3. Add secure bank statement import and controlled matching.
+4. Add COD courier remittance and refund reconciliation.
+5. Introduce a staff exception queue, evidence and approval workflow.
+6. Add owner dashboards, accountant exports and period-end controls.
+7. Introduce AI-assisted explanations and candidate matching only after rules and source data are reliable.
+
+**Status:** Business requirements selected. Exact source-of-truth rules, matching keys and tolerances, provider/bank data access, COD formats, schedules, escalation thresholds, approval limits, accounting mappings and retention periods remain to be specified and validated. Nepal accounting, tax, banking, payment-provider and privacy requirements require qualified professional/provider verification. No live financial integration, account, transaction or production system is changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4070,6 +4159,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-153 | Comprehensive external-service resilience: dependency monitoring, bounded retries, durable queues, idempotency, circuit breakers, safe degraded modes, verified provider failover, transaction reconciliation and recovery runbooks | Option 4 | Approved; provider protocols, thresholds, queue design, fallback eligibility, runbooks and recovery targets remain to be specified and tested |
 
 | DB-154 | Central intelligent job orchestration: durable scheduling and queues, dependencies, priority/resource limits, idempotent execution, retries/recovery, monitoring, cost controls and AI-assisted recommendations under approval governance | Option 4 | Approved; scheduler/queue technology, job catalogue, thresholds, concurrency, retry policies, service objectives and alert routing remain to be specified and tested |
+
+| DB-155 | Intelligent financial reconciliation across orders, gateways, bank settlements, COD, refunds and accounting; evidence-based matching, discrepancy detection, investigation, AI explanations and human-approved financial corrections | Option 4 | Approved; source-of-truth rules, matching tolerances, provider/bank access, schedules, thresholds, approval limits, accounting mappings and retention remain to be specified and validated |
 
 ## 10. Approval gate
 
