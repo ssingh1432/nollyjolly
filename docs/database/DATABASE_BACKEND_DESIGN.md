@@ -4674,6 +4674,31 @@ Requirements:
 
 **Status:** Approved design requirement. Budget amounts, threshold percentages, provider billing telemetry, currency/FX treatment, hard-limit capabilities, protected workload catalogue and owner approval rules remain to be specified and verified.
 
+### DB-175 — Risk-based AI business decision governance
+
+**Decision: Option 4 — Risk-based decision governance with controlled automation and human accountability.**
+
+AI agents may analyse business evidence, explain options, forecast likely consequences and prepare proposed actions. Execution authority must depend on the risk and impact of the action, not simply on the agent's technical ability to perform it.
+
+Requirements:
+- Classify decisions by documented risk, financial exposure, reversibility, customer impact, legal/regulatory impact, privacy/security sensitivity and operational criticality.
+- **Low-risk:** Pre-approved, bounded and reversible routine actions may execute automatically under explicit rules, permissions, limits, monitoring and rollback/fallback procedures.
+- **Medium-risk:** AI may prepare recommendations and actions, but an appropriately authorised staff member must review and approve before execution.
+- **High-risk:** Require owner or explicitly designated senior human approval, with fresh authentication and additional controls where appropriate. This includes material financial commitments, protected pricing changes, legal/tax decisions, employment decisions, privileged access/security changes, contracts, major supplier commitments and strategic changes.
+- AI recommendations must identify the objective, source evidence, assumptions, uncertainty, expected benefits, costs, risks, affected records and alternatives. Distinguish verified facts from estimates and forecasts.
+- Approval screens must show the exact proposed action and its material consequences. Approval must be specific to that action and scope; broad or blanket approval must not authorise unrelated future actions.
+- Enforce permissions and approval requirements server-side at execution time. Re-check current authority, policy version, resource state and limits immediately before acting; approval does not override a changed or invalid state.
+- Use separation of duties for sensitive actions where configured. The person or agent proposing an action must not be able to approve its own restricted action.
+- Record the AI agent/model/version, task and correlation IDs, evidence references, recommendation, risk classification, policy applied, human reviewer/approver, decision, execution result and any override in protected audit history. Avoid storing unnecessary sensitive prompt or customer data.
+- Support rejection, revision, escalation, expiry and withdrawal of pending proposals. A rejected or expired proposal must not execute later.
+- Use idempotency, transaction boundaries and reconciliation for actions that affect orders, stock, payments or accounting. Do not assume that an AI response proves an external action succeeded.
+- Provide owner-configurable policies and emergency pause/revocation controls. AI agents cannot lower their own risk classification, change approval rules, grant themselves authority or disable audit controls.
+- Monitor outcomes, error rates, human corrections, overrides and unintended consequences; review automation permissions and thresholds periodically.
+- If confidence, evidence, policy interpretation or system state is insufficient, fail safely: request human review or use a documented manual process rather than guessing.
+- AI must never independently transfer money, approve/execute refunds, sign contracts, make legal/tax determinations, terminate employees, grant privileged access, commit significant spending or alter protected prices/products.
+
+**Status:** Approved design requirement. The detailed risk taxonomy, monetary thresholds, approver matrix, action catalogue, evidence standards, approval expiry and review cadence remain to be specified and tested. Legal and employment decisions require qualified human/professional review.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4859,6 +4884,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-173 | AI-agent performance evaluation and quality governance | Option 4 — measure quality, factual reliability, task completion, human corrections/approvals, customer and business outcomes, safety, latency, reliability and cost; use controlled testing, versioned evidence, thresholds, alerts and human governance. | Approved; agent-specific metrics, benchmarks, thresholds and review cadence remain to be specified |
 
 | DB-174 | AI-agent cost and budget governance | Option 4 — global/provider/model/agent/module/task budgets, usage attribution, forecasts, alerts, supported hard limits, retry-loop protection, safe pausing/queuing of non-essential work, protected essential operations and owner approval for budget/provider/plan changes. | Approved; budget values, thresholds, billing telemetry and protected workloads remain to be specified and verified |
+
+| DB-175 | Risk-based AI business decision governance | Option 4 — AI analyses and prepares actions; bounded reversible low-risk actions may execute automatically, medium-risk actions require authorised staff approval, and high-risk decisions require owner/designated senior human approval; evidence, server-side checks, audit, expiry and safe fallback. | Approved; risk taxonomy, thresholds, approver matrix and action catalogue remain to be specified and tested |
 
 ## 10. Approval gate
 
