@@ -2585,6 +2585,8 @@ Requirements:
 | DB-126 | Adaptive rate limits and resource-consumption controls | Option 4 | Approved |
 | DB-127 | Data classification, sensitivity and protection | Option 4 | Approved |
 | DB-128 | Master data governance and cross-module record relationships | Option 4 | Approved |
+| DB-129 | Unified intelligent, multilingual, permission-aware search across authorised business modules, with typo tolerance, relevance ranking, filters, contextual suggestions, AI-assisted natural-language queries and privacy-conscious analytics | Option 4 | Approved; indexing, language analysis, ranking, query controls and search-provider choices remain to be specified and tested |
+| DB-130 | Unified real-time event and background-job system with durable priority queues, retries, idempotency, failure recovery, monitoring, audit history and permission-aware AI-assisted operational alerts | Option 4 | Approved; event catalogue, queue design, delivery guarantees, retention, realtime channels and provider limits remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2826,6 +2828,28 @@ Requirements:
 - Test concurrent updates, duplicate creation, merge safety, referential integrity, cross-module authorization and preservation of historical snapshots.
 
 Implementation details—including the complete master-entity catalogue, domain ownership matrix, duplicate matching thresholds, merge rules and data-quality controls—remain to be specified and tested. No live records are merged or modified by this design decision.
+
+### 7.125 Unified real-time events, background jobs and operational notifications
+
+**Decision DB-130 — Option 4 approved.**
+
+NollyJolly will use a unified, event-driven processing system to coordinate real-time updates and reliable background work across authorised business modules.
+
+Requirements:
+
+- Publish and consume domain events for important business changes, including orders, inventory, payments, shipments, supplier workflows, customer support and approved administrative actions.
+- Deliver real-time updates to authorised interfaces where useful, while keeping PostgreSQL and verified provider state as the authoritative source of truth.
+- Process asynchronous work through durable background queues with configurable priorities, scheduling, bounded concurrency and workload isolation.
+- Use unique event/job identifiers, idempotency controls and safe state transitions so duplicate delivery or retries do not repeat financial, inventory or other consequential actions.
+- Retry transient failures with bounded backoff; classify permanent failures; retain failed jobs for investigation and controlled replay; never silently discard important business events.
+- Provide operational monitoring for queue depth, age, throughput, latency, retries, failures, dead-letter items and provider dependencies, with owner/staff alerts and clear recovery actions.
+- Preserve event provenance, processing attempts, outcomes, correlation identifiers and relevant approval/audit references, subject to data-minimisation and retention rules.
+- Enforce role, tenant/business scope where applicable, data classification and RLS/server-side authorization on subscriptions, event payloads, job execution and monitoring views. Do not expose restricted records through notifications or real-time channels.
+- AI may classify, summarise and recommend responses to operational events within approved permissions. It cannot bypass human approval gates or independently perform prohibited financial, legal, access-control or other high-impact actions.
+- Provide safe manual fallback and reconciliation when real-time delivery, queues or external providers are unavailable. Real-time messages are signals, not proof that a transaction has completed.
+- Test duplicate events, out-of-order delivery, concurrent workers, provider outages, retry exhaustion, replay safety, permission boundaries and recovery before production use.
+
+Implementation details—including the event catalogue, queue technology, delivery guarantees, retention, alert thresholds, realtime channel design and provider-specific limits—remain to be specified, tested and verified. This decision does not create queues, subscriptions, database objects or live integrations.
 
 ## 8. Current design status and audit boundary
 
