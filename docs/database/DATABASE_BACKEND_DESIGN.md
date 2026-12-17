@@ -2588,6 +2588,7 @@ Requirements:
 | DB-129 | Unified intelligent, multilingual, permission-aware search across authorised business modules, with typo tolerance, relevance ranking, filters, contextual suggestions, AI-assisted natural-language queries and privacy-conscious analytics | Option 4 | Approved; indexing, language analysis, ranking, query controls and search-provider choices remain to be specified and tested |
 | DB-130 | Unified real-time event and background-job system with durable priority queues, retries, idempotency, failure recovery, monitoring, audit history and permission-aware AI-assisted operational alerts | Option 4 | Approved; event catalogue, queue design, delivery guarantees, retention, realtime channels and provider limits remain to be specified and tested |
 | DB-131 | Comprehensive transaction and concurrency management using atomic operations, appropriate isolation, targeted locking, safe conflict/deadlock retries, idempotency and concurrency testing across critical workflows | Option 4 | Approved; workflow-specific isolation, lock patterns, retry limits, idempotency lifecycle and performance thresholds remain to be specified and tested |
+| DB-132 | Central data-integrity management with continuous validation, duplicate/inconsistency detection, reconciliation, severity-based alerts, investigation and correction workflows, audit history and AI-assisted recommendations | Option 4 | Approved; validation rules, matching thresholds, reconciliation schedules, severity levels and permitted automated corrections remain to be specified and tested |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2873,6 +2874,29 @@ Requirements:
 - Provide clear user-facing outcomes when an operation loses a concurrency race; never report success until the authoritative transaction has committed.
 
 Implementation details—including per-workflow isolation levels, lock scope/order, retry limits, idempotency-key lifecycle, outbox design and load-test thresholds—remain to be specified and tested. No live transactions or database configuration are changed by this decision.
+
+### 7.127 Central data-integrity, quality and reconciliation management
+
+**Decision DB-132 — Option 4 approved.**
+
+NollyJolly will operate a central data-integrity management capability to detect, investigate and safely resolve inaccurate, incomplete, duplicated or inconsistent business records across modules.
+
+Requirements:
+
+- Define data-quality rules for core master data and transactional records, including required fields, valid formats, referential integrity, permitted state transitions, uniqueness and cross-record consistency.
+- Detect likely duplicate customers, products, suppliers and other master records using explainable matching signals; do not merge records solely on an uncertain match.
+- Continuously or periodically validate critical relationships and balances, including order/payment/refund states, inventory ledger versus stock balances, supplier purchase/receipt/invoice records and accounting control totals.
+- Reconcile internal records with authoritative external evidence from payment providers, banks, couriers and suppliers where supported; distinguish confirmed mismatches, delayed data and unavailable provider information.
+- Classify findings by severity, business impact, confidence and urgency; route critical financial, stock, security and customer-impacting issues to authorised staff promptly.
+- Provide investigation cases with source records, evidence, discrepancy details, ownership, status, notes, resolution and escalation history.
+- Permit safe automated actions only for pre-approved, reversible, low-risk corrections with explicit rules, validation, idempotency and audit records. Consequential financial, inventory, identity, legal or customer-rights corrections require authorised human review and approval.
+- Preserve source evidence and immutable transaction history. Correct posted financial or inventory history through controlled adjustment/reversal entries rather than silently overwriting or deleting original records.
+- Record every finding, reconciliation run, proposed correction, approval, execution result and verification outcome in protected audit history.
+- Provide owner-facing dashboards and reports for data-quality trends, unresolved discrepancies, recurring root causes and remediation progress, without exposing unnecessary database internals.
+- Use AI to explain anomalies, group related issues and recommend investigation or correction steps only within existing data permissions; AI must not invent evidence or bypass approval controls.
+- Test duplicate detection, false positives, reconciliation accuracy, concurrent changes during reconciliation, provider delays, recovery after failures and preservation of historical records.
+
+Implementation details—including entity-specific validation rules, matching thresholds, reconciliation schedules, severity levels, approved auto-correction catalogue and retention—remain to be specified and tested. This decision does not alter live records or run reconciliation against a production system.
 
 ## 8. Current design status and audit boundary
 
