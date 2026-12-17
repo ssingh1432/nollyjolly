@@ -2580,6 +2580,7 @@ Requirements:
 | DB-121 | Database performance, scalability and growth management | Option 4 | Approved |
 | DB-122 | Database migration governance and controlled schema changes | Option 4 | Approved |
 | DB-123 | Database security, integrity and business-workflow testing | Option 4 | Approved |
+| DB-124 | Database availability, outage handling and resilience | Option 4 | Approved |
 
 NollyJolly will maintain a detailed, protected audit trail for important business, security, financial, administrative and AI-initiated actions.
 
@@ -2708,6 +2709,29 @@ Requirements:
 - Classify findings by severity, assign owners and require verified fixes before release when critical or high-risk controls fail.
 
 Implementation details—including test frameworks, coverage thresholds, test environments, security scanning tools and release-blocking criteria—remain to be specified and validated. No live tests or production changes are performed by this design decision.
+
+### 7.120 Database availability, outage handling and resilience
+
+**Decision DB-124 — Option 4 approved.**
+
+NollyJolly will use a documented resilience and continuity strategy for the database, application hosting, Cloudflare and external service dependencies.
+
+Requirements:
+- Monitor availability, latency, errors, resource limits, backup status and critical workflow health; notify responsible operators through configured channels.
+- Define recovery priorities for customer access, checkout, order processing, payment confirmation, inventory, customer support, administration and reporting.
+- Preserve truthful order and payment states during outages. Never confirm a payment, reserve stock or promise availability without authoritative evidence.
+- Make critical operations transaction-safe and idempotent so interrupted requests, webhook retries and operator recovery do not create duplicate orders, charges, refunds or stock movements.
+- Use durable queues or equivalent controlled retry mechanisms for asynchronous work, with bounded retries, backoff, dead-letter handling and a documented manual recovery path.
+- Degrade gracefully when non-critical services fail; clearly distinguish unavailable or stale information from confirmed live status.
+- Define provider-specific outage procedures for Supabase, VPS hosting, Cloudflare, payment gateways, courier, messaging and AI providers, including fallback channels where feasible.
+- Maintain encrypted independent backups and test restoration; validate provider-supported point-in-time recovery and regional recovery capabilities rather than assuming they exist.
+- Establish recovery objectives and priorities, including the previously approved planning targets of RPO 1 hour and RTO 8 hours, subject to technical and cost validation and demonstrated restore tests.
+- Maintain incident records, escalation contacts, owner notifications, decision logs and post-incident reviews.
+- Exercise outage, restore, queue recovery and failover procedures periodically; record results and corrective actions.
+- Do not introduce active-active or multi-region complexity until measured business impact, provider capabilities, cost and operational readiness justify it.
+- Provide safe manual operating procedures for essential customer and staff support without bypassing financial, privacy or authorization controls.
+
+Implementation details—including monitoring stack, alert thresholds, queue technology, provider-specific fallback, failover topology and validated recovery objectives—remain to be designed and tested. No production infrastructure or failover configuration is changed by this decision.
 
 ## 8. Current design status and audit boundary
 
