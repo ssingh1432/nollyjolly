@@ -3665,6 +3665,82 @@ NollyJolly will use central cost observability and optimisation across the datab
 
 **Status:** Business requirements selected. Exact budgets, alert thresholds, allocation formulas, provider telemetry, billing integrations, currencies, approval limits and automation permissions remain to be specified and verified. No paid plan, provider, budget, production setting or billing commitment is changed by this design decision.
 
+## DB-152 — Intelligent database and application scaling governance
+
+**Decision: Option 4 selected.**
+
+NollyJolly will use measured, forecast-driven capacity management so the business can start with a cost-conscious architecture and grow without premature complexity. Scaling decisions must preserve security, data integrity, availability, recovery capability and predictable operating costs.
+
+### 1. Continuous capacity and workload visibility
+
+- Monitor database CPU/resource use where exposed, memory, storage, table/index growth, connection and pool utilisation, query latency, lock waits, transaction duration, cache effectiveness, background-job queues and application response times.
+- Correlate infrastructure metrics with business signals: concurrent visitors, checkout attempts, successful orders, payment callbacks, inventory reservations, search traffic, media delivery and AI workloads.
+- Establish normal workload baselines and forecast growth using actual trends, seasonality, campaigns, catalogue growth and expected automation usage.
+- Provide low/base/high forecasts with assumptions, confidence and likely capacity bottlenecks. Identify when current capacity may become insufficient rather than waiting for an outage.
+- Alert the owner at configurable thresholds and show the affected resource, current usage, forecast, likely impact and recommended action.
+
+### 2. Optimise before adding infrastructure
+
+- Investigate slow queries and query plans; add or adjust indexes only after workload testing and review.
+- Use efficient pagination, selective queries, suitable connection pooling, bounded background jobs and caching only where data freshness and invalidation can be handled safely.
+- Optimise images/media delivery and storage lifecycle policies without compromising evidence retention or product quality.
+- Detect inefficient queries, N+1 patterns, excessive polling, duplicate jobs, unbounded exports and unnecessary AI requests.
+- Test performance improvements in non-production and compare measured results before and after deployment.
+- Do not use caching as the source of truth for stock, prices, payment status, permissions or other data requiring authoritative transactional validation.
+
+### 3. Controlled scaling options
+
+Evaluate scaling in a measured order, as justified by evidence:
+
+1. Tune application queries, indexes, connection pools and background workloads.
+2. Increase the existing database or VPS plan when the current plan is demonstrably constrained and the upgrade is cost-effective.
+3. Separate or move suitable asynchronous workloads from customer-facing request paths.
+4. Introduce caching for safe, frequently read data with explicit invalidation rules.
+5. Consider read replicas for suitable read-heavy workloads only when supported by the selected provider and when replication lag and stale reads are acceptable.
+6. Consider partitioning large/high-churn tables only after measuring a real need and testing query, retention, migration and operational consequences.
+7. Reassess architecture boundaries only when sustained workload, team, reliability or isolation requirements justify the added complexity.
+
+- Preserve the approved modular monolith and single PostgreSQL database direction unless evidence and a separately approved architecture review justify a change.
+- Do not introduce microservices, Kubernetes, multiple databases or multi-region complexity merely in anticipation of hypothetical growth.
+- Any proposed change must explain expected capacity benefit, cost, reliability, security, operational burden, migration effort, rollback and provider constraints.
+
+### 4. Load, stress and capacity testing
+
+- Maintain repeatable load tests for normal, peak and campaign traffic using synthetic or appropriately masked data.
+- Test critical journeys, including catalogue browsing, search, cart, checkout, stock reservation, payment callback handling, order creation and staff operations.
+- Include concurrency tests for last-unit stock reservations, simultaneous checkout, webhook retries and other contention-sensitive workflows.
+- Define performance and capacity acceptance criteria from the approved service objectives; record test environment, workload assumptions, results and limitations.
+- Run tests before major launches, material infrastructure changes and significant application/database releases. Avoid disruptive stress tests against production unless a separately approved, controlled test plan exists.
+- Test graceful degradation and recovery when database connections, storage, external providers or background queues approach limits.
+
+### 5. Scaling safeguards and approvals
+
+- AI may analyse metrics, forecast capacity, compare plans and prepare tested configuration or migration proposals.
+- AI must not independently purchase upgrades, change provider plans, modify production architecture, create new paid resources, alter database regions or execute risky schema changes.
+- Paid upgrades and material scaling changes require explicit owner approval, cost forecast, security/privacy review and a documented implementation/rollback plan.
+- Any scaling change affecting transaction consistency, read freshness, stock, payment processing, permissions, backups or recovery requires appropriate engineering review and automated tests.
+- If capacity pressure threatens critical workflows, use documented safe degradation and owner escalation rather than silently dropping orders, payment events or inventory operations.
+
+### 6. Cost-aware growth planning
+
+- Include database, VPS, storage, CDN/egress, backups, observability, messaging, AI and integration costs in capacity forecasts.
+- Show expected monthly cost at current, forecast and proposed capacity, including renewal/overage risks where known.
+- Compare plan upgrades and alternatives by total cost of ownership, reliability, security, privacy, performance and migration burden—not headline price alone.
+- Preserve independent backups, security controls, audit evidence and legally required records when optimising cost.
+- Reconcile forecasts against actual invoices and revise assumptions monthly.
+
+### 7. Small-business implementation priority
+
+1. Establish baseline performance and capacity monitoring on the initial approved infrastructure.
+2. Track storage, connections, slow queries, checkout/order failures and background-job health.
+3. Run repeatable synthetic load and concurrency tests for critical commerce workflows.
+4. Optimise queries, indexes, pooling, media delivery and safe caching based on measured evidence.
+5. Forecast capacity and monthly costs; alert the owner before limits are reached.
+6. Upgrade the existing plan only when evidence shows it is needed and the owner approves the cost.
+7. Evaluate read replicas, partitioning or other advanced scaling only when measured workload justifies them.
+
+**Status:** Business requirements selected. Exact metrics, thresholds, service objectives, load profiles, provider capabilities, upgrade triggers, budgets and scaling procedures remain to be specified and tested. No infrastructure, database plan, architecture or production setting is changed by this design decision.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -3804,6 +3880,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-150 | AI-recommended, human-approved database maintenance governance with three risk tiers, pre-change backup/restore validation, staging dry runs, controlled maintenance windows and freeze periods, bounded cleanup and archival, recovery verification, capacity management, AI guardrails and monthly reporting | Option 4 with owner's additional requirements | Approved; exact jobs, thresholds, approvals, provider capabilities, retention and Nepal legal requirements remain to be specified and tested |
 
 | DB-151 | Intelligent cost governance across database, hosting, storage, backups, AI providers and third-party services; budget alerts, unit-cost visibility, forecasting, safe optimisation and human approval for material changes | Option 4 | Approved; budgets, thresholds, provider telemetry, allocation methods and approval limits remain to be specified and verified |
+
+| DB-152 | Intelligent, evidence-based database/application scaling: workload forecasts, performance optimisation, connection management, safe caching, load/concurrency testing, capacity planning and controlled scaling options | Option 4 | Approved; metrics, thresholds, load profiles, provider capabilities, upgrade triggers and budgets remain to be specified and tested |
 
 ## 10. Approval gate
 
