@@ -4797,6 +4797,33 @@ Requirements:
 
 **Status:** Approved design requirement. Learning-signal taxonomy, datasets, evaluation benchmarks, approval roles, release thresholds, privacy/retention rules and rollback triggers remain to be specified and tested.
 
+### DB-180 — Owner-focused AI control room
+
+**Decision: Option 4 — Complete, owner-focused AI control room with a simple default interface and advanced details on demand.**
+
+NollyJolly will provide one central place for the owner and authorised delegates to supervise the AI workforce, understand its activity and exercise approved controls. The control room is an oversight and governance interface; it does not grant agents additional authority or replace existing human approval requirements.
+
+Requirements:
+- Provide a concise live overview of agent availability, current tasks, queued/paused/failed work, recent outcomes and important operational alerts.
+- Show human approval queues with the exact proposed action, requesting agent, risk level, evidence, expected impact, costs, expiry and available approve/reject/request-changes/escalate actions, subject to the viewer's permissions.
+- Provide searchable task and handoff history, including agent-to-agent coordination, unresolved disagreements, escalations, retries, failures and final outcomes.
+- Show agent identity, responsibility, current permissions, enabled capabilities, model/provider/version, health, performance and recent changes. Do not expose secrets or unnecessary sensitive data.
+- Provide AI cost dashboards and forecasts by global budget, provider, model, agent, module and task, including threshold alerts and usage-limit status.
+- Show provider/model availability, latency, errors, rate limits and fallback status, clearly distinguishing live telemetry from delayed or estimated information.
+- Provide learning and improvement governance: proposed changes, test results, approval status, deployed versions, performance comparisons and rollback history.
+- Surface security, privacy, compliance and operational risk alerts, including suspicious agent activity, permission changes, unusual data access and policy violations.
+- Provide controlled agent actions such as pause, resume, cancel, revoke or restrict, only to users authorised for that scope. High-impact actions require confirmation and, where configured, fresh MFA or additional approval.
+- Include a global emergency pause for AI automation, with clearly defined scope and consequences. It must stop or queue eligible AI tasks without disabling deterministic checkout, payment verification, security protections, backups, recovery or other essential non-AI operations.
+- Define emergency behaviour for in-flight tasks: prevent new restricted actions, safely settle or cancel work where possible, preserve task state and evidence, and reconcile external operations before resuming.
+- Make the default owner interface simple and business-oriented. Hide raw logs, model parameters, SQL, infrastructure details and other technical complexity behind permission-controlled advanced views.
+- Support human-readable explanations in the owner's configured language, initially Nepali, English and Hindi; show original wording or translation context for material proposals.
+- Enforce server-side permissions for every dashboard query and control action. Dashboard visibility must not imply authority to approve or execute an action.
+- Record dashboard access to sensitive areas, approvals, rejections, overrides, emergency pauses, permission changes and agent-control actions in protected audit history.
+- Provide accessible desktop and mobile layouts, clear timestamps/time zones, data freshness indicators and explicit distinctions between current, delayed, estimated and forecast information.
+- AI may summarise activity and recommend controls, but cannot conceal alerts, change its own permissions, approve its own proposals, disable monitoring or revoke the owner's control.
+
+**Status:** Approved design requirement. Dashboard metrics, alert severity and routing, permission matrix, emergency-pause scope, in-flight task handling, refresh/latency targets and mobile layout remain to be specified and tested.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -4992,6 +5019,8 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-178 | Governed shared business knowledge and AI-agent memory | Option 4 — shared permission-controlled business knowledge plus agent-specific working memory; provenance, versioning, freshness, classification, human approval for authoritative updates, privacy/retention controls and conflict escalation. | Approved; taxonomy, stores, source hierarchy, review cadence and retention remain to be specified and tested |
 
 | DB-179 | Controlled continuous learning from AI-agent mistakes | Option 4 — analyse verified outcomes and corrections; propose improvements; test on historical/synthetic cases; require human approval for material changes; version, monitor and support rollback; no self-modification of permissions or safety boundaries. | Approved; learning signals, datasets, evaluation thresholds, approval roles and rollback triggers remain to be specified and tested |
+
+| DB-180 | Owner-focused AI control room | Option 4 — central owner interface for workforce status, approvals, coordination, disagreements, risks, provider health, costs, learning proposals, audit and scoped agent controls; global emergency pause preserves essential non-AI operations; simple default UI with advanced details by permission. | Approved; metrics, permissions, emergency scope and operational targets remain to be specified and tested |
 
 ## 10. Approval gate
 
