@@ -2497,6 +2497,31 @@ Requirements include:
 
 The detailed schema will distinguish timestamp, date, local schedule and time-zone fields by business meaning. This decision approves the strategy, not live configuration or code changes.
 
+## 7.111 Multilingual content and translation management
+
+**Decision: DB-115 — Option 4 approved.**
+
+NollyJolly will use a structured multilingual content model for customer-facing and operational content. Initial website languages are Nepali, English and Hindi, with the ability to add further languages and regional variants without redesigning core business tables.
+
+Requirements include:
+
+- Maintain a central supported-language and locale registry, including language code, locale/region where applicable, display name, directionality and activation status.
+- Store language-specific content in structured translation records linked to the canonical product, category, brand, attribute, policy, page, notification template or other translatable entity.
+- Keep stable canonical identifiers and non-translatable business data separate from translated text. Do not duplicate stock, prices, SKU identity, order state or other operational facts merely to support another language.
+- Support locale-aware formatting of dates, numbers, currencies, addresses and measurements independently from translation text.
+- Support a controlled default/fallback language chain. Missing translations must be clearly identifiable; fallback content must not silently misrepresent legally required disclosures or product specifications.
+- Provide translation states such as draft, machine-translated, in review, approved, published, rejected and needs update, with authorised transitions and audit history.
+- AI may draft translations and suggest terminology, but must not publish regulated, legal, safety, warranty, tax, return/refund or material product-claim content without required human review and approval.
+- Preserve source language, source content/version, translation version, author or AI provider/model metadata where relevant, reviewer, approval time and publication history.
+- When canonical source content changes, flag dependent translations for review based on change significance. Do not silently overwrite approved translations.
+- Support SEO localisation, including locale-specific page titles, descriptions, slugs where appropriate, canonical/hreflang strategy and search indexing controls.
+- Keep customer-selected language preferences and consent separate from inferred browser language. Browser language may suggest a default but must not prevent manual selection; remember preferences only through an appropriate privacy-respecting mechanism.
+- Support multilingual customer support, notification templates, transactional messages and internal admin labels while preserving the authoritative original record and translation provenance.
+- Define language coverage and translation quality checks for critical customer journeys, including product details, size charts, checkout, payment, delivery, returns, warranty, privacy and legal notices.
+- Ensure translated versions retain the same legal meaning and effective version as the approved source; qualified professional review is required where jurisdictional legal interpretation is material.
+
+The detailed schema will specify which entities use translation tables, which fields are locale-specific, and the publication/fallback rules. This decision approves the multilingual architecture, not the publication of unreviewed translations.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2627,6 +2652,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-112 | Advanced modular PostgreSQL organisation using domain-specific schemas, a controlled API-facing layer, private internal schemas, strict grants/RLS, documented cross-module dependencies and migration controls within one database per environment | Option 4 | Approved; exact schema boundaries, exposed objects, grants, policies and dependency rules remain to be specified and tested in Phase 3 |
 | DB-113 | UUID internal primary keys plus unique human-readable business references, immutable identity, concurrency-safe numbering, secure public lookup tokens and scoped external provider identifiers | Option 4 | Approved; per-entity formats, numbering scopes, sequence rules and public-token lifecycles remain to be specified and tested |
 | DB-114 | Global date/time strategy using UTC event timestamps, IANA time zones, date-only fields, local recurring schedules, jurisdictional calendars, daylight-saving handling and audited provider timestamps | Option 4 | Approved; per-entity temporal semantics, calendar policies and scheduling rules remain to be specified and tested |
+| DB-115 | Structured multilingual content and translation management with locale registry, linked translation records, workflow states, AI drafts, human approval, version history, fallback rules and SEO localisation | Option 4 | Approved; entity-by-entity translatable fields, fallback policy, locale formats and publication permissions remain to be specified and tested |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
