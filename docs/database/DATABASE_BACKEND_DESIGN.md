@@ -2408,6 +2408,28 @@ Requirements include:
 The initial implementation must prioritise Nepal business registration, tax/accounting, consumer/e-commerce, employment, import/customs, product safety and privacy obligations relevant to the approved business model. The exact obligation register, source-monitoring approach, retention periods, responsible roles and filing integrations remain subject to qualified local professional review and ongoing verification.
 
 
+## 7.107 Legal and regulatory document management
+
+**Decision: DB-111 — Option 4 approved.**
+
+NollyJolly will include a dedicated legal and regulatory document management capability, integrated with but distinct from the general business document library and the compliance management register.
+
+Requirements include:
+
+- A controlled register of legal and regulatory documents, official notices, licences, registrations, permits, filings, certificates, approvals and related evidence.
+- Jurisdiction- and business-activity-specific document categories, responsible owners, issuing authorities, reference numbers, issue dates, effective dates, expiry dates and renewal requirements.
+- Secure document storage with access restrictions, encryption, version history, source/provenance records, integrity checks and access audit history.
+- Compliance calendars, filing and renewal deadlines, reminders, escalation rules and accountable staff assignments.
+- Links between documents, legal obligations, compliance controls, suppliers, products, locations, contracts, tax records and relevant business activities.
+- Tracking of submissions, acknowledgements, correspondence, inspection findings, corrective actions and professional reviews.
+- A record of legal advice/review, reviewer qualifications or firm details where appropriate, review date, scope, jurisdiction, assumptions and outstanding questions.
+- AI-assisted discovery, summarisation, comparison and change-impact suggestions using traceable source references and effective dates; AI outputs must be labelled as informational drafts and reviewed by a qualified professional where legal interpretation is material.
+- No autonomous legal conclusions, compliance certifications, filings, licence applications, legal notices, contract acceptance or regulatory representations by AI.
+- Owner dashboards for upcoming deadlines, missing/expired documents, unresolved findings, overdue actions and jurisdiction-specific readiness.
+- Retention schedules, legal holds, controlled disposal and exportable audit evidence, subject to applicable law and professional advice.
+
+For Nepal launch, the system must prioritise the laws, licences, registrations and filings relevant to the actual business model and operating locations. International legal registers remain inactive until the relevant country is approved for operation. Legal sources, applicability, effective dates and interpretations must be verified with qualified Nepal professionals and, for future markets, qualified professionals in those jurisdictions. A stored document or AI-generated summary is not proof of legal compliance.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2534,6 +2556,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-108 | Intelligent security, fraud prevention and investigation | Option 4 | Approved; risk signals are not proof, high-impact decisions require human review, and monitoring requires privacy/legal validation |
 | DB-109 | Advanced backup, disaster recovery and business continuity | Option 4 | Approved; RPO/RTO targets and provider capabilities must be validated and proven through restore tests |
 | DB-110 | Multi-currency and international business capability | Option 4 | Approved; Nepal is the initial market and each additional country requires an owner-approved legal and operational readiness assessment |
+| DB-111 | Dedicated legal and regulatory document management with jurisdiction-specific registers, official records, deadlines, evidence, professional review, alerts and AI-assisted research under human oversight | Option 4 | Approved; legal applicability, source verification, retention and professional review requirements remain jurisdiction-specific and must be validated |
 | DB-111 | Dedicated legal and regulatory document management | Option 4 | Approved; legal interpretations, obligation applicability, deadlines and filings require qualified professional verification and human approval |
 
 ## 10. Approval gate
