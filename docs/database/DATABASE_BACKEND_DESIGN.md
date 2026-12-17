@@ -2549,6 +2549,29 @@ Requirements include:
 
 The detailed design will define bucket names, object-key conventions, file limits, derivative profiles, processing jobs, retention classes, public/private delivery rules, scanning providers and restore procedures. Provider capabilities and pricing must be verified before implementation. This decision approves the media architecture, not live bucket creation or configuration.
 
+### 7.113 Customer and business data lifecycle, privacy requests and deletion
+
+**Decision DB-117: Option 4 — Advanced data lifecycle management.**
+
+NollyJolly will implement a controlled data lifecycle covering customer privacy requests, business-record retention, legal holds, secure deletion, anonymisation and pseudonymisation.
+
+Requirements:
+
+- Provide a documented intake and tracking workflow for customer requests to access, correct or delete eligible personal data, with identity verification proportionate to the request and risk.
+- Define configurable retention schedules by record category, jurisdiction, purpose and legal/business requirement. Retention periods must be reviewed and approved by the owner with qualified Nepal legal/accounting advice where applicable.
+- Support legal holds and investigation holds that suspend scheduled deletion for specifically scoped records, with reason, authority, start date, review date and release history.
+- Before deletion, evaluate dependent records and business consequences, including orders, invoices, payments, refunds, warranties, returns, disputes, supplier records, accounting entries, audit events and backups.
+- Where personal data can lawfully be removed, use secure deletion. Where a business record must be retained, minimise its personal data and use anonymisation or pseudonymisation where appropriate without destroying required evidential or accounting integrity.
+- Keep immutable financial, tax, invoice, payment, dispute and audit evidence for the period legally required; account deletion must not silently erase or rewrite such records.
+- Define how deletion requests propagate to derived data, search indexes, media objects, exports, integrations and AI-related stores where applicable. External providers must be assessed for deletion capability and contractual commitments.
+- Backups are subject to documented expiry and rotation. A deletion request may remain in a restricted deletion queue until backup copies expire; restoration procedures must reapply eligible deletion instructions before restored data is made available.
+- Require authorised review/approval for high-impact, legally complex or disputed requests. Record request, verification, decision, scope, legal/retention basis, execution result, exceptions and completion evidence.
+- Provide deletion verification and exception reporting. Do not promise immediate removal from immutable backups or third-party systems where technically or legally unavailable; explain the verified process and applicable limits to the requester.
+- Enforce least-privilege access, encryption, audit logging and separation of duties. AI may classify requests and prepare recommendations, but must not independently decide legal entitlement, override a hold, or erase protected records.
+- Test account closure, partial erasure, retained-record access restrictions, legal holds, backup expiry, restoration and deletion propagation.
+
+**Design boundary:** Exact retention periods, lawful bases, response deadlines, exceptions, anonymisation standards and cross-border processor obligations require current Nepal legal/accounting review and provider-contract verification before launch. This decision does not authorise deletion of production data or establish final legal retention periods.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -2688,3 +2711,4 @@ A genuine implementation audit must be performed after the relevant application 
 At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
 
 Approval of an individual design decision in this document does not waive the final Phase 3 approval gate or separately required approvals for infrastructure, production changes, external services or spending.
+| DB-117 | Customer and business data lifecycle: privacy requests, configurable retention, legal holds, secure deletion, anonymisation/pseudonymisation, dependency checks, backup-expiry handling, approval workflows, verification and preservation of legally required financial/audit records | Selected — Option 4; retention periods and legal bases require Nepal legal/accounting and provider verification |
