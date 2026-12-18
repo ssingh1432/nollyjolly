@@ -156,7 +156,7 @@ Use this stack as the approved baseline:
 - Backend: Node.js runtime and TypeScript using Next.js Route Handlers and Server Actions where appropriate. Do not deploy a separate backend service at launch unless a demonstrated requirement justifies it.
 - Architecture: modular monolith, not microservices at launch.
 - Database: PostgreSQL through Supabase managed database.
-- Authentication: Supabase Auth; phone OTP and email, with optional Google sign-in.
+- Authentication: Supabase Auth; phone OTP and email, with optional Google sign-in. The exact customer password/passwordless policy is subject to LTI-002: passwordless-first is a proposal only, not yet an approved replacement for this baseline. Do not implement customer password collection or finalise authentication behaviour until written Nepal legal/security advice, provider evidence and explicit Business Owner approval resolve LTI-002.
 - Media storage: Cloudflare R2 for product images and short videos.
 - DNS/CDN/security: Cloudflare.
 - Application hosting: Linux VPS. Current planning selection is Hostinger KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth, based on the previously reviewed plan listing). It has not been purchased or activated. Recheck live checkout price, renewal price, region, backup terms and specifications before purchase. This is not a verified performance guarantee.
@@ -406,7 +406,7 @@ Before reporting completion:
 
 ## 15. Documentation requirements
 
-Keep documentation accurate and synchronized with the implementation:
+Keep documentation accurate and synchronized with the implementation and the approved requirements. The project-wide [Requirements Traceability Matrix](docs/REQUIREMENTS_TRACEABILITY_MATRIX.md) maps business and system requirements to canonical documents; the Phase 3 [Decision Traceability Matrix](docs/database/TRACEABILITY_MATRIX.md) maps DB-001 through DB-230. Keep both current when approved decisions change:
 - README and project setup.
 - Master project prompt and phase plan.
 - Architecture and decision register.
