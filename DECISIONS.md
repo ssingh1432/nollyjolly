@@ -50,6 +50,10 @@ Important distinction:
 - DB-007 (RLS policy matrix) and DB-008 (API/workflow contracts) were explicitly approved by the Business Owner on 18 December 2026. Implementation security, integration and contract tests remain future gates.
 - Provider, legal, tax, retention, infrastructure and plan-specific verification items remain open where documented.
 
+## Project-wide traceability
+
+The [Project Requirements Traceability Matrix](docs/REQUIREMENTS_TRACEABILITY_MATRIX.md) maps approved business and system requirements to their canonical functional, technical, security, operational and verification documents. The [Phase 3 Decision Traceability Matrix](docs/database/TRACEABILITY_MATRIX.md) remains the detailed mapping for DB-001 through DB-230.
+
 ## Change control
 
 For any proposed change to an approved decision:

@@ -173,7 +173,7 @@ The Act's section 8(1) deems payment to the delivery service provider on behalf 
 Stage 5 approval does not close external evidence gates. Legal opinions, business registration, Department listing, accountant decisions, provider contracts, product certificates and live provider verification must remain explicitly open until actually obtained. Their existence does not justify claiming legal/provider approval, and Stage 5 approval does not waive them.
 
 
-## 10. Stage 5 merge confirmation
+## 11. Stage 5 merge confirmation
 
 - [x] PR #7 reviewed and merged by the Business Owner on 18 December 2026.
 - [x] Merge commit: `c09c7e5d1505c3926002b960ca4232177f622d15`.

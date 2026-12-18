@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. External legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. The system-wide requirements traceability audit is now underway. External legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Audit baseline:** `main` after PR #9 merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e` (18 December 2026). PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Audit baseline:** `main` after PR #10 merge commit `8de36d445a5c61aa5171752937c7141497fef794` (18 December 2026). PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contained 37 Markdown documents at the Stage 5 merge baseline. The audit reviewed these document groups:
+The repository contains 40 Markdown documents at the post-PR #10 baseline. Content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -28,7 +28,8 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 
 - [x] PR #7 is closed and merged; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
-- [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e` is the current `main` baseline.
+- [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
+- [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794` is the current `main` baseline.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -47,13 +48,13 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 
 ### 3.3 Database/backend design traceability
 
-- [x] Stage 4 evidence records 93 data-dictionary tables.
-- [x] Schema catalogue contains the same 93 table names; Stage 4 reconciliation reported no missing or extra names.
-- [x] RLS/access-control design assigns policies and access outcomes to all 93 tables.
+- [x] Current branch recheck: the data dictionary contains 93 table definitions.
+- [x] Current branch recheck: all 93 dictionary table names match the schema catalogue; zero missing or extra table names.
+- [x] Current branch recheck: all 93 dictionary table names have corresponding RLS/access-control assignments; zero missing or extra table assignments.
 - [x] Public-column allow-list design and restricted direct-client access are recorded; row policies are not treated as a substitute for column grants.
 - [x] Actor references use explicit profile/service-principal foreign keys rather than a polymorphic actor identifier.
 - [x] Checkout quote, order-owned stock reservations, idempotency, webhook inbox lineage, inventory projections and COD evidence distinctions remain aligned in the approved design pack.
-- [x] DB-001 through DB-230 remain traceable in the decision history and traceability matrix.
+- [x] Current branch recheck: the historical decision file contains all 230 unique IDs DB-001 through DB-230, with no missing IDs; the Phase 3 traceability matrix maps the full decision range.
 - [x] The decision register now correctly records DB-007 and DB-008 as approved designs, not pending business approvals.
 - [ ] No implementation security, integration, concurrency or API contract tests have run; those are future implementation/release gates.
 
@@ -65,7 +66,13 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 - [x] No remaining stale “DB-007/DB-008 pending Business Owner approval” or “Stage 5 approval pending” wording was found in the reviewed canonical technical and operational documents after corrections.
 - [x] Final link and status scan for the Stage 6 PR #8 correction pack passed before merge.
 - [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
-- [x] PR #9 was merged to `main`; the current audit baseline is its merge commit. A full repository-wide link/status scan still remains part of final Stage 6 closure.
+- [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
+- [x] PR #10 was merged to `main`; the current audit baseline is `8de36d445a5c61aa5171752937c7141497fef794`.
+- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
+- [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
+- [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
+- [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
+- [x] Clarified in the master prompt that passwordless-first is a proposal pending LTI-002 advice and Business Owner approval; the current approved Supabase Auth baseline has not been silently replaced.
 
 ## 4. Unresolved legal, accounting, provider and business evidence register
 
@@ -92,7 +99,7 @@ The canonical detailed issue register remains `docs/compliance/LEGAL_TECHNICAL_I
 
 ## 5. Known design conflict that must not be silently changed
 
-**LTI-001 is a material conflict between the approved Phase 3 COD workflow and the statutory treatment identified during Stage 5 legal source review.** The Phase 3 design currently uses independent business receipt evidence to represent money received by the business. The E-Commerce Act section 8(1) says payment to a delivery service provider on behalf of the business is deemed payment received by the business.
+**LTI-001 is a material conflict between the approved Phase 3 COD workflow and the statutory treatment identified during Stage 5 legal source review.** The Phase 3 design currently uses independent business receipt evidence to represent money received by the business and ties order completion to verified business receipt. The E-Commerce Act section 8(1) says payment to a delivery service provider on behalf of the business is deemed payment received by the business. The LTI proposal therefore affects both the customer payment projection and the point at which an order may be operationally completed while a courier settlement case remains open.
 
 The intended distinction is between:
 1. the customer's payment/discharge event when collection by an authorised courier is verified;
@@ -121,6 +128,7 @@ Stage 6 can be presented for final Business Owner approval when:
 - All canonical documents have a single clear source of truth and no material contradictions.
 - Approved business and architecture decisions are represented consistently.
 - DB-001 through DB-230 traceability is retained; approved Phase 3 design status is accurate.
+- The central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) maps each business, architecture, functional, non-functional and legal requirement to its workflow, data/API, security/privacy, operational and test evidence; every gap has an owner/status.
 - All internal links resolve and repository navigation is complete.
 - Open legal, accounting, provider, product and operational evidence gates are explicit, assigned and not falsely represented as closed.
 - All known design conflicts are disclosed with a controlled resolution path.
@@ -134,11 +142,11 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 **Application coding remains blocked.** No code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments may be created or changed until the Business Owner explicitly approves the complete documentation programme and separately authorises implementation. LTI-001 through LTI-006 and the relevant external evidence gates remain blockers for affected modules even after documentation approval.
 
 
-## 11. Stage 6 follow-up after PR #9
+## 8. Stage 6 follow-up after PR #10
 
 - [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
-- [x] Verified `main` points to the PR #9 merge commit.
+- [x] Verified `main` points to the PR #10 merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
 - [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for LTI-001 through LTI-006.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
@@ -146,4 +154,8 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [ ] Obtain written legal/accounting/customs/provider evidence and record the evidence sources, dates, scope and professional conclusions.
 - [ ] Obtain explicit Business Owner decisions on each affected design direction.
 - [ ] Submit and approve controlled Phase 3 amendments for affected design elements.
-- [ ] Complete the final repository-wide cross-document audit and obtain explicit approval of the complete documentation programme.
+- [x] Create the project-wide requirements-to-document traceability matrix, covering business requirements, architecture, functional modules, security/privacy, operations, testing and LTI-001 through LTI-006.
+- [ ] Review each matrix row for release-level completeness and reconcile any remaining gaps across workflow, data, API, authorization, privacy, operations and tests.
+- [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
+- [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
+- [ ] Obtain explicit approval of the complete documentation programme.
