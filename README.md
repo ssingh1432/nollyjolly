@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. The initial Stage 5 documentation baseline was merged through PR #6 (merge commit `edd322697d7c5e81779b92c48b781b955008f507`); Stage 5 completion and cross-document reconciliation continue on `docs/stage-5-completion`. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. Stage 5 security, legal, operations, deployment and testing documentation was reviewed and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 full cross-document audit and final approval are now in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
@@ -54,6 +54,7 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Test strategy](docs/testing/TEST_STRATEGY.md)
 - [Release and launch readiness](docs/operations/RELEASE_READINESS.md)
 - [Stage 5 reconciliation log](docs/STAGE_5_RECONCILIATION_LOG.md)
+- [Stage 6 final cross-document audit](docs/STAGE_6_FINAL_AUDIT.md)
 
 The detailed subject document is the source of truth. Short summaries elsewhere should link to it rather than repeat and drift.
 
