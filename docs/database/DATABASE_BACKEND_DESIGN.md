@@ -5745,6 +5745,14 @@ Human staff handover must preserve the relevant conversation history and context
 
 AI and staff actions must follow existing permissions and approval controls. The chat system cannot independently issue unauthorised refunds, move money, change protected prices, alter account permissions or make binding commitments. Conversations, attachments, access and handovers require privacy-aware retention, restricted access, security controls and auditable history. Customers should receive clear support availability information and a practical alternative contact route when chat or AI is unavailable. Nepal consumer, privacy, electronic transaction and communications requirements, plus provider data-processing terms, must be reviewed before launch.
 
+### DB-217 — Household and shared-shopping management
+
+**Decision: Option 4 — Flexible household and shared-shopping management.**
+
+Individual customer accounts remain private by default. Customers may optionally create household groups and invite other members through a secure, consent-based process. Household features may include shared wishlists and shopping lists, with configurable member permissions and clear visibility into who added, changed or removed shared items. Personal and shared addresses must remain distinguishable, and customers must be able to leave a household or revoke another member's access without losing control of their own account.
+
+Orders, payments, refunds, loyalty balances, gift cards, store credit and other financial rights must remain attributable to the correct individual or explicitly authorised purchaser. Household membership alone does not grant access to another member's private orders, account data, payment credentials or financial balances. Do not share passwords, OTPs or payment credentials. Where child-related profiles or parental controls are offered, collect the minimum necessary data and obtain appropriate guardian authority and consent; do not expose child profiles to unrelated household members. Maintain secure invitations, permission checks, activity history and immediate access revocation. Applicable Nepal privacy, consumer, child-protection and electronic-commerce requirements must be reviewed before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5988,6 +5996,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-214 | Customer feedback and surveys | Option 4 — complete feedback and survey workflows, AI-assisted categorisation/trend detection, staff investigation and resolution, consent-aware follow-up, privacy and anti-manipulation safeguards. | Approved by user |
 | DB-215 | Customer community and user-generated content | Option 4 — product Q&A, customer photos/experiences, verified-purchase labels, helpful votes, AI-assisted moderation, human review/appeals, privacy and copyright safeguards. | Approved by user |
 | DB-216 | Customer live chat and real-time assistance | Option 4 — 24/7 multilingual AI assistance, real-time authorised information, transparent AI identity, human handover, verified access to private data, escalation, privacy and approval safeguards. | Approved by user |
+| DB-217 | Household and shared shopping | Option 4 — optional household groups, secure invitations, shared lists, configurable permissions, separate personal/shared data, individual financial ownership, access revocation and privacy safeguards. | Approved by user |
 
 ## 10. Approval gate
 
