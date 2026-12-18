@@ -1,6 +1,6 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 has been reviewed and approved by the Business Owner and merged through PR #7. Stage 6 is a documentation-only audit; final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 has been reviewed and approved by the Business Owner and merged through PR #7. Stage 6 has produced the LTI-001 to LTI-006 technical resolution proposal; external confirmations and controlled design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
 **Audit branch:** `docs/stage-6-final-audit`  
 **Audit baseline:** `main` at Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15` (18 December 2026).
@@ -85,7 +85,7 @@ The following remain explicitly open. They are not resolved by Stage 5 approval 
 | EXT-007 | Privacy, cross-border processing, retention and legal holds | Nepal counsel review and provider contractual/data-location evidence |
 | EXT-008 | Product authenticity, safety, warranty and category-specific compliance | Supplier documentation and SKU-level review before listing/sale |
 
-The canonical detailed issue register remains `docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md`, supported by the Nepal checklist, product compliance register, provider due diligence and retention schedule. This summary does not replace those documents.
+The canonical detailed issue register remains `docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md`. Proposed technical dispositions and professional questions are in `docs/compliance/LTI_RESOLUTION_DESIGN.md`, supported by the Nepal checklist, product compliance register, provider due diligence and retention schedule. The proposals do not close legal/accounting/provider gates or amend the approved Phase 3 design.
 
 ## 5. Known design conflict that must not be silently changed
 
@@ -99,6 +99,15 @@ The intended distinction is between:
 5. reconciliation variance.
 
 The legal/accounting interpretation and controlled design amendment are still required. Do not silently edit the approved data dictionary, workflow or API contract and do not implement the affected COD state mapping until the amendment is approved.
+
+## 5A. LTI resolution proposal prepared
+
+- [x] Created `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business disposition for LTI-001 through LTI-006.
+- [x] Separated technical proposals from external legal, accounting, customs and provider confirmations.
+- [x] Identified the exact Phase 3 documents and controls that may need a controlled amendment after evidence and approval.
+- [ ] Obtain written Nepal legal/accounting/customs/provider responses.
+- [ ] Obtain Business Owner approval of the selected design directions.
+- [ ] Prepare and approve the controlled Phase 3 amendment; do not silently change approved documents.
 
 ## 6. Final approval criteria
 
