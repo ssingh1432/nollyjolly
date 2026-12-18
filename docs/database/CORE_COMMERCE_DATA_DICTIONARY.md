@@ -571,7 +571,7 @@ Additional indexes require a documented query path and query-plan evidence. Do n
 Exact tax/invoice fields, retention durations, staff role catalogue, provider-specific identifiers, courier data mapping, supplier/importer evidence, currency rounding and fractional quantity needs must be confirmed before migration design. These are not safe to invent.
 
 
-## 8. Additional launch-support tables
+## 11. Additional launch-support tables
 
 These tables support the approved launch operating model. Where a provider/legal decision is still open, the field is a proposed logical field and must be validated before migration approval.
 
@@ -678,34 +678,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | assigned_by | uuid | NN | FK profiles.id |
 | assigned_at | timestamptz | NN DEFAULT now() |  |
 
-## 9. Pricing, promotion and discount tables
-
-### variant_prices
-| Column | Type | Nullability/default | Rule |
-|---|---|---|---|
-| id | uuid | NN | PK |
-| variant_id | uuid | NN | FK product_variants.id |
-| currency_code | char(3) | NN DEFAULT 'NPR' |  |
-| selling_price | numeric(18,4) | NN | >= 0 |
-| compare_at_price | numeric(18,4) | nullable | >= selling_price when used |
-| effective_from | timestamptz | NN |  |
-| effective_until | timestamptz | nullable | > effective_from |
-| approval_reference | uuid | nullable | FK approval_requests.id |
-| created_by | uuid | NN | FK profiles.id |
-| created_at | timestamptz | NN DEFAULT now() | No overlapping effective prices for variant/currency |
-
-### price_history
-| Column | Type | Nullability/default | Rule |
-|---|---|---|---|
-| id | uuid | NN | PK |
-| variant_id | uuid | NN | FK product_variants.id |
-| old_price | numeric(18,4) | nullable |  |
-| new_price | numeric(18,4) | NN |  |
-| currency_code | char(3) | NN |  |
-| reason | text | NN |  |
-| changed_by | uuid | NN | FK profiles.id |
-| approved_by | uuid | nullable | FK profiles.id |
-| effective_at | timestamptz | NN | Append-only |
+## 12. Pricing, promotion and discount tables
 
 ### promotion_campaigns
 | Column | Type | Nullability/default | Rule |
@@ -753,18 +726,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | currency_code | char(3) | NN | Matches order |
 | rule_snapshot | jsonb | NN | Immutable applied-rule snapshot |
 
-## 10. Supplier, receipt and landed-cost tables
-
-### suppliers
-| Column | Type | Nullability/default | Rule |
-|---|---|---|---|
-| id | uuid | NN | PK |
-| supplier_code | text | NN | UQ |
-| legal_name | text | NN |  |
-| country_code | char(2) | NN | ISO country code |
-| supplier_state | text | NN DEFAULT 'prospect' | prospect/under_review/approved/suspended/closed |
-| risk_state | text | NN DEFAULT 'unassessed' |  |
-| created_at | timestamptz | NN DEFAULT now() |  |
+## 13. Supplier, receipt and landed-cost tables
 
 ### supplier_contacts
 | Column | Type | Nullability/default | Rule |
@@ -803,17 +765,6 @@ These tables support the approved launch operating model. Where a provider/legal
 | currency_code | char(3) | NN | NPR/INR/USD initially |
 | valid_from | date | NN |  |
 | valid_until | date | nullable | >= valid_from |
-
-### purchase_order_items
-| Column | Type | Nullability/default | Rule |
-|---|---|---|---|
-| id | uuid | NN | PK |
-| purchase_order_id | uuid | NN | FK purchase_orders.id |
-| variant_id | uuid | NN | FK product_variants.id |
-| description_snapshot | text | NN |  |
-| quantity_ordered | integer | NN | > 0 |
-| unit_cost | numeric(18,4) | NN | >= 0 |
-| currency_code | char(3) | NN | Matches purchase order |
 
 ### goods_receipts
 | Column | Type | Nullability/default | Rule |
@@ -872,7 +823,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | allocation_basis | numeric(18,6) | NN | >= 0; records basis used |
 | created_at | timestamptz | NN DEFAULT now() | Batch totals reconcile to source expenses |
 
-## 11. Delivery, returns and COD
+## 14. Delivery, returns and COD
 
 ### courier_providers
 | Column | Type | Nullability/default | Rule |
@@ -940,7 +891,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | status | text | NN DEFAULT 'expected' | expected/collected/remitted/received/reconciled/disputed |
 | settled_at | timestamptz | nullable |  |
 
-## 12. Customer consent and notification records
+## 15. Customer consent and notification records
 
 ### customer_consent_events
 | Column | Type | Nullability/default | Rule |
