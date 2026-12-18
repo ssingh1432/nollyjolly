@@ -35,7 +35,7 @@ Treat these as the current planning baseline, not as facts that cannot change. C
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
 - Initial capital is limited; avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
-Do not treat an assumption as confirmed merely because it appears here. Phase 1 must verify business operations, product priorities, legal setup, pricing, suppliers, logistics, payment options and budget.
+The Phase 1 business discovery baseline has been completed and approved. Treat the canonical `docs/business/DISCOVERY.md` as the source of truth for the current agreed baseline, assumptions and unresolved verification items. Do not reopen an approved discovery decision without new evidence or a clearly identified gap. Legal setup, pricing, suppliers, logistics, payment options and budget items explicitly marked for verification remain open until supported by current evidence.
 
 ## 3. Division of responsibilities and authority
 
