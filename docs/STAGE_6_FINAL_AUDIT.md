@@ -48,13 +48,13 @@ The repository contains 40 Markdown documents at the post-PR #10 baseline. Conte
 
 ### 3.3 Database/backend design traceability
 
-- [x] Stage 4 evidence records 93 data-dictionary tables.
-- [x] Schema catalogue contains the same 93 table names; Stage 4 reconciliation reported no missing or extra names.
-- [x] RLS/access-control design assigns policies and access outcomes to all 93 tables.
+- [x] Current branch recheck: the data dictionary contains 93 table definitions.
+- [x] Current branch recheck: all 93 dictionary table names match the schema catalogue; zero missing or extra table names.
+- [x] Current branch recheck: all 93 dictionary table names have corresponding RLS/access-control assignments; zero missing or extra table assignments.
 - [x] Public-column allow-list design and restricted direct-client access are recorded; row policies are not treated as a substitute for column grants.
 - [x] Actor references use explicit profile/service-principal foreign keys rather than a polymorphic actor identifier.
 - [x] Checkout quote, order-owned stock reservations, idempotency, webhook inbox lineage, inventory projections and COD evidence distinctions remain aligned in the approved design pack.
-- [x] DB-001 through DB-230 remain traceable in the decision history and traceability matrix.
+- [x] Current branch recheck: the historical decision file contains all 230 unique IDs DB-001 through DB-230, with no missing IDs; the Phase 3 traceability matrix maps the full decision range.
 - [x] The decision register now correctly records DB-007 and DB-008 as approved designs, not pending business approvals.
 - [ ] No implementation security, integration, concurrency or API contract tests have run; those are future implementation/release gates.
 
@@ -70,6 +70,7 @@ The repository contains 40 Markdown documents at the post-PR #10 baseline. Conte
 - [x] PR #10 was merged to `main`; the current audit baseline is `8de36d445a5c61aa5171752937c7141497fef794`.
 - [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
+- [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
 - [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
 - [x] Clarified in the master prompt that passwordless-first is a proposal pending LTI-002 advice and Business Owner approval; the current approved Supabase Auth baseline has not been silently replaced.
 
@@ -98,7 +99,7 @@ The canonical detailed issue register remains `docs/compliance/LEGAL_TECHNICAL_I
 
 ## 5. Known design conflict that must not be silently changed
 
-**LTI-001 is a material conflict between the approved Phase 3 COD workflow and the statutory treatment identified during Stage 5 legal source review.** The Phase 3 design currently uses independent business receipt evidence to represent money received by the business. The E-Commerce Act section 8(1) says payment to a delivery service provider on behalf of the business is deemed payment received by the business.
+**LTI-001 is a material conflict between the approved Phase 3 COD workflow and the statutory treatment identified during Stage 5 legal source review.** The Phase 3 design currently uses independent business receipt evidence to represent money received by the business and ties order completion to verified business receipt. The E-Commerce Act section 8(1) says payment to a delivery service provider on behalf of the business is deemed payment received by the business. The LTI proposal therefore affects both the customer payment projection and the point at which an order may be operationally completed while a courier settlement case remains open.
 
 The intended distinction is between:
 1. the customer's payment/discharge event when collection by an authorised courier is verified;
