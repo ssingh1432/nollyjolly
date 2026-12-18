@@ -47,6 +47,43 @@ These are logical domains inside the approved modular monolith, not separate mic
 - External provider events enter through a durable webhook inbox before they can change internal state.
 - Important business and security actions create audit events.
 
+### 3.1 Core entity relationship diagram
+
+```mermaid
+erDiagram
+  AUTH_USERS ||--|| PROFILES : maps_to
+  PROFILES ||--o| CUSTOMER_PROFILES : has
+  PROFILES ||--o| STAFF_MEMBERS : may_be
+  PROFILES ||--o{ CUSTOMER_ADDRESSES : owns
+  PROFILES ||--o{ CARTS : owns
+  PROFILES ||--o{ ORDERS : places
+  CATEGORIES ||--o{ PRODUCTS : primary_category
+  PRODUCTS ||--o{ PRODUCT_CATEGORIES : additionally_classified
+  CATEGORIES ||--o{ PRODUCT_CATEGORIES : includes
+  PRODUCTS ||--|{ PRODUCT_VARIANTS : has
+  PRODUCTS ||--o{ PRODUCT_MEDIA : displays
+  PRODUCT_VARIANTS ||--o{ VARIANT_PRICES : priced_by
+  PRODUCT_VARIANTS ||--o{ INVENTORY_BALANCES : stocked_as
+  WAREHOUSES ||--o{ INVENTORY_BALANCES : stores
+  PRODUCT_VARIANTS ||--o{ INVENTORY_MOVEMENTS : moves
+  WAREHOUSES ||--o{ INVENTORY_MOVEMENTS : records_at
+  CARTS ||--o{ CART_ITEMS : contains
+  PRODUCT_VARIANTS ||--o{ CART_ITEMS : selected
+  ORDERS ||--|{ ORDER_ITEMS : snapshots
+  ORDERS ||--o{ PAYMENT_ATTEMPTS : paid_by
+  PAYMENT_ATTEMPTS ||--o{ PAYMENT_EVENTS : receives
+  ORDERS ||--o{ SHIPMENTS : fulfilled_by
+  SHIPMENTS ||--o{ SHIPMENT_ITEMS : contains
+  SHIPMENTS ||--o{ TRACKING_EVENTS : tracks
+  ORDERS ||--o{ RETURN_REQUESTS : may_have
+  RETURN_REQUESTS ||--o{ RETURN_ITEMS : contains
+  SUPPLIERS ||--o{ PURCHASE_ORDERS : receives
+  PURCHASE_ORDERS ||--|{ PURCHASE_ORDER_ITEMS : contains
+  PURCHASE_ORDERS ||--o{ GOODS_RECEIPTS : received_by
+```
+
+The ERD is a core relationship view, not an exhaustive diagram of every approved future capability. Exact keys, nullability, delete behaviour and constraints are defined in the schema catalogue and core data dictionary.
+
 ## 4. Identity and ownership
 
 ### 4.1 Supabase Auth relationship
