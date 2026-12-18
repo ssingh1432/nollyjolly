@@ -107,7 +107,7 @@ A quote is not a stock reservation or price guarantee unless the workflow explic
 | POST /api/orders/{orderNumber}/change-requests | Customer/guest | Request cancellation or another allowed order change | request_type allow-list includes cancel/address_change/contact_change/quantity_change; create order_change_request; approval is not execution |
 
 
-| POST /api/orders/{id}/returns | Customer/guest | Request return/exchange | Policy/legal rules, evidence and eligible quantity |
+| POST /api/orders/{orderNumber}/returns | Customer/guest | Request return/exchange | Policy/legal rules, evidence and eligible quantity |
 | GET /api/account/returns | Customer | List own cases | Ownership |
 | POST /api/support/cases | Customer/guest | Create complaint/support case | Minimise data; link eligible order |
 | POST /api/products/{id}/questions | Customer/guest | Submit product question | Moderation and anti-spam |
