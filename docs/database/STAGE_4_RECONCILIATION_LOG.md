@@ -1,7 +1,7 @@
 # Stage 4 — Reconciliation and Technical Review Log
 
-**Status:** Reconciled documentation draft — final technical consistency checks passed; Business Owner approval is still required.  
-**Working branch:** `docs/phase-3-database-backend-reconciled`  
+**Status:** Completed and approved by the Business Owner; merged to `main` through PR #5 on 18 December 2026.  
+**Merged branch:** `docs/phase-3-database-backend-reconciled`  
 **Baseline:** Current `main` at the time the clean reconciliation branch was created.  
 **Boundary:** Documentation only. No application code, SQL migrations, database objects, integrations, infrastructure, provider accounts or deployments have been created or changed.
 
@@ -116,11 +116,11 @@ The integration/test document now specifies acceptance cases for:
 
 These tests are written specifications. They have not been executed because no database or application implementation exists.
 
-## 4. Remaining external dependencies and approval items
+## 4. Remaining external verification dependencies and deferred scope
 
 These items are explicitly documented and must be resolved before the affected implementation or release:
 
-1. **Business Owner approval:** DB-007 RLS design and DB-008 API/workflow design require explicit review and approval.
+1. **Implementation verification:** DB-007 RLS and DB-008 API/workflow designs are approved. Their negative authorization, integration and contract tests remain mandatory during later implementation, before release.
 2. **Nepal legal/accounting review:** consumer return/warranty wording, tax/invoice/credit-note fields, statutory numbering, retention, legal holds and cross-border data handling.
 3. **Provider onboarding:** official current eSewa/Khalti/bank/courier API versions, merchant eligibility, webhook signatures, tracking/COD mappings, fees and settlement evidence.
 4. **Supabase project creation:** verify Mumbai-region availability, plan, exposed-schema configuration, backup/PITR capability, pricing and supported server database-role/identity-context design.
@@ -144,18 +144,18 @@ The documentation reconciliation pass has resolved the identified cross-document
 - [x] Customer order routes and route-level permission controls align.
 - [x] Integration, migration, backup, restore and negative-test requirements are documented.
 - [x] DB-001 through DB-230 traceability is retained.
-- [ ] Business Owner reviews and explicitly approves the Stage 4 technical design.
+- [x] Business Owner reviewed and explicitly approved the Stage 4 technical design; PR #5 was merged to `main`.
 
-**Stage 4 is ready to be presented for Business Owner review, but is not formally approved or authorised for implementation.**
+**Stage 4 documentation is complete, formally approved and merged. Approval is for the design only; it does not authorise implementation.**
 
 ## 6. Absolute implementation boundary
 
 No coding, application development, SQL, migration generation/application, Supabase project creation, database object creation, R2 bucket creation, provider integration, infrastructure purchase, DNS change or deployment may begin until the full documentation programme is complete, consolidated, cross-audited and explicitly approved by the Business Owner.
 
 
-## 7. Business Owner review handoff
+## 7. Business Owner approval and merge record
 
-- Replacement draft PR: [#5 — Stage 4: Reconciled database and backend design](https://github.com/ssingh1432/nollyjolly/pull/5).
-- PR #5 is based on current `main`, targets `main`, and GitHub reports the merge state as clean/mergeable.
-- PR #5 is intentionally a **draft** and must not be merged until the Business Owner has reviewed the complete document set and explicitly approved Stage 4.
-- Historical PR #4 remains open and conflicted. It is not the review target and must not be merged.
+- Approved replacement PR: [#5 — Stage 4: Reconciled database and backend design](https://github.com/ssingh1432/nollyjolly/pull/5).
+- PR #5 was closed as merged on 18 December 2026. Merge commit: `29ee64bf80f81e96b67360bd8cfc9e596456feba`.
+- GitHub verification confirmed `main` points to the same merge commit.
+- Historical PR #4 remains open and conflicted. It was not merged and remains a separate historical branch; do not merge it.

@@ -1,0 +1,121 @@
+# Release and Launch Readiness Gate
+
+**Status:** Planning checklist; no release candidate or production environment exists.  
+**Final authority:** Business Owner alone gives the business go/no-go decision.  
+**Restriction:** This document does not authorise coding, infrastructure provisioning, production deployment or public launch.
+
+## 1. Release principles
+
+- Release only a reviewed, tested and traceable candidate.
+- Separate staging approval from production authorisation.
+- Use a limited pilot before broader public launch.
+- Do not release with unresolved critical security, payment, order, inventory, privacy or customer-rights defects.
+- Preserve rollback and reconciliation capability.
+- A successful deployment is not proof that the business is legally ready to trade.
+
+## 2. Legal and business readiness
+
+- [ ] Business registration and permitted trade activities confirmed.
+- [ ] PAN/VAT and accounting/invoicing treatment approved by Nepal accountant.
+- [ ] Department e-commerce listing completed and listing number recorded.
+- [ ] Business identity, contact, customer service and grievance details published.
+- [ ] Privacy and return/refund policies reviewed by Nepal counsel and published.
+- [ ] Consumer contract, delivery, cancellation, warranty and refund terms approved.
+- [ ] Online grievance mechanism works and 15-day handling is operationally assigned.
+- [ ] Importer-of-record, ownership/title, customs, tax and landed-cost chain evidenced.
+- [ ] Product-specific permits, labels, safety and authenticity evidence complete.
+- [ ] Stock storage location has written permission and applicable local approvals.
+- [ ] Payment gateway approval, merchant onboarding and settlement account verified.
+- [ ] Courier agreement, delivery coverage, COD remittance and liability terms approved.
+- [ ] Business Owner confirms budget, staffing, customer support and operating hours.
+
+## 3. Product and customer readiness
+
+- [ ] Product data, images, variants, origin, producer, safety, warranty and price are accurate.
+- [ ] Inventory counts and reservations are reconciled.
+- [ ] Preorder availability and expected delivery are clearly disclosed.
+- [ ] Delivery zones, charges, estimated times and exceptions are configured.
+- [ ] Nepali, English and Hindi content and saved-language behaviour are reviewed.
+- [ ] Guest and registered checkout work.
+- [ ] Customer support channels are staffed and escalation routes tested.
+- [ ] Transactional and promotional notification rules are separated; opt-outs work.
+- [ ] Customer complaints, returns, exchanges and refund procedures are rehearsed.
+
+## 4. Security, privacy and legal readiness
+
+- [ ] Threat model reviewed; critical/high risks mitigated or formally accepted.
+- [ ] Authentication, MFA, session recovery and staff offboarding tested.
+- [ ] RLS, grants, column allow-lists and server-side authorization pass negative tests.
+- [ ] Payment signatures, replay protection, idempotency and refund approvals tested.
+- [ ] Upload and object-storage access controls tested.
+- [ ] Secrets, CI permissions, dependencies and security headers reviewed.
+- [ ] AI tool permissions, prompt-injection containment and kill switch tested.
+- [ ] Data inventory, privacy notice, consent, retention and customer request workflows approved.
+- [ ] Incident response and transaction-suspension/public-notice interpretation reviewed by Nepal counsel.
+- [ ] Required security test report or authority evidence obtained if applicable.
+
+## 5. Technical and operational readiness
+
+- [ ] Staging environment isolated from production and uses synthetic data.
+- [ ] Production hosting/provider specifications, renewal costs, region and backups verified.
+- [ ] Reverse proxy choice and TLS/firewall/SSH configuration approved.
+- [ ] Monitoring, alerting, log redaction and escalation contacts configured.
+- [ ] Database backup and object recovery configured; isolated restore test passed.
+- [ ] Actual RPO/RTO measured and published; no unsupported guarantee.
+- [ ] Database migration and rollback plan reviewed.
+- [ ] Application rollback tested with payment/inventory side-effect controls.
+- [ ] Payment, courier, messaging and background-job failures have safe fallback procedures.
+- [ ] Domain/DNS and provider account recovery access confirmed.
+- [ ] Support, order processing, COD and finance reconciliation runbooks rehearsed.
+
+## 6. Quality evidence
+
+- [ ] Unit, integration, database, API contract and end-to-end tests pass.
+- [ ] Security and privacy negative tests pass.
+- [ ] Accessibility review against WCAG 2.2 AA target completed.
+- [ ] Performance targets measured under documented conditions.
+- [ ] Android, iOS, desktop and relevant HarmonyOS/browser compatibility checked.
+- [ ] Low-bandwidth and intermittent-network scenarios tested.
+- [ ] No open critical/high defects; accepted lower-severity defects have owner and due date.
+- [ ] Test evidence is attached to the release record and contains no sensitive data.
+
+## 7. Go/no-go and controlled rollout
+
+1. Technical lead presents release candidate, test evidence, known limitations, rollback plan and operational readiness.
+2. Legal/accounting adviser sign-offs and provider approvals are recorded.
+3. Operations operator confirms staffing, stock, delivery and support readiness.
+4. Business Owner reviews customer experience and commercial policy.
+5. Business Owner records explicit GO or NO-GO with date, release identifier and any conditions.
+6. If GO, release to a controlled pilot cohort or limited traffic first.
+7. Monitor orders, payment/COD reconciliation, complaints, errors, latency, stock and support load.
+8. Expand only after the pilot exit criteria are met and the Business Owner approves.
+
+## 8. Rollback triggers
+
+Consider immediate rollback or suspension of affected transactions for:
+- Unauthorised access or personal-data leakage.
+- Incorrect payment confirmation, duplicate charge/refund or settlement corruption.
+- Order/stock integrity failure or uncontrolled overselling.
+- Severe checkout failure or widespread inability to fulfil orders.
+- Data corruption or failed recovery.
+- Critical vulnerability or compromised deployment credentials.
+- Legal/provider direction requiring suspension.
+
+Rollback must not erase valid orders, payments, invoices or audit evidence. Database rollback must follow a reviewed migration strategy; where reversal is unsafe, restore forward with a corrective migration and reconcile all external effects.
+
+## 9. Approval record
+
+| Field | Required value |
+|---|---|
+| Release/version/commit | To be recorded |
+| Environment | Staging / production |
+| Test evidence location | To be recorded |
+| Legal/accounting sign-off | Reviewer, date, scope |
+| Security sign-off | Reviewer, date, scope |
+| Operations acceptance | Operator, date |
+| Known issues and mitigations | List |
+| Rollback owner and method | Named owner and tested method |
+| Business Owner decision | GO / NO-GO |
+| Decision date | To be recorded |
+
+No boxes may be marked complete without evidence. No production launch may be inferred from this template.

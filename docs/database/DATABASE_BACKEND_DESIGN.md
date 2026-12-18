@@ -1,15 +1,15 @@
 # NollyJolly — Database and Backend Design
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** In progress — proposed technical specifications; Business Owner review required  
+**Status:** Completed and approved by the Business Owner on 18 December 2026; design only  
 **Baseline:** Approved Phase 1 Business Discovery and Phase 2 Architecture Design  
-**Working branch:** `docs/phase-3-database-backend-reconciled`
+**Merged review:** [PR #5](https://github.com/ssingh1432/nollyjolly/pull/5) — merged to `main` on 18 December 2026
 
 > **Documentation only.** No Supabase project, database object, SQL migration, API route, application code, provider integration, VPS or production system has been created or changed by this design work. No coding or development is authorised.
 
 ## 1. Purpose
 
-This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md). Internal reconciliation findings are tracked in [STAGE_4_RECONCILIATION_LOG.md](STAGE_4_RECONCILIATION_LOG.md); this log is a review aid, not an approved technical specification.
+This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md). Stage 4 reconciliation and approval evidence is recorded in [STAGE_4_RECONCILIATION_LOG.md](STAGE_4_RECONCILIATION_LOG.md). The reconciled technical specifications in this design pack are approved design artifacts, not implementation evidence.
 
 ## 2. Authoritative Phase 3 specifications
 
@@ -53,10 +53,10 @@ The design follows the approved architecture:
 |---|---|
 | Business and architecture baseline | Approved in Phases 1 and 2 |
 | Database engine and identity provider | Approved direction: PostgreSQL/Supabase and Supabase Auth |
-| Domain model | Reconciled proposed design; owner review required |
-| Relational schema and field dictionary | Reconciled across 93 tables and all field names; owner review required |
-| RLS and permission matrix | 93/93 table assignments with explicit client grant outcomes and safe projections; DB-007 awaits owner approval and implementation security tests |
-| API and workflow contracts | Reconciled checkout/order/payment/COD/inventory/procurement and customer order identifiers; DB-008 awaits owner approval and implementation contract tests |
+| Domain model | Reconciled design; Business Owner approved 18 December 2026 |
+| Relational schema and field dictionary | Reconciled across 93 tables and all field names; Business Owner approved 18 December 2026 |
+| RLS and permission matrix | 93/93 table assignments with explicit client grant outcomes and safe projections; DB-007 design approved; implementation security tests remain required |
+| API and workflow contracts | Reconciled checkout/order/payment/COD/inventory/procurement and customer order identifiers; DB-008 design approved; implementation contract tests remain required |
 | Integration, storage, migration and test strategy | Proposed; provider/plan-specific verification remains open |
 | Legal/tax/invoice/retention rules | Require qualified Nepal professional review |
 | Provider API details | Require official current documentation and merchant/provider onboarding |
@@ -69,23 +69,23 @@ The design follows the approved architecture:
 3. The workflow document is the source of truth for state transitions and transactional invariants.
 4. API contracts must implement the workflow and permission rules; they may not weaken them.
 5. Integration events must enter through verified, deduplicated inbox processing and leave through the transactional outbox.
-6. Any discrepancy between documents must be recorded and resolved before Phase 3 approval; engineers must not choose whichever interpretation is easiest.
+6. Any discrepancy between documents must be recorded and resolved before implementation; engineers must not choose whichever interpretation is easiest.
 7. Changes to approved business or architecture decisions require a documented proposal, impact analysis and Business Owner approval.
-8. Technical defaults in these proposed specifications are not approved implementation authority until reviewed and accepted.
+8. Technical design decisions in this pack are approved for documentation purposes; they do not authorise implementation.
 
-## 6. Phase 3 completion criteria
+## 6. Phase 3 completion criteria and approval record
 
-Phase 3 is not complete until:
-- The domain model and ERD cover launch-critical and approved extension domains.
-- Every launch-critical table has a complete typed field dictionary, nullability/defaults, keys, relationships, checks, indexes, sensitivity, retention and deletion behaviour.
-- Every exposed table has explicit grants/RLS policy design and negative authorization tests.
-- Checkout, order, payment, COD, inventory, procurement, returns and refund state machines are unambiguous.
-- API contracts match the workflows and permissions.
-- Webhook, outbox, job, storage and provider failure behaviour is specified.
-- Migration, seed, backup, restore, rollback/forward-fix and test plans are complete.
-- All open decisions and professional/provider verification dependencies are visible.
-- Cross-document consistency checks pass and the Business Owner explicitly approves the Phase 3 design.
+The following design-phase criteria were reviewed and accepted:
+- [x] The domain model and ERD cover launch-critical and approved extension domains.
+- [x] Every launch-critical table has a complete typed field dictionary, nullability/defaults, keys, relationships, checks, indexes, sensitivity, retention and deletion behaviour.
+- [x] Every exposed table has explicit grants/RLS policy design and negative authorization test specifications (execution remains a later implementation gate).
+- [x] Checkout, order, payment, COD, inventory, procurement, returns and refund state machines are specified.
+- [x] API contracts match the workflows and permissions.
+- [x] Webhook, outbox, job, storage and provider failure behaviour is specified.
+- [x] Migration, seed, backup, restore, rollback/forward-fix and test plans are specified.
+- [x] All open decisions and professional/provider verification dependencies are visible.
+- [x] Cross-document consistency checks passed and the Business Owner explicitly approved the Phase 3 design on 18 December 2026; PR #5 was merged to `main`.
 
 ## 7. Explicit boundary
 
-Completing or approving this design pack does not by itself authorise application coding, Supabase project creation, SQL execution, migration application, R2 bucket creation, provider configuration, infrastructure purchase, DNS changes or production deployment. The entire documentation programme and final cross-document audit must be approved before any coding or development begins.
+Approval of this design pack does not authorise application coding, Supabase project creation, SQL execution, migration application, R2 bucket creation, provider configuration, infrastructure purchase, DNS changes or production deployment. The entire documentation programme and final cross-document audit must be approved before any coding or development begins.

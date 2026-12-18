@@ -1,6 +1,6 @@
 # NollyJolly — Master Delivery and Documentation Plan
 
-**Current status (18 December 2026):** Phase 1 Business Discovery is completed and approved. Phase 2 Architecture is completed and approved. Phase 3 Database & Backend design is in progress. The owner has directed that the entire documentation set must be completed, consolidated, reconciled and reviewed phase by phase before any application coding begins.
+**Current status (18 December 2026):** Phase 1 Business Discovery, Phase 2 Architecture and Phase 3 Database & Backend design are completed and approved. Stage 4 was approved by the Business Owner and merged to `main` through PR #5 on 18 December 2026. Stage 5 — Security, Legal, Operations, Deployment and Testing documentation — is now in progress. The complete documentation set must be consolidated, reconciled, reviewed and explicitly approved before any application coding begins.
 
 ## 1. How to use this plan
 
@@ -19,12 +19,13 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 |---|---|---|
 | 1 | Business discovery and MVP scope | **Completed and approved** |
 | 2 | Architecture and technical design | **Completed and approved** |
-| 3 | Database and backend design | **Documentation in progress — no implementation** |
+| 3 | Database and backend design | **Completed and approved — documentation only; no implementation** |
 | 4–17 | Remaining product, implementation, compliance, QA and launch phases | Not started; documentation requirements must be prepared before coding |
 
 Canonical approved records:
 - Phase 1 business baseline: `docs/business/DISCOVERY.md`.
 - Phase 2 architecture: `docs/architecture/ARCHITECTURE_DESIGN.md`.
+- Phase 3 database/backend design: `docs/database/DATABASE_BACKEND_DESIGN.md` (approved and merged through PR #5; design only).
 - Project-wide operating instructions: `PROJECT_MASTER_PROMPT.md`.
 
 ## 3. Documentation consolidation stages
@@ -32,15 +33,15 @@ Canonical approved records:
 1. **Master prompt alignment — completed.** Reconcile the controlling project instructions with approved decisions and the documentation-first rule.
 2. **Business discovery and requirements consolidation — completed.** Make the approved Phase 1 baseline complete and canonical; reconcile README, master plan and decision register; list unresolved business/legal/provider verification items.
 3. **Architecture and technical documentation consolidation — completed.** Reconcile architecture summaries, topology, infrastructure assumptions, environments, integration boundaries, costs, reliability and deployment direction with the approved architecture document.
-4. **Database and backend design — in progress (documentation only).** Complete schema/domain model, data dictionary, constraints, RLS, role matrix, API contracts, state machines, jobs/webhooks, storage, migrations, backup/restore and tests. Keep the Phase 3 working branch separate until review.
-5. **Security, legal, operations, deployment and testing documentation — pending.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness.
+4. **Database and backend design — completed and approved (documentation only).** The reconciled design pack was approved and merged to `main` through PR #5 on 18 December 2026. No implementation was authorized.
+5. **Security, legal, operations, deployment and testing documentation — in progress.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness. Canonical working documents include `SECURITY.md`, `docs/security/THREAT_MODEL.md`, `docs/privacy/DATA_GOVERNANCE.md`, `docs/privacy/RETENTION_SCHEDULE.md`, `docs/compliance/NEPAL_CHECKLIST.md`, `docs/operations/RUNBOOK.md`, `docs/operations/INCIDENT_RESPONSE.md`, `docs/operations/BACKUP_RESTORE.md`, `DEPLOYMENT.md`, `docs/testing/TEST_STRATEGY.md` and `docs/operations/RELEASE_READINESS.md`; progress and verification are tracked in `docs/STAGE_5_RECONCILIATION_LOG.md`.
 6. **Full cross-document audit and final approval — pending.** Check every canonical source, resolve contradictions, verify links and decision traceability, publish an unresolved-items register and obtain explicit approval of the complete documentation set.
 
 ## 4. Eventual 17-phase delivery roadmap
 
 1. **Business Discovery & MVP Scope** — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and launch plan. Exit document: `docs/business/DISCOVERY.md`. Completed and approved.
 2. **Architecture & Technical Design** — topology, environments, integrations, cost model, threat model and final decisions. Exit document: `docs/architecture/ARCHITECTURE_DESIGN.md`. Completed and approved.
-3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. No SQL migrations, database objects or application code are created in this documentation phase.
+3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. Documentation completed and approved through PR #5; no SQL migrations, database objects or application code were created.
 4. **Authentication & Accounts** — customer login/recovery, staff roles, permissions and session security.
 5. **Storefront** — responsive home, categories, search, product pages, media and SEO.
 6. **Cart, Checkout & Orders** — server-calculated totals, stock checks, order lifecycle and confirmation.

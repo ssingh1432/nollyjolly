@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery and Phase 2 architecture are approved. Phase 3 database/backend design is in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged to `main` through PR #5 on 18 December 2026. Stage 5 security, legal, operations, deployment and testing documentation is now in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
@@ -42,6 +42,14 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Nepal legal/compliance checklist](docs/compliance/NEPAL_CHECKLIST.md)
 - [Deployment planning](DEPLOYMENT.md)
 - [Operations runbook](docs/operations/RUNBOOK.md)
+- [Security threat model](docs/security/THREAT_MODEL.md)
+- [Data governance and privacy design](docs/privacy/DATA_GOVERNANCE.md)
+- [Data retention and deletion schedule](docs/privacy/RETENTION_SCHEDULE.md)
+- [Incident response plan](docs/operations/INCIDENT_RESPONSE.md)
+- [Backup and disaster recovery](docs/operations/BACKUP_RESTORE.md)
+- [Test strategy](docs/testing/TEST_STRATEGY.md)
+- [Release and launch readiness](docs/operations/RELEASE_READINESS.md)
+- [Stage 5 reconciliation log](docs/STAGE_5_RECONCILIATION_LOG.md)
 
 The detailed subject document is the source of truth. Short summaries elsewhere should link to it rather than repeat and drift.
 

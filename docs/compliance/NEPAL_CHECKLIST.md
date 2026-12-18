@@ -1,29 +1,175 @@
 # Nepal Legal and Compliance Checklist
 
-This is an issue-spotting checklist, not legal, tax or accounting advice. Applicability depends on business form, products, turnover, import route and payment arrangements. Confirm with relevant Nepal authorities and a qualified local lawyer/accountant before launch.
+**Status:** Planning and issue-spotting document; not legal, tax or accounting advice.  
+**Market:** Nepal; initial operations planned for Kathmandu Valley.  
+**Business model:** Single-vendor retail. The proposed proprietor and business registration are not yet legally completed.  
+**Last source review:** 18 December 2026.  
+**Approval:** All applicability conclusions, policies and launch evidence require review by qualified Nepal-based legal and tax professionals and the relevant authorities.
 
-## Business and tax
-- Confirm business registration and local/municipal requirements.
-- Confirm PAN, VAT registration threshold/obligations and invoicing rules.
-- Confirm accounting, record retention and tax filing duties.
-- Check product-specific permits.
+## 1. Non-negotiable pre-launch gate
 
-## E-commerce and consumer
-- Validate applicable e-commerce registration/listing and disclosure requirements.
-- Publish accurate business identity/contact details.
-- Set transparent prices, delivery charges, availability, cancellation, return, exchange, warranty and refund terms.
-- Avoid misleading claims/images; provide complaint/support process.
+Do not accept public orders or conduct commercial e-commerce until the business is properly registered and authorised for the intended trade, the applicable Department of Commerce, Supplies and Consumer Protection e-commerce listing is completed, and the legal owner has approved the public policies.
 
-## Privacy
-- Map personal data collected and purpose; publish privacy and retention notices.
-- Limit access; secure transfers and credentials; define breach response.
-- Review consent/messaging requirements and applicable data-rights processes.
+The Electronic Commerce Act, 2081 states that a duly registered and authorised firm/company/institution may engage in e-commerce subject to the Act (section 3). It requires an electronic platform and listing through the Department's portal (sections 4–5). The official E-Commerce Directive, 2082 says e-commerce firms must list on the Department portal and identifies supporting documents. This is a launch blocker, not a later administrative task.
 
-## Imports and payments
-- Confirm importer responsibilities/documentation with export-import partner.
-- Validate customs classification, duties, VAT, labeling, standards and restricted goods per category.
-- Retain purchase, freight, customs and agent records for landed-cost calculations.
-- Confirm gateway merchant onboarding, settlement, fees and refunds from provider; do not assume personal wallets can collect commercial payments.
-- Document COD collection and reconciliation.
+## 2. E-commerce Act and Directive — specific design requirements
 
-For each applicable requirement, record authority/provider, source, date checked, conclusion, adviser, owner and review date. Re-check when law or operations change.
+### 2.1 Business identity and platform listing
+
+- Confirm the correct legal form, proprietor identity, registration authority, registered business address and permitted trading activities.
+- Confirm PAN and whether/when VAT registration is required.
+- Confirm the correct Department portal listing category and required application evidence.
+- Determine and document whether NollyJolly is a **list-based e-commerce business entity** under Act section 2(o), given the intended single-vendor model and ownership of goods. Do not assume the classification until the legal owner/adviser confirms the actual inventory title and importer/reseller chain.
+- Prepare the domain ownership proof or hosting agreement required by Directive 2082 for a private platform.
+- Prepare the privacy-protection policy and return policy required by the Directive.
+- Confirm whether an electronic invoice authorisation is required for the proposed invoicing method and obtain it before claiming or issuing authorised e-invoices.
+- Confirm whether a cybersecurity test report is required under any currently issued government cybersecurity standard; obtain the current standard and testing scope from the relevant authority.
+- Retain the listing application, supporting documents, approval/listing number and portal correspondence.
+
+### 2.2 Public platform disclosures
+
+Design a persistent, easy-to-find business information page and footer containing the legally required details, including as applicable:
+
+- Platform and business name.
+- Business address, registration authority and registration certificate number.
+- Registered office, head office, branches and outlets.
+- Any activity-specific licence.
+- Whether the platform is list-based or intermediary.
+- PAN/VAT number.
+- Business contact details, customer-service contacts and grievance contact.
+- Department e-commerce listing number.
+
+Act section 4(3) requires platform details to be updated within 48 hours after a relevant change. Section 5(4) requires portal outlet details to be updated within seven days after a branch/outlet change. The Directive also addresses updates to firm details and outlets; counsel should reconcile the exact portal update process and deadline for each type of change.
+
+### 2.3 Product and offer disclosures
+
+Every product page and order confirmation design must support accurate, accessible disclosure of:
+
+- Product name, nature, design, trademark, image, weight/material or other relevant characteristics.
+- Final selling price including applicable tax.
+- Delivery and other additional charges.
+- Safe-use precautions and material warnings.
+- Delivery date/time or a realistic delivery period.
+- Available payment methods.
+- Warranty/guarantee period and conditions, if any.
+- Manufacturer/producer or supplier identity as legally required.
+- Country of production/processing for imported goods.
+- Post-sale conditions.
+- Whether the item is returnable, return conditions and time limit.
+- Whether the order can be cancelled before dispatch and how.
+- Manufacture/expiry dates and other required product conditions.
+- Main contract terms in language understandable to the general public.
+- Customer reviews, ratings, complaints and feedback handling mechanism.
+
+Do not publish a product if required origin, safety, warranty, authenticity or regulatory information is unknown. Do not use misleading images, claims, false reviews or unverified product specifications.
+
+### 2.4 Order contract, delivery, returns and refunds
+
+- Make delivery, cancellation, return, exchange, warranty, guarantee and refund terms clear before the customer commits to an order (Act section 7).
+- Preserve the terms and product description that applied when the order was placed.
+- The Act section 10 addresses goods/services that do not conform to the description; section 15(h) addresses list-based sellers' obligations for non-conforming, late or defective goods. The exact interaction with consumer-protection rules, product categories, used/soiled goods and change-of-mind cases requires a written Nepal legal opinion.
+- Do not create a blanket “no returns under any circumstances” rule.
+- Keep defective, damaged, incorrect, late, misdescribed, warranty and change-of-mind cases distinct in policy and workflow.
+- The business remains responsible for delivery to the contracted place/time even when a courier is used (Act section 18). Courier contracts do not remove the business's customer-facing responsibility.
+- Ensure the support team can register, investigate and respond to grievances. Act section 33 requires the business to decide on a grievance within 15 days and provide written information; the Directive requires an online grievance mechanism.
+
+### 2.5 Payments, invoices and records
+
+- Use only payment instruments/providers permitted under prevailing payment and settlement law. The Directive states that e-commerce businesses must use digital payment gateways approved by Nepal Rastra Bank; verify the current approval status and merchant eligibility directly with NRB/provider before onboarding.
+- Act section 8 requires an electronic or physical invoice and payment receipt to be provided immediately upon payment, with a record maintained.
+- The Directive states that an electronic invoice is mandatory where payment is made in cash. Confirm the exact invoice format, authorisation and implementation requirements with the tax authority/accountant.
+- The Directive states that refunds under the referenced Act section 10(4) are to be made within seven days. Obtain legal/accounting confirmation of the trigger, calculation, payment method and how the rule interacts with other refund situations.
+- Maintain a traceable record of order, invoice, payment, refund, COD collection, courier remittance and business receipt.
+- The Directive specifies at least five years for transaction records, invoices, consumer grievances/resolutions and Department inspection/supervision records. Confirm whether tax, accounting, customs, employment or litigation rules require longer retention; apply the longest applicable period and legal holds.
+
+### 2.6 Privacy and cybersecurity
+
+- Act section 12 requires confidentiality of personal information and restricts disclosure/use except as permitted by law; it also protects user access to and ability to enter/modify personal information and deactivate identity-related sources.
+- The Directive requires passwords, phone/mobile numbers, addresses, dates of birth and other sensitive authentication-related personal details to be stored encrypted, and requires appropriate technical/management safeguards for other personal information.
+- The Directive states that if unauthorised access, information leakage or a platform malfunction occurs, transactions are to be stopped until recovery and the matter publicly disclosed. The exact scope, decision authority, publication channel, timing and resumption criteria must be validated with counsel and the Department before the incident procedure is finalised.
+- Maintain incident evidence, access logs, recovery records and customer communications without exposing credentials or unnecessary personal information.
+- Apply the Privacy Act, 2075 and any other applicable privacy/data rules; obtain a local legal review of collection, consent, disclosure, processor contracts, retention, cross-border hosting and customer rights.
+
+## 3. Other Nepal legal and regulatory workstreams
+
+| Workstream | Required validation and evidence | Gate |
+|---|---|---|
+| Business registration | Correct proprietor/firm form, registration authority, trade scope, address/storage permission, renewals and local/municipal requirements | Before listing or trading |
+| PAN/VAT/tax | PAN, VAT applicability/threshold, invoice type and authorisation, tax treatment of discounts/returns, accounting records, filing and withholding duties | Before commercial activity |
+| Consumer protection | Product quality, labels, pricing, unfair practices, returns, warranty, compensation, complaints and advertising | Before policies/catalogue approval |
+| Privacy | Personal data inventory, notices, consent, access/correction/deletion handling, processor sharing, security and incident obligations | Before collecting customer data |
+| Payments | NRB-authorised provider status, merchant onboarding, settlement account ownership, fees, refund/chargeback rules and reconciliation | Before payment activation |
+| Imports/customs | Importer of record, HS classification, customs duty/VAT, customs declarations, valuation, country of origin, freight, clearance and ownership transfer | Before purchasing/importing |
+| Product approvals | Product-specific licence/standards/label requirements for electronics, chargers, batteries, wireless devices, cosmetics, food-contact or other regulated goods | Before listing each regulated SKU |
+| Supplier/importer contract | Written authority, invoice chain, title transfer, warranty, authenticity, defect/recall responsibility, customs evidence and tax treatment | Before sourcing through agent |
+| Employment | Labour registration/contract, wages, hours, leave, social security and workplace duties if staff are hired | Before hiring |
+| Intellectual property | Brand/name clearance, domain/trademark rights, product image permissions, counterfeit controls and takedown process | Before public branding/listing |
+| Local premises | Landlord written consent, permitted storage/warehouse use, fire/safety, local business and zoning requirements | Before storing commercial stock |
+
+## 4. Importer and inventory ownership verification
+
+The current plan expects a third-party importer/freight forwarder to clear imported goods under its own name and invoice NollyJolly. Do not treat this arrangement as approved until a Nepal customs/tax adviser confirms:
+
+1. Who is the importer of record and who is legally responsible for customs declarations and duties.
+2. Whether the importer can lawfully import the exact product categories and quantities.
+3. The document proving transfer of title to NollyJolly and when that transfer occurs.
+4. Which entity issues the commercial invoice and what NollyJolly records as purchase cost.
+5. Whether the arrangement is agency, resale, freight forwarding or another legal structure.
+6. How customs duty, VAT, freight, insurance, clearance and other landed costs are evidenced and allocated.
+7. Who is responsible for product certification, labels, safety, recalls, warranty and counterfeit claims.
+8. Whether the arrangement changes NollyJolly's status or disclosures under the E-Commerce Act.
+
+No product may be sold as NollyJolly-owned stock until the ownership and documentation chain is clear.
+
+## 5. Legal source register
+
+Primary sources checked for this planning pass (18 December 2026):
+
+- Electronic Commerce Act, 2081 — Nepal Law Commission official PDF: https://giwmscdnone.gov.np/media/files/E-Commerce%20Act%2C%202081_yr7k9o5.pdf
+- Electronic Commerce Act, 2081 — Nepal Law Commission official landing page: https://www.lawcommission.gov.np/content/13517/electricity-trade--e-workers--act--2081/
+- Electronic Commerce Directive, 2082 — official Ministry/Department PDF: https://giwmscdnone.gov.np/media/pdf_upload/ecommerce-directives_8errkt4.pdf
+- Consumer Protection Act, 2075 — Nepal Law Commission: https://lawcommission.gov.np/content/12167/
+- Privacy Act, 2075 — Nepal Law Commission: https://lawcommission.gov.np/content/12261/the-privacy-act-2075/
+- Electronic Transactions Act, 2063 — Nepal Law Commission: https://lawcommission.gov.np/content/13397/electronic--electronic--traded-international-act--2063/
+- Nepal Law Commission Acts collection (includes VAT Act and Income Tax Act listings): https://lawcommission.gov.np/category/nepal-act-volume/?page=8
+
+The English E-Commerce Act PDF is an official published English text. The Directive source is an official Nepali-language document; have a qualified Nepali legal professional confirm interpretation and any subsequent amendments, notices or standards. The source list is not proof that every applicable regulation has been identified.
+
+## 6. Required legal review register
+
+| ID | Question / evidence required | Responsible reviewer | Status |
+|---|---|---|---|
+| LEG-001 | Confirm firm registration form, local authority, permitted activities and proprietor details | Nepal business lawyer / registration adviser | Open |
+| LEG-002 | Confirm list-based classification and legal title to stock under the importer arrangement | Nepal commercial/customs lawyer | Open |
+| LEG-003 | Confirm Department e-commerce listing process, exact documents and current portal requirements | Business owner / Department adviser | Open |
+| LEG-004 | Confirm PAN/VAT status, thresholds, invoices, e-invoice authorisation and accounting treatment | Nepal tax accountant | Open |
+| LEG-005 | Approve consumer terms, return/exchange/warranty/refund matrix by product category | Nepal consumer-law lawyer | Open |
+| LEG-006 | Confirm seven-day refund rule scope and payment execution procedure under Directive 2082 | Nepal lawyer / accountant | Open |
+| LEG-007 | Confirm grievance handling, 15-day response process and online mechanism | Nepal lawyer | Open |
+| LEG-008 | Approve privacy notice, consent, processor disclosures, cross-border hosting and data-rights process | Nepal privacy lawyer | Open |
+| LEG-009 | Confirm incident transaction-stop and public-notice obligations and resumption approval | Nepal lawyer / Department | Open |
+| LEG-010 | Confirm five-year minimum record retention and any longer tax/customs/litigation retention | Nepal accountant / lawyer | Open |
+| LEG-011 | Verify payment gateway approval, merchant eligibility and settlement arrangements | NRB/provider / bank | Open |
+| LEG-012 | Confirm product-specific permits, standards, labelling and import restrictions for each SKU | Relevant regulator / customs adviser | Open |
+| LEG-013 | Confirm rented-home stock storage and municipal/fire/safety permissions | Local authority / lawyer | Open |
+| LEG-014 | Confirm trademark, brand, images and supplier authenticity rights | IP lawyer / business owner | Open |
+
+## 7. Launch evidence checklist
+
+- [ ] Business registration and permitted activity evidence.
+- [ ] PAN/VAT and tax-accounting setup confirmed.
+- [ ] Department e-commerce listing number and portal evidence.
+- [ ] Public business identity, contact and grievance details published.
+- [ ] Privacy policy and return/refund policy reviewed and published.
+- [ ] Product disclosures and origin/producer information complete.
+- [ ] Consumer contract, delivery, cancellation, warranty and refund wording approved.
+- [ ] Online grievance registration and 15-day handling process tested.
+- [ ] Invoice and receipt process confirmed for digital and cash/COD transactions.
+- [ ] NRB-approved payment gateway and merchant account verified.
+- [ ] Importer/title/customs/tax evidence accepted by adviser.
+- [ ] Product-specific approvals and safety evidence collected.
+- [ ] Security test and incident response requirements confirmed.
+- [ ] Record retention, access controls and legal-hold process documented.
+- [ ] Written legal and accounting sign-off recorded with reviewer, date and scope.
+
+**No launch approval is implied by this checklist.** Any item not evidenced remains open and must be resolved or formally assessed by qualified advisers before the affected activity begins.
