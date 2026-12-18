@@ -944,3 +944,95 @@ These tables support the approved launch operating model. Where a provider/legal
 | failure_code | text | nullable | Safe code only |
 | attempted_at | timestamptz | NN DEFAULT now() | Append-only |
 
+
+
+## 16. Additional customer and order-control records
+
+### brands
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| name | text | NN |  |
+| slug | text | NN | UQ |
+| website_url | text | nullable | Validated URL |
+| verification_state | text | NN DEFAULT 'unverified' | unverified/verified/disputed |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### guest_order_access_tokens
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| token_hash | text | NN | UQ; raw token never stored |
+| purpose | text | NN | view_order/request_support/request_change |
+| verified_channel | text | NN | email/phone |
+| issued_at | timestamptz | NN DEFAULT now() |  |
+| expires_at | timestamptz | NN |  |
+| last_used_at | timestamptz | nullable |  |
+| revoked_at | timestamptz | nullable | Revoke on suspicious use or customer request |
+
+### order_change_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| requester_customer_id | uuid | nullable | FK profiles.id; guest uses verified capability |
+| request_type | text | NN | cancel/address_change/contact_change/quantity_change/other |
+| requested_change | jsonb | NN | Strictly validated allow-listed fields |
+| reason | text | NN |  |
+| status | text | NN DEFAULT 'requested' | requested/under_review/approved/rejected/executed/expired |
+| reviewed_by | uuid | nullable | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| resolved_at | timestamptz | nullable | Approval is distinct from execution |
+
+### order_documents
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| document_type | text | NN | invoice/receipt/credit_note/dispatch_note/other |
+| document_number | text | nullable | Unique within legally defined document series |
+| document_state | text | NN DEFAULT 'draft' | draft/issued/voided/superseded |
+| object_key | text | nullable | Private generated document |
+| currency_code | char(3) | NN |  |
+| totals_snapshot | jsonb | NN | Immutable issued values |
+| issued_at | timestamptz | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() | Invoice numbering/tax fields subject to Nepal accountant/legal approval |
+
+### delivery_rate_rules
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| delivery_zone_id | uuid | NN | FK delivery_zones.id |
+| rule_key | text | NN |  |
+| fee_amount | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| free_delivery_minimum | numeric(18,4) | nullable | Owner-approved threshold |
+| effective_from | timestamptz | NN |  |
+| effective_until | timestamptz | nullable |  |
+| approval_reference | uuid | nullable | FK approval_requests.id |
+| is_active | boolean | NN DEFAULT false | Activate only after owner approval |
+
+### preorder_rules
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| maximum_preorder_quantity | integer | NN | > 0; owner-approved cap |
+| supplier_commitment_reference | uuid | nullable | Must refer to validated supply/PO evidence |
+| expected_availability_date | date | nullable | Estimate, not guaranteed promise |
+| customer_terms_version | text | NN |  |
+| status | text | NN DEFAULT 'draft' | draft/review/approved/active/paused/closed |
+| approved_by | uuid | nullable | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() | No preorder sale before approval |
+
+### preorder_allocations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| preorder_rule_id | uuid | NN | FK preorder_rules.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | NN | > 0 |
+| status | text | NN DEFAULT 'reserved' | reserved/confirmed/fulfilled/cancelled |
+| created_at | timestamptz | NN DEFAULT now() | Enforce approved quantity cap transactionally |
+
