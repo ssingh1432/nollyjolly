@@ -25,6 +25,7 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 Canonical approved records:
 - Phase 1 business baseline: `docs/business/DISCOVERY.md`.
 - Phase 2 architecture: `docs/architecture/ARCHITECTURE_DESIGN.md`.
+- Phase 3 database/backend design: `docs/database/DATABASE_BACKEND_DESIGN.md` (approved and merged through PR #5; design only).
 - Project-wide operating instructions: `PROJECT_MASTER_PROMPT.md`.
 
 ## 3. Documentation consolidation stages
