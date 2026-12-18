@@ -224,6 +224,7 @@
 | guest_session_hash | text | nullable | Hash only; never raw guest token |
 | status | text | NN DEFAULT 'active' | CHECK active/converted/expired/abandoned |
 | currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| version | bigint | NN DEFAULT 1 | Incremented atomically on every cart mutation; supports optimistic concurrency |
 | expires_at | timestamptz | NN |  |
 | created_at | timestamptz | NN DEFAULT now() | Exactly one of customer_id or guest_session_hash |
 
