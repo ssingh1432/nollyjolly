@@ -97,6 +97,10 @@ Exact monetary thresholds, eligible approver roles, cooling-off periods and noti
 | Audit/security events | DENY | DENY | security permission, narrowly filtered | authorised owner/security view | append-only writer only |
 | Staff/roles/permissions/approvals | DENY | DENY | own access information only; no self-grant | owner/delegated access admin | no general access |
 | Reporting/exports | DENY | own permitted summaries | permission and scope | owner-authorised | curated aggregate jobs |
+| Guest access tokens and order-change requests | DENY | no direct token-table access; own request results only through server | assigned order/support permission | authorised access, audited | token issuance/expiry jobs only |
+| Invoices/order documents | DENY | own order documents through server-authorised access | finance/order permission and scope | authorised access, audited | document-generation job only |
+| Notification preferences | DENY | own preferences only | assigned support permission, masked | authorised access, audited | delivery job reads only required preference |
+| Notification outbox/attempts | DENY | DENY direct | DENY direct | restricted operational view | notification worker only |
 
 This matrix is the intended policy outcome. Every table must be mapped to a concrete SELECT/INSERT/UPDATE/DELETE policy or have direct client access revoked and be accessed only through a documented server route. No table may be left with accidental default access.
 
