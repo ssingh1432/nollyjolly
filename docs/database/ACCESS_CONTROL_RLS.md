@@ -52,6 +52,32 @@ Permissions use the form module.resource.action, for example:
 - data.export.approve
 - system.configuration.manage
 
+- public.catalog.read
+- identity.phone.challenge
+- identity.phone.verify
+- identity.account.link
+- customer.profile.read
+- customer.profile.update
+- customer.session.read
+- customer.session.revoke
+- cart.read
+- cart.mutate
+- checkout.quote
+- checkout.order.place
+- guest.order_access.challenge
+- guest.order_access.verify
+- guest.order_access.read
+- customer.order.read
+- customer.order.change.request
+- customer.return.read
+- customer.return.request
+- customer.support.create
+- customer.product_question.create
+- customer.payment.initiate
+- customer.payment_status.read
+- integration.payment_webhook.receive
+- orders.refund.execute
+
 These are examples of a permission vocabulary, not a final role grant. The final permission catalogue must be reviewed against the actual admin workflows.
 
 Roles are bundles of permissions. A role assignment also has scope:
