@@ -19,11 +19,13 @@ This document is the entry point for the database/backend design pack. It gives 
 | [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Exhaustive table and field-name catalogue; detailed SQL types are in the data dictionary |
 | [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Canonical typed fields, nullability, defaults, field rules and relationships for the launch-support schema |
 | [INDEX_AND_CONSTRAINT_CATALOG.md](INDEX_AND_CONSTRAINT_CATALOG.md) | Exact uniqueness, check, foreign-key indexing, concurrency and currency integrity rules |
-| [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) | Maps DB-001 through DB-230 to design documents and open closure items |
+| [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) | Maps DB-001 through DB-230 to Phase 3 technical design documents and open closure items |
 | [ACCESS_CONTROL_RLS.md](ACCESS_CONTROL_RLS.md) | Actors, roles, permissions, scope, approvals and RLS outcomes |
 | [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) | Checkout, order, payment, COD, stock, procurement, returns and approval state machines |
 | [API_CONTRACTS.md](../api/API_CONTRACTS.md) | Server endpoints, actors, validation, errors, idempotency and side effects |
 | [INTEGRATIONS_STORAGE_TESTING.md](INTEGRATIONS_STORAGE_TESTING.md) | Provider boundaries, webhooks, jobs, storage, migrations, backups and test strategy |
+
+Project-wide requirements traceability is maintained separately in [REQUIREMENTS_TRACEABILITY_MATRIX.md](../REQUIREMENTS_TRACEABILITY_MATRIX.md). It maps Phase 1 business requirements and master-prompt modules across workflows, database/API, authorization, privacy, operations, compliance and tests. This Phase 3 matrix remains the detailed authority for DB-001 through DB-230.
 
 Supporting engineering standards:
 - [Database Standards](STANDARDS.md)
