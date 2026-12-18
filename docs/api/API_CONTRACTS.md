@@ -148,7 +148,7 @@ Admin routes are protected by server-side permission checks and audit events.
 | GET/POST /api/admin/staff/permissions | staff.permission.view/manage | Staff access governance |
 | GET /api/admin/audit-events | security.audit.view | Restricted audit review |
 
-Route names are proposed logical contracts; exact path conventions can be adjusted once the developer route structure is designed, without changing the underlying permission and behaviour requirements.
+These route paths and the route-by-route permission matrix are the canonical design baseline. Framework-specific handler organisation may differ, but a path, permission, actor scope or side-effect change requires the contract and traceability documents to be updated before implementation.
 
 ## 10. Webhook and idempotency contract
 
@@ -179,7 +179,7 @@ Maintain OpenAPI documentation for stable route contracts. Every endpoint specif
 
 ## 12. Open decisions
 
-- Final route names and versioning strategy.
+- Public/partner API versioning and whether partner/developer APIs enter launch scope; current paths and permission mappings are the canonical internal design baseline.
 - Exact provider-specific schemas and callback verification after onboarding.
 - Exact OTP, login and public endpoint rate limits.
 - Guest capability delivery and expiry parameters.
