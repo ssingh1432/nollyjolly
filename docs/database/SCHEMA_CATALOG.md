@@ -54,7 +54,7 @@ Do not add these mechanically to immutable ledger/event tables; those tables cap
 |---|---|---|---|
 | profiles | id uuid, display_name text, preferred_language text, email_display text null, phone_display text null, avatar_object_key text null | id PK/FK to auth.users.id; language in ne/en/hi | Application profile; confidential |
 | customer_profiles | user_id uuid, marketing_consent_state text, marketing_consent_updated_at timestamptz null, customer_state text | user_id PK/FK to profiles; consent state constrained | Customer preferences/status; confidential |
-| staff_members | user_id uuid, employee_reference text, employment_state text, primary_location_id uuid null, joined_on date null, ended_on date null | user_id PK/FK to profiles; employee reference unique when present | Staff identity; restricted |
+| staff_members | user_id uuid, employee_reference text, employment_state text, primary_warehouse_id uuid null, joined_on date null, ended_on date null | user_id PK/FK to profiles; employee reference unique when present | Staff identity; restricted |
 | roles | id uuid, role_key text, display_name text, is_system_role boolean, is_active boolean | unique role_key; protected system roles | Named permission bundles; internal |
 | permissions | id uuid, permission_key text, module_key text, action_key text, description text | unique permission_key; catalogue controlled by reviewed migrations | Atomic capabilities; internal |
 | role_permissions | role_id uuid, permission_id uuid, granted_at timestamptz, granted_by uuid | composite PK; FKs restrict delete | Role-to-permission mapping; restricted |
@@ -76,7 +76,7 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 | product_categories | product_id uuid, category_id uuid | composite PK; additional categories only; category_id differs from products.primary_category_id | Additional category assignments |
 | brands | id, name, slug, website_url nullable, verification_state | unique slug; provenance for material brand claims | Brand reference |
 | product_variants | id uuid, product_id uuid, sku text, barcode text null, variant_label text, is_active boolean, fulfilment_mode text | unique SKU; unique barcode when present; FK to product | Independently purchasable item |
-| preorder_rules | id uuid, variant_id uuid, maximum_preorder_quantity integer, supplier_commitment_reference uuid null, expected_availability_date date null, customer_terms_version text, status text, approved_by uuid null | approved supply/cap required before activation | Controlled preorder availability |
+| preorder_rules | id uuid, variant_id uuid, maximum_preorder_quantity integer, supplier_product_id uuid, purchase_order_id uuid null, expected_availability_date date null, customer_terms_version text, status text, approved_by uuid null | approved supply/cap required before activation | Controlled preorder availability |
 | preorder_allocations | id uuid, preorder_rule_id uuid, order_item_id uuid, quantity integer, status text | quantity cap enforced transactionally | Preorder-to-order allocation |
 | product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules jsonb | unique category/key; data type constrained | Category data rules |
 | product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | exactly one typed value; unique product/definition | Product specifications |
@@ -193,7 +193,7 @@ Order, payment, fulfilment and return states are separate. Detailed state values
 | notification_outbox | id, customer_id nullable, recipient_snapshot jsonb, channel, template_key, language_code, message_class, status, scheduled_at | purpose/consent check and dedupe key | Outbound message |
 | notification_attempts | id, notification_id, provider_key, provider_message_id, status, attempted_at, failure_code | append-only bounded retries | Delivery attempt history |
 | audit_events | id, actor_type, actor_id, action_key, resource_type, resource_id, outcome, reason, before_snapshot, after_snapshot, occurred_at, correlation_id | append-only; no application update/delete grants | Restricted audit |
-| data_subject_requests | id, customer_id nullable, request_type, status, received_at, verified_at, completed_at, decision_reason | verified requester; retention exceptions recorded | Privacy-rights workflow |
+| data_subject_requests | id uuid, customer_id uuid null, guest_reference text null, request_type text, status text, received_at timestamptz, verified_at timestamptz null, completed_at timestamptz null, decision_reason text null | verified requester; retention exceptions recorded | Privacy-rights workflow |
 
 ## 12. Required constraints and indexes
 
