@@ -182,7 +182,7 @@ Related specifications:
 
 - Human identities are Auth users mapped one-to-one to `profiles.id`.
 - Non-human identities are registered in `service_principals`, with stable `principal_key`, immutable `principal_type` (worker/provider/ai), active/revoked status and owner/security-approved scope.
-- Event `actor_id` references `profiles.id` for human actors or `service_principals.id` for non-human actors according to `actor_type`. The polymorphic relationship must be validated by a restricted transaction operation; if the implementation cannot guarantee this, use two explicit nullable FK columns with an exactly-one check instead.
+- Event actors use `actor_profile_id` (FK to `profiles.id`) for human actors or `actor_service_principal_id` (FK to `service_principals.id`) for worker/provider/AI actors. Exactly one reference is populated and `actor_type` must match; this is enforced by foreign keys and a CHECK constraint.
 - Human requester/approver fields such as refund requester, approval requester, approval decision and reviewer always reference a real profile. AI/worker principals can draft recommendations and supporting evidence but cannot impersonate a human or approve their own proposal.
 
 ### 12.2 Checkout quote and order-owned stock
