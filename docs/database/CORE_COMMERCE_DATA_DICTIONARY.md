@@ -379,7 +379,7 @@
 | event_type | text | NN |  |
 | from_state | text | nullable |  |
 | to_state | text | nullable |  |
-| actor_type | text | NN | human/worker/provider/ai |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
 | actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
 | actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
@@ -548,7 +548,7 @@
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| actor_type | text | NN | human/worker/provider/ai |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
 | actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
 | actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
