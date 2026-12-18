@@ -290,9 +290,9 @@
 | reference_id | uuid | NN | Source record |
 | idempotency_key | text | NN | UQ within movement source scope |
 | actor_type | text | NN | CHECK human/worker/provider/ai; human covers customer/staff/owner |
-| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
-| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
-| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human; exactly one actor reference is populated |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches; CHECK exactly one actor reference is populated |
+
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
@@ -326,7 +326,7 @@
 | actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
 | actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
-| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
+
 | reason | text | nullable |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
 
@@ -382,7 +382,7 @@
 | actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
 | actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
-| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
+
 | reason | text | nullable |  |
 | correlation_id | uuid | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
@@ -551,7 +551,7 @@
 | actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
 | actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
-| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
+
 | action_key | text | NN |  |
 | resource_type | text | NN |  |
 | resource_id | uuid | nullable |  |
