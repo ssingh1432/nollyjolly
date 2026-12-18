@@ -18,6 +18,7 @@ This document is the entry point for the database/backend design pack. It gives 
 | [DOMAIN_MODEL.md](DOMAIN_MODEL.md) | Domain boundaries, core entities, ownership and relationships |
 | [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Proposed relational tables, module coverage, constraints, indexes and retention |
 | [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Launch-critical typed fields, nullability, defaults and key constraints |
+| [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) | Maps DB-001 through DB-230 to design documents and open closure items |
 | [ACCESS_CONTROL_RLS.md](ACCESS_CONTROL_RLS.md) | Actors, roles, permissions, scope, approvals and RLS outcomes |
 | [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) | Checkout, order, payment, COD, stock, procurement, returns and approval state machines |
 | [API_CONTRACTS.md](../api/API_CONTRACTS.md) | Server endpoints, actors, validation, errors, idempotency and side effects |
