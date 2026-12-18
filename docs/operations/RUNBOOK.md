@@ -150,3 +150,13 @@ See LTI-003 in the [Legal-to-Technical Impact Register](../compliance/LEGAL_TECH
 - Any change to business details triggers two tasks: public platform update (internal target 24 hours; legal outer limit 48 hours under Act section 4(3) where applicable) and Department portal update (internal target three days; outer limit seven days under Directive section 3(3)/Act section 5(4) where applicable).
 - Record the effective change time, approver, old/new details, website proof, portal submission/confirmation and completion times.
 - Use the [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md) and [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md) as the controlling reference. These controls remain subject to written professional confirmation.
+
+
+## 11. LTI controls for invoices and business changes
+
+- On every verified customer payment, trigger the approved invoice and payment-receipt workflow immediately; for cash, ensure the required electronic invoice is issued.
+- For COD, the courier must provide a customer collection receipt at collection and transmit evidence promptly. NollyJolly's invoice/receipt duties must be satisfied at the legally required time; do not launch COD with a courier whose process cannot support this. The exact invoice/courier split requires accountant confirmation.
+- Track refunds under Directive section 6(3) with a seven-day deadline where applicable under Act section 10(4); alert the finance owner before the due date.
+- Any change to business details triggers two tasks: public platform update (internal target 24 hours; legal outer limit 48 hours under Act section 4(3) where applicable) and Department portal update (internal target three days; outer limit seven days under Directive section 3(3)/Act section 5(4) where applicable).
+- Record effective change time, approver, old/new details, website proof, portal submission/confirmation and completion times.
+- Use the [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md) and [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md) as controlling references. These controls remain subject to written professional confirmation.
