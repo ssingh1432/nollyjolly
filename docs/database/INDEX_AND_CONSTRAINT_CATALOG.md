@@ -55,7 +55,7 @@ Never use a database constraint as a substitute for server authorization or RLS.
 | customer_addresses | partial UQ customer_id where is_default | At most one default address per customer |
 | carts | exactly one identity owner | Either customer_id or guest_session_hash, never both/neither |
 | cart_items | UQ(cart_id, variant_id) | One line per variant in a cart |
-| checkout_sessions | UQ(actor_operation_scope, idempotency_key) | Scope is derived server-side from authenticated customer or hashed guest capability plus operation; same key/different request hash returns conflict |
+| checkout_sessions | UQ(actor_scope_hash, idempotency_key) | actor_scope_hash is a server-generated keyed hash of authenticated customer identity or verified guest capability; same key/different request hash returns conflict |
 | warehouses | UQ warehouse_code | Stable warehouse code |
 | inventory_balances | composite PK variant_id/warehouse_id | One balance per variant/location |
 | inventory_movements | UQ(reference_type, reference_id, idempotency_key) | Exact source identity plus operation key; no undefined source_scope alias |
