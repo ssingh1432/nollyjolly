@@ -21,7 +21,7 @@ The platform is intended to serve customers in Nepal. It must be mobile-first, u
 
 ## 2. Business baseline and assumptions to verify
 
-Treat these as the current planning baseline, not as facts that cannot change. Confirm them during Phase 1.
+These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVERY.md` as the canonical record for details, assumptions, exclusions and outstanding verification; update only through documented change control.
 
 - Market: Nepal.
 - Initial delivery coverage: Kathmandu, Lalitpur and Bhaktapur (Kathmandu Valley), with other districts configurable later.
@@ -35,7 +35,7 @@ Treat these as the current planning baseline, not as facts that cannot change. C
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
 - Initial capital is limited; avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
-Do not treat an assumption as confirmed merely because it appears here. Phase 1 must verify business operations, product priorities, legal setup, pricing, suppliers, logistics, payment options and budget.
+The Phase 1 business discovery baseline has been completed and approved. Treat the canonical `docs/business/DISCOVERY.md` as the source of truth for the current agreed baseline, assumptions and unresolved verification items. Do not reopen an approved discovery decision without new evidence or a clearly identified gap. Legal setup, pricing, suppliers, logistics, payment options and budget items explicitly marked for verification remain open until supported by current evidence.
 
 ## 3. Division of responsibilities and authority
 
@@ -449,4 +449,4 @@ A push to GitHub confirms only that GitHub accepted the commit. It does not prov
 11. Keep costs lean and justify every paid service.
 12. Wait for explicit approval before starting the next phase.
 
-**Current project state and immediate instruction (updated 18 December 2026):** Phase 1 — Business Discovery & MVP Scope, Phase 2 — Architecture & Technical Design and Phase 3 — Database & Backend Design are completed and approved. The Phase 3 design pack was approved and merged to `main` through PR #5 (merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`). Stage 5 — Security, Legal, Operations, Deployment and Testing — has an initial documentation baseline merged through PR #6 (merge commit `edd322697d7c5e81779b92c48b781b955008f507`). Stage 5 completion and cross-document reconciliation are continuing on branch `docs/stage-5-completion`. Continue documentation work only. Do not create application code, SQL migrations, production database objects, live integrations, infrastructure or deployments. Complete the Stage 5 pack, record unresolved external legal/provider decisions, run the full cross-document audit, then obtain explicit Business Owner approval of the complete documentation programme. Coding remains blocked until that final approval.
+**Current project state and immediate instruction (updated 18 December 2026):** Phase 1 — Business Discovery & MVP Scope, Phase 2 — Architecture & Technical Design and Phase 3 — Database & Backend Design are completed and approved. The Phase 3 design pack was approved and merged to `main` through PR #5 (merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`). Stage 5 — Security, Legal, Operations, Deployment and Testing — was reviewed and approved by the Business Owner and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 — Full Cross-Document Audit and Final Approval — is now in progress. Continue documentation and audit work only. Do not create application code, SQL migrations, production database objects, live integrations, infrastructure or deployments. Reconcile all canonical documents, validate decision traceability and internal links, publish the final unresolved-items register, and obtain explicit Business Owner approval of the complete documentation programme. Coding remains blocked until that final approval.

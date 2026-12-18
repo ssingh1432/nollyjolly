@@ -1,0 +1,120 @@
+# Stage 6 — Full Cross-Document Audit and Final Approval
+
+**Status:** In progress. Stage 5 has been reviewed and approved by the Business Owner and merged through PR #7. Stage 6 is a documentation-only audit; final approval of the complete documentation programme has not yet been given.
+
+**Audit branch:** `docs/stage-6-final-audit`  
+**Audit baseline:** `main` at Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15` (18 December 2026).
+
+## 1. Purpose and boundary
+
+Stage 6 checks that the complete NollyJolly planning and design set is internally consistent, traceable, navigable and honest about unresolved decisions. It does not implement the system or convert planning assumptions into verified external facts.
+
+The documentation-first restriction remains in force. No application code, SQL migrations, production database objects, live integrations, VPS purchase, DNS changes, infrastructure provisioning or deployment are included or authorised.
+
+## 2. Repository-wide audit scope
+
+The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
+
+The repository contained 37 Markdown documents at the Stage 5 merge baseline. The audit reviewed these document groups:
+
+- Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
+- Phase 1 and 2: business discovery and approved architecture.
+- Phase 3: database/backend design, 93-table data dictionary and schema catalogue, domain model, RLS, API contracts, workflows, indexes/constraints, integration/storage/testing and decision traceability.
+- Stage 5: Nepal compliance, product compliance, legal-to-technical impacts, privacy/retention, threat model, responsibility matrix, provider due diligence, runbooks, incident response, backup/restore, deployment, QA and release readiness.
+- Stage 4 and Stage 5 reconciliation evidence.
+
+## 3. Verified baseline and corrections
+
+### 3.1 Approval and project status
+
+- [x] PR #7 is closed and merged; merge commit `c09c7e5d1505c3926002b960ca4232177f622d15` is the verified `main` head.
+- [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
+- [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
+- [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
+- [x] Stale post-merge status references were identified in README, master plan, master prompt, Stage 5 reconciliation log and decision register and corrected on this branch.
+- [x] The master prompt no longer says Phase 1 discovery must still be performed; it now points to the approved discovery baseline and its remaining verification items.
+
+### 3.2 Architecture and business baseline
+
+- [x] Nepal-focused, single-vendor retail scope is retained.
+- [x] Kathmandu Valley initial delivery coverage, NPR currency and Nepali/English/Hindi language direction are retained.
+- [x] Saved customer language preference takes priority over browser-language suggestion.
+- [x] Initial catalogue planning range remains approximately 100–300 SKUs, with approximately 200 as a working estimate.
+- [x] Approved technology direction remains Next.js/React/TypeScript, modular monolith, Supabase PostgreSQL/Auth, Cloudflare R2 and Cloudflare DNS/CDN/security.
+- [x] Hostinger KVM 2 remains a planning selection only, not purchased or activated; VPS region, price/renewal, backup terms and specifications require fresh verification before purchase.
+- [x] Caddy/Nginx remains an open deployment decision; no proxy has been selected or provisioned.
+
+### 3.3 Database/backend design traceability
+
+- [x] Stage 4 evidence records 93 data-dictionary tables.
+- [x] Schema catalogue contains the same 93 table names; Stage 4 reconciliation reported no missing or extra names.
+- [x] RLS/access-control design assigns policies and access outcomes to all 93 tables.
+- [x] Public-column allow-list design and restricted direct-client access are recorded; row policies are not treated as a substitute for column grants.
+- [x] Actor references use explicit profile/service-principal foreign keys rather than a polymorphic actor identifier.
+- [x] Checkout quote, order-owned stock reservations, idempotency, webhook inbox lineage, inventory projections and COD evidence distinctions remain aligned in the approved design pack.
+- [x] DB-001 through DB-230 remain traceable in the decision history and traceability matrix.
+- [x] The decision register now correctly records DB-007 and DB-008 as approved designs, not pending business approvals.
+- [ ] No implementation security, integration, concurrency or API contract tests have run; those are future implementation/release gates.
+
+### 3.4 Internal navigation and document status
+
+- [x] All existing relative Markdown links in the 37 baseline Markdown documents were checked against the repository file tree in four audit batches.
+- [x] No broken internal Markdown links were found in the existing baseline documents other than the new README link to this Stage 6 document, which was added during this audit.
+- [x] After creating this document, the README-to-Stage-6 link and the Stage 6 document's own relative links were rechecked and resolve to existing repository files.
+- [x] No remaining stale “DB-007/DB-008 pending Business Owner approval” or “Stage 5 approval pending” wording was found in the reviewed canonical technical and operational documents after corrections.
+- [ ] Final link and status scan must be repeated against the final PR head before merge.
+
+## 4. Unresolved legal, accounting, provider and business evidence register
+
+The following remain explicitly open. They are not resolved by Stage 5 approval or this audit.
+
+| ID | Open item | Required disposition before affected implementation or launch |
+|---|---|---|
+| LTI-001 | COD customer-payment discharge versus courier remittance/bank receipt | Written Nepal legal/accounting interpretation; controlled Phase 3 amendment and Business Owner approval before COD implementation |
+| LTI-002 | Directive wording on password encryption versus one-way salted adaptive password hashing | Written legal/security interpretation; do not make passwords reversibly decryptable as a shortcut |
+| LTI-003 | Separate business-level and Department-level grievance 15-day clocks | Counsel confirms date-counting, holidays, escalation and procedure |
+| LTI-004 | Invoice/payment receipt timing for COD and cash | Accountant confirms invoice, receipt, tax and cash/COD mechanics |
+| LTI-005 | Seller responsibility where importer/supplier/courier is involved | Counsel review and contract allocation; customer statutory rights must not be reduced |
+| LTI-006 | E-commerce listing and business/platform information update deadlines | Counsel confirms exact portal, timing and update procedure |
+| EXT-001 | Business registration, tax/PAN/VAT and applicable statutory filings | Nepal lawyer/accountant and official registration evidence |
+| EXT-002 | Department e-commerce listing and required supporting documents | Current Department process and completed listing evidence |
+| EXT-003 | Importer-of-record, title transfer, customs, invoices and product-specific permits | Written legal/customs/accounting review and SKU-level evidence |
+| EXT-004 | Payment gateway licensing, merchant eligibility, fees, callbacks and settlement | Current NRB/provider verification and executed merchant onboarding |
+| EXT-005 | Courier coverage, COD collection/remittance evidence, liability and service levels | Provider due diligence and signed contract |
+| EXT-006 | Supabase, Cloudflare, Hostinger, R2, GitHub/Codespaces plans, regions, costs and recovery terms | Current provider documentation, live pricing and owner approval before purchase/configuration |
+| EXT-007 | Privacy, cross-border processing, retention and legal holds | Nepal counsel review and provider contractual/data-location evidence |
+| EXT-008 | Product authenticity, safety, warranty and category-specific compliance | Supplier documentation and SKU-level review before listing/sale |
+
+The canonical detailed issue register remains `docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md`, supported by the Nepal checklist, product compliance register, provider due diligence and retention schedule. This summary does not replace those documents.
+
+## 5. Known design conflict that must not be silently changed
+
+**LTI-001 is a material conflict between the approved Phase 3 COD workflow and the statutory treatment identified during Stage 5 legal source review.** The Phase 3 design currently uses independent business receipt evidence to represent money received by the business. The E-Commerce Act section 8(1) says payment to a delivery service provider on behalf of the business is deemed payment received by the business.
+
+The intended distinction is between:
+1. the customer's payment/discharge event when collection by an authorised courier is verified;
+2. cash held by the courier;
+3. courier remittance;
+4. independently evidenced business bank/cash receipt; and
+5. reconciliation variance.
+
+The legal/accounting interpretation and controlled design amendment are still required. Do not silently edit the approved data dictionary, workflow or API contract and do not implement the affected COD state mapping until the amendment is approved.
+
+## 6. Final approval criteria
+
+Stage 6 can be presented for final Business Owner approval when:
+
+- All canonical documents have a single clear source of truth and no material contradictions.
+- Approved business and architecture decisions are represented consistently.
+- DB-001 through DB-230 traceability is retained; approved Phase 3 design status is accurate.
+- All internal links resolve and repository navigation is complete.
+- Open legal, accounting, provider, product and operational evidence gates are explicit, assigned and not falsely represented as closed.
+- All known design conflicts are disclosed with a controlled resolution path.
+- The master prompt, README, master plan, decision register and reconciliation logs describe the same project state.
+- The final PR contains documentation-only changes and is reviewed before merge.
+
+Final documentation approval does not itself provide legal advice, satisfy regulatory registration/listing, approve a payment provider, verify products/imports, authorise infrastructure spending or approve launch.
+
+## 7. Implementation restriction
+
+**Application coding remains blocked.** No code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments may be created or changed until the Business Owner explicitly approves the complete documentation programme and separately authorises implementation. LTI-001 through LTI-006 and the relevant external evidence gates remain blockers for affected modules even after documentation approval.
