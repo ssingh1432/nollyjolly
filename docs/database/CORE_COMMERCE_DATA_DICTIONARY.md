@@ -417,7 +417,7 @@
 | currency_code | char(3) | NN | Matches original payment |
 | reason_code | text | NN |  |
 | status | text | NN | Controlled refund state |
-| requested_by | uuid | NN | FK profiles.id or system actor model |
+| requested_by | uuid | NN | FK profiles.id; refund requests are submitted by a human customer/staff actor; AI/worker may recommend but cannot create an unattributed financial request |
 | approved_by | uuid | nullable | FK profiles.id |
 | provider_reference | text | nullable |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -1158,6 +1158,18 @@ These tables support the approved launch operating model. Where a provider/legal
 | approved_scope | jsonb | NN DEFAULT '{}' | Approved data/action scope |
 | created_at | timestamptz | NN DEFAULT now() | Unique provider/environment |
 
+### service_principals
+
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK; stable non-human actor identity |
+| principal_key | text | NN | UQ; immutable namespaced identifier such as worker/order-expiry or ai/catalog-review |
+| principal_type | text | NN | CHECK worker/provider/ai |
+| status | text | NN DEFAULT 'active' | active/suspended/revoked |
+| approved_scope | jsonb | NN DEFAULT '{}' | Allow-listed purpose/action/data scope; no self-edit |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() | Owner/security-controlled lifecycle |
+
 ### idempotency_records
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
@@ -1209,3 +1221,13 @@ These tables support the approved launch operating model. Where a provider/legal
 | completed_at | timestamptz | nullable |  |
 | decision_reason | text | nullable | Legal retention/exception reason where relevant |
 
+
+
+## 12. Canonical actor identity
+
+For event tables that contain `actor_type` and `actor_id`:
+- `actor_type = human`: `actor_id` references `profiles.id`.
+- `actor_type = worker/provider/ai`: `actor_id` references `service_principals.id`, whose active `principal_type` must match `actor_type`.
+- The pair is mandatory and validated transactionally. The FK is polymorphic at the logical model level; the application/database operation must validate the correct target table based on actor_type. If implementation cannot enforce that safely, split the column into explicit human and service-principal FKs before migration approval.
+- `approval_requests.requested_by`, `approval_decisions.decided_by`, `refunds.requested_by` and all human approver/reviewer fields remain real `profiles.id` references. AI/worker can prepare recommendations and evidence but cannot impersonate a human requester or approver.
+- Service principal scopes are provisioned and revoked by owner/security-controlled operations. A principal cannot edit its own scope or status.
