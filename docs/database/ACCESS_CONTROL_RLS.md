@@ -163,7 +163,7 @@ Negative tests are mandatory: prove unauthorised actions fail, not merely that a
 - Exact table-by-table grants and RLS expressions before migrations.
 
 
-## 5.1 Table-by-table policy assignment
+## Appendix A. Table-by-table policy assignment
 
 This is the required policy assignment for every table in the launch data dictionary. The policy class describes the intended RLS/grant outcome; it is not a claim that a policy has been implemented. Before migration approval, engineers must turn each row into explicit GRANT/REVOKE and SELECT/INSERT/UPDATE/DELETE policies, or explicitly revoke direct client access and expose only the authorised server endpoint.
 
