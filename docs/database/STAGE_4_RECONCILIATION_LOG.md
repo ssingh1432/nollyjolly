@@ -123,19 +123,79 @@ The data model therefore cannot yet evidence all reconciliation stages unambiguo
 - Staff warehouse scope and future business-location scope must remain distinct unless a documented relationship is approved.
 - Confirm the public/customer-facing projections for catalogue, availability, promotions, delivery fees and preorder terms so internal stock, supplier and approval data cannot leak.
 
-## 4. Required next review steps
+
+## 4. Recommended technical resolutions for the next design pass
+
+The following are engineering recommendations for review, not approved changes to the business requirements. They should be consolidated into the canonical specifications only after the cross-document review confirms no conflicting approved requirement.
+
+1. **Quote identity and persistence**
+   - Use `checkout_sessions.id` as the API `quote_id` unless a separate quote entity is justified.
+   - Persist a minimal immutable quote snapshot and quote timestamp/expiry for customer support and audit; clearly label it indicative, not a price guarantee.
+   - Recalculate price, stock, promotions, tax and delivery at order placement. Persist the final order snapshot independently.
+
+2. **Reservation ownership**
+   - Since the API explicitly says a quote does not reserve stock, create the order and its order-owned reservation in the same checkout transaction.
+   - Prefer a required `stock_reservations.order_id` for this launch path and remove the unused checkout-session owner alternative unless a real pre-order hold use case is approved.
+   - If both ownership modes are retained, define one atomic owner-transfer operation and a database-enforced exactly-one-owner constraint.
+   - Define `inventory_balances.reserved` as a projection of active reservation items. Reservation create/release/expiry updates this projection transactionally; dispatch consumes the reservation and records the physical stock movement.
+
+3. **Actor/principal identity**
+   - Standardise event actors across human, provider, worker and AI identities.
+   - Human actors must reference `profiles.id`; non-human actors must use a stable service/agent key or a dedicated principal record. Do not create fake human profiles.
+   - Approval decisions must always be attributed to a real authorised human. Service/AI actors may submit proposals or requests but cannot self-approve.
+   - Apply the same model to refund requester, approval requester, inventory/order/reservation events and audit events.
+
+4. **Webhook lineage**
+   - Make `webhook_inbox` the durable provider-delivery receipt and deduplication boundary.
+   - Link each normalised payment event to its source inbox record with a unique FK/reference.
+   - Define how non-payment webhook types are processed without creating payment events.
+   - Retain raw payload evidence only under restricted access and the approved retention policy.
+
+5. **COD evidence**
+   - Preserve distinct expected, courier-collected, courier-remitted and business-received amounts.
+   - Prefer an append-only COD reconciliation event/evidence history, with a clearly defined current projection and variance calculation.
+   - Require independent evidence for collection/remittance/receipt; delivery tracking alone must not mark funds received.
+
+6. **Goods receipt workflow**
+   - Add an explicit goods-receipt transition table and align its states with receipt inspection and line quantities.
+   - Distinguish fully accepted from partially accepted receipts; only accepted quantities create sellable inventory movements.
+   - Disputed/damaged/rejected quantities remain unavailable pending authorised disposition.
+
+7. **API route and identifier consistency**
+   - Consolidate cancellation, address/contact change and quantity-change requests under one canonical change-request contract with an allow-listed `request_type`, unless a documented security or provider reason requires separate routes.
+   - Use one public order reference convention consistently for customer endpoints. Internal UUIDs may remain in server/admin internals but must not alternate ambiguously with public order numbers.
+   - Map every API identifier/version field to a persisted field or explicitly documented server-managed mechanism.
+
+8. **State and financial rules**
+   - Define the order-level payment and fulfilment status values and their mapping from payment attempts, shipments and COD reconciliation.
+   - Define order completion as a precise business rule; track post-sale returns/complaints as separate case lifecycles rather than silently overloading order state.
+   - Specify currency minor-unit rules and rounding points for NPR, INR and USD, including line totals, order totals, FX conversion and landed-cost allocation.
+   - Decide whether refunds should optionally reference a return/service case while retaining support for goodwill refunds.
+
+9. **RLS and safe data projections**
+   - Keep the 92/92 table assignment coverage.
+   - For every table, document whether each role receives direct SELECT/INSERT/UPDATE/DELETE grants or must use a server endpoint.
+   - Use safe column-limited projections for mixed-sensitivity public/customer records. RLS alone cannot conceal columns.
+   - Do not expose campaign budgets, approval metadata, supplier/preorder references, internal cost or exact stock quantities through public table access.
+
+10. **Index/constraint terminology**
+    - Replace logical aliases such as `actor_scope`, `source_scope`, `provider`, `expense_id` and `po_item_id` with exact dictionary column names or explicitly define the derived scope expression.
+    - Add a concrete idempotency/uniqueness rule for coupon redemption that can be enforced under concurrent requests.
+
+## 5. Required next review steps
 
 1. Complete field-level comparison across schema catalogue, core data dictionary, index/constraint catalogue and domain model.
-2. Finalise concrete RLS/grant operations for all 92 tables, including column-safe public/customer projections and negative-test cases.
-3. Reconcile actor identity and audit references across all event, approval, refund and inventory records.
-4. Define checkout quote persistence, reservation ownership transfer and reserved-balance reconciliation.
-5. Define webhook inbox/domain-event lineage and deduplication.
-6. Complete COD amount/evidence stages and goods-receipt transitions.
-7. Align all state machines, API routes, request/response fields and persisted columns.
-8. Review integration inbox/outbox, worker retry/dead-letter, storage access, migration, seed, backup, restore and rollback specifications.
-9. Verify DB-001 through DB-230 traceability, distinguishing launch requirements from future approved capabilities.
-10. Run a final cross-document consistency audit before presenting Stage 4 to the Business Owner.
+2. Validate the recommended resolutions above against DB-001–DB-230 and consolidate approved technical choices into canonical documents.
+3. Finalise concrete RLS/grant operations for all 92 tables, including column-safe public/customer projections and negative-test cases.
+4. Reconcile actor identity and audit references across all event, approval, refund and inventory records.
+5. Define checkout quote persistence, reservation ownership and reserved-balance reconciliation.
+6. Define webhook inbox/domain-event lineage and deduplication.
+7. Complete COD amount/evidence stages and goods-receipt transitions.
+8. Align all state machines, API routes, request/response fields and persisted columns.
+9. Review integration inbox/outbox, worker retry/dead-letter, storage access, migration, seed, backup, restore and rollback specifications.
+10. Verify DB-001 through DB-230 traceability, distinguishing launch requirements from future approved capabilities.
+11. Run a final cross-document consistency audit before presenting Stage 4 to the Business Owner.
 
-## 5. Approval boundary
+## 6. Approval boundary
 
 This log is an internal review record, not a request for Business Owner approval. Stage 4 remains incomplete. No code, SQL, production data, provider credentials or live infrastructure may be changed as part of this review.
