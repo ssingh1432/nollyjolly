@@ -5907,6 +5907,22 @@ Customers must be able to remove products, change selections and use the compari
 
 Maintain versioned source data and relevant ranking/recommendation configuration so material comparison claims can be investigated. Measure comparison usefulness, errors, engagement, conversion, returns and customer feedback without equating clicks with customer benefit. Detailed design must define category comparison attributes, units/normalisation, variant handling, missing-data presentation, ranking rules, recommendation explanations, sponsored-content disclosure, caching/freshness and accessibility tests. Consumer, advertising and privacy requirements in Nepal must be validated before launch.
 
+### DB-229 — Intelligent customer wishlists and saved products
+
+**Decision: Option 4 — Complete, privacy-conscious wishlist management.**
+
+NollyJolly will support wishlists for both guests and registered customers. Customers may create multiple named lists, such as favourites, gifts and future purchases, organise products or variants, and move or remove saved items. Guest lists should work without forcing account registration; if a guest later creates or signs into an account, any merge must be deliberate, secure and must not expose another person's saved items.
+
+Customers may optionally share selected lists with family or friends using controlled links or invitations. Sharing must be off by default, scoped to the selected list, revocable and designed to avoid exposing account, order, address or other private information. A shared list must not grant access to the owner's private wishlists or account. Household membership or a shared link must not imply permission to see another person's private shopping or financial history.
+
+Customers may opt in to back-in-stock and price-drop alerts for selected items and supported channels. Alerts must respect language, consent, channel preferences, quiet hours, frequency caps, deduplication, expiry and opt-out rules. A price alert must define the relevant price basis and threshold where applicable; a stock alert is not a reservation or guarantee. Before sending, recheck the product/variant, current price, stock, eligibility and whether the alert remains relevant. Do not send misleading scarcity or urgency messages.
+
+AI may recommend related products or alternatives based on saved items and permitted preferences, explaining relevant reasons and showing accurate current information. Personalisation must respect customer controls and data-minimisation rules; do not use sensitive traits or hidden discriminatory proxies. Wishlists must never trigger automatic purchases, add paid services or commit customers to an order.
+
+The system should handle discontinued, deleted, recalled, unavailable or materially changed products transparently: preserve the customer's list context where appropriate, show the actual status, and offer genuinely suitable alternatives without silently substituting an item. Maintain timestamps and relevant history for list creation, edits, sharing, alerts and revocation, while applying privacy retention and deletion rules.
+
+Detailed design must define guest identity and merge rules, list limits, sharing permissions and token expiry, item/variant snapshots, price-alert thresholds, notification suppression, discontinued-product handling, access controls, abuse protection, audit events and retention. Nepal privacy, consumer and electronic-commerce requirements and messaging-provider capabilities must be validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6162,6 +6178,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-226 | Intelligent product reviews and ratings management | Option 4 — verified-purchase ratings, written reviews and optional photos; structured product feedback; AI-assisted spam/abuse detection and balanced summaries; human review/appeal for disputed or high-impact moderation; no suppression of legitimate criticism; transparent incentives, privacy controls and auditable history. | Approved by user |
 | DB-227 | Intelligent product questions and answers (Q&A) | Option 4 — product-page Q&A with AI answers grounded in approved, current product/policy sources; public/private handling and privacy protection; uncertainty disclosure and staff escalation; human review for sensitive/high-impact topics; customer feedback/reporting; versioned, auditable answer history and prompt-injection safeguards. | Approved by user |
 | DB-228 | Intelligent product comparison | Option 4 — side-by-side comparison of relevant category-specific attributes, prices, warranty and availability; consistent units and explicit missing/unverified data; AI explains trade-offs and recommends from customer needs using approved evidence; no manipulated rankings or hidden bias; mobile-accessible and privacy-conscious. | Approved by user |
+| DB-229 | Intelligent customer wishlists and saved products | Option 4 — guest and registered wishlists with multiple named lists; optional revocable sharing; opt-in price-drop/back-in-stock alerts respecting consent and frequency controls; AI suggestions from permitted preferences; transparent unavailable/discontinued status; privacy controls; no automatic purchases or false urgency. | Approved by user |
 
 ## 10. Approval gate
 
