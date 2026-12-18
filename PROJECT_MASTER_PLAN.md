@@ -40,7 +40,7 @@ Canonical approved records:
 
 1. **Business Discovery & MVP Scope** — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and launch plan. Exit document: `docs/business/DISCOVERY.md`. Completed and approved.
 2. **Architecture & Technical Design** — topology, environments, integrations, cost model, threat model and final decisions. Exit document: `docs/architecture/ARCHITECTURE_DESIGN.md`. Completed and approved.
-3. **Database & Backend Design (documentation only)** — PostgreSQL schema, migrations, constraints, RLS, validation, domain services and API contracts. Design is currently documentation-only; implementation remains blocked.
+3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. No SQL migrations, database objects or application code are created in this documentation phase.
 4. **Authentication & Accounts** — customer login/recovery, staff roles, permissions and session security.
 5. **Storefront** — responsive home, categories, search, product pages, media and SEO.
 6. **Cart, Checkout & Orders** — server-calculated totals, stock checks, order lifecycle and confirmation.
