@@ -1,4 +1,4 @@
-# NollyJolly — Logical Schema Catalogue
+| landed_cost_allocations | id uuid, landed_cost_expense_id uuid, purchase_order_item_id uuid, allocated_amount numeric(18,4), currency_code char(3), allocation_basis numeric(18,6) | FK to source expense and PO item; unique expense/item pair; batch reconciliation | Item-level allocated landed cost |
 
 **Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
 
