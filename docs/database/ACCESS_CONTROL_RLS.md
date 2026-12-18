@@ -80,6 +80,16 @@ Permissions use the form module.resource.action, for example:
 - integration.payment_webhook.receive
 - orders.refund.execute
 
+- orders.order.process
+- procurement.po.view
+- procurement.po.create
+- procurement.po.approve
+- returns.case.view
+- returns.case.review
+- finance.reconciliation.view
+- finance.reconciliation.resolve
+- staff.permission.view
+
 These are examples of a permission vocabulary, not a final role grant. The final permission catalogue must be reviewed against the actual admin workflows.
 
 Roles are bundles of permissions. A role assignment also has scope:
