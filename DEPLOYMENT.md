@@ -11,7 +11,7 @@ Browser/PWA → Cloudflare DNS/CDN/security → Linux VPS reverse proxy → Next
 ## Hosting selection
 
 - Provider preference: Hostinger.
-- Current planning selection: KVM 2, previously reviewed as 2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth.
+- Current planning selection: **Hostinger KVM 2**, previously reviewed as 2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth.
 - This plan has **not** been purchased or activated and is not a performance guarantee.
 - Before purchase, verify live checkout total, 24-month term, renewal price, data-centre region, bandwidth, backup features, support and exact specifications.
 - The previously used VPS subscription has expired. The domain is registered with Hostinger but is not connected to an active VPS.
