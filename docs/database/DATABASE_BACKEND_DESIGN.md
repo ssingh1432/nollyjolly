@@ -5773,6 +5773,20 @@ Customer-facing summaries must distinguish completed and reconciled amounts from
 
 Customers must have clear access to applicable data controls and privacy information. Access to order and financial records requires authentication and authorisation; household membership does not grant automatic access to another person's history. Preserve legally required transaction and accounting records while applying approved retention, access and deletion rules to other personal data. Nepal consumer, tax, accounting and privacy requirements must be professionally validated before launch.
 
+### DB-220 — Customer notifications and communication preferences
+
+**Decision: Option 4 — Complete intelligent customer communication management, with customer-language and notification-fatigue safeguards.**
+
+NollyJolly will support customer notifications through email, SMS, WhatsApp and website notifications, subject to provider availability, regional eligibility, customer consent and verified costs. Transactional/order, security and promotional communications must be classified separately and governed by their respective legal, consent and delivery requirements.
+
+Messages should use the customer's explicitly selected preferred language (initially Nepali, English or Hindi). If no preference has been recorded, use the customer's selected website language where available, with a clearly defined and configurable fallback. Language selection must be respected consistently across templates and channels; AI-generated translations or personalisation must use approved content and review rules, especially for legal, payment, safety and other consequential messages.
+
+Customers should control supported channels and reasonable frequency preferences. To avoid notification fatigue, the system should deduplicate events, group routine updates where appropriate, avoid sending repeated messages for the same status, apply quiet hours to non-urgent communications, and use fallback channels only under disclosed customer preferences and approved rules. Essential transactional and security messages may still be sent when necessary, subject to applicable law and clear customer expectations. The system must not treat every internal event as a reason to notify the customer.
+
+Maintain versioned multilingual templates, delivery status, bounded retries, safe fallback, consent evidence, opt-outs, preference changes and communication audit history. Promotional communications must stop after the relevant opt-out and must remain separate from essential service messages. AI may personalise approved messages within defined limits but must not invent order facts, make unauthorised promises or bypass preferences and consent.
+
+Provider capabilities, regional availability, pricing, delivery reliability, Nepal telecommunications and privacy requirements, and the precise legal treatment of transactional versus promotional messages must be verified before launch. Define frequency caps, grouping windows, quiet-hour rules, fallback logic and per-channel preference behaviour during detailed workflow design.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6019,6 +6033,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-217 | Household and shared shopping | Option 4 — optional household groups, secure invitations, shared lists, configurable permissions, separate personal/shared data, individual financial ownership, access revocation and privacy safeguards. | Approved by user |
 | DB-218 | Customer location-based services | Option 4 — map pins and manual addresses, serviceability/delivery calculations, location-aware availability, provider integration, optional purpose-bound GPS, no background tracking and location privacy controls. | Approved by user |
 | DB-219 | Customer order history and shopping insights | Option 4 — secure order/payment/delivery/return/refund history, invoices, spending summaries, reorder suggestions, purchase-based reminders, privacy controls and non-manipulative AI insights. | Approved by user |
+| DB-220 | Customer notifications and communication preferences | Option 4 — multilingual, customer-controlled multi-channel communication with consent/opt-out history, delivery tracking, deduplication, grouping, frequency controls, quiet hours and safeguards against notification fatigue; use the customer's preferred language. | Approved by user |
 
 ## 10. Approval gate
 
