@@ -1,6 +1,6 @@
 # Nepal Legal-to-Technical Impact and Decision Register
 
-**Status:** Open professional-review and design-reconciliation register.  
+**Status:** Technical resolution proposals prepared in [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md). External legal/accounting/provider confirmations and Business Owner-approved Phase 3 amendments remain pending. No LTI is legally closed.  
 **Purpose:** Identify where Nepal law or the official Directive affects approved technical/operational specifications.  
 **Rule:** Do not silently edit an approved Phase 3 decision. Record the impact, obtain the required legal/technical disposition, then update canonical documents through a reviewed change.
 
@@ -48,6 +48,19 @@ A verbal assurance or generic web article is not sufficient for a material inter
 - [Nepal Rastra Bank Payment Systems Department — licensed institutions and directives](https://www.nrb.org.np/departments/psd/)
 - [Nepal Rastra Bank licensed institution archive](https://www.nrb.org.np/category/licensed-institutions/?department=psd)
 
-## 5. Closure status
+## 5. Technical proposal status
 
-All items remain open until written advice and the corresponding technical/operational disposition are recorded. These are known dependencies, not reasons to invent an answer or silently change approved decisions.
+A detailed proposal is now recorded in [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md). The proposals define the recommended state models, deadlines, evidence, workflow and professional questions for each issue. They do not amend the approved Phase 3 data dictionary, workflow or API contracts.
+
+| ID | Technical proposal status | External confirmation still required |
+|---|---|---|
+| LTI-001 | Customer payment discharge separated from courier settlement; paid projection on verified authorised courier collection proposed | Counsel/accountant confirms agency, collection evidence and accounting treatment; owner-approved Phase 3 amendment |
+| LTI-002 | Passwordless-first v1 proposed; no custom or reversible password storage | Counsel/security confirms Directive interpretation and provider encryption evidence; owner approves auth approach |
+| LTI-003 | Separate business and Department case clocks with conservative internal targets proposed | Counsel confirms day-counting, holidays, start events and escalation procedure |
+| LTI-004 | Immediate invoice/receipt event model and courier collection receipt proposed; 7-day refund control noted | Accountant confirms invoice/fiscal format, COD receipt role, VAT/PAN, e-invoice authority and refund calculation |
+| LTI-005 | NollyJolly remains customer-facing seller; importer-of-record/title chain must use a documented lawful model | Counsel/customs/accountant confirms Model A or B, product permits and contracts |
+| LTI-006 | Separate 48-hour public platform and 7-day portal change controls proposed; faster internal targets | Counsel/Department confirms portal scope and warehouse/outlet classification |
+
+## 6. Closure status
+
+No item is closed. A proposal is not a professional opinion or external approval. Close each item only after the written evidence, technical amendment (where required), verification and Business Owner acceptance are attached to the controlled records.
