@@ -343,6 +343,15 @@ These are the maximum public column sets for direct public reads or `security_in
 | category_translations | category_id, language_code, name, description, seo_title, seo_description | Only translations of active categories |
 | products | id, primary_category_id, brand_id | Only published products; product_code and internal publication workflow fields are not public |
 | product_translations | product_id, language_code, name, slug, short_description, description, seo_title, seo_description | Only approved translations attached to published products; content_state is not public |
+| product_categories | product_id, category_id | Only links between published products and active categories |
+| product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required | Only active published-category definitions; validation_rules and internal admin metadata remain private |
+| product_attribute_values | product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | Only values for published products; value_json must be schema-validated and safe for public display |
+| variant_attribute_values | variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | Only values for active variants of published products; value_json must be schema-validated |
+| size_chart_templates | id, category_id, chart_name, measurement_subject | Only templates referenced by a published product's active chart |
+| size_chart_versions | id, template_id, version_number, unit_code | Published immutable versions only; draft/review state is not exposed |
+| size_chart_measurements | chart_version_id, measurement_key, label, sort_order | Only measurements belonging to a published immutable chart version |
+| size_chart_values | chart_version_id, measurement_id, size_label, minimum_value, maximum_value, nominal_value | Only values belonging to a published immutable chart version |
+| product_size_chart_assignments | product_id, chart_version_id | Only active published product-to-chart assignments; assignment/admin override metadata remains private |
 | brands | id, name, slug, website_url | Only approved/verified public brand records; internal verification notes are private |
 | product_variants | id, product_id, variant_label | Only active variants of published products; SKU, barcode and internal fulfilment mode are not public |
 | variant_prices | variant_id, currency_code, selling_price, compare_at_price | Only current approved effective price; approval_reference, created_by and future/private rows are not public |
