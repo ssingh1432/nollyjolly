@@ -173,3 +173,35 @@ The English E-Commerce Act PDF is an official published English text. The Direct
 - [ ] Written legal and accounting sign-off recorded with reviewer, date and scope.
 
 **No launch approval is implied by this checklist.** Any item not evidenced remains open and must be resolved or formally assessed by qualified advisers before the affected activity begins.
+
+
+## 8. Additional statutory workflow implications verified against official text
+
+### 8.1 Customer payment through a courier
+
+E-Commerce Act section 8(1) permits payment to the business or to a delivery service provider on the business's behalf and says payment to that provider is deemed payment received by the business. Section 8(3) requires the electronic or physical invoice and payment receipt to be provided immediately after payment, with a record retained.
+
+**Required system distinction:** Verified payment by the customer to the courier is not the same event as the courier remitting cash to NollyJolly's bank account. Customer payment discharge, courier custody/remittance and actual bank receipt must be separately evidenced and reconciled. A delivery tracking status alone is not proof of cash collection. See [Legal-to-Technical Impact Register](LEGAL_TECHNICAL_IMPACT_REGISTER.md), item LTI-001; the current approved Phase 3 COD state mapping must be reconciled before COD implementation.
+
+### 8.2 Seller responsibility cannot be outsourced away
+
+- Section 15(h) sets obligations for a list-based e-commerce business for goods that do not conform to display/mutual agreement, are delivered late or are defective.
+- Section 18 places delivery liability on the business entity for the contracted delivery, even where a separate delivery service provider is engaged.
+- Section 20 says the business entity is not exempted from addressing a complaint/grievance merely because goods were not manufactured, imported or directly made available by it.
+
+Supplier, importer and courier contracts may allocate responsibilities and recourse between businesses, but they must not promise customers less than mandatory law provides. Review the planned third-party importer and courier contracts with Nepal counsel.
+
+### 8.3 Two separate grievance timelines
+
+- **Business-level grievance:** Act section 33 requires registration and immediate acknowledgement, investigation and decision within fifteen days, with written information to the consumer within the statutory period.
+- **Department-level grievance:** Directive 2082, section 12(3), states that a grievance referred to the Department under that section is to be resolved within fifteen days of receipt by the Department.
+
+The case system and runbook must store separate receipt dates, responsible party, due dates, status, written outcome and evidence. Counsel should confirm date-counting rules and any applicable holidays or procedural details. See LTI-003.
+
+### 8.4 Payment gateway verification
+
+The official [Nepal Rastra Bank Payment Systems Department](https://www.nrb.org.np/departments/psd/) publishes licensed PSO/PSP lists and payment-system directives. The latest list surfaced in this review is dated 16 July 2026. This list is a regulatory-status source, not proof that a particular gateway product, merchant category or NollyJolly account is approved. Verify the exact provider, product, merchant eligibility and Directive compliance directly with NRB/provider before onboarding. See LTI-004 and the [Provider Due Diligence Checklist](../operations/PROVIDER_DUE_DILIGENCE.md).
+
+### 8.5 Legal-to-technical issues
+
+The [Legal-to-Technical Impact Register](LEGAL_TECHNICAL_IMPACT_REGISTER.md) records six issues requiring written legal/accounting disposition and/or a controlled Phase 3 design amendment. These issues are implementation gates; do not silently alter approved schema or workflows.
