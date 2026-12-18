@@ -145,3 +145,15 @@ These items are release gates. Stage 5 documentation approval does not waive the
 - [ ] Public platform 48-hour and Department portal seven-day change procedures assigned, tested and evidenced.
 
 See [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md). None of these items may be marked complete without written evidence and the required Business Owner approval.
+
+
+## 11. LTI-001 to LTI-006 release evidence
+
+- [ ] Written legal/accounting disposition and approved Phase 3 amendment for COD payment discharge versus courier remittance.
+- [ ] Written legal/security confirmation of passwordless design and Directive encryption controls; no custom/reversible password storage.
+- [ ] Separate business and Department grievance clocks rehearsed; statutory counting and escalation confirmed by counsel.
+- [ ] Accountant-approved invoice/receipt model for gateway, direct cash and COD; e-invoice authority and seven-day refund control verified.
+- [ ] Importer-of-record/title/customs/product evidence chain and supplier/courier contract terms reviewed by qualified advisers.
+- [ ] Public platform 48-hour and Department portal seven-day change procedures assigned, tested and evidenced.
+
+See [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md). None of these items may be marked complete without written evidence and the required Business Owner approval.
