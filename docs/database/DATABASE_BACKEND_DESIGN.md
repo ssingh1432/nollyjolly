@@ -5735,6 +5735,16 @@ AI may assist with spam, abuse, unsafe-content and policy-violation detection, b
 
 Before publication, users must receive clear information about visibility, attribution, reuse and available privacy controls. Collect only necessary personal data; protect private order/customer details; and provide reporting, correction and removal workflows consistent with applicable law and legitimate record-retention duties. Customer-uploaded media requires malware/file validation, secure storage and documented permission or lawful basis for publication and any further use. Copyright complaints and takedown requests need a documented review process. No fake reviews, purchased/manipulated ratings, undisclosed incentives or unauthorised publication are permitted. Nepal consumer, privacy, copyright and platform requirements must be professionally reviewed before launch.
 
+### DB-216 — Customer live chat and real-time assistance
+
+**Decision: Option 4 — Complete intelligent live assistance.**
+
+NollyJolly will provide 24/7 AI-assisted customer support in Nepali, English and Hindi, with real-time access only to approved product, order and delivery information. Customers must be clearly told when they are interacting with AI. AI shopping guidance may help customers discover products, understand published specifications and use self-service workflows, but must not invent product facts, delivery promises, policies or availability.
+
+Human staff handover must preserve the relevant conversation history and context, with live staff chat available during configured support hours. The system must support escalation for complaints, safety issues, suspected fraud, privacy requests, payment disputes and other sensitive or unresolved matters. Customer identity and authorisation must be verified before revealing private order, account or delivery information; a chat session alone is not proof of identity.
+
+AI and staff actions must follow existing permissions and approval controls. The chat system cannot independently issue unauthorised refunds, move money, change protected prices, alter account permissions or make binding commitments. Conversations, attachments, access and handovers require privacy-aware retention, restricted access, security controls and auditable history. Customers should receive clear support availability information and a practical alternative contact route when chat or AI is unavailable. Nepal consumer, privacy, electronic transaction and communications requirements, plus provider data-processing terms, must be reviewed before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5977,6 +5987,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-213 | Customer referrals | Option 4 — intelligent referral links/codes, transparent configurable rewards, lifecycle tracking, abuse controls, customer history, AI campaign recommendations, owner approval and Nepal legal/tax/privacy review. | Approved by user |
 | DB-214 | Customer feedback and surveys | Option 4 — complete feedback and survey workflows, AI-assisted categorisation/trend detection, staff investigation and resolution, consent-aware follow-up, privacy and anti-manipulation safeguards. | Approved by user |
 | DB-215 | Customer community and user-generated content | Option 4 — product Q&A, customer photos/experiences, verified-purchase labels, helpful votes, AI-assisted moderation, human review/appeals, privacy and copyright safeguards. | Approved by user |
+| DB-216 | Customer live chat and real-time assistance | Option 4 — 24/7 multilingual AI assistance, real-time authorised information, transparent AI identity, human handover, verified access to private data, escalation, privacy and approval safeguards. | Approved by user |
 
 ## 10. Approval gate
 
