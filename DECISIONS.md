@@ -46,8 +46,8 @@ The Business Owner's approved database/backend requirements DB-001 through DB-23
 
 Important distinction:
 - The 230 approved decision records preserve business requirements and selected directions.
-- The schema, RLS matrix and API/workflow specifications are proposed technical designs and still require review.
-- DB-007 (RLS policy matrix) and DB-008 (API/workflow contracts) remain open until explicitly approved.
+- The reconciled schema, RLS matrix and API/workflow specifications are approved logical/technical design specifications; they are not implemented production objects.
+- DB-007 (RLS policy matrix) and DB-008 (API/workflow contracts) were explicitly approved by the Business Owner on 18 December 2026. Implementation security, integration and contract tests remain future gates.
 - Provider, legal, tax, retention, infrastructure and plan-specific verification items remain open where documented.
 
 ## Change control
