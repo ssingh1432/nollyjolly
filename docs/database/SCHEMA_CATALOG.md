@@ -247,15 +247,18 @@ These are planned module-level entity groups, not launch tables. Each requires a
 
 Future records reuse shared identity, permissions, approvals, audit, storage, notification and integration controls. Their presence in this catalogue does not authorise implementation.
 
-## 15. Open schema decisions
+## 15. Open schema and external verification dependencies
 
-1. Currency-specific precision and rounding.
-2. Whether launch products require fractional quantities; default to integer units if not.
-3. Exact staff permission catalogue and location scope.
-4. Final state enumerations.
-5. Whether typed attribute-value tables meet all launch filter requirements.
-6. SKU/barcode generation standards.
-7. Invoice/tax document model after accountant review.
-8. Importer-of-record and landed-cost source-document requirements.
-9. Data retention schedule and legal holds.
-10. Supabase region, plan, exposed-schema grants and PITR availability.
+The core relational model and launch-support field catalogue are specified. The following items remain explicit dependencies; they must be resolved before the affected feature is implemented, but they do not justify inventing legal or provider facts in this design:
+
+1. **Nepal tax/invoice treatment:** final invoice, receipt, credit-note, tax and statutory numbering fields and rounding presentation require qualified Nepal accountant/legal review.
+2. **Staff role templates and approval thresholds:** the permission vocabulary and scope model are specified; final role bundles, monetary thresholds and approver delegation require Business Owner approval.
+3. **Provider-specific identifiers and callback mapping:** eSewa, Khalti, bank and courier identifiers, event schemas, signature rules and settlement evidence must be taken from current official provider documentation after onboarding.
+4. **Supplier/importer evidence chain:** importer-of-record, title transfer, customs documents, supplier invoice chain and landed-cost evidence require legal/accounting validation for the selected sourcing route.
+5. **Retention and legal holds:** exact retention periods and deletion/anonymisation exceptions require a Nepal legal/accounting schedule.
+6. **Supabase region, plan and recovery features:** verify actual Mumbai-region availability, project plan, Data API exposure settings, backup/PITR capability and pricing at project creation.
+7. **Quantity exceptions:** launch quantities default to integer piece counts. Fractional quantities are not enabled unless a product category and its pricing/inventory/return rules are explicitly approved.
+8. **SKU/barcode issuance:** define the final human-readable SKU and barcode issuance convention before catalogue import; database uniqueness is already specified.
+9. **Future-module states:** future capabilities in Section 14 require their own detailed state, schema, RLS, API, workflow and test design before release approval.
+
+No dependency above authorises application code, SQL migrations, project creation, provider configuration or deployment during the documentation phase.
