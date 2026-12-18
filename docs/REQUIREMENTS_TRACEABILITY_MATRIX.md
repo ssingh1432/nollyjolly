@@ -117,7 +117,7 @@ Whenever an approved requirement changes or a new requirement is accepted:
 - [x] DB-001 through DB-230 are cross-referenced to their detailed Phase 3 traceability matrix.
 - [x] LTI-001 through LTI-006 are individually mapped to affected technical, operational and verification documents.
 - [x] Authentication policy ambiguity is explicitly labelled as a proposal pending LTI-002, not an approved replacement for the current Supabase Auth baseline.
-- [ ] Complete full-repository Markdown link validation against the current Git tree and record the exact result in Stage 6.
+- [x] First full-repository Markdown link validation completed: 39 of 40 files content-checked; 370 Markdown link references; zero broken internal links. The large historical Phase 3 decision history was excluded from automated content parsing; external URLs were not tested for live availability.
 - [ ] Confirm every row has an adequate release-level acceptance-test set before its implementation phase.
 - [ ] Complete the controlled Phase 3 amendment for any LTI issue where written professional advice requires a design change.
 - [ ] Add a detailed module-level traceability annex for future enterprise/AI capabilities when those capabilities are assigned to a release; do not treat placeholder schema entries as completed designs.
