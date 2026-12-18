@@ -27,8 +27,8 @@
 | id | uuid | NN | PK; FK auth.users.id |
 | display_name | text | nullable | Customer/staff display name |
 | preferred_language | text | nullable | CHECK ne/en/hi; null means no saved preference |
-| email_display | text | nullable | Display/contact snapshot only; Auth remains identity source |
-| phone_display | text | nullable | Display/contact snapshot only; verification state kept separately |
+| email_display | text | nullable | Display/contact snapshot only; Auth remains identity source; changed only after verified Auth workflow and synchronised after verification |
+| phone_display | text | nullable | Display/contact snapshot only; verification state kept separately; changed only after verified Auth workflow and synchronised after verification |
 | avatar_object_key | text | nullable | Private or approved public object reference |
 | created_at | timestamptz | NN DEFAULT now() | Creation time |
 | updated_at | timestamptz | NN DEFAULT now() | Updated transactionally |
@@ -342,9 +342,9 @@
 | delivery_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
 | other_charges_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
 | grand_total | numeric(18,4) | NN | Reconciles exactly to components |
-| order_status | text | NN | Controlled order state |
-| payment_status | text | NN | Independent payment state |
-| fulfilment_status | text | NN | Independent fulfilment state |
+| order_status | text | NN | CHECK pending_confirmation/confirmed/processing/partially_fulfilled/fulfilled/completed/on_hold/cancellation_requested/cancelled/closed |
+| payment_status | text | NN | CHECK unpaid/pending/partially_paid/paid/due_on_delivery/collected_pending_remittance/remitted_pending_receipt/partially_refunded/refunded/failed/under_review; derived projection |
+| fulfilment_status | text | NN | CHECK unfulfilled/partially_fulfilled/fulfilled/delivery_in_progress/partially_delivered/delivered/delivery_exception/returned_to_sender; derived projection |
 | placed_at | timestamptz | NN DEFAULT now() |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() | Commercial snapshot fields immutable after placement |
@@ -414,6 +414,7 @@
 | id | uuid | NN | PK |
 | order_id | uuid | NN | FK orders.id |
 | payment_attempt_id | uuid | nullable | FK payment_attempts.id |
+| return_request_id | uuid | nullable | FK return_requests.id; null for goodwill/other refunds not initiated by a return |
 | amount | numeric(18,4) | NN | > 0 and within refundable balance |
 | currency_code | char(3) | NN | Matches original payment |
 | reason_code | text | NN |  |
