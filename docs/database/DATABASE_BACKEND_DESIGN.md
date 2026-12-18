@@ -5845,6 +5845,22 @@ A customer's confirmed order must retain its accepted item price, discounts, tax
 
 Detailed design must define cost components and allocation, FX source and timestamp, tax treatment, margin/markup formulas, recommendation thresholds, price floors/ceilings, approval matrix, promotion/stacking interactions, customer price display and checkout-change handling. Nepal tax, consumer/e-commerce and accounting requirements, as well as supplier/FX data sources, must be validated before launch.
 
+### DB-225 — Intelligent discounts and promotion management
+
+**Decision: Option 4 — Intelligent promotion management with owner-approved rules and measurable margin protection.**
+
+NollyJolly will support controlled coupons, first-order offers, seasonal and festival campaigns, bundle promotions, loyalty/referral-linked offers where eligible, and other approved promotion types. The promotion engine must validate eligibility, product/variant scope, customer and order limits, validity windows, usage caps, minimum spend, exclusions, channel and stacking rules on the server at checkout. Displayed savings and terms must be accurate, understandable and consistent with the amount charged.
+
+AI may analyse sales, demand, stock levels, seasonality, customer response and verified cost/margin data to recommend campaigns, discount levels, audiences and timing. Each recommendation must show its evidence, assumptions, expected revenue and contribution impact, estimated campaign cost, risks, eligibility and uncertainty. It must not infer profitability from revenue alone or recommend a discount using stale/incomplete costs without flagging the limitation.
+
+The owner or a specifically authorised approver must approve campaigns and material discount rules before activation, including budget, duration, eligibility, discount limits, margin floors and stacking behaviour. Any future automatic discounting must be separately authorised, narrowly bounded by explicit rules and hard limits, tested, monitored and auditable; this decision does not grant AI independent authority to create or expand campaigns, raise budgets, or bypass approval.
+
+The system must prevent accidental or unauthorised stacking, duplicate redemption, coupon guessing/abuse, self-referral or other promotion fraud, while applying fair and explainable eligibility rules. Customers must see the applicable terms and final price before placing an order. Once confirmed, the order preserves an immutable snapshot of applied promotions, discount allocation, taxes, delivery charges and accepted terms. Later campaign edits or expiry must not silently rewrite an existing order.
+
+Campaigns must have controlled activation and expiry, pause/cancellation procedures, usage and budget monitoring, exception handling and a full audit trail of drafts, approvals, changes, redemptions and outcomes. Reports should distinguish gross sales, discount value, campaign spend, returns/cancellations and contribution after relevant costs; measure incremental results where the data supports it and avoid claiming attribution as certainty.
+
+Detailed design must specify promotion types and precedence, stackability, discount allocation across order items, returns/refunds after a promotion, customer eligibility and limits, approval thresholds, margin/budget guardrails, abuse controls, reporting definitions and Nepal consumer/tax/accounting compliance. Legal and accounting treatment, including displayed prices and promotional claims, must be professionally validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6096,6 +6112,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-222 | Intelligent abandoned-cart recovery | Option 4 — consent- and preference-aware, limited reminders; deduplication and quiet hours; stop after purchase, cart clearance or opt-out; verify current price/stock before messaging; disclose that carts are not reserved; incentives require owner-approved rules; protect guest identity and measure incremental outcomes and customer harm. | Approved by user |
 | DB-223 | Intelligent out-of-stock and product availability management | Option 4 — accurate variant-level availability; back-in-stock alerts with consent/preferences and no reservation promise; owner-approved, quantity-capped preorders backed by validated supply/risk limits; evidence-based restock estimates; suitable available alternatives; atomic stock reservations and oversell prevention; AI advisory only for commitments and promises. | Approved by user |
 | DB-224 | Intelligent product pricing and price-change governance | Option 4 — evidence-based landed-cost calculations and margin/markup analysis; monitor approved supplier/FX/market inputs; AI recommends with assumptions and uncertainty; owner/authorised human approves published changes; retain price history; revalidate checkout and require customer acceptance of changes; confirmed order prices remain immutable. | Approved by user |
+| DB-225 | Intelligent discounts and promotion management | Option 4 — coupons, first-order, seasonal/festival, bundle and eligible loyalty/referral offers; AI recommends using verified sales, stock, demand and margin evidence; human approval for campaigns/material rules; server-side eligibility, caps, expiry and stacking controls; immutable order promotion snapshots; fraud controls and outcome reporting. | Approved by user |
 
 ## 10. Approval gate
 
