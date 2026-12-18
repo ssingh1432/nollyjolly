@@ -1036,3 +1036,162 @@ These tables support the approved launch operating model. Where a provider/legal
 | status | text | NN DEFAULT 'reserved' | reserved/confirmed/fulfilled/cancelled |
 | created_at | timestamptz | NN DEFAULT now() | Enforce approved quantity cap transactionally |
 
+
+
+## 17. Additional access, inventory and operational control tables
+
+### user_permission_overrides
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| user_id | uuid | NN | FK profiles.id |
+| permission_id | uuid | NN | FK permissions.id |
+| effect | text | NN | allow/deny |
+| scope_type | text | NN | own/assigned/location/team/business |
+| scope_id | uuid | nullable | Scope target where required |
+| reason | text | NN |  |
+| approved_by | uuid | NN | FK profiles.id |
+| valid_from | timestamptz | NN DEFAULT now() |  |
+| valid_until | timestamptz | NN | Temporary override must expire |
+
+### approval_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| action_type | text | NN | Allow-listed consequential action |
+| resource_type | text | NN |  |
+| resource_id | uuid | nullable |  |
+| requested_by | uuid | NN | FK profiles.id |
+| assigned_approver_id | uuid | nullable | FK profiles.id |
+| status | text | NN DEFAULT 'pending' | pending/approved/rejected/expired/cancelled/executed |
+| reason | text | NN |  |
+| payload_snapshot | jsonb | NN | Immutable requested values |
+| expires_at | timestamptz | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| resolved_at | timestamptz | nullable |  |
+
+### approval_decisions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| approval_request_id | uuid | NN | FK approval_requests.id |
+| decided_by | uuid | NN | FK profiles.id |
+| decision | text | NN | approved/rejected |
+| reason | text | NN |  |
+| decided_at | timestamptz | NN DEFAULT now() | Append-only; requester/approver separation enforced |
+
+### stock_counts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| warehouse_id | uuid | NN | FK warehouses.id |
+| status | text | NN DEFAULT 'draft' | draft/in_progress/submitted/approved/rejected/closed |
+| started_at | timestamptz | nullable |  |
+| completed_at | timestamptz | nullable |  |
+| approved_by | uuid | nullable | FK profiles.id |
+| created_by | uuid | NN | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### stock_count_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| stock_count_id | uuid | NN | FK stock_counts.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| system_quantity | integer | NN | Snapshot at count start |
+| counted_quantity | integer | nullable | Entered count |
+| variance | integer | nullable | Derived; adjustment requires approval |
+| notes | text | nullable | UQ stock_count/variant |
+
+### stock_transfers
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| from_warehouse_id | uuid | NN | FK warehouses.id |
+| to_warehouse_id | uuid | NN | FK warehouses.id; must differ from source |
+| status | text | NN DEFAULT 'draft' | draft/requested/approved/dispatched/partially_received/received/disputed/cancelled |
+| requested_by | uuid | NN | FK profiles.id |
+| approved_by | uuid | nullable | FK profiles.id |
+| dispatched_at | timestamptz | nullable |  |
+| received_at | timestamptz | nullable |  |
+
+### stock_transfer_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| transfer_id | uuid | NN | FK stock_transfers.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| quantity_requested | integer | NN | > 0 |
+| quantity_dispatched | integer | NN DEFAULT 0 | >= 0 |
+| quantity_received | integer | NN DEFAULT 0 | >= 0 and <= dispatched |
+
+### refund_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| refund_id | uuid | NN | FK refunds.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | nullable | Required for quantity-based remedy |
+| amount | numeric(18,4) | NN | >= 0 |
+| created_at | timestamptz | NN DEFAULT now() | Prevent item-level over-refund transactionally |
+
+### integration_accounts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| provider_key | text | NN |  |
+| environment | text | NN | development/staging/production |
+| status | text | NN DEFAULT 'inactive' | inactive/testing/active/suspended/revoked |
+| credential_reference | text | NN | Reference to external secret manager; no raw secret |
+| approved_scope | jsonb | NN DEFAULT '{}' | Approved data/action scope |
+| created_at | timestamptz | NN DEFAULT now() | Unique provider/environment |
+
+### idempotency_records
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| scope_key | text | NN | Actor/operation scope |
+| idempotency_key | text | NN | Unique within scope |
+| request_hash | text | NN | Same key with different request hash returns conflict |
+| result_reference | text | nullable |  |
+| status | text | NN DEFAULT 'processing' | processing/completed/failed |
+| expires_at | timestamptz | NN | Retention/cleanup policy |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### complaint_cases
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | nullable | FK orders.id |
+| customer_id | uuid | nullable | FK profiles.id; guest contact handled separately |
+| category | text | NN |  |
+| priority | text | NN DEFAULT 'normal' | low/normal/high/urgent |
+| status | text | NN DEFAULT 'open' | open/assigned/waiting_customer/under_review/resolved/closed |
+| assigned_to | uuid | nullable | FK profiles.id |
+| opened_at | timestamptz | NN DEFAULT now() |  |
+| closed_at | timestamptz | nullable | At least customer or order context required |
+
+### warranty_cases
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_item_id | uuid | NN | FK order_items.id |
+| customer_id | uuid | nullable | FK profiles.id |
+| supplier_id | uuid | nullable | FK suppliers.id |
+| warranty_reference | text | nullable |  |
+| warranty_terms_snapshot | jsonb | NN | Terms at sale time |
+| status | text | NN DEFAULT 'opened' | opened/under_review/approved/rejected/repair/replacement/resolved/closed |
+| opened_at | timestamptz | NN DEFAULT now() |  |
+
+### data_subject_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | nullable | FK profiles.id; guest requests require verified identity |
+| request_type | text | NN | access/correction/deletion/export/objection/other |
+| status | text | NN DEFAULT 'received' | received/identity_check/under_review/approved/rejected/processing/completed |
+| received_at | timestamptz | NN DEFAULT now() |  |
+| verified_at | timestamptz | nullable |  |
+| completed_at | timestamptz | nullable |  |
+| decision_reason | text | nullable | Legal retention/exception reason where relevant |
+
