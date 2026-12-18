@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged to `main` through PR #5 on 18 December 2026. Stage 5 security, legal, operations, deployment and testing documentation is now in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. The initial Stage 5 documentation baseline was merged through PR #6 (merge commit `edd322697d7c5e81779b92c48b781b955008f507`); Stage 5 completion and cross-document reconciliation continue on `docs/stage-5-completion`. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
@@ -25,7 +25,7 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js runtime, modular monolith, Sup
 
 Hostinger KVM 2 is a planning selection only; it has not been purchased or activated. The previous VPS subscription has expired. The domain is registered with Hostinger but is not connected to an active VPS. Recheck provider checkout/renewal pricing, region, specifications and backup terms before any purchase.
 
-See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for the authoritative technical design. Database/backend specifications are being consolidated in the [Phase 3 design pack](docs/database/DATABASE_BACKEND_DESIGN.md).
+See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for the authoritative technical design. The approved database/backend design is documented in the [Phase 3 design pack](docs/database/DATABASE_BACKEND_DESIGN.md).
 
 ## Canonical project documents
 
@@ -40,8 +40,12 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [API conventions](docs/api/CONVENTIONS.md)
 - [Security baseline](SECURITY.md)
 - [Nepal legal/compliance checklist](docs/compliance/NEPAL_CHECKLIST.md)
+- [SKU-level product compliance register](docs/compliance/PRODUCT_COMPLIANCE_REGISTER.md)
+- [Legal-to-technical impact register](docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md)
 - [Deployment planning](DEPLOYMENT.md)
 - [Operations runbook](docs/operations/RUNBOOK.md)
+- [Operations responsibility matrix](docs/operations/RESPONSIBILITY_MATRIX.md)
+- [External provider due diligence](docs/operations/PROVIDER_DUE_DILIGENCE.md)
 - [Security threat model](docs/security/THREAT_MODEL.md)
 - [Data governance and privacy design](docs/privacy/DATA_GOVERNANCE.md)
 - [Data retention and deletion schedule](docs/privacy/RETENTION_SCHEDULE.md)

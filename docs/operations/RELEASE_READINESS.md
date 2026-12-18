@@ -119,3 +119,17 @@ Rollback must not erase valid orders, payments, invoices or audit evidence. Data
 | Decision date | To be recorded |
 
 No boxes may be marked complete without evidence. No production launch may be inferred from this template.
+
+
+## 10. Stage 5 legal and provider evidence gates
+
+- [ ] Every launch SKU has a completed, reviewed record in the [Product Compliance Register](../compliance/PRODUCT_COMPLIANCE_REGISTER.md).
+- [ ] All applicable issues in the [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md) have written legal/accounting disposition and approved technical changes.
+- [ ] COD customer payment discharge is distinct from courier remittance and actual bank receipt; the approved workflow reflects the counsel-reviewed interpretation.
+- [ ] Business-level and Department-level grievance clocks are separately implemented and tested where applicable.
+- [ ] Password hashing/encryption interpretation is confirmed by qualified Nepal legal/security advisers.
+- [ ] Every connected provider has an approved record under the [Provider Due Diligence Checklist](PROVIDER_DUE_DILIGENCE.md), including exact product, merchant eligibility, data location, contract, cost and exit evidence.
+- [ ] Current NRB status and the exact payment gateway/merchant approval are verified immediately before payment onboarding.
+- [ ] External legal, tax, import, product and provider evidence is retained in the controlled business records.
+
+These items are release gates. Stage 5 documentation approval does not waive them.

@@ -1,7 +1,7 @@
 # NollyJolly — Core Commerce Data Dictionary
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; provider/legal-dependent fields require verification before migrations  
 **Scope:** Launch-critical relational fields, types, nullability and defaults  
 **Related:** SCHEMA_CATALOG.md, DOMAIN_MODEL.md
 

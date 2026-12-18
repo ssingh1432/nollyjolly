@@ -175,3 +175,23 @@ Every release candidate must retain:
 - Business Owner acceptance and go/no-go decision.
 
 **Current result:** This document defines future tests only. No tests, load tests, penetration tests, accessibility audits or restore exercises have been run because implementation has not begun.
+
+
+## 11. Additional Nepal legal workflow tests
+
+### COD and delivery-provider payment
+- Verified courier collection from the customer records customer payment as received/discharged according to the legally approved mapping.
+- Courier-held cash, courier remittance, actual business bank receipt and reconciliation remain separate facts.
+- A courier tracking event marked delivered without collection evidence does not mark COD paid.
+- Short collection, short remittance, delayed remittance, duplicate statement rows and missing evidence create auditable exceptions.
+- Customer invoice/payment receipt is generated and retained at the approved statutory point; cash/COD invoice behaviour is confirmed with the accountant.
+- The test suite explicitly prevents the old interpretation that the customer remains unpaid solely because the courier has not yet remitted funds.
+
+### Grievances
+- Business-level complaint registration and immediate acknowledgement.
+- Business investigation, decision and written communication within the E-Commerce Act section 33 period.
+- Department-referred complaint uses a separate receipt date and 15-day tracking period under Directive 2082 section 12(3).
+- Due-date calculations, escalation, additional-information requests and written reasons are tested against counsel-approved date-counting rules.
+- All evidence remains auditable and cannot be deleted by ordinary support users.
+
+These tests are specifications only. They cannot be marked passed until the legal interpretation and corresponding Phase 3 workflow amendment are approved and implemented.

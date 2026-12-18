@@ -1,7 +1,7 @@
 # NollyJolly — Integrations, Storage, Migrations and Testing
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; provider, plan and implementation-specific verification remain future gates  
 **Scope:** Operational backend design; documentation only
 
 > No provider account, storage bucket, migration, database, scheduled job or integration is being created by this document.

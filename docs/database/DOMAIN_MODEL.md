@@ -1,7 +1,7 @@
 # NollyJolly — Database Domain Model
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; implementation validation remains a future gate  
 **Scope:** Logical data model and module boundaries; documentation only
 
 > This document describes the intended data model. It does not create a Supabase project, database objects, migrations, application code or integrations.

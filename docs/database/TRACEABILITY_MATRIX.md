@@ -8,7 +8,7 @@
 
 This matrix connects the 230 approved Phase 3 decision records to the current technical design pack. It prevents an approved requirement from being lost, duplicated or silently contradicted during schema/API design.
 
-The historical record preserves the original discussion and decisions. The specifications below translate those requirements into a proposed technical design. A requirement being listed here does not mean every future feature is launch scope or that its implementation is approved.
+The historical record preserves the original discussion and decisions. The specifications below translate those requirements into the Business Owner-approved logical technical design. A requirement being listed here does not mean every future feature is launch scope or that its implementation is approved.
 
 ## 2. Coverage by decision range
 

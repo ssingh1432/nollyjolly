@@ -1,7 +1,7 @@
 # NollyJolly — Index and Constraint Catalogue
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner/engineering review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; physical indexes and constraints require engineering validation against the selected PostgreSQL version and query plans before migrations  
 **Scope:** Logical index, uniqueness and integrity requirements; no SQL is created
 
 > Indexes and constraints below are design requirements. Final physical definitions must be checked against the selected Supabase PostgreSQL version, real query plans and workload before migrations are written.

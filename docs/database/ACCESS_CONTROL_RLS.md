@@ -1,7 +1,7 @@
 # NollyJolly — Identity, Permissions and Row-Level Security
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; implementation security tests and current Supabase verification remain future gates  
 **Scope:** Logical authorization model; documentation only
 
 > No roles, grants, policies, functions or Supabase settings have been created or changed.
