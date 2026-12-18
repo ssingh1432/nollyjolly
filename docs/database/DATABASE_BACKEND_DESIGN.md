@@ -5799,6 +5799,20 @@ Customers can review and change their preferences at any time. The system should
 
 Detailed design must define event grouping windows, duplicate keys, per-channel frequency caps, summary schedules, quiet-hour handling, urgent-message exceptions, preference precedence, delivery retries and audit events. Provider capabilities, legal requirements and operational behaviour must be verified before launch.
 
+### DB-222 — Intelligent abandoned-cart recovery
+
+**Decision: Option 4 — Intelligent abandoned-cart recovery with consent, customer-preference and stock/price safeguards.**
+
+NollyJolly may identify eligible abandoned carts and prepare or send carefully timed reminders only where the customer can lawfully be contacted through the selected channel and the applicable consent, privacy and communication-preference rules permit it. Cart reminders must be treated according to their actual purpose and applicable Nepal legal requirements; they must not be misclassified as essential transactional messages to bypass marketing opt-outs.
+
+Recovery journeys should use configurable, limited reminder timing and frequency caps, deduplicate reminders across channels, respect quiet hours and stop when the customer completes the purchase, empties the cart, opts out, or the reminder is no longer relevant. Customers must not receive repeated or pressuring messages. Guest-cart reminders require a valid, appropriately obtained contact detail and lawful basis; the system must not use covert identity matching or expose cart contents to an unverified person.
+
+Before each reminder, recheck product visibility, current price, variant, stock/availability and any applicable offer. Clearly disclose that cart contents are not reserved and prices or availability may change unless a valid reservation exists. Do not promise stock, price or delivery terms that have not been confirmed. Any incentive or discount must follow owner-approved eligibility, budget and margin rules; AI may recommend an incentive but cannot create or approve one independently.
+
+Maintain event and consent provenance, reminder history, suppression/opt-out status, template/version, channel, delivery result and campaign outcome. Provide safe non-AI fallback and measure incremental completed orders, unsubscribes, complaints, returns and contribution margin—not just reminder clicks.
+
+Detailed design must specify abandonment thresholds, reminder schedule/caps, eligibility and identity rules, channel-specific legal basis/consent, suppression logic, stock/price revalidation, incentive approval limits, retention and performance measures. Nepal consumer, privacy, electronic-commerce and telecommunications requirements, and provider capabilities, must be verified before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6047,6 +6061,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-219 | Customer order history and shopping insights | Option 4 — secure order/payment/delivery/return/refund history, invoices, spending summaries, reorder suggestions, purchase-based reminders, privacy controls and non-manipulative AI insights. | Approved by user |
 | DB-220 | Customer notifications and communication preferences | Option 4 — multilingual, customer-controlled multi-channel communication with consent/opt-out history, delivery tracking, deduplication, grouping, frequency controls, quiet hours and safeguards against notification fatigue; use the customer's preferred language. | Approved by user |
 | DB-221 | Smart customer notification frequency and fatigue management | Option 4 — customer-selectable channels and immediate/daily/weekly frequency where suitable; group routine updates, deduplicate events, avoid unnecessary messages, respect quiet hours, preserve essential order/security notices, honour promotional opt-outs and allow preference changes at any time. | Approved by user |
+| DB-222 | Intelligent abandoned-cart recovery | Option 4 — consent- and preference-aware, limited reminders; deduplication and quiet hours; stop after purchase, cart clearance or opt-out; verify current price/stock before messaging; disclose that carts are not reserved; incentives require owner-approved rules; protect guest identity and measure incremental outcomes and customer harm. | Approved by user |
 
 ## 10. Approval gate
 
