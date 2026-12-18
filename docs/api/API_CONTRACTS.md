@@ -104,9 +104,9 @@ A quote is not a stock reservation or price guarantee unless the workflow explic
 |---|---|---|---|
 | GET /api/account/orders | Customer | List own orders | Customer ownership; pagination |
 | GET /api/orders/{orderNumber} | Customer/guest | Read one order | Own order or valid guest capability |
-| POST /api/orders/{id}/cancel-requests | Customer/guest | Request cancellation | Recheck order state and category policy; create order_change_request |
-| POST /api/orders/{id}/change-requests | Customer/guest | Request an eligible address/contact/quantity change | Strict allow-list; validate dispatch state, price/stock effects and customer consent; staff review when needed |
-| POST /api/orders/{id}/address-change-requests | Customer/guest | Request address change | Revalidate dispatch state and serviceability |
+| POST /api/orders/{orderNumber}/change-requests | Customer/guest | Request cancellation or another allowed order change | request_type allow-list includes cancel/address_change/contact_change/quantity_change; create order_change_request; approval is not execution |
+
+
 | POST /api/orders/{id}/returns | Customer/guest | Request return/exchange | Policy/legal rules, evidence and eligible quantity |
 | GET /api/account/returns | Customer | List own cases | Ownership |
 | POST /api/support/cases | Customer/guest | Create complaint/support case | Minimise data; link eligible order |
@@ -120,7 +120,7 @@ Customer requests create workflow records; they do not automatically guarantee c
 |---|---|---|---|
 | POST /api/payments/{provider}/initiate | Customer/guest | Start provider payment | Server derives amount/order; provider credentials server-only |
 | POST /api/webhooks/payments/{provider} | Provider | Receive payment event | Signature verification, durable inbox, dedupe, idempotent state transition |
-| GET /api/orders/{id}/payment-status | Customer/guest | Read safe payment state | Own order/capability; never reveal secret payload |
+| GET /api/orders/{orderNumber}/payment-status | Customer/guest | Read safe payment state | Own order/capability; never reveal secret payload |
 | POST /api/admin/refunds/{id}/approve | Authorised staff/owner | Approve refund | Permission, approval threshold, step-up auth, separation of duties |
 | POST /api/admin/refunds/{id}/execute | Authorised workflow | Submit approved refund | Recheck approval/state; idempotency; provider reconciliation |
 
@@ -241,13 +241,14 @@ The server may reject a cart item if the variant is no longer purchasable. Cart 
 - availability and preorder notices.
 - validation warnings and required customer verification steps.
 
-A quote is a calculation snapshot, not an order, payment confirmation or stock reservation unless the server explicitly creates a reservation record.
+A quote is a calculation snapshot, not an order, payment confirmation or stock reservation. `quote_id` is exactly `checkout_sessions.id`; `quote_snapshot` and `quoted_at` persist the calculation snapshot and `expires_at` controls validity. Stock is not reserved until the order-placement transaction creates an order-owned reservation.
 
 ### 13.4 Place order
 
 **Request fields**
-- quote_id: required and unexpired.
-- idempotency_key: required.
+- quote_id: required and unexpired; maps to checkout_sessions.id.
+- idempotency_key: required; scope is server-derived from authenticated customer or hashed guest capability plus operation.
+- The checkout session request_hash must match the original request; same key/different hash returns 409 Conflict.
 - payment_method: COD or an enabled/approved provider method.
 - customer_contact: required for guest; registered details may be selected/confirmed.
 - accepted_terms_version: required policy/checkout terms version.
@@ -256,7 +257,7 @@ A quote is a calculation snapshot, not an order, payment confirmation or stock r
 **Server-only actions**
 - Re-read cart, catalogue, price, promotion, tax and delivery rules.
 - Revalidate delivery serviceability and phone-verification/risk requirements.
-- Recheck stock and atomically reserve eligible variants.
+- Recheck stock and atomically create the order and its order-owned reservation in one transaction.
 - Recalculate totals; ignore any client total.
 - Create order/item/address/price snapshots and payment attempt/COD due record.
 - Store idempotency outcome and transactional outbox events.
@@ -321,7 +322,7 @@ A webhook acknowledgement does not mean the payment has been settled in the busi
 - variant_id, warehouse_id.
 - quantity_delta: non-zero integer.
 - movement_reason and supporting evidence reference.
-- expected_balance_version.
+- expected_balance_version: maps to inventory_balances.version and must match the locked current version; stale values return 409 Conflict.
 - idempotency_key.
 
 **Response fields**
@@ -357,3 +358,14 @@ A webhook acknowledgement does not mean the payment has been settled in the busi
 | Refund/COD reconciliation | refunds, refund_items, cod_remittances | FIN; separation of duties and audit |
 | Notification dispatch | notification_outbox, notification_attempts, preferences | WORKER; consent/language/frequency checks |
 
+
+
+## 15. Canonical API identifier and request rules
+
+- Customer-facing order endpoints use `{orderNumber}` consistently. Internal UUIDs are not accepted as interchangeable aliases in customer routes. Admin routes may use internal UUIDs only where the permission and response contract explicitly says so.
+- All customer cancellation, address, contact and quantity changes use `POST /api/orders/{orderNumber}/change-requests` with a strict `request_type` allow-list. There are no separate cancellation or address-change endpoints in the canonical contract.
+- A change request records intent only. It never changes the order until an authorised workflow evaluates, approves where required, revalidates stock/price/delivery consequences and executes a separate audited transition.
+- The quote endpoint persists `checkout_sessions.id` as `quote_id`; `quote_snapshot`, `quoted_at` and `expires_at` describe the indicative quote. Quote creation does not reserve inventory.
+- Order placement creates the order, order-owned stock reservation, balance projection changes, payment/COD record, event/outbox and idempotency result atomically.
+- `expected_balance_version` maps to `inventory_balances.version`. Every committed balance projection change increments the version; stale update requests return 409 and must be re-read/re-submitted.
+- Customer responses never expose internal supplier cost, warehouse quantities, approval payloads, provider secrets, raw webhook payloads, internal risk signals or unrestricted audit events.
