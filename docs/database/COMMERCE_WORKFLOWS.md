@@ -178,6 +178,8 @@ Return states:
 - inspected
 - approved_for_remedy
 - rejected
+- collection_failed
+- expired
 - resolved
 - closed
 
@@ -195,6 +197,7 @@ Refund states:
 - requested
 - pending_approval
 - approved
+- rejected
 - submitted_to_provider
 - succeeded
 - failed
