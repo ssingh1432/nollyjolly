@@ -92,7 +92,9 @@ Product API responses must distinguish missing/untranslated content from fallbac
 | DELETE /api/cart/items/{id} | Guest/customer | Remove item | Own cart only |
 | POST /api/checkout/quote | Guest/customer | Recalculate quote | Current price, stock, promotion, delivery, tax and total; quote has expiry |
 | POST /api/checkout/orders | Guest/customer | Place order | Idempotency key; atomic stock reservation/order snapshot; server totals only |
-| GET /api/orders/{orderNumber}/guest-access | Guest with capability | Access guest order | High-entropy expiring capability; rate-limited; no order number alone as proof |
+| POST /api/orders/{orderNumber}/guest-access/challenge | Guest | Start guest-order access verification | Verify contact ownership using approved OTP/email link; rate-limited; order number alone is not proof |
+| POST /api/orders/{orderNumber}/guest-access/verify | Guest | Complete guest-order access verification | Issue narrowly scoped, expiring capability; store only token hash; never log reusable raw token |
+| GET /api/orders/{orderNumber}/guest-access | Guest with capability | Access guest order | Capability bound to one order/purpose; expiry and revocation checked on every request |
 
 A quote is not a stock reservation or price guarantee unless the workflow explicitly records those protections. The order-creation endpoint is the authoritative checkout transaction.
 
