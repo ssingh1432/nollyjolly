@@ -132,6 +132,7 @@ This model is based on DB-001–DB-018 (platform/catalogue/inventory), DB-019–
 Related specifications:
 - SCHEMA_CATALOG.md — logical tables, module coverage, constraints and indexes.
 - CORE_COMMERCE_DATA_DICTIONARY.md — launch-critical field types, nullability and defaults.
+- TRACEABILITY_MATRIX.md — approved decision-to-design coverage.
 - ACCESS_CONTROL_RLS.md — identity, permissions and RLS.
 - COMMERCE_WORKFLOWS.md — state machines and transaction rules.
 - API_CONTRACTS.md — server API boundaries and contracts.
