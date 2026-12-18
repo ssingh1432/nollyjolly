@@ -217,3 +217,15 @@ See the [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md) for the full proposed 
 - Invoices: provide the required invoice and payment receipt immediately after payment; cash payments require an electronic invoice. Confirm fiscal format, numbering and COD courier receipt responsibilities with the accountant. Track the Directive's seven-day refund requirement for refunds under Act section 10(4).
 - Supplier/importer/courier: NollyJolly remains the customer-facing business. Verify importer-of-record, title, customs, product permits and contract chain before purchasing/listing stock.
 - Business changes: update public platform information within 48 hours where Act section 4(3) applies; update the Department portal within seven days for changes covered by Directive section 3(3)/Act section 5(4). Internal targets are 24 hours and three days respectively.
+
+
+## LTI-001 to LTI-006 operational control additions
+
+See the [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md) for the full proposal and adviser questions. These are planning controls, not proof of legal sign-off:
+
+- COD: record customer payment when authorised courier collection is verified; track courier remittance and business bank receipt separately. Do not automate payment-state mapping until legal/accounting review and the Phase 3 amendment are approved.
+- Authentication: passwordless-first is proposed for v1. Do not store plaintext or reversibly encrypted passwords. Obtain written counsel/security confirmation of Directive section 5(1) and provider encryption controls before implementation.
+- Grievances: maintain separate business-level and Department-level 15-day case records. Use an internal target earlier than the statutory deadline; counsel must confirm date-counting and holidays.
+- Invoices: provide the required invoice and payment receipt immediately after payment; cash payments require an electronic invoice. Confirm fiscal format, numbering and COD courier receipt responsibilities with the accountant. Track the Directive's seven-day refund requirement for refunds under Act section 10(4).
+- Supplier/importer/courier: NollyJolly remains the customer-facing business. Verify importer-of-record, title, customs, product permits and contract chain before purchasing/listing stock.
+- Business changes: update public platform information within 48 hours where Act section 4(3) applies; update the Department portal within seven days for changes covered by Directive section 3(3)/Act section 5(4). Internal targets are 24 hours and three days respectively.
