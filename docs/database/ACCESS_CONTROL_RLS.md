@@ -198,7 +198,7 @@ Policy classes:
 | cart_items | OWN-SRV | Access only through owning cart; quantity writes via server |
 | checkout_sessions | PRIVATE | Checkout server only; contains transient guest/contact/delivery state |
 | warehouses | STAFF | Inventory staff and owner only; no public warehouse detail |
-| inventory_balances | PUB/STAFF | Public gets only safe availability projection; staff sees exact quantity within warehouse scope |
+| inventory_balances | STAFF | Base table is not directly customer-readable; public availability is served only through a safe endpoint or restricted projection without exact quantities; staff sees exact quantity within warehouse scope |
 | inventory_movements | STAFF | Inventory staff/owner with warehouse scope; append-only; no customer access |
 | stock_reservations | WORKER | Checkout/reservation service and expiry worker only |
 | stock_reservation_items | WORKER | Checkout/reservation service and expiry worker only |
