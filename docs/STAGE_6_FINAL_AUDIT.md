@@ -59,8 +59,8 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 ### 3.4 Internal navigation and document status
 
 - [x] All existing relative Markdown links in the 37 baseline Markdown documents were checked against the repository file tree in four audit batches.
-- [x] No broken internal Markdown links were found in the existing baseline documents.
-- [x] The new Stage 6 link in README is expected to resolve to this document and must be rechecked after creation/merge.
+- [x] No broken internal Markdown links were found in the existing baseline documents other than the new README link to this Stage 6 document, which was added during this audit.
+- [x] After creating this document, the README-to-Stage-6 link and the Stage 6 document's own relative links were rechecked and resolve to existing repository files.
 - [x] No remaining stale “DB-007/DB-008 pending Business Owner approval” or “Stage 5 approval pending” wording was found in the reviewed canonical technical and operational documents after corrections.
 - [ ] Final link and status scan must be repeated against the final PR head before merge.
 
