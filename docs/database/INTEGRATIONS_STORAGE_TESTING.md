@@ -173,3 +173,52 @@ This specification does not authorise:
 - provisioning a VPS or changing DNS.
 
 All implementation remains blocked until the full documentation programme, including Phase 3 and cross-document review, is approved.
+
+
+## 10. Reconciled Phase 3 integrity and security acceptance tests
+
+The following tests are mandatory before any production migration/release. They are specifications only and have not been run because no database or application implementation exists.
+
+### 10.1 Schema and actor integrity
+- Verify all 93 launch-support table definitions, primary keys, foreign keys, unique/check constraints and nullability against the approved data dictionary.
+- Verify event actor XOR rules: exactly one of actor_profile_id or actor_service_principal_id is set; actor_type matches the referenced principal category; inactive/revoked service principals cannot write events.
+- Verify approval requester/decision fields always reference real profiles; AI/worker cannot approve, self-approve or impersonate an owner/staff user.
+- Verify every foreign-key referencing column has a supporting index or a documented evidence-based exception.
+
+### 10.2 Checkout, stock and idempotency
+- Quote ID equals checkout_sessions.id; quote creation does not alter inventory_balances or create stock_reservations.
+- Quote snapshot and expiry are persisted; order placement revalidates price, stock, tax, delivery, promotion and preorder terms.
+- Concurrent last-unit checkouts cannot oversell; order, order-owned reservation, reservation items, reserved balance, version increment, payment/COD record and idempotency outcome commit atomically.
+- Same idempotency key and request hash returns the original outcome; same key with different request hash returns 409.
+- Reservation release/expiry/consume changes reserved projection exactly once; physical dispatch changes on_hand and reserved in one transaction and writes one movement.
+- Reconciliation detects any mismatch between active reservation items and inventory_balances.reserved without rewriting ledger history.
+
+### 10.3 Payment, webhook and COD
+- Duplicate provider delivery creates one webhook_inbox receipt; a normalised payment event links to that receipt and is created at most once.
+- Non-payment webhook types do not create payment_events.
+- Signature-valid but wrong merchant/order/amount/currency/reference events are rejected or held for review.
+- Out-of-order/contradictory callbacks cannot reverse a terminal successful attempt or duplicate a payment transition.
+- COD expected, collected, remitted and received amounts remain separately evidenced; delivery alone never sets received/paid.
+- A COD variance cannot be reconciled without reason, independent evidence and authorised finance resolution.
+
+### 10.4 Procurement and fulfilment
+- Goods-receipt line quantities never exceed received; final inspection requires accepted + damaged + rejected = received.
+- Only accepted quantities create sellable stock; damaged/rejected units never increase sellable on-hand.
+- Cumulative receipt quantities cannot exceed PO quantities without an approved exception.
+- Shipment quantities summed across shipments cannot exceed each order-item quantity.
+- Partial shipment, failed delivery, returned-to-sender and partial receipt transitions preserve order/stock/payment histories.
+
+### 10.5 Authorization and public projection
+- Direct anon/authenticated Data API requests to every route-only table fail.
+- Public projections expose only explicitly granted columns and published rows; tests attempt to read hidden supplier, internal cost, approval, exact stock, raw provider, private contact and risk fields.
+- security_invoker views work only with the required whitelisted underlying column privileges and retain base-table RLS.
+- Customer A cannot read or mutate Customer B's records; guest capabilities are order-bound, purpose-bound, expiring and revocable.
+- Staff access is constrained by current permission and warehouse/case scope; revoked staff and expired overrides lose access promptly.
+- Worker/provider/AI service principals cannot query outside their approved scope, self-elevate or approve protected actions.
+
+### 10.6 Money, API and recovery
+- NPR/INR/USD currency precision, rounding and FX evidence tests reconcile line, order, refund and landed-cost totals exactly.
+- Customer-facing order endpoints accept orderNumber only; internal UUIDs are not treated as equivalent identifiers.
+- All customer change types use the single change-request endpoint and do not execute merely because a request was submitted.
+- Fresh database creation, upgrade from previous schema, forward-fix, backup restore and post-restore order/payment/stock/object reconciliation all pass in isolated non-production.
+- Restored jobs and outbox events are reconciled with external providers before dispatch; recovery never blindly repeats a payment, refund, message or courier booking.

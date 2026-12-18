@@ -10,6 +10,8 @@
 
 ## 1. PostgreSQL conventions
 
+> The second column in each table row is the exhaustive ordered field-name list. `CORE_COMMERCE_DATA_DICTIONARY.md` is the canonical source for SQL types, nullability, defaults and field-level rules; this catalogue is the concise structural index.
+
 | Concern | Standard |
 |---|---|
 | Primary identifiers | UUID |
@@ -52,16 +54,16 @@ Do not add these mechanically to immutable ledger/event tables; those tables cap
 
 | Table | Principal columns | Key constraints and relationships | Purpose / sensitivity |
 |---|---|---|---|
-| profiles | id uuid, display_name text, preferred_language text, email_display text null, phone_display text null, avatar_object_key text null | id PK/FK to auth.users.id; language in ne/en/hi | Application profile; confidential |
-| customer_profiles | user_id uuid, marketing_consent_state text, marketing_consent_updated_at timestamptz null, customer_state text | user_id PK/FK to profiles; consent state constrained | Customer preferences/status; confidential |
-| staff_members | user_id uuid, employee_reference text, employment_state text, primary_warehouse_id uuid null, joined_on date null, ended_on date null | user_id PK/FK to profiles; employee reference unique when present | Staff identity; restricted |
-| roles | id uuid, role_key text, display_name text, is_system_role boolean, is_active boolean | unique role_key; protected system roles | Named permission bundles; internal |
-| permissions | id uuid, permission_key text, module_key text, action_key text, description text | unique permission_key; catalogue controlled by reviewed migrations | Atomic capabilities; internal |
-| role_permissions | role_id uuid, permission_id uuid, granted_at timestamptz, granted_by uuid | composite PK; FKs restrict delete | Role-to-permission mapping; restricted |
-| user_role_assignments | id uuid, user_id uuid, role_id uuid, scope_type text, scope_id uuid null, valid_from timestamptz, valid_until timestamptz null, granted_by uuid | valid period check; indexes by user/role/scope | Effective staff roles/scope; restricted |
-| user_permission_overrides | id uuid, user_id uuid, permission_id uuid, effect text, scope_type text, scope_id uuid null, valid_until timestamptz null, reason text, approved_by uuid null | explicit allow/deny; temporary overrides expire | Exceptional permissions; restricted |
-| approval_requests | id uuid, action_type text, resource_type text, resource_id uuid, requested_by uuid, status text, reason text, payload_snapshot jsonb | requester cannot approve own request where separation is required | Human approval workflow; restricted |
-| approval_decisions | id uuid, approval_request_id uuid, decided_by uuid, decision text, reason text, decided_at timestamptz | append-only decision history | Approval evidence; restricted |
+| profiles | id, display_name, preferred_language, email_display, phone_display, avatar_object_key, created_at, updated_at | id PK/FK to auth.users.id; language in ne/en/hi | Application profile; confidential |
+| customer_profiles | user_id, customer_state, marketing_consent_state, marketing_consent_updated_at, created_at, updated_at | user_id PK/FK to profiles; consent state constrained | Customer preferences/status; confidential |
+| staff_members | user_id, employee_reference, employment_state, primary_warehouse_id, joined_on, ended_on, created_at, updated_at | user_id PK/FK to profiles; employee reference unique when present | Staff identity; restricted |
+| roles | id, role_key, display_name, is_system_role, is_active, created_at | unique role_key; protected system roles | Named permission bundles; internal |
+| permissions | id, permission_key, module_key, action_key, description, created_at | unique permission_key; catalogue controlled by reviewed migrations | Atomic capabilities; internal |
+| role_permissions | role_id, permission_id, granted_by, granted_at | composite PK; FKs restrict delete | Role-to-permission mapping; restricted |
+| user_role_assignments | id, user_id, role_id, scope_type, scope_id, valid_from, valid_until, granted_by, reason | valid period check; indexes by user/role/scope | Effective staff roles/scope; restricted |
+| user_permission_overrides | id, user_id, permission_id, effect, scope_type, scope_id, reason, approved_by, valid_from, valid_until | explicit allow/deny; temporary overrides expire | Exceptional permissions; restricted |
+| approval_requests | id, action_type, resource_type, resource_id, requested_by, assigned_approver_id, status, reason, payload_snapshot, expires_at, created_at, resolved_at | requester cannot approve own request where separation is required | Human approval workflow; restricted |
+| approval_decisions | id, approval_request_id, decided_by, decision, reason, decided_at | append-only decision history | Approval evidence; restricted |
 
 Authorization must never rely on user-editable user_metadata. Permission changes are server-mediated, audited and revalidated for sensitive actions.
 
@@ -69,35 +71,35 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| categories | id uuid, parent_id uuid null, category_key text, is_active boolean, sort_order integer | unique category_key; parent cannot equal self; prevent cycles | Category tree |
-| category_translations | category_id, language_code, name, description, seo_title, seo_description | composite PK category/language; language ne/en/hi | Multilingual category content |
-| products | id uuid, product_code text, primary_category_id uuid, brand_id uuid null, publication_state text, published_at timestamptz null | unique product_code; primary category FK; constrained publication state | Product identity |
-| product_translations | product_id, language_code, name, slug, short_description, description, seo fields, content_state | unique language/slug; approved translation required for publication | Multilingual product content |
-| product_categories | product_id uuid, category_id uuid | composite PK; additional categories only; category_id differs from products.primary_category_id | Additional category assignments |
-| brands | id, name, slug, website_url nullable, verification_state | unique slug; provenance for material brand claims | Brand reference |
-| product_variants | id uuid, product_id uuid, sku text, barcode text null, variant_label text, is_active boolean, fulfilment_mode text | unique SKU; unique barcode when present; FK to product | Independently purchasable item |
-| preorder_rules | id uuid, variant_id uuid, maximum_preorder_quantity integer, supplier_product_id uuid, purchase_order_id uuid null, expected_availability_date date null, customer_terms_version text, status text, approved_by uuid null | approved supply/cap required before activation | Controlled preorder availability |
-| preorder_allocations | id uuid, preorder_rule_id uuid, order_item_id uuid, quantity integer, status text | quantity cap enforced transactionally | Preorder-to-order allocation |
-| product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules jsonb | unique category/key; data type constrained | Category data rules |
-| product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | exactly one typed value; unique product/definition | Product specifications |
-| variant_attribute_values | id, variant_id, attribute_definition_id, typed value fields | exactly one typed value; only variant-defining attributes | Size/colour/capacity options |
-| product_media | id, product_id, variant_id nullable, object_key, media_type, alt_text, sort_order, publication_state | unique object key; variant belongs to product | Product media reference |
-| size_chart_templates | id, category_id, chart_name, measurement_subject | subject distinguishes body from garment | Reusable charts |
-| size_chart_versions | id, template_id, version_number, unit_code, published_at | unique template/version; published versions immutable | Versioned chart |
+| categories | id, parent_id, category_key, is_active, sort_order, created_at, updated_at | unique category_key; parent cannot equal self; prevent cycles | Category tree |
+| category_translations | category_id, language_code, name, description, seo_title, seo_description, updated_at | composite PK category/language; language ne/en/hi | Multilingual category content |
+| products | id, product_code, primary_category_id, brand_id, publication_state, published_at, created_at, updated_at | unique product_code; primary category FK; constrained publication state | Product identity |
+| product_translations | product_id, language_code, name, slug, short_description, description, seo_title, seo_description, content_state, updated_at | unique language/slug; approved translation required for publication | Multilingual product content |
+| product_categories | product_id, category_id | composite PK; additional categories only; category_id differs from products.primary_category_id | Additional category assignments |
+| brands | id, name, slug, website_url, verification_state, created_at | unique slug; provenance for material brand claims | Brand reference |
+| product_variants | id, product_id, sku, barcode, variant_label, is_active, fulfilment_mode, created_at, updated_at | unique SKU; unique barcode when present; FK to product | Independently purchasable item |
+| preorder_rules | id, variant_id, maximum_preorder_quantity, supplier_product_id, purchase_order_id, expected_availability_date, customer_terms_version, status, approved_by, created_at | approved supply/cap required before activation | Controlled preorder availability |
+| preorder_allocations | id, preorder_rule_id, order_item_id, quantity, status, created_at | quantity cap enforced transactionally | Preorder-to-order allocation |
+| product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules, created_at, updated_at | unique category/key; data type constrained | Category data rules |
+| product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json, updated_at | exactly one typed value; unique product/definition | Product specifications |
+| variant_attribute_values | id, variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json, created_at | exactly one typed value; only variant-defining attributes | Size/colour/capacity options |
+| product_media | id, product_id, variant_id, object_key, media_type, alt_text, sort_order, publication_state, created_at | unique object key; variant belongs to product | Product media reference |
+| size_chart_templates | id, category_id, chart_name, measurement_subject, created_at | subject distinguishes body from garment | Reusable charts |
+| size_chart_versions | id, template_id, version_number, unit_code, publication_state, published_at, created_at | unique template/version; published versions immutable | Versioned chart |
 | size_chart_measurements | id, chart_version_id, measurement_key, label, sort_order | unique chart/key | Measurement dimensions |
-| size_chart_values | id, chart_version_id, size_label, measurement_id, minimum_value, maximum_value, nominal_value | unique chart/size/measurement; range checks | Size values |
-| product_size_chart_assignments | product_id, chart_version_id, override_state | product PK; explicit chosen chart | Product chart assignment |
+| size_chart_values | id, chart_version_id, measurement_id, size_label, minimum_value, maximum_value, nominal_value, created_at | unique chart/size/measurement; range checks | Size values |
+| product_size_chart_assignments | product_id, chart_version_id, override_state, assigned_by, assigned_at | product PK; explicit chosen chart | Product chart assignment |
 
 ### Pricing and promotions
 
 | Table | Key columns and types | Constraints / relationships | Purpose |
 |---|---|---|---|
-| variant_prices | id uuid, variant_id uuid, currency_code char(3), selling_price numeric(18,4), compare_at_price numeric(18,4) null, effective_from timestamptz, effective_until timestamptz null, approval_reference uuid null | no overlapping effective price periods for same variant/currency; approved change reference | Current and scheduled approved prices |
-| price_history | id uuid, variant_id uuid, old_price numeric(18,4) null, new_price numeric(18,4), currency_code char(3), reason text, changed_by uuid, approved_by uuid null, effective_at timestamptz | append-only; link to approval where required | Price audit history |
-| promotion_campaigns | id uuid, campaign_key text, status text, starts_at timestamptz, ends_at timestamptz, discount_type text, discount_value numeric(18,4), budget_cap numeric(18,4) null, approval_reference uuid | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
-| coupons | id uuid, promotion_id uuid, code_hash text, usage_limit integer null, per_customer_limit integer null, is_active boolean | unique code hash; usage limits enforced transactionally | Coupon codes; raw secret code is not stored |
-| coupon_redemptions | id uuid, coupon_id uuid, order_id uuid, customer_id uuid null, redeemed_at timestamptz | usage limits and idempotency enforced | Coupon usage history |
-| order_promotions | id uuid, order_id uuid, promotion_id uuid, coupon_id uuid null, discount_amount numeric(18,4), currency_code char(3), rule_snapshot jsonb | immutable order-time snapshot | Applied promotion and discount allocation |
+| variant_prices | id, variant_id, currency_code, selling_price, compare_at_price, effective_from, effective_until, approval_reference, created_by, created_at | no overlapping effective price periods for same variant/currency; approved change reference | Current and scheduled approved prices |
+| price_history | id, variant_id, old_price, new_price, currency_code, reason, source_evidence, changed_by, approved_by, effective_at | append-only; link to approval where required | Price audit history |
+| promotion_campaigns | id, campaign_key, status, starts_at, ends_at, discount_type, discount_value, budget_cap, approval_reference, created_by, created_at | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
+| coupons | id, promotion_id, code_hash, usage_limit, per_customer_limit, is_active, created_at | unique code hash; usage limits enforced transactionally | Coupon codes; raw secret code is not stored |
+| coupon_redemptions | id, coupon_id, order_id, customer_id, idempotency_key, request_hash, redeemed_at | unique idempotency key and coupon/order pair; usage limits enforced under coupon-row lock | Coupon usage history |
+| order_promotions | id, order_id, promotion_id, coupon_id, discount_amount, currency_code, rule_snapshot | immutable order-time snapshot | Applied promotion and discount allocation |
 
 Product variants must not carry independent free-text prices that can drift from the approved pricing model. Current price is resolved from pricing records and snapshotted into orders.
 
@@ -105,17 +107,17 @@ Product variants must not carry independent free-text prices that can drift from
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| suppliers | id, supplier_code, legal_name, country_code, supplier_state, risk_state | unique supplier code; country/state validated | Supplier master; confidential |
+| suppliers | id, supplier_code, legal_name, country_code, supplier_state, risk_state, created_at | unique supplier code; country/state validated | Supplier master; confidential |
 | supplier_contacts | id, supplier_id, name, role, email, phone, is_primary | supplier FK | Supplier contacts |
-| supplier_documents | id, supplier_id, document_type, object_key, issued_on, expires_on, verification_state | private storage object | Compliance evidence; restricted |
+| supplier_documents | id, supplier_id, document_type, object_key, issued_on, expires_on, verification_state, verified_by, verified_at | private storage object | Compliance evidence; restricted |
 | supplier_products | id, supplier_id, variant_id, supplier_sku, minimum_order_quantity, lead_time_days, quoted_cost, currency_code, valid_from, valid_until | positive cost/MOQ; supplier and variant FKs | Supplier quote history |
-| purchase_orders | id, po_number, supplier_id, status, currency_code, ordered_at, approved_by, expected_at, totals | unique PO number; approval before sent/committed state | Supplier commitment |
+| purchase_orders | id, po_number, supplier_id, status, currency_code, ordered_at, approved_by, expected_at, subtotal, created_at, updated_at | unique PO number; approval before sent/committed state | Supplier commitment |
 | purchase_order_items | id, purchase_order_id, variant_id, description_snapshot, quantity_ordered, unit_cost, currency_code | positive quantity/cost | Ordered item snapshot |
-| goods_receipts | id, purchase_order_id, warehouse_id, received_at, received_by, receipt_state | PO/warehouse/staff FKs | Physical receipt |
-| goods_receipt_items | id, goods_receipt_id, purchase_order_item_id, quantity_received, quantity_accepted, quantity_damaged, quantity_rejected | non-negative; accepted+damaged+rejected <= received | Inspection outcome |
-| landed_cost_batches | id, purchase_order_id, currency_code, allocation_method, status | PO FK; batch totals reconcile | Cost allocation batch |
-| landed_cost_expenses | id, batch_id, expense_type, amount, currency_code, source_reference, evidence_object_key | positive amount; evidence/actor recorded | Freight/customs/insurance/etc. |
-| landed_cost_allocations | id uuid, landed_cost_expense_id uuid, purchase_order_item_id uuid, allocated_amount numeric(18,4), currency_code char(3), allocation_basis numeric(18,6) | FK to source expense and PO item; unique expense/item pair; batch reconciliation | Item-level allocated landed cost |
+| goods_receipts | id, purchase_order_id, warehouse_id, received_at, received_by, receipt_state | PO/warehouse/staff FKs; in_progress/inspected/partially_accepted/accepted/disputed/closed | Physical receipt |
+| goods_receipt_items | id, goods_receipt_id, purchase_order_item_id, quantity_received, quantity_accepted, quantity_damaged, quantity_rejected, inspection_notes | non-negative; accepted+damaged+rejected <= received | Inspection outcome |
+| landed_cost_batches | id, purchase_order_id, currency_code, allocation_method, status, approved_by, created_at | PO FK; batch totals reconcile | Cost allocation batch |
+| landed_cost_expenses | id, batch_id, expense_type, amount, currency_code, source_reference, evidence_object_key, fx_rate, created_at | positive amount; evidence/actor recorded | Freight/customs/insurance/etc. |
+| landed_cost_allocations | id, landed_cost_expense_id, purchase_order_item_id, allocated_amount, currency_code, allocation_basis, created_at | FK to source expense and PO item; unique expense/item pair; batch reconciliation | Item-level allocated landed cost |
 
 A purchase order is not proof of payment or receipt. Supplier invoice approval, payment and goods receipt are separate controls.
 
@@ -123,15 +125,15 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| warehouses | id, warehouse_code, name, address_snapshot jsonb, location_state, is_active | unique warehouse code | Physical stock location |
-| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged | Transactional availability projection |
-| inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, actor_id, occurred_at, reason, idempotency_key | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
-| stock_reservations | id, order_id nullable, checkout_session_id nullable, status, expires_at, created_at, released_at | exactly one owner reference; expiry and idempotency key required | Temporary stock hold |
-| stock_reservation_items | id uuid, reservation_id uuid, variant_id uuid, warehouse_id uuid, quantity integer | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
-| stock_reservation_events | id uuid, reservation_id uuid, event_type text, actor_type text, actor_id uuid null, reason text null, occurred_at timestamptz | append-only; controlled event types | Reservation lifecycle history |
-| stock_counts | id, warehouse_id, status, started_at, completed_at, approved_by | controlled transitions; approval before adjustment | Stocktake |
-| stock_count_items | id, stock_count_id, variant_id, system_quantity, counted_quantity, variance | unique count/variant | Count evidence |
-| stock_transfers | id, from_warehouse_id, to_warehouse_id, status, requested_by, approved_by | source and destination differ | Inter-warehouse transfer |
+| warehouses | id, warehouse_code, name, address_snapshot, location_state, is_active, created_at | unique warehouse code | Physical stock location |
+| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, version, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged; version increments atomically | Transactional availability projection |
+| inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, idempotency_key, actor_type, actor_profile_id, actor_service_principal_id, reason, occurred_at | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
+| stock_reservations | id, order_id, status, idempotency_key, expires_at, created_at, released_at | order_id required; created atomically with order; no checkout-session-owned hold | Order-owned stock hold |
+| stock_reservation_items | id, reservation_id, variant_id, warehouse_id, quantity, created_at | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
+| stock_reservation_events | id, reservation_id, event_type, actor_type, actor_profile_id, actor_service_principal_id, reason, occurred_at | append-only; controlled event types | Reservation lifecycle history |
+| stock_counts | id, warehouse_id, status, started_at, completed_at, approved_by, created_by, created_at | controlled transitions; approval before adjustment | Stocktake |
+| stock_count_items | id, stock_count_id, variant_id, system_quantity, counted_quantity, variance, notes | unique count/variant | Count evidence |
+| stock_transfers | id, from_warehouse_id, to_warehouse_id, status, requested_by, approved_by, dispatched_at, received_at | source and destination differ | Inter-warehouse transfer |
 | stock_transfer_items | id, transfer_id, variant_id, quantity_requested, quantity_dispatched, quantity_received | non-negative; received <= dispatched | Transfer lines |
 
 Every balance change must occur in the same transaction as its inventory movement and reservation adjustment. The balance projection must reconcile to the ledger.
@@ -140,34 +142,34 @@ Every balance change must occur in the same transaction as its inventory movemen
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| customer_addresses | id, customer_id, label, recipient/contact fields, structured address, latitude/longitude nullable, is_default | customer FK; coordinate range; one default per customer | Saved addresses; confidential |
-| carts | id, customer_id nullable, guest_session_hash nullable, status, currency_code, expires_at | exactly one customer or guest identity; never store raw guest secret | Shopping cart |
+| customer_addresses | id, customer_id, label, recipient_name, phone, address_line_1, address_line_2, municipality, district, province, postal_code, latitude, longitude, delivery_instructions, is_default, created_at, updated_at | customer FK; coordinate range; one default per customer | Saved addresses; confidential |
+| carts | id, customer_id, guest_session_hash, status, currency_code, version, expires_at, created_at | exactly one customer or guest identity; never store raw guest secret | Shopping cart |
 | cart_items | id, cart_id, variant_id, quantity, added_at | unique cart/variant; positive quantity | Cart lines; price revalidated |
-| checkout_sessions | id, cart_id, customer_id nullable, guest_contact_snapshot jsonb, delivery_snapshot jsonb, status, idempotency_key, expires_at | unique idempotency scope | Checkout progression |
-| guest_order_access_tokens | id uuid, order_id uuid, token_hash text, purpose text, verified_channel text, expires_at timestamptz, revoked_at timestamptz null | unique token hash; raw token never stored; narrow purpose/expiry | Secure guest order access |
-| customer_consent_events | id, customer_id nullable, guest_reference nullable, consent_type, decision, policy_version, captured_at, source | append-only consent evidence | Consent history |
-| notification_preferences | id, customer_id, channel, message_type, language_code, frequency, quiet_hours jsonb, enabled | unique customer/channel/message type; essential security/order messages handled separately | Communication preferences |
+| checkout_sessions | id, cart_id, customer_id, guest_contact_snapshot, delivery_snapshot, quote_snapshot, quoted_at, status, actor_scope_hash, idempotency_key, request_hash, expires_at, created_at | immutable quote snapshot; quote does not reserve stock; unique actor_scope_hash/idempotency_key | Checkout and quote progression |
+| guest_order_access_tokens | id, order_id, token_hash, purpose, verified_channel, issued_at, expires_at, last_used_at, revoked_at | unique token hash; raw token never stored; narrow purpose/expiry | Secure guest order access |
+| customer_consent_events | id, customer_id, guest_reference, consent_type, decision, policy_version, source, captured_at | append-only consent evidence | Consent history |
+| notification_preferences | id, customer_id, channel, message_type, language_code, frequency, quiet_hours, enabled, updated_at | unique customer/channel/message type; essential security/order messages handled separately | Communication preferences |
 
 ## 9. Orders, payments and fulfilment tables
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| orders | id, order_number, customer_id nullable, guest_contact_snapshot jsonb, delivery_address_snapshot jsonb, currency_code, subtotal/discount/tax/delivery/grand totals, order_status, payment_status, fulfilment_status, placed_at | unique order number; exact total reconciliation; immutable commercial fields after placement | Commercial order |
-| order_items | id, order_id, product_id nullable, variant_id nullable, product/name/SKU/variant snapshots, quantity, unit/discount/tax/line totals | positive quantity; preserve snapshot even if catalogue changes | Purchased item snapshot |
-| order_events | id, order_id, event_type, from_state, to_state, actor_type, actor_id, reason, occurred_at | append-only timeline | Order history |
-| order_change_requests | id uuid, order_id uuid, requester_customer_id uuid null, request_type text, requested_change jsonb, status text, reviewed_by uuid null | server-validated allow-listed changes; approval separate from execution | Cancellation/address/quantity change requests |
-| order_documents | id uuid, order_id uuid, document_type text, document_number text null, document_state text, object_key text null, totals_snapshot jsonb, issued_at timestamptz null | immutable issued snapshot; invoice numbering/legal fields pending accountant review | Invoice/receipt/credit/fulfilment documents |
+| orders | id, order_number, customer_id, guest_contact_snapshot, delivery_address_snapshot, currency_code, subtotal, discount_total, tax_total, delivery_total, other_charges_total, grand_total, order_status, payment_status, fulfilment_status, placed_at, created_at, updated_at | unique order number; exact total reconciliation; immutable commercial fields after placement | Commercial order |
+| order_items | id, order_id, product_id, variant_id, product_name_snapshot, sku_snapshot, variant_snapshot, quantity, unit_price, discount_amount, tax_amount, line_total, currency_code | positive quantity; preserve snapshot even if catalogue changes | Purchased item snapshot |
+| order_events | id, order_id, event_type, from_state, to_state, actor_type, actor_profile_id, actor_service_principal_id, reason, correlation_id, occurred_at | append-only timeline | Order history |
+| order_change_requests | id, order_id, requester_customer_id, request_type, requested_change, reason, status, reviewed_by, created_at, resolved_at | server-validated allow-listed changes; approval separate from execution | Cancellation/address/quantity change requests |
+| order_documents | id, order_id, document_type, document_number, document_state, object_key, currency_code, totals_snapshot, issued_at, created_at | immutable issued snapshot; invoice numbering/legal fields pending accountant review | Invoice/receipt/credit/fulfilment documents |
 | payment_attempts | id, order_id, provider_key, payment_method, provider_reference, amount, currency_code, status, created_at, expires_at | unique provider reference when present; amount/currency reconciles to order | Payment attempt |
-| payment_events | id, payment_attempt_id, provider_key, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider_key/provider_event_id; immutable | Verified provider event history |
-| refunds | id, order_id, payment_attempt_id nullable, amount, currency_code, reason_code, status, requested_by, approved_by, provider_reference | amount within refundable balance; approval policy | Refund request/execution |
-| refund_items | id, refund_id, order_item_id, quantity nullable, amount | item/order consistency; transactional over-refund prevention | Item refund allocation |
-| courier_providers | id, provider_key, display_name, status, capabilities jsonb | unique provider key; capabilities verified before activation | Approved courier registry |
-| delivery_zones | id uuid, zone_key text, name text, coverage_definition jsonb, is_active boolean, effective_from timestamptz, effective_until timestamptz null | unique zone key; coverage versioned and verified | Delivery serviceability zones |
-| delivery_rate_rules | id uuid, delivery_zone_id uuid, rule_key text, fee_amount numeric(18,4), currency_code char(3), free_delivery_minimum numeric(18,4) null, effective_from timestamptz, effective_until timestamptz null, approval_reference uuid null | owner approval for activation; effective-date validation | Delivery fees and conditional free-delivery rules |
-| shipments | id, order_id, courier_provider_id nullable, tracking_reference, shipment_status, dispatched_at, delivered_at | order FK; unique provider tracking reference when present | Shipment |
+| payment_events | id, payment_attempt_id, webhook_inbox_id, provider_key, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider_key/provider_event_id; unique webhook_inbox_id when present; immutable normalised event linked to durable receipt | Verified provider event history |
+| refunds | id, order_id, payment_attempt_id, return_request_id, amount, currency_code, reason_code, status, requested_by, approved_by, provider_reference, created_at, updated_at | amount within refundable balance; approval policy | Refund request/execution |
+| refund_items | id, refund_id, order_item_id, quantity, amount, created_at | item/order consistency; transactional over-refund prevention | Item refund allocation |
+| courier_providers | id, provider_key, display_name, status, capabilities, created_at | unique provider key; capabilities verified before activation | Approved courier registry |
+| delivery_zones | id, zone_key, name, coverage_definition, is_active, effective_from, effective_until | unique zone key; coverage versioned and verified | Delivery serviceability zones |
+| delivery_rate_rules | id, delivery_zone_id, rule_key, fee_amount, currency_code, free_delivery_minimum, effective_from, effective_until, approval_reference, is_active | owner approval for activation; effective-date validation | Delivery fees and conditional free-delivery rules |
+| shipments | id, order_id, courier_provider_id, tracking_reference, shipment_status, dispatched_at, delivered_at, created_at | order FK; unique provider tracking reference when present | Shipment |
 | shipment_items | id, shipment_id, order_item_id, quantity | cannot exceed ordered/unshipped quantity | Shipment contents |
-| tracking_events | id, shipment_id, provider_event_id, event_code, description, occurred_at, received_at, source | deduplicate provider events; append-only | Courier timeline |
-| cod_remittances | id, shipment_id, courier_provider_id, expected_amount, received_amount, currency_code, status, settled_at | settlement evidence and reconciliation | COD settlement |
+| tracking_events | id, shipment_id, provider_event_id, event_code, description, occurred_at, received_at, source, raw_payload_reference | deduplicate provider events; append-only | Courier timeline |
+| cod_remittances | id, shipment_id, courier_provider_id, expected_amount, collected_amount, remitted_amount, received_amount, currency_code, status, collection_evidence_reference, remittance_evidence_reference, receipt_evidence_reference, variance_reason, settled_at | distinct expected/collected/remitted/received amounts; each verified transition audited; no delivery-event shortcut | COD settlement and reconciliation |
 
 Order, payment, fulfilment and return states are separate. Detailed state values are in COMMERCE_WORKFLOWS.md.
 
@@ -175,25 +177,26 @@ Order, payment, fulfilment and return states are separate. Detailed state values
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| return_requests | id, order_id, customer_id nullable, reason_code, description, status, requested_at, reviewed_by | customer ownership/guest verification; state transitions | Return/exchange request |
+| return_requests | id, order_id, customer_id, reason_code, description, status, requested_at, reviewed_by | customer ownership/guest verification; state transitions | Return/exchange request |
 | return_items | id, return_request_id, order_item_id, quantity, requested_remedy, condition_report | quantity <= eligible quantity after previous returns | Return lines |
-| return_inspections | id, return_item_id, inspected_by, condition, findings, evidence_object_keys jsonb, inspected_at | append-only inspection history | Returned goods inspection |
-| warranty_cases | id, order_item_id, customer_id nullable, supplier_id nullable, warranty_reference, status, opened_at | warranty-term snapshot required | Warranty claim |
-| complaint_cases | id, order_id nullable, customer_id nullable, category, priority, status, assigned_to, opened_at, closed_at | valid customer/order context required | Complaint/dispute |
+| return_inspections | id, return_item_id, inspected_by, condition, findings, evidence_object_keys, inspected_at | append-only inspection history | Returned goods inspection |
+| warranty_cases | id, order_item_id, customer_id, supplier_id, warranty_reference, warranty_terms_snapshot, status, opened_at | warranty-term snapshot required | Warranty claim |
+| complaint_cases | id, order_id, customer_id, guest_contact_reference, category, priority, status, assigned_to, opened_at, closed_at | valid customer/order context required | Complaint/dispute |
 
 ## 11. Integration, notifications and audit tables
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| integration_accounts | id, provider_key, environment, status, credential_reference, approved_scope jsonb | unique provider/environment; never store raw secrets | Provider configuration metadata |
-| webhook_inbox | id, provider_key, provider_event_id, received_at, signature_valid, processing_status, payload_object_key, attempt_count | unique provider/event; payload retention/redaction | Durable inbound event |
-| idempotency_records | id, scope_key, idempotency_key, request_hash, result_reference, status, expires_at | unique scope/key; reject same key with different request hash | Duplicate request protection |
-| outbox_events | id, event_type, aggregate_type, aggregate_id, payload jsonb, created_at, published_at, attempt_count | transactional event intent; minimise payload | External-effect queue |
+| integration_accounts | id, provider_key, environment, status, credential_reference, approved_scope, created_at | unique provider/environment; never store raw secrets | Provider configuration metadata |
+| service_principals | id, principal_key, principal_type, status, approved_scope, created_at, updated_at | unique principal_key; worker/provider/AI identity registry; no self-provisioning or self-scope change | Non-human actor identity registry |
+| webhook_inbox | id, provider_key, provider_event_id, received_at, signature_valid, processing_status, payload_object_key, attempt_count, last_error_code | unique provider/event; payload retention/redaction | Durable inbound event |
+| idempotency_records | id, scope_key, idempotency_key, request_hash, result_reference, status, expires_at, created_at | unique scope/key; reject same key with different request hash | Duplicate request protection |
+| outbox_events | id, event_type, aggregate_type, aggregate_id, payload, created_at, published_at, attempt_count, idempotency_key | transactional event intent; minimise payload | External-effect queue |
 | background_jobs | id, job_type, status, run_after, locked_at, attempt_count, idempotency_key, last_error_code | unique job idempotency key; bounded retries | Scheduled/retryable work |
-| notification_outbox | id, customer_id nullable, recipient_snapshot jsonb, channel, template_key, language_code, message_class, status, scheduled_at | purpose/consent check and dedupe key | Outbound message |
-| notification_attempts | id, notification_id, provider_key, provider_message_id, status, attempted_at, failure_code | append-only bounded retries | Delivery attempt history |
-| audit_events | id, actor_type, actor_id, action_key, resource_type, resource_id, outcome, reason, before_snapshot, after_snapshot, occurred_at, correlation_id | append-only; no application update/delete grants | Restricted audit |
-| data_subject_requests | id uuid, customer_id uuid null, guest_reference text null, request_type text, status text, received_at timestamptz, verified_at timestamptz null, completed_at timestamptz null, decision_reason text null | verified requester; retention exceptions recorded | Privacy-rights workflow |
+| notification_outbox | id, customer_id, recipient_snapshot, channel, template_key, language_code, message_class, status, dedupe_key, scheduled_at, created_at | purpose/consent check and dedupe key | Outbound message |
+| notification_attempts | id, notification_id, provider_key, provider_message_id, status, failure_code, attempted_at | append-only bounded retries | Delivery attempt history |
+| audit_events | id, actor_type, actor_profile_id, actor_service_principal_id, action_key, resource_type, resource_id, outcome, reason, before_snapshot, after_snapshot, correlation_id, occurred_at | append-only; no application update/delete grants | Restricted audit |
+| data_subject_requests | id, customer_id, guest_reference, request_type, status, received_at, verified_at, completed_at, decision_reason | verified requester; retention exceptions recorded | Privacy-rights workflow |
 
 ## 12. Required constraints and indexes
 
@@ -244,15 +247,18 @@ These are planned module-level entity groups, not launch tables. Each requires a
 
 Future records reuse shared identity, permissions, approvals, audit, storage, notification and integration controls. Their presence in this catalogue does not authorise implementation.
 
-## 15. Open schema decisions
+## 15. Open schema and external verification dependencies
 
-1. Currency-specific precision and rounding.
-2. Whether launch products require fractional quantities; default to integer units if not.
-3. Exact staff permission catalogue and location scope.
-4. Final state enumerations.
-5. Whether typed attribute-value tables meet all launch filter requirements.
-6. SKU/barcode generation standards.
-7. Invoice/tax document model after accountant review.
-8. Importer-of-record and landed-cost source-document requirements.
-9. Data retention schedule and legal holds.
-10. Supabase region, plan, exposed-schema grants and PITR availability.
+The core relational model and launch-support field catalogue are specified. The following items remain explicit dependencies; they must be resolved before the affected feature is implemented, but they do not justify inventing legal or provider facts in this design:
+
+1. **Nepal tax/invoice treatment:** final invoice, receipt, credit-note, tax and statutory numbering fields and rounding presentation require qualified Nepal accountant/legal review.
+2. **Staff role templates and approval thresholds:** the permission vocabulary and scope model are specified; final role bundles, monetary thresholds and approver delegation require Business Owner approval.
+3. **Provider-specific identifiers and callback mapping:** eSewa, Khalti, bank and courier identifiers, event schemas, signature rules and settlement evidence must be taken from current official provider documentation after onboarding.
+4. **Supplier/importer evidence chain:** importer-of-record, title transfer, customs documents, supplier invoice chain and landed-cost evidence require legal/accounting validation for the selected sourcing route.
+5. **Retention and legal holds:** exact retention periods and deletion/anonymisation exceptions require a Nepal legal/accounting schedule.
+6. **Supabase region, plan and recovery features:** verify actual Mumbai-region availability, project plan, Data API exposure settings, backup/PITR capability and pricing at project creation.
+7. **Quantity exceptions:** launch quantities default to integer piece counts. Fractional quantities are not enabled unless a product category and its pricing/inventory/return rules are explicitly approved.
+8. **SKU/barcode issuance:** define the final human-readable SKU and barcode issuance convention before catalogue import; database uniqueness is already specified.
+9. **Future-module states:** future capabilities in Section 14 require their own detailed state, schema, RLS, API, workflow and test design before release approval.
+
+No dependency above authorises application code, SQL migrations, project creation, provider configuration or deployment during the documentation phase.

@@ -3,21 +3,22 @@
 **Phase:** 3 — Database and Backend Design  
 **Status:** In progress — proposed technical specifications; Business Owner review required  
 **Baseline:** Approved Phase 1 Business Discovery and Phase 2 Architecture Design  
-**Working branch:** `docs/phase-3-database-backend-consolidated`
+**Working branch:** `docs/phase-3-database-backend-reconciled`
 
 > **Documentation only.** No Supabase project, database object, SQL migration, API route, application code, provider integration, VPS or production system has been created or changed by this design work. No coding or development is authorised.
 
 ## 1. Purpose
 
-This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md).
+This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md). Internal reconciliation findings are tracked in [STAGE_4_RECONCILIATION_LOG.md](STAGE_4_RECONCILIATION_LOG.md); this log is a review aid, not an approved technical specification.
 
 ## 2. Authoritative Phase 3 specifications
 
 | Document | Authority |
 |---|---|
 | [DOMAIN_MODEL.md](DOMAIN_MODEL.md) | Domain boundaries, core entities, ownership and relationships |
-| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Proposed relational tables, module coverage, constraints, indexes and retention |
-| [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Launch-critical typed fields, nullability, defaults and key constraints |
+| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Exhaustive table and field-name catalogue; detailed SQL types are in the data dictionary |
+| [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Canonical typed fields, nullability, defaults, field rules and relationships for the launch-support schema |
+| [INDEX_AND_CONSTRAINT_CATALOG.md](INDEX_AND_CONSTRAINT_CATALOG.md) | Exact uniqueness, check, foreign-key indexing, concurrency and currency integrity rules |
 | [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) | Maps DB-001 through DB-230 to design documents and open closure items |
 | [ACCESS_CONTROL_RLS.md](ACCESS_CONTROL_RLS.md) | Actors, roles, permissions, scope, approvals and RLS outcomes |
 | [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) | Checkout, order, payment, COD, stock, procurement, returns and approval state machines |
@@ -52,10 +53,10 @@ The design follows the approved architecture:
 |---|---|
 | Business and architecture baseline | Approved in Phases 1 and 2 |
 | Database engine and identity provider | Approved direction: PostgreSQL/Supabase and Supabase Auth |
-| Domain model | Proposed; review required |
-| Relational schema catalogue | Proposed; detailed type/constraint review required |
-| RLS and permission matrix | Proposed design; DB-007 remains open until approved |
-| API and workflow contracts | Proposed design; DB-008 remains open until approved |
+| Domain model | Reconciled proposed design; owner review required |
+| Relational schema and field dictionary | Reconciled across 93 tables and all field names; owner review required |
+| RLS and permission matrix | 93/93 table assignments with explicit client grant outcomes and safe projections; DB-007 awaits owner approval and implementation security tests |
+| API and workflow contracts | Reconciled checkout/order/payment/COD/inventory/procurement and customer order identifiers; DB-008 awaits owner approval and implementation contract tests |
 | Integration, storage, migration and test strategy | Proposed; provider/plan-specific verification remains open |
 | Legal/tax/invoice/retention rules | Require qualified Nepal professional review |
 | Provider API details | Require official current documentation and merchant/provider onboarding |

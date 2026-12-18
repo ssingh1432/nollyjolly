@@ -27,8 +27,8 @@
 | id | uuid | NN | PK; FK auth.users.id |
 | display_name | text | nullable | Customer/staff display name |
 | preferred_language | text | nullable | CHECK ne/en/hi; null means no saved preference |
-| email_display | text | nullable | Display/contact snapshot only; Auth remains identity source |
-| phone_display | text | nullable | Display/contact snapshot only; verification state kept separately |
+| email_display | text | nullable | Display/contact snapshot only; Auth remains identity source; changed only after verified Auth workflow and synchronised after verification |
+| phone_display | text | nullable | Display/contact snapshot only; verification state kept separately; changed only after verified Auth workflow and synchronised after verification |
 | avatar_object_key | text | nullable | Private or approved public object reference |
 | created_at | timestamptz | NN DEFAULT now() | Creation time |
 | updated_at | timestamptz | NN DEFAULT now() | Updated transactionally |
@@ -224,6 +224,7 @@
 | guest_session_hash | text | nullable | Hash only; never raw guest token |
 | status | text | NN DEFAULT 'active' | CHECK active/converted/expired/abandoned |
 | currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| version | bigint | NN DEFAULT 1 | Incremented atomically on every cart mutation; supports optimistic concurrency |
 | expires_at | timestamptz | NN |  |
 | created_at | timestamptz | NN DEFAULT now() | Exactly one of customer_id or guest_session_hash |
 
@@ -239,15 +240,18 @@
 ### checkout_sessions
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
-| id | uuid | NN | PK |
+| id | uuid | NN | PK; canonical API quote_id for this checkout session |
 | cart_id | uuid | NN | FK carts.id |
 | customer_id | uuid | nullable | FK profiles.id |
 | guest_contact_snapshot | jsonb | nullable | Validated and minimal |
 | delivery_snapshot | jsonb | NN | Server-validated address snapshot |
+| quote_snapshot | jsonb | nullable | Immutable calculation snapshot; not a stock hold or price guarantee |
+| quoted_at | timestamptz | nullable | Set when a quote snapshot is created |
 | status | text | NN DEFAULT 'started' | CHECK started/quoted/placing/placed/expired/failed |
-| idempotency_key | text | NN | Unique within actor/operation scope |
+| actor_scope_hash | text | NN | Server-generated keyed hash of authenticated customer identity or verified guest capability scope; no raw token/contact value |
+| idempotency_key | text | NN | Unique within actor scope for checkout-session creation |
 | request_hash | text | NN | Detect same key with different request |
-| expires_at | timestamptz | NN |  |
+| expires_at | timestamptz | NN | Quote/session expiry |
 | created_at | timestamptz | NN DEFAULT now() |  |
 
 ## 5. Inventory
@@ -271,6 +275,7 @@
 | on_hand | integer | NN DEFAULT 0 | CHECK >= 0 |
 | reserved | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
 | damaged | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
+| version | bigint | NN DEFAULT 1 | Incremented on every committed balance projection change; supports optimistic concurrency |
 | updated_at | timestamptz | NN DEFAULT now() | Projection; not source of truth |
 
 ### inventory_movements
@@ -284,8 +289,10 @@
 | reference_type | text | NN |  |
 | reference_id | uuid | NN | Source record |
 | idempotency_key | text | NN | UQ within movement source scope |
-| actor_type | text | NN | customer/staff/system/provider |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | CHECK human/worker/provider/ai; human covers customer/staff/owner |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human; exactly one actor reference is populated |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches; CHECK exactly one actor reference is populated |
+
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
@@ -293,12 +300,11 @@
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| order_id | uuid | nullable | FK orders.id |
-| checkout_session_id | uuid | nullable | FK checkout_sessions.id |
+| order_id | uuid | NN | FK orders.id; reservations are created only in the order-placement transaction |
 | status | text | NN DEFAULT 'active' | CHECK active/consumed/released/expired |
-| idempotency_key | text | NN | UQ |
-| expires_at | timestamptz | NN | Configured based on checkout/payment expiry |
-| created_at | timestamptz | NN DEFAULT now() | Exactly one owner reference |
+| idempotency_key | text | NN | UQ within order/reservation operation scope |
+| expires_at | timestamptz | NN | Configured from payment/order policy |
+| created_at | timestamptz | NN DEFAULT now() | Order is the sole owner |
 | released_at | timestamptz | nullable |  |
 
 ### stock_reservation_items
@@ -317,8 +323,10 @@
 | id | uuid | NN | PK |
 | reservation_id | uuid | NN | FK stock_reservations.id |
 | event_type | text | NN | created/extended/consumed/released/expired |
-| actor_type | text | NN | customer/staff/system |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+
 | reason | text | nullable |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
 
@@ -339,9 +347,9 @@
 | delivery_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
 | other_charges_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
 | grand_total | numeric(18,4) | NN | Reconciles exactly to components |
-| order_status | text | NN | Controlled order state |
-| payment_status | text | NN | Independent payment state |
-| fulfilment_status | text | NN | Independent fulfilment state |
+| order_status | text | NN | CHECK pending_confirmation/confirmed/processing/partially_fulfilled/fulfilled/completed/on_hold/cancellation_requested/cancelled/closed |
+| payment_status | text | NN | CHECK unpaid/pending/partially_paid/paid/due_on_delivery/collected_pending_remittance/remitted_pending_receipt/partially_refunded/refunded/failed/under_review; derived projection |
+| fulfilment_status | text | NN | CHECK unfulfilled/partially_fulfilled/fulfilled/delivery_in_progress/partially_delivered/delivered/delivery_exception/returned_to_sender; derived projection |
 | placed_at | timestamptz | NN DEFAULT now() |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() | Commercial snapshot fields immutable after placement |
@@ -371,8 +379,10 @@
 | event_type | text | NN |  |
 | from_state | text | nullable |  |
 | to_state | text | nullable |  |
-| actor_type | text | NN | customer/staff/system/provider |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+
 | reason | text | nullable |  |
 | correlation_id | uuid | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
@@ -396,8 +406,9 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | payment_attempt_id | uuid | NN | FK payment_attempts.id |
+| webhook_inbox_id | uuid | nullable | FK webhook_inbox.id; UQ when present; source receipt lineage |
 | provider_key | text | NN |  |
-| provider_event_id | text | NN | UQ provider_key/provider_event_id |
+| provider_event_id | text | NN | UQ provider_key/provider_event_id; normalised business-event dedupe |
 | event_type | text | NN |  |
 | verified_state | text | NN |  |
 | provider_occurred_at | timestamptz | nullable |  |
@@ -410,11 +421,12 @@
 | id | uuid | NN | PK |
 | order_id | uuid | NN | FK orders.id |
 | payment_attempt_id | uuid | nullable | FK payment_attempts.id |
+| return_request_id | uuid | nullable | FK return_requests.id; null for goodwill/other refunds not initiated by a return |
 | amount | numeric(18,4) | NN | > 0 and within refundable balance |
 | currency_code | char(3) | NN | Matches original payment |
 | reason_code | text | NN |  |
 | status | text | NN | Controlled refund state |
-| requested_by | uuid | NN | FK profiles.id or system actor model |
+| requested_by | uuid | NN | FK profiles.id; refund requests are submitted by a human customer/staff actor; AI/worker may recommend but cannot create an unattributed financial request |
 | approved_by | uuid | nullable | FK profiles.id |
 | provider_reference | text | nullable |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -536,8 +548,10 @@
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| actor_type | text | NN | human/worker/provider/ai |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+
 | action_key | text | NN |  |
 | resource_type | text | NN |  |
 | resource_id | uuid | nullable |  |
@@ -712,8 +726,10 @@ These tables support the approved launch operating model. Where a provider/legal
 | id | uuid | NN | PK |
 | coupon_id | uuid | NN | FK coupons.id |
 | order_id | uuid | NN | FK orders.id |
-| customer_id | uuid | nullable | FK profiles.id; guest reference handled separately |
-| redeemed_at | timestamptz | NN DEFAULT now() | Transactionally enforce usage limits |
+| customer_id | uuid | nullable | FK profiles.id; guest reference handled through the order's verified guest scope |
+| idempotency_key | text | NN | UQ; one redemption operation per retry identity |
+| request_hash | text | NN | Same key with different payload returns conflict |
+| redeemed_at | timestamptz | NN DEFAULT now() | Transactionally enforce global/per-customer limits under coupon-row lock |
 
 ### order_promotions
 | Column | Type | Nullability/default | Rule |
@@ -774,7 +790,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | warehouse_id | uuid | NN | FK warehouses.id |
 | received_at | timestamptz | NN DEFAULT now() |  |
 | received_by | uuid | NN | FK profiles.id |
-| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/accepted/disputed/closed |
+| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/partially_accepted/accepted/disputed/closed |
 
 ### goods_receipt_items
 | Column | Type | Nullability/default | Rule |
@@ -883,13 +899,19 @@ These tables support the approved launch operating model. Where a provider/legal
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| shipment_id | uuid | NN | FK shipments.id |
+| shipment_id | uuid | NN | FK shipments.id; one COD settlement record per shipment |
 | courier_provider_id | uuid | NN | FK courier_providers.id |
-| expected_amount | numeric(18,4) | NN | >= 0 |
-| received_amount | numeric(18,4) | nullable |  |
+| expected_amount | numeric(18,4) | NN | >= 0; order-time amount due |
+| collected_amount | numeric(18,4) | nullable | Amount courier confirms collected from customer |
+| remitted_amount | numeric(18,4) | nullable | Amount courier confirms remitted to business |
+| received_amount | numeric(18,4) | nullable | Amount independently verified as received by business |
 | currency_code | char(3) | NN | Matches order |
 | status | text | NN DEFAULT 'expected' | expected/collected/remitted/received/reconciled/disputed |
-| settled_at | timestamptz | nullable |  |
+| collection_evidence_reference | text | nullable | Restricted courier evidence reference |
+| remittance_evidence_reference | text | nullable | Restricted courier statement/payment evidence |
+| receipt_evidence_reference | text | nullable | Restricted bank/cash receipt evidence |
+| variance_reason | text | nullable | Required for authorised discrepancy resolution |
+| settled_at | timestamptz | nullable | Set only after reconciliation
 
 ## 15. Customer consent and notification records
 
@@ -1147,6 +1169,18 @@ These tables support the approved launch operating model. Where a provider/legal
 | approved_scope | jsonb | NN DEFAULT '{}' | Approved data/action scope |
 | created_at | timestamptz | NN DEFAULT now() | Unique provider/environment |
 
+### service_principals
+
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK; stable non-human actor identity |
+| principal_key | text | NN | UQ; immutable namespaced identifier such as worker/order-expiry or ai/catalog-review |
+| principal_type | text | NN | CHECK worker/provider/ai |
+| status | text | NN DEFAULT 'active' | active/suspended/revoked |
+| approved_scope | jsonb | NN DEFAULT '{}' | Allow-listed purpose/action/data scope; no self-edit |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() | Owner/security-controlled lifecycle |
+
 ### idempotency_records
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
@@ -1198,3 +1232,10 @@ These tables support the approved launch operating model. Where a provider/legal
 | completed_at | timestamptz | nullable |  |
 | decision_reason | text | nullable | Legal retention/exception reason where relevant |
 
+
+
+## 12. Canonical actor identity
+
+For event tables, `actor_profile_id` and `actor_service_principal_id` are explicit foreign keys. Exactly one is populated. `actor_type = human` requires `actor_profile_id`; `actor_type = worker/provider/ai` requires `actor_service_principal_id` with a matching registered `principal_type`. A CHECK constraint enforces the XOR/type rule. This avoids a polymorphic UUID reference with no enforceable FK.
+- `approval_requests.requested_by`, `approval_decisions.decided_by`, `refunds.requested_by` and all human approver/reviewer fields remain real `profiles.id` references. AI/worker can prepare recommendations and evidence but cannot impersonate a human requester or approver.
+- Service principal scopes are provisioned and revoked by owner/security-controlled operations. A principal cannot edit its own scope or status.
