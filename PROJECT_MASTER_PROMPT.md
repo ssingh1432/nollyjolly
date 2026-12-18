@@ -321,7 +321,7 @@ Customer experience:
 - Clear product images, prices, variants, stock/availability and delivery information.
 - Straightforward search, categories, filters and checkout.
 - Clear COD/payment and order-status information.
-- English and Nepali support.
+- Nepali, English and Hindi support, following the customer's saved language preference.
 - Accessible, readable and trustworthy design; avoid unnecessary visual stimulation and confusing flows.
 
 Owner/admin experience:
