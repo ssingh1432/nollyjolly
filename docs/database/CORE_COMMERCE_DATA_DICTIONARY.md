@@ -289,7 +289,9 @@
 | reference_id | uuid | NN | Source record |
 | idempotency_key | text | NN | UQ within movement source scope |
 | actor_type | text | NN | CHECK human/worker/provider/ai; human covers customer/staff/owner |
-| actor_id | uuid | NN | Human: profiles.id; non-human: service_principals.id; actor_type determines target and is validated transactionally |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
@@ -321,7 +323,9 @@
 | reservation_id | uuid | NN | FK stock_reservations.id |
 | event_type | text | NN | created/extended/consumed/released/expired |
 | actor_type | text | NN | CHECK human/worker/provider/ai |
-| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
 | reason | text | nullable |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
 
@@ -375,7 +379,9 @@
 | from_state | text | nullable |  |
 | to_state | text | nullable |  |
 | actor_type | text | NN | human/worker/provider/ai |
-| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
 | reason | text | nullable |  |
 | correlation_id | uuid | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
@@ -542,7 +548,9 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | actor_type | text | NN | human/worker/provider/ai |
-| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
+| actor_profile_id | uuid | nullable | FK profiles.id; populated only when actor_type = human |
+| actor_service_principal_id | uuid | nullable | FK service_principals.id; populated only when actor_type = worker/provider/ai and principal_type matches |
+| actor identity check | constraint | NN | Exactly one actor reference is populated; actor_type matches the populated reference |
 | action_key | text | NN |  |
 | resource_type | text | NN |  |
 | resource_id | uuid | nullable |  |
@@ -1227,9 +1235,6 @@ These tables support the approved launch operating model. Where a provider/legal
 
 ## 12. Canonical actor identity
 
-For event tables that contain `actor_type` and `actor_id`:
-- `actor_type = human`: `actor_id` references `profiles.id`.
-- `actor_type = worker/provider/ai`: `actor_id` references `service_principals.id`, whose active `principal_type` must match `actor_type`.
-- The pair is mandatory and validated transactionally. The FK is polymorphic at the logical model level; the application/database operation must validate the correct target table based on actor_type. If implementation cannot enforce that safely, split the column into explicit human and service-principal FKs before migration approval.
+For event tables, `actor_profile_id` and `actor_service_principal_id` are explicit foreign keys. Exactly one is populated. `actor_type = human` requires `actor_profile_id`; `actor_type = worker/provider/ai` requires `actor_service_principal_id` with a matching registered `principal_type`. A CHECK constraint enforces the XOR/type rule. This avoids a polymorphic UUID reference with no enforceable FK.
 - `approval_requests.requested_by`, `approval_decisions.decided_by`, `refunds.requested_by` and all human approver/reviewer fields remain real `profiles.id` references. AI/worker can prepare recommendations and evidence but cannot impersonate a human requester or approver.
 - Service principal scopes are provisioned and revoked by owner/security-controlled operations. A principal cannot edit its own scope or status.
