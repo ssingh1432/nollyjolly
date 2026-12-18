@@ -1,21 +1,222 @@
-# Business Discovery — Phase 1
+# Business Discovery and Requirements Baseline — Phase 1
 
-## Assumptions to verify
-Single-vendor Nepal store; ~500 products; fashion, electronics/mobile accessories and household/daily goods; Kathmandu wholesalers and India/China imports via existing export-import company; Kathmandu Valley delivery first; NPR; English/Nepali; COD important; non-technical owner/admin.
+**Status:** Completed and approved by the Business Owner.  
+**Purpose:** Canonical business baseline for NollyJolly. This document records the approved discovery outcomes and separates confirmed planning decisions from items that still require evidence or professional validation. It does not authorize application coding or launch.
 
-## Checklist
-1. Legal business name/form, registration, PAN/VAT and authorized operator.
-2. Product/SKU/variant priorities, stock ownership and catalogue.
-3. Cost, selling price, margin, discount authority and approval rules.
-4. Supplier identities and representative invoices/quotes.
-5. Import expenses and documented landed-cost allocation.
-6. Courier/rider, delivery zones/rates, COD remittance and failed delivery.
-7. Payment gateway eligibility, merchant account and settlement ownership.
-8. Cancellation, returns, exchanges, refunds, warranty and damaged goods.
-9. Support channels, hours and responsibilities.
-10. Budget split: inventory, logistics, marketing, software, hosting, contingency.
-11. KPIs: conversion, average order value, gross margin, fulfilment time, cancellation/return and repeat purchase.
-12. MVP priorities and explicit exclusions.
+## 1. Business identity and model
 
-## Exit deliverable
-Approved MVP scope, operating assumptions, product/pricing model, delivery/payment process, legal validation list, budget, KPIs and 90-day milestones. This checklist alone does not authorize application implementation.
+- Brand: **NollyJolly**.
+- Domain: `nollyjolly.com`.
+- Market: Nepal.
+- Business model: single-vendor online retail store; not a multi-vendor marketplace.
+- Proposed legal owner: Punam Kumari Chaudhary, intended to hold 100% legal ownership.
+- Proposed registration route: sole proprietorship/private firm in Kathmandu Metropolitan City. Registration has not yet been completed.
+- The developer/technology lead supports technical implementation and operations coordination but is not the legal business owner.
+- A family member is expected to support daily business operations.
+- The business must control its domain, source code, provider accounts, customer/business data, exports and recovery credentials.
+
+## 2. Purpose, customers and service promise
+
+NollyJolly aims to serve middle-income customers in Nepal who want good-quality products at reasonable and fair prices.
+
+Operating principles:
+- Customer-friendly.
+- Legally compliant.
+- Fair to the business.
+- Simple to operate.
+
+The business intends to prioritize genuine suppliers, accurate product information, reliable delivery, responsive customer support and clear return/refund handling. Do not make quality, authenticity, delivery-time or warranty claims unless supported by supplier evidence and the actual operating arrangement.
+
+## 3. Products, catalogue and sourcing
+
+### Initial product categories
+- Clothing and fashion.
+- Electronics and mobile accessories.
+- Household and daily-use goods.
+
+### Catalogue planning
+- Initial planning range: approximately **100–300 SKUs**.
+- Working estimate: approximately **200 SKUs**.
+- This is a planning estimate, not a committed launch assortment or a limit on future growth.
+- Product variants must be counted and managed distinctly where size, colour, model or other attributes affect SKU, price or stock.
+
+### Sourcing
+- Intended sourcing markets: Nepal, India and China.
+- Nepal-based wholesalers may supply locally available products.
+- Imports may use a third-party export-import/import-clearing partner.
+- A proposed arrangement is for the partner to clear imported goods under its own name and invoice NollyJolly.
+
+**Mandatory verification before purchasing/importing:** establish the legal chain of importer-of-record responsibility, ownership/title transfer, supplier and partner invoices, customs declarations, tax treatment, product compliance, resale authority, warranty responsibility and the records NollyJolly must retain. Do not assume that a partner's import clearance automatically establishes NollyJolly's legal right to resell or proves its landed cost.
+
+### Inventory and storage
+- Hybrid model: hold stock for popular products and offer pre-orders for selected expensive or supplier-dependent products.
+- Initial storage proposal: rented family home, conditional on written landlord permission and confirmation that the location and activity are legally and practically acceptable.
+- Warehouse/storage arrangements must be confirmed before inventory is committed.
+- Stock availability shown to customers must reflect verified stock or clearly labelled preorder status.
+
+## 4. Geographic coverage and delivery
+
+- Initial service area: Kathmandu Valley — Kathmandu, Lalitpur and Bhaktapur.
+- Expansion to other districts may be considered later after courier coverage, cost and operating capacity are verified.
+- Courier partner has not yet been selected.
+- Delivery charges and any free-delivery threshold remain undecided until actual courier rates, return-to-origin costs, order economics and product margins are known.
+- The proposed customer offer is free delivery above a minimum order value and customer-paid delivery below it; the threshold must be approved after cost validation.
+- COD collection and remittance must be reconciled by order and courier/rider handover.
+- Failed delivery, refusal, address correction, return-to-origin and redelivery costs need explicit operating rules.
+
+## 5. Customer languages and experience
+
+- Supported customer-facing languages: **Nepali, English and Hindi**.
+- A customer's explicit saved language preference takes priority.
+- Browser-language detection may suggest an initial language but must not override a saved preference.
+- The experience should be mobile-first, clear, trustworthy and usable on slower or inconsistent internet connections.
+- Checkout should support both guest customers and registered accounts.
+- Do not force account creation merely to place an order.
+
+## 6. Pricing, payments and financial model
+
+### Pricing
+- Prices must be based on documented supplier/purchase cost and attributable landed costs where relevant.
+- Product-level pricing must consider packaging, payment fees, delivery subsidy, returns/warranty exposure and reasonable operating overhead.
+- No universal gross-margin percentage has been approved. Calculate margins by product/category using actual costs.
+- Discounts and promotions require defined margin guardrails and authorized human approval.
+- Confirmed customer orders must not be silently repriced later.
+
+### Payment methods
+- Cash on Delivery is an important initial payment option.
+- Online payments may include eSewa, Khalti and bank payment options only after merchant eligibility, official integration requirements, fees, settlement and refund processes are confirmed.
+- Merchant accounts should be held in the legal owner's or registered business's approved name/details, not an unrelated person's personal account.
+- A dedicated business bank account is planned.
+- No payment gateway or courier has yet been finally selected.
+- Never treat a browser redirect as proof of payment; payment state must be verified server-side.
+
+### Startup budget and targets
+- Working startup budget: **NPR 200,000**, expected to become available before launch; it is not currently confirmed as available cash.
+- Marketing budget planning range: **NPR 3,000–5,000 per month**.
+- First-six-month monthly sales revenue target: **NPR 200,000**. This is revenue, not profit.
+- Working average order value (AOV): NPR 500–1,000; planning midpoint NPR 750.
+- At NPR 750 AOV, NPR 200,000 monthly revenue implies approximately 267 orders/month, or about 9 orders/day on average. This is a planning calculation, not a forecast or guarantee.
+- Budget allocation, unit economics, cash-flow needs and profitability must be calculated using verified costs before launch.
+
+## 7. Order handling, COD verification and customer policies
+
+- COD orders may receive automated WhatsApp/SMS verification where consent, provider availability and cost permit.
+- Manual calls are appropriate for suspicious, incomplete or high-value orders and exceptions.
+- Preorder payment terms may differ by product value and supplier requirements; each product's terms must be clear before order placement.
+- Customer policies must distinguish damaged, defective, incorrect, misdescribed, late, change-of-mind, clothing-size and electronics/warranty cases.
+- Returns, exchanges, cancellations, refunds, warranty, complaints and delivery exceptions must be documented in customer-friendly language and reviewed against applicable Nepal law before publication.
+- Do not assume that all categories have identical change-of-mind or warranty rules.
+- Maintain clear complaint and escalation channels.
+
+## 8. Customer support and communications
+
+Planned channels:
+- WhatsApp.
+- Phone.
+- Website contact form.
+- Email.
+- Facebook Messenger.
+- Instagram.
+
+A centralized support inbox is desirable if an affordable and reliable provider is available. Customer communications should use the customer's preferred language where supported and should avoid excessive or repetitive notifications. Marketing messages require appropriate consent and preference controls.
+
+## 9. Reviews, marketing and promotions
+
+### Reviews
+- Planned review types: star ratings, written feedback and customer photos.
+- Verified-purchase status should be visible.
+- Reviews require moderation and an appeal path.
+- Legitimate negative reviews must not be suppressed simply because they are negative.
+
+### Marketing
+- Planned channels: Facebook, Instagram, TikTok, search engine optimization and Google Ads.
+- Paid advertising planning range: NPR 3,000–5,000 monthly.
+- Campaigns should be measured against attributable traffic, orders, contribution margin and customer retention rather than impressions alone.
+
+### Promotions
+- Planned options: coupons, first-order discounts, seasonal/festival campaigns and bundles.
+- Owner approval and margin/discount guardrails are required before publication.
+
+## 10. Legal, registration and compliance status
+
+The proposed ownership and registration arrangement is a plan, not proof of registration. Before launch, obtain qualified Nepal-based legal, tax/accounting and relevant product/import advice on:
+- Business registration and municipal requirements.
+- PAN/VAT applicability, invoicing, accounting and tax obligations.
+- E-commerce registration and required public disclosures.
+- Consumer-protection obligations and category-specific cancellation, return, refund and warranty rules.
+- Privacy, personal-data handling, retention, marketing consent and customer requests.
+- Importer-of-record, customs, duties, product standards, labeling and restricted-product requirements.
+- Payment merchant onboarding and settlement rules.
+- Whether the proposed residential storage arrangement is permitted.
+
+The compliance checklist is maintained separately in `docs/compliance/NEPAL_CHECKLIST.md`. A checklist is not legal approval; record the adviser/authority, source, date, conclusion, owner and next review date for each material item.
+
+## 11. Customer data and trust
+
+Apply privacy-first design:
+- Collect only information needed for order fulfilment, support, legal records and clearly consented purposes.
+- Separate required transactional communications from optional marketing.
+- Give access only to staff who need it for their duties.
+- Keep important staff access and customer-data actions auditable.
+- Define retention, deletion and customer-rights workflows with qualified legal review.
+- Do not expose customer details in public logs, analytics, AI prompts or support channels unnecessarily.
+
+## 12. Technology and delivery constraints relevant to business planning
+
+- The approved technical direction is documented in `docs/architecture/ARCHITECTURE_DESIGN.md`.
+- Development is planned through GitHub Codespaces; the developer currently uses an Android device and does not have a laptop.
+- The previously used VPS subscription has expired. No active VPS is currently available.
+- `nollyjolly.com` is registered with Hostinger but is not currently connected to an active VPS.
+- Hostinger KVM 2 is a planning selection only; it has not been purchased or activated.
+- No production database, live payment integration or production application has been created.
+- These facts must be rechecked before infrastructure purchase or launch planning is finalized.
+
+## 13. Launch objective and readiness dependencies
+
+- Target: public launch within approximately 90 days, subject to legal registration, suppliers, payment merchant approval, courier selection, storage validation, product readiness and budget availability.
+- The target is conditional, not a guaranteed deadline.
+- Launch must not proceed until legal and commercial prerequisites, payment/delivery operations, customer policies, security, backups, support and operational rehearsals are verified.
+- A staged or limited launch may be preferable to opening all products/regions at once.
+
+## 14. Success measures
+
+Track at minimum:
+- Orders and sales revenue.
+- Average order value.
+- Product/category gross margin and contribution after variable costs.
+- Conversion rate.
+- Order confirmation and fulfilment time.
+- On-time delivery and failed-delivery/return-to-origin rate.
+- Cancellation, return, exchange and refund rates by reason/category.
+- COD collection and reconciliation accuracy.
+- Repeat purchase and customer complaints.
+- Marketing spend and attributable contribution.
+
+Targets must be based on observed baseline data and reviewed by the owner. Do not report revenue as profit or count unfulfilled/cancelled orders as completed sales.
+
+## 15. Explicitly unresolved items — do not invent answers
+
+1. Final legal registration, PAN/VAT and business bank account.
+2. Written confirmation of owner/operator roles and any required authorization.
+3. Final launch catalogue, suppliers, product evidence and SKU-level costs.
+4. Import partner contract and legal/accounting chain for imported goods.
+5. Residential storage permission and regulatory suitability.
+6. Courier partner, service levels, rates, COD remittance and failed-delivery charges.
+7. Free-delivery threshold and final customer delivery charges.
+8. Payment gateway selection, merchant eligibility, fees, settlement and refund support.
+9. Category-specific customer policy wording and legal review.
+10. Final inventory, working-capital, contingency and marketing budget allocation.
+11. Final 90-day milestone dates and operational staffing coverage.
+
+These are verification/action items, not reasons to repeat the completed Phase 1 discovery interview unless new facts materially change an approved decision.
+
+## 16. Phase 1 approval and change control
+
+Phase 1 business discovery is completed and approved. Preserve its approved substance. If new evidence requires a material change:
+1. Identify the exact decision affected.
+2. Explain the new evidence and business impact.
+3. Present alternatives and risks.
+4. Obtain explicit Business Owner approval.
+5. Update this baseline and all affected documents together, with a traceable change record.
+
+**Phase 1 exit:** Business model, target customers, product direction, operating assumptions, financial targets, customer experience, key policies, legal-validation needs, launch dependencies and success measures are documented. This approval does not authorize coding, legal conclusions, infrastructure purchase or public launch.
