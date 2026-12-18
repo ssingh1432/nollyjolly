@@ -287,8 +287,8 @@
 | reference_type | text | NN |  |
 | reference_id | uuid | NN | Source record |
 | idempotency_key | text | NN | UQ within movement source scope |
-| actor_type | text | NN | human/worker/provider/ai; human covers customer/staff/owner |
-| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
+| actor_type | text | NN | CHECK human/worker/provider/ai; human covers customer/staff/owner |
+| actor_id | uuid | NN | Human: profiles.id; non-human: service_principals.id; actor_type determines target and is validated transactionally |
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
@@ -319,7 +319,7 @@
 | id | uuid | NN | PK |
 | reservation_id | uuid | NN | FK stock_reservations.id |
 | event_type | text | NN | created/extended/consumed/released/expired |
-| actor_type | text | NN | human/worker/provider/ai |
+| actor_type | text | NN | CHECK human/worker/provider/ai |
 | actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
 | reason | text | nullable |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
