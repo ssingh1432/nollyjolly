@@ -34,6 +34,7 @@ Stage 5 consolidates and prepares:
 | `SECURITY.md` | Updated navigation to threat model and privacy design |
 | `docs/security/THREAT_MODEL.md` | Assets, trust boundaries, threats, controls, AI-agent risks and verification requirements |
 | `docs/privacy/DATA_GOVERNANCE.md` | Data inventory, purpose, access, provider sharing, cross-border review, consent, rights, retention and AI restrictions |
+| `docs/privacy/RETENTION_SCHEDULE.md` | Record-by-record retention, legal holds, deletion/anonymisation and open legal decisions |
 | `docs/compliance/NEPAL_CHECKLIST.md` | Expanded E-Commerce Act/Directive requirements, legal source register, importer chain and launch evidence checklist |
 | `docs/operations/RUNBOOK.md` | Daily, weekly and monthly operations, order exceptions, COD, grievances and rehearsal |
 | `docs/operations/INCIDENT_RESPONSE.md` | Severity, escalation, containment, incident playbooks and recovery/resumption criteria |
@@ -95,7 +96,7 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 
 ## 6. Open Stage 5 work
 
-- Complete a record-by-record retention schedule and legal-hold matrix.
+- Obtain legal/accounting review and final approval of the proposed record-by-record retention schedule and legal-hold matrix.
 - Obtain written Nepal legal advice on business registration, e-commerce listing, consumer returns/warranties, privacy, incident suspension/public notice and cross-border processing.
 - Obtain accountant advice on PAN/VAT, invoice/e-invoice authorisation, COD, refunds, tax treatment and statutory retention.
 - Verify customs/importer-of-record/title transfer and product-specific permits.
