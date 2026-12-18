@@ -1,6 +1,6 @@
 # NollyJolly — Master Delivery and Documentation Plan
 
-**Current status (18 December 2026):** Phase 1 Business Discovery, Phase 2 Architecture and Phase 3 Database & Backend design are completed and approved. Stage 4 was approved by the Business Owner and merged to `main` through PR #5 on 18 December 2026. Stage 5 — Security, Legal, Operations, Deployment and Testing documentation — is now in progress. The complete documentation set must be consolidated, reconciled, reviewed and explicitly approved before any application coding begins.
+**Current status (18 December 2026):** Phase 1 Business Discovery, Phase 2 Architecture and Phase 3 Database & Backend design are completed and approved. Stage 4 was merged through PR #5. The initial Stage 5 documentation baseline was merged through PR #6 (merge commit `edd322697d7c5e81779b92c48b781b955008f507`). Stage 5 completion and cross-document reconciliation are continuing on branch `docs/stage-5-completion`. The complete documentation set must be consolidated, reconciled, reviewed and explicitly approved before any application coding begins.
 
 ## 1. How to use this plan
 
