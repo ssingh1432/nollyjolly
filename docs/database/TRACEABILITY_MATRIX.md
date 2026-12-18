@@ -14,7 +14,7 @@ The historical record preserves the original discussion and decisions. The speci
 
 | Decision IDs | Requirement area | Primary design documents | Current design coverage |
 |---|---|---|---|
-| DB-001–DB-009 | PostgreSQL/Supabase, identity, region/environments, customer/staff roles, variant sizing, RLS and layered security | DOMAIN_MODEL, SCHEMA_CATALOG, CORE_COMMERCE_DATA_DICTIONARY, ACCESS_CONTROL_RLS | Core platform and identity model drafted. DB-007 RLS matrix and DB-008 API/workflow contracts remain open pending Business Owner approval. |
+| DB-001–DB-009 | PostgreSQL/Supabase, identity, region/environments, customer/staff roles, variant sizing, RLS and layered security | DOMAIN_MODEL, SCHEMA_CATALOG, CORE_COMMERCE_DATA_DICTIONARY, ACCESS_CONTROL_RLS | Core platform and identity model drafted; 93 launch-support table definitions are mapped across schema, dictionary and RLS assignment. DB-007 RLS matrix and DB-008 API/workflow contracts are technically specified for Business Owner review; they remain unapproved until explicit sign-off. |
 | DB-010–DB-018 | Product measurement charts, categories, attributes, AI content review, catalogue permissions, landed-cost pricing, promotions, inventory and procurement | DOMAIN_MODEL, SCHEMA_CATALOG, CORE_COMMERCE_DATA_DICTIONARY, ACCESS_CONTROL_RLS, COMMERCE_WORKFLOWS | Launch catalogue, variant, size chart, pricing, supplier, PO, receipt and inventory structures drafted. AI/catalogue administration detail remains staged. |
 | DB-019–DB-048 | Order processing, cancellation/change requests, tracking, notifications, returns/refunds, warranty, recall, complaints, accounts, identity recovery, addresses, guest checkout, invoices, partial fulfilment, delivery exceptions and product safety | COMMERCE_WORKFLOWS, CORE_COMMERCE_DATA_DICTIONARY, API_CONTRACTS, ACCESS_CONTROL_RLS, INTEGRATIONS_STORAGE_TESTING | Core order/payment/fulfilment/return and guest-access designs drafted. Legal policy matrix, invoice/tax rules, courier mapping and several product-safety case details require further specifications and professional verification. |
 | DB-049–DB-062 | Product/document authenticity, safety, origin, supplier compliance and supplier performance controls | SCHEMA_CATALOG, CORE_COMMERCE_DATA_DICTIONARY, INTEGRATIONS_STORAGE_TESTING | Supplier/document/provenance foundations identified. Detailed evidence catalogues, recall/compliance workflows and supplier scorecards remain staged design work. |
@@ -29,8 +29,8 @@ The historical record preserves the original discussion and decisions. The speci
 
 | Decision | Current state | Closure required |
 |---|---|---|
-| DB-007 — RLS policy matrix | Proposed in ACCESS_CONTROL_RLS.md; still open | Business Owner review, table-by-table grant/policy mapping, security review and negative-test plan |
-| DB-008 — API/workflow contracts | Proposed in API_CONTRACTS.md and COMMERCE_WORKFLOWS.md; still open | Business Owner review, endpoint-to-permission/workflow mapping and acceptance criteria |
+| DB-007 — RLS policy matrix | Specified in ACCESS_CONTROL_RLS.md across all 93 dictionary tables, with direct-client grant outcomes, server/worker paths, safe projections and negative-test requirements; pending Business Owner approval and later implementation security tests |
+| DB-008 — API/workflow contracts | Specified in API_CONTRACTS.md and COMMERCE_WORKFLOWS.md, including canonical quote/order identifiers, atomic checkout, state projections and endpoint mapping; pending Business Owner approval and implementation contract tests |
 | DB-003 — Mumbai region | Planning choice | Verify actual region availability and plan constraints at Supabase project creation |
 | DB-016/DB-017/DB-224/DB-225 — pricing/promotions | Business direction approved; formulas/thresholds not final | Validate landed-cost inputs, margin rules, discount caps, rounding and approval matrix |
 | DB-023 and related returns/warranty decisions | Business requirement approved | Nepal legal review of category-specific rights, return/refund/warranty policy and customer wording |
@@ -56,7 +56,7 @@ The historical record preserves the original discussion and decisions. The speci
 
 - [ ] All DB-001 through DB-230 are represented in the historical decision record and mapped here.
 - [ ] No approved business decision is silently changed by a technical default.
-- [ ] Launch-critical table catalogue and typed data dictionary are complete.
+- [ ] Launch-support table catalogue and typed data dictionary are complete at 93 table definitions; final field-level and relationship audit must pass.
 - [ ] Table-level RLS/grants and server permission paths are unambiguous.
 - [ ] State machines and transactional invariants match the schema and API contracts.
 - [ ] Integration failure/retry/reconciliation and storage controls are complete.
