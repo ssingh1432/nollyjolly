@@ -1,7 +1,7 @@
 # NollyJolly — API Contracts and Server Boundaries
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; implementation and provider-specific verification remain future gates  
 **Scope:** Logical HTTP/API contract; documentation only
 
 > These contracts describe intended server behaviour. No API routes, handlers or integrations have been implemented.
