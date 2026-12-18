@@ -55,6 +55,7 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Release and launch readiness](docs/operations/RELEASE_READINESS.md)
 - [Stage 5 reconciliation log](docs/STAGE_5_RECONCILIATION_LOG.md)
 - [Stage 6 final cross-document audit](docs/STAGE_6_FINAL_AUDIT.md)
+- [LTI-001 to LTI-006 resolution design](docs/compliance/LTI_RESOLUTION_DESIGN.md)
 
 The detailed subject document is the source of truth. Short summaries elsewhere should link to it rather than repeat and drift.
 
