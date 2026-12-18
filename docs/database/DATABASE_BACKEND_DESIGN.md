@@ -3,7 +3,7 @@
 **Phase:** 3 — Database and Backend Design  
 **Status:** In progress — proposed technical specifications; Business Owner review required  
 **Baseline:** Approved Phase 1 Business Discovery and Phase 2 Architecture Design  
-**Working branch:** `docs/phase-3-database-backend-design`
+**Working branch:** `docs/phase-3-database-backend-consolidated`
 
 > **Documentation only.** No Supabase project, database object, SQL migration, API route, application code, provider integration, VPS or production system has been created or changed by this design work. No coding or development is authorised.
 
