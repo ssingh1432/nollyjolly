@@ -126,10 +126,8 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | product_code | text | NN | UQ internal stable reference |
-| primary_category_id | uuid | NN | FK categories.id |
 | brand_id | uuid | nullable | FK brands.id |
 | publication_state | text | NN DEFAULT 'draft' | CHECK draft/review/approved/published/unpublished/archived |
-| condition | text | NN DEFAULT 'new' | CHECK new/used/refurbished only if the business approves such catalogue |
 | published_at | timestamptz | nullable | Required when state is published |
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() |  |
@@ -153,7 +151,6 @@
 |---|---|---|---|
 | product_id | uuid | NN | PK part/FK products.id |
 | category_id | uuid | NN | PK part/FK categories.id |
-| is_primary | boolean | NN DEFAULT false | At most one true per product via partial unique index; exactly one required before publish |
 
 ### product_variants
 | Column | Type | Nullability/default | Rule |
@@ -163,7 +160,6 @@
 | sku | text | NN | UQ |
 | barcode | text | nullable | UQ when present |
 | variant_label | text | NN | Customer-friendly option label |
-| variant_attributes | jsonb | NN DEFAULT '{}' | Validated against approved variant attribute definitions |
 | is_active | boolean | NN DEFAULT true |  |
 | fulfilment_mode | text | NN DEFAULT 'stocked' | CHECK stocked/preorder |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -273,7 +269,7 @@
 | variant_id | uuid | NN | PK part/FK product_variants.id |
 | warehouse_id | uuid | NN | PK part/FK warehouses.id |
 | on_hand | integer | NN DEFAULT 0 | CHECK >= 0 |
-| reserved | integer | NN DEFAULT 0 | CHECK >= 0 and <= on_hand unless explicit reservation accounting design says otherwise |
+| reserved | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
 | damaged | integer | NN DEFAULT 0 | CHECK >= 0 and <= on_hand |
 | updated_at | timestamptz | NN DEFAULT now() | Projection; not source of truth |
 
