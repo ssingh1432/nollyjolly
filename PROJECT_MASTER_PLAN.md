@@ -19,7 +19,7 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 |---|---|---|
 | 1 | Business discovery and MVP scope | **Completed and approved** |
 | 2 | Architecture and technical design | **Completed and approved** |
-| 3 | Database and backend design | **Documentation in progress — no implementation** |
+| 3 | Database and backend design | **Completed and approved — documentation only; no implementation** |
 | 4–17 | Remaining product, implementation, compliance, QA and launch phases | Not started; documentation requirements must be prepared before coding |
 
 Canonical approved records:
@@ -40,7 +40,7 @@ Canonical approved records:
 
 1. **Business Discovery & MVP Scope** — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and launch plan. Exit document: `docs/business/DISCOVERY.md`. Completed and approved.
 2. **Architecture & Technical Design** — topology, environments, integrations, cost model, threat model and final decisions. Exit document: `docs/architecture/ARCHITECTURE_DESIGN.md`. Completed and approved.
-3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. No SQL migrations, database objects or application code are created in this documentation phase.
+3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. Documentation completed and approved through PR #5; no SQL migrations, database objects or application code were created.
 4. **Authentication & Accounts** — customer login/recovery, staff roles, permissions and session security.
 5. **Storefront** — responsive home, categories, search, product pages, media and SEO.
 6. **Cart, Checkout & Orders** — server-calculated totals, stock checks, order lifecycle and confirmation.
