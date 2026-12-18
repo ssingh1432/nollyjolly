@@ -127,10 +127,10 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 |---|---|---|---|
 | warehouses | id, warehouse_code, name, address_snapshot, location_state, is_active, created_at | unique warehouse code | Physical stock location |
 | inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, version, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged; version increments atomically | Transactional availability projection |
-| inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, idempotency_key, actor_type, actor_id, reason, occurred_at | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
+| inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, idempotency_key, actor_type, actor_profile_id, actor_service_principal_id, reason, occurred_at | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
 | stock_reservations | id, order_id, status, idempotency_key, expires_at, created_at, released_at | order_id required; created atomically with order; no checkout-session-owned hold | Order-owned stock hold |
 | stock_reservation_items | id, reservation_id, variant_id, warehouse_id, quantity, created_at | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
-| stock_reservation_events | id, reservation_id, event_type, actor_type, actor_id, reason, occurred_at | append-only; controlled event types | Reservation lifecycle history |
+| stock_reservation_events | id, reservation_id, event_type, actor_type, actor_profile_id, actor_service_principal_id, reason, occurred_at | append-only; controlled event types | Reservation lifecycle history |
 | stock_counts | id, warehouse_id, status, started_at, completed_at, approved_by, created_by, created_at | controlled transitions; approval before adjustment | Stocktake |
 | stock_count_items | id, stock_count_id, variant_id, system_quantity, counted_quantity, variance, notes | unique count/variant | Count evidence |
 | stock_transfers | id, from_warehouse_id, to_warehouse_id, status, requested_by, approved_by, dispatched_at, received_at | source and destination differ | Inter-warehouse transfer |
@@ -143,7 +143,7 @@ Every balance change must occur in the same transaction as its inventory movemen
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
 | customer_addresses | id, customer_id, label, recipient_name, phone, address_line_1, address_line_2, municipality, district, province, postal_code, latitude, longitude, delivery_instructions, is_default, created_at, updated_at | customer FK; coordinate range; one default per customer | Saved addresses; confidential |
-| carts | id, customer_id, guest_session_hash, status, currency_code, expires_at, created_at | exactly one customer or guest identity; never store raw guest secret | Shopping cart |
+| carts | id, customer_id, guest_session_hash, status, currency_code, version, expires_at, created_at | exactly one customer or guest identity; never store raw guest secret | Shopping cart |
 | cart_items | id, cart_id, variant_id, quantity, added_at | unique cart/variant; positive quantity | Cart lines; price revalidated |
 | checkout_sessions | id, cart_id, customer_id, guest_contact_snapshot, delivery_snapshot, quote_snapshot, quoted_at, status, actor_scope_hash, idempotency_key, request_hash, expires_at, created_at | immutable quote snapshot; quote does not reserve stock; unique actor_scope_hash/idempotency_key | Checkout and quote progression |
 | guest_order_access_tokens | id, order_id, token_hash, purpose, verified_channel, issued_at, expires_at, last_used_at, revoked_at | unique token hash; raw token never stored; narrow purpose/expiry | Secure guest order access |
@@ -156,7 +156,7 @@ Every balance change must occur in the same transaction as its inventory movemen
 |---|---|---|---|
 | orders | id, order_number, customer_id, guest_contact_snapshot, delivery_address_snapshot, currency_code, subtotal, discount_total, tax_total, delivery_total, other_charges_total, grand_total, order_status, payment_status, fulfilment_status, placed_at, created_at, updated_at | unique order number; exact total reconciliation; immutable commercial fields after placement | Commercial order |
 | order_items | id, order_id, product_id, variant_id, product_name_snapshot, sku_snapshot, variant_snapshot, quantity, unit_price, discount_amount, tax_amount, line_total, currency_code | positive quantity; preserve snapshot even if catalogue changes | Purchased item snapshot |
-| order_events | id, order_id, event_type, from_state, to_state, actor_type, actor_id, reason, correlation_id, occurred_at | append-only timeline | Order history |
+| order_events | id, order_id, event_type, from_state, to_state, actor_type, actor_profile_id, actor_service_principal_id, reason, correlation_id, occurred_at | append-only timeline | Order history |
 | order_change_requests | id, order_id, requester_customer_id, request_type, requested_change, reason, status, reviewed_by, created_at, resolved_at | server-validated allow-listed changes; approval separate from execution | Cancellation/address/quantity change requests |
 | order_documents | id, order_id, document_type, document_number, document_state, object_key, currency_code, totals_snapshot, issued_at, created_at | immutable issued snapshot; invoice numbering/legal fields pending accountant review | Invoice/receipt/credit/fulfilment documents |
 | payment_attempts | id, order_id, provider_key, payment_method, provider_reference, amount, currency_code, status, created_at, expires_at | unique provider reference when present; amount/currency reconciles to order | Payment attempt |
@@ -195,7 +195,7 @@ Order, payment, fulfilment and return states are separate. Detailed state values
 | background_jobs | id, job_type, status, run_after, locked_at, attempt_count, idempotency_key, last_error_code | unique job idempotency key; bounded retries | Scheduled/retryable work |
 | notification_outbox | id, customer_id, recipient_snapshot, channel, template_key, language_code, message_class, status, dedupe_key, scheduled_at, created_at | purpose/consent check and dedupe key | Outbound message |
 | notification_attempts | id, notification_id, provider_key, provider_message_id, status, failure_code, attempted_at | append-only bounded retries | Delivery attempt history |
-| audit_events | id, actor_type, actor_id, action_key, resource_type, resource_id, outcome, reason, before_snapshot, after_snapshot, correlation_id, occurred_at | append-only; no application update/delete grants | Restricted audit |
+| audit_events | id, actor_type, actor_profile_id, actor_service_principal_id, action_key, resource_type, resource_id, outcome, reason, before_snapshot, after_snapshot, correlation_id, occurred_at | append-only; no application update/delete grants | Restricted audit |
 | data_subject_requests | id, customer_id, guest_reference, request_type, status, received_at, verified_at, completed_at, decision_reason | verified requester; retention exceptions recorded | Privacy-rights workflow |
 
 ## 12. Required constraints and indexes
