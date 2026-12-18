@@ -96,7 +96,7 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 | price_history | id uuid, variant_id uuid, old_price numeric(18,4) null, new_price numeric(18,4), currency_code char(3), reason text, changed_by uuid, approved_by uuid null, effective_at timestamptz | append-only; link to approval where required | Price audit history |
 | promotion_campaigns | id uuid, campaign_key text, status text, starts_at timestamptz, ends_at timestamptz, discount_type text, discount_value numeric(18,4), budget_cap numeric(18,4) null, approval_reference uuid | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
 | coupons | id uuid, promotion_id uuid, code_hash text, usage_limit integer null, per_customer_limit integer null, is_active boolean | unique code hash; usage limits enforced transactionally | Coupon codes; raw secret code is not stored |
-| coupon_redemptions | id uuid, coupon_id uuid, order_id uuid, customer_id uuid null, redeemed_at timestamptz | usage limits and idempotency enforced | Coupon usage history |
+| coupon_redemptions | id, coupon_id, order_id, customer_id nullable, idempotency_key, request_hash, redeemed_at | unique idempotency key and coupon/order pair; usage limits enforced under coupon-row lock | Coupon usage history |
 | order_promotions | id uuid, order_id uuid, promotion_id uuid, coupon_id uuid null, discount_amount numeric(18,4), currency_code char(3), rule_snapshot jsonb | immutable order-time snapshot | Applied promotion and discount allocation |
 
 Product variants must not carry independent free-text prices that can drift from the approved pricing model. Current price is resolved from pricing records and snapshotted into orders.
@@ -111,7 +111,7 @@ Product variants must not carry independent free-text prices that can drift from
 | supplier_products | id, supplier_id, variant_id, supplier_sku, minimum_order_quantity, lead_time_days, quoted_cost, currency_code, valid_from, valid_until | positive cost/MOQ; supplier and variant FKs | Supplier quote history |
 | purchase_orders | id, po_number, supplier_id, status, currency_code, ordered_at, approved_by, expected_at, totals | unique PO number; approval before sent/committed state | Supplier commitment |
 | purchase_order_items | id, purchase_order_id, variant_id, description_snapshot, quantity_ordered, unit_cost, currency_code | positive quantity/cost | Ordered item snapshot |
-| goods_receipts | id, purchase_order_id, warehouse_id, received_at, received_by, receipt_state | PO/warehouse/staff FKs | Physical receipt |
+| goods_receipts | id, purchase_order_id, warehouse_id, received_at, received_by, receipt_state | PO/warehouse/staff FKs; in_progress/inspected/partially_accepted/accepted/disputed/closed | Physical receipt |
 | goods_receipt_items | id, goods_receipt_id, purchase_order_item_id, quantity_received, quantity_accepted, quantity_damaged, quantity_rejected | non-negative; accepted+damaged+rejected <= received | Inspection outcome |
 | landed_cost_batches | id, purchase_order_id, currency_code, allocation_method, status | PO FK; batch totals reconcile | Cost allocation batch |
 | landed_cost_expenses | id, batch_id, expense_type, amount, currency_code, source_reference, evidence_object_key | positive amount; evidence/actor recorded | Freight/customs/insurance/etc. |
@@ -126,7 +126,7 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 | warehouses | id, warehouse_code, name, address_snapshot jsonb, location_state, is_active | unique warehouse code | Physical stock location |
 | inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged | Transactional availability projection |
 | inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, actor_id, occurred_at, reason, idempotency_key | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
-| stock_reservations | id, order_id nullable, checkout_session_id nullable, status, expires_at, created_at, released_at | exactly one owner reference; expiry and idempotency key required | Temporary stock hold |
+| stock_reservations | id, order_id, status, idempotency_key, expires_at, created_at, released_at | order_id required; created atomically with order; no checkout-session-owned hold | Order-owned stock hold |
 | stock_reservation_items | id uuid, reservation_id uuid, variant_id uuid, warehouse_id uuid, quantity integer | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
 | stock_reservation_events | id uuid, reservation_id uuid, event_type text, actor_type text, actor_id uuid null, reason text null, occurred_at timestamptz | append-only; controlled event types | Reservation lifecycle history |
 | stock_counts | id, warehouse_id, status, started_at, completed_at, approved_by | controlled transitions; approval before adjustment | Stocktake |
@@ -143,7 +143,7 @@ Every balance change must occur in the same transaction as its inventory movemen
 | customer_addresses | id, customer_id, label, recipient/contact fields, structured address, latitude/longitude nullable, is_default | customer FK; coordinate range; one default per customer | Saved addresses; confidential |
 | carts | id, customer_id nullable, guest_session_hash nullable, status, currency_code, expires_at | exactly one customer or guest identity; never store raw guest secret | Shopping cart |
 | cart_items | id, cart_id, variant_id, quantity, added_at | unique cart/variant; positive quantity | Cart lines; price revalidated |
-| checkout_sessions | id, cart_id, customer_id nullable, guest_contact_snapshot jsonb, delivery_snapshot jsonb, status, idempotency_key, expires_at | unique idempotency scope | Checkout progression |
+| checkout_sessions | id (= API quote_id), cart_id, customer_id nullable, guest_contact_snapshot jsonb, delivery_snapshot jsonb, quote_snapshot jsonb nullable, quoted_at nullable, status, idempotency_key, request_hash, expires_at | immutable quote snapshot; quote does not reserve stock; unique actor/operation idempotency scope | Checkout and quote progression |
 | guest_order_access_tokens | id uuid, order_id uuid, token_hash text, purpose text, verified_channel text, expires_at timestamptz, revoked_at timestamptz null | unique token hash; raw token never stored; narrow purpose/expiry | Secure guest order access |
 | customer_consent_events | id, customer_id nullable, guest_reference nullable, consent_type, decision, policy_version, captured_at, source | append-only consent evidence | Consent history |
 | notification_preferences | id, customer_id, channel, message_type, language_code, frequency, quiet_hours jsonb, enabled | unique customer/channel/message type; essential security/order messages handled separately | Communication preferences |
@@ -158,7 +158,7 @@ Every balance change must occur in the same transaction as its inventory movemen
 | order_change_requests | id uuid, order_id uuid, requester_customer_id uuid null, request_type text, requested_change jsonb, status text, reviewed_by uuid null | server-validated allow-listed changes; approval separate from execution | Cancellation/address/quantity change requests |
 | order_documents | id uuid, order_id uuid, document_type text, document_number text null, document_state text, object_key text null, totals_snapshot jsonb, issued_at timestamptz null | immutable issued snapshot; invoice numbering/legal fields pending accountant review | Invoice/receipt/credit/fulfilment documents |
 | payment_attempts | id, order_id, provider_key, payment_method, provider_reference, amount, currency_code, status, created_at, expires_at | unique provider reference when present; amount/currency reconciles to order | Payment attempt |
-| payment_events | id, payment_attempt_id, provider_key, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider_key/provider_event_id; immutable | Verified provider event history |
+| payment_events | id, payment_attempt_id, webhook_inbox_id nullable, provider_key, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider_key/provider_event_id; unique webhook_inbox_id when present; immutable normalised event linked to durable receipt | Verified provider event history |
 | refunds | id, order_id, payment_attempt_id nullable, amount, currency_code, reason_code, status, requested_by, approved_by, provider_reference | amount within refundable balance; approval policy | Refund request/execution |
 | refund_items | id, refund_id, order_item_id, quantity nullable, amount | item/order consistency; transactional over-refund prevention | Item refund allocation |
 | courier_providers | id, provider_key, display_name, status, capabilities jsonb | unique provider key; capabilities verified before activation | Approved courier registry |
@@ -167,7 +167,7 @@ Every balance change must occur in the same transaction as its inventory movemen
 | shipments | id, order_id, courier_provider_id nullable, tracking_reference, shipment_status, dispatched_at, delivered_at | order FK; unique provider tracking reference when present | Shipment |
 | shipment_items | id, shipment_id, order_item_id, quantity | cannot exceed ordered/unshipped quantity | Shipment contents |
 | tracking_events | id, shipment_id, provider_event_id, event_code, description, occurred_at, received_at, source | deduplicate provider events; append-only | Courier timeline |
-| cod_remittances | id, shipment_id, courier_provider_id, expected_amount, received_amount, currency_code, status, settled_at | settlement evidence and reconciliation | COD settlement |
+| cod_remittances | id, shipment_id, courier_provider_id, expected_amount, collected_amount nullable, remitted_amount nullable, received_amount nullable, currency_code, status, evidence references, variance_reason, settled_at | distinct expected/collected/remitted/received amounts; each verified transition audited; no delivery-event shortcut | COD settlement and reconciliation |
 
 Order, payment, fulfilment and return states are separate. Detailed state values are in COMMERCE_WORKFLOWS.md.
 
