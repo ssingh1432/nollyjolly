@@ -114,3 +114,29 @@ Record date, participants, scenario, expected result, actual result, defects, co
 - See [Nepal Legal and Compliance Checklist](../compliance/NEPAL_CHECKLIST.md).
 
 This runbook is a proposed operating procedure, not evidence that these processes or controls are active.
+
+
+## 9. COD customer-payment and courier-settlement procedure
+
+E-Commerce Act section 8(1) says payment to a delivery service provider on the business's behalf is deemed payment received by the business. Keep the customer-payment event distinct from the courier's later cash remittance.
+
+1. Confirm courier collection evidence includes order/shipment reference, amount, currency, collection time and provider/collector reference.
+2. Record verified customer payment/collection as a distinct event; do not wait for bank remittance to decide whether the customer has paid.
+3. Keep courier-held funds, remittance instruction, remittance evidence, actual bank receipt and variance as separate reconciliation facts.
+4. Reconcile the courier statement to bank/cash evidence independently.
+5. Open an exception for short collection, non-remittance, mismatch, missing evidence or late remittance; preserve evidence and notify Finance/Business Owner.
+6. Do not treat “delivered” tracking status alone as proof that money was collected.
+7. Issue the required invoice and payment receipt at the legally appropriate time; confirm exact COD invoice mechanics with the accountant.
+8. Until LTI-001 is resolved and the approved Phase 3 workflow is amended if necessary, do not implement automated COD payment-state transitions.
+
+## 10. Grievance clock and escalation procedure
+
+- Register each customer grievance immediately and send acknowledgement.
+- Record the date/time received, channel, customer, order, issue, evidence, assigned handler and statutory due date.
+- Track the business-level 15-day decision/response clock under E-Commerce Act section 33.
+- If escalated to the Department, open a separate Department-level case and track its separate 15-day period under Directive 2082 section 12(3).
+- Provide the customer with written outcome/reasons within the applicable statutory period.
+- Escalate unresolved, safety, injury, counterfeit, data/privacy or payment matters to the Business Owner and relevant adviser promptly.
+- Preserve the original complaint, all updates, requested information, decision and proof of communication.
+
+See LTI-003 in the [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md). Counsel must confirm date-counting and procedural details before launch.
