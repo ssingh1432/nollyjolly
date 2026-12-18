@@ -130,7 +130,8 @@ Approval of a capability does not make it launch scope. Each capability needs an
 This model is based on DB-001–DB-018 (platform/catalogue/inventory), DB-019–DB-048 (orders and delivery), DB-063–DB-096 (supplier/finance/workforce/enterprise), DB-108–DB-148 (data governance/resilience), DB-153–DB-170 (integrations/API governance) and DB-201–DB-230 (customer extensions).
 
 Related specifications:
-- SCHEMA_CATALOG.md — logical tables, columns and constraints.
+- SCHEMA_CATALOG.md — logical tables, module coverage, constraints and indexes.
+- CORE_COMMERCE_DATA_DICTIONARY.md — launch-critical field types, nullability and defaults.
 - ACCESS_CONTROL_RLS.md — identity, permissions and RLS.
 - COMMERCE_WORKFLOWS.md — state machines and transaction rules.
 - API_CONTRACTS.md — server API boundaries and contracts.
