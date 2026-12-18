@@ -243,3 +243,134 @@ Business transaction writes an outbox event in the same commit. A worker claims 
 ## 11. Required workflow tests
 
 Test simultaneous purchase of the last unit, duplicate checkout, altered price between cart and checkout, expired reservation, payment success after timeout, duplicate/out-of-order webhooks, amount mismatch, partial fulfilment, COD short-remittance, duplicate refund callback, return of a partially shipped order, recalled item, promotion stacking abuse, customer cancellation race, and notification-provider outage.
+
+
+## 12. Explicit transition tables
+
+The following transitions are the proposed allowed paths. Any transition not listed is denied and requires a separately reviewed workflow change. The implementation must record the previous state, new state, actor, reason, timestamp and correlation reference.
+
+### 12.1 Order state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| pending_confirmation | confirmed, on_hold, cancelled | COD verification/risk checks or verified online payment as required |
+| confirmed | processing, on_hold, cancellation_requested | Stock/supplier availability and fulfilment readiness |
+| processing | partially_fulfilled, fulfilled, on_hold, cancellation_requested | Shipment/stock facts support transition |
+| partially_fulfilled | fulfilled, on_hold, cancellation_requested | Remaining items are dispatched or formally resolved |
+| fulfilled | completed, on_hold | All required shipment delivery outcomes and payment/COD conditions verified |
+| on_hold | confirmed, processing, cancelled | Hold reason resolved and actor authorised |
+| cancellation_requested | cancelled, confirmed, processing | Approve cancellation or reject request and restore prior valid state |
+| completed | closed | Post-sale obligations and exception cases resolved |
+| cancelled | none | Terminal; corrections use a new audited event, not state rewrite |
+| closed | none | Terminal |
+
+The order may have multiple shipments. A shipment being delivered does not complete an order while other shipment quantities remain outstanding.
+
+### 12.2 Payment attempt state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| created | awaiting_customer, pending_provider, failed, cancelled, expired | Provider/method initiation result |
+| awaiting_customer | pending_provider, succeeded, failed, cancelled, expired | Verified provider evidence |
+| pending_provider | succeeded, failed, expired, under_review | Verified callback or authoritative provider query |
+| under_review | succeeded, failed, cancelled | Reconciliation decision with evidence |
+| succeeded | none | Refund is a separate lifecycle |
+| failed | none | New attempt is created; never overwrite old attempt |
+| expired | none | New attempt is created after provider reconciliation |
+| cancelled | none | New attempt is created if permitted |
+
+A delayed provider success after local expiry enters reconciliation/under_review. Do not simply revive an expired attempt or oversell stock.
+
+### 12.3 Refund state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| requested | pending_approval, approved, rejected, cancelled | Policy and amount eligibility |
+| pending_approval | approved, rejected, cancelled | Authorised independent approver |
+| approved | submitted_to_provider, cancelled | Recheck balance, approval and provider availability |
+| submitted_to_provider | succeeded, failed, under_review | Verified provider result |
+| under_review | succeeded, failed, cancelled | Reconciliation with provider evidence |
+| failed | none | Reconcile first; create a new controlled attempt if still eligible |
+| succeeded | none | Immutable successful refund fact |
+
+### 12.4 Return request state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| requested | awaiting_customer_evidence, under_review, rejected | Eligibility/policy intake |
+| awaiting_customer_evidence | under_review, expired, rejected | Evidence received or request deadline expires under lawful policy |
+| under_review | approved_for_collection, approved_for_remedy, rejected | Human decision; statutory rights preserved |
+| approved_for_collection | collection_arranged, cancelled | Courier/collection confirmed |
+| collection_arranged | received, collection_failed | Actual collection evidence |
+| received | inspection_pending | Goods physically received |
+| inspection_pending | inspected | Inspection recorded |
+| inspected | approved_for_remedy, rejected | Condition and legal policy assessment |
+| approved_for_remedy | resolved | Refund/exchange/repair completed and verified |
+| resolved | closed | Customer communication and records complete |
+| rejected | closed, under_review | Appeal/reopen allowed under policy |
+| collection_failed | collection_arranged, under_review, closed | Reattempt or staff resolution |
+| expired | none | Reopen only through authorised review |
+
+### 12.5 Purchase order state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| draft | submitted_for_approval, cancelled | Complete supplier/item/cost data |
+| submitted_for_approval | approved, draft, cancelled | Authorised approver decision |
+| approved | sent_to_supplier, cancelled | Recheck supplier/bank/terms and approved values |
+| sent_to_supplier | partially_received, fully_received, disputed, cancelled | Supplier confirmation and receipt evidence |
+| partially_received | fully_received, disputed, closed | Remaining quantities resolved |
+| fully_received | closed, disputed | Reconciliation complete |
+| disputed | partially_received, fully_received, cancelled, closed | Documented resolution |
+| closed | none | Terminal |
+| cancelled | none | Terminal |
+
+Changing a material price, supplier, quantity or bank/payment destination after approval invalidates the prior approval and requires a new approval.
+
+### 12.6 Shipment state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| planned | ready_for_pickup, cancelled | Stock allocated and order eligible |
+| ready_for_pickup | picked_up, dispatch_failed, cancelled | Courier handover evidence |
+| picked_up | in_transit, delivery_attempted, exception | Verified tracking/manual event |
+| in_transit | delivery_attempted, delivered, exception, returned_to_sender | Courier event or verified staff evidence |
+| delivery_attempted | in_transit, delivered, failed_delivery, returned_to_sender | Attempt outcome |
+| exception | in_transit, delivery_attempted, returned_to_sender, under_review | Human/provider resolution |
+| failed_delivery | in_transit, returned_to_sender, under_review | Reattempt policy and courier agreement |
+| delivered | none | Delivery fact immutable; corrections are appended events |
+| returned_to_sender | none | Terminal shipment outcome; new shipment requires new record |
+| cancelled | none | Terminal |
+
+### 12.7 Stock reservation state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| active | consumed, released, expired | Order/payment/checkout outcome |
+| consumed | none | Stock is dispatched through inventory movement workflow |
+| released | none | New reservation required |
+| expired | none | New reservation required |
+
+A reservation may be extended only through an explicit recorded event and policy. Repeated expiry jobs must be idempotent.
+
+### 12.8 COD remittance state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| expected | collected, disputed | Courier reports delivery/cash collection or discrepancy |
+| collected | remitted, disputed | Courier remittance evidence |
+| remitted | received, disputed | Business bank/cash receipt independently verified |
+| received | reconciled, disputed | Expected/collected/remitted/received values match or variance resolved |
+| disputed | collected, remitted, received, reconciled | Evidence-backed resolution |
+| reconciled | none | Closed financial fact; corrections by adjustment event |
+
+## 13. State-machine implementation requirements
+
+- State values are allow-listed in one shared domain definition and mirrored by database CHECK constraints.
+- State transitions are performed only by named server-side domain operations, not generic client PATCH requests.
+- Each transition uses a transaction and optimistic concurrency/row locking as appropriate.
+- The transition writes the business row, event history, audit event and outbox intent atomically.
+- Provider events are mapped to internal states; raw provider status strings are not exposed as internal state enums.
+- Repeated/out-of-order events are deduplicated and reconciled without reversing a later verified state.
+- Terminal states are immutable except for append-only correction/appeal events explicitly allowed by policy.
+- State transition tests include every allowed edge, every forbidden edge and concurrent transition races.
