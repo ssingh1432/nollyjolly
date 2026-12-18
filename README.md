@@ -2,32 +2,53 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Status:** Foundation and discovery; application code has not started.
+**Current status:** Planning and documentation only. Phase 1 business discovery and Phase 2 architecture are approved. Phase 3 database/backend design is in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
-## Principles
-- Business ownership of source code, data, domain and infrastructure accounts.
-- Custom modular monolith; no packaged commerce engine as the core.
-- Mobile-first, fast on slower connections, English/Nepali, NPR and COD support.
-- Simple owner/admin workflows for a non-technical operator.
-- Human approval for sensitive financial, pricing, access and policy actions.
+## Business baseline
 
-## Documents
-- Master prompt: PROJECT_MASTER_PROMPT.md
-- 17-phase plan: PROJECT_MASTER_PLAN.md
-- Architecture: ARCHITECTURE.md
-- Decisions: DECISIONS.md
-- Security: SECURITY.md
-- Deployment: DEPLOYMENT.md
-- Business discovery: docs/business/DISCOVERY.md
-- Database standards: docs/database/STANDARDS.md
-- API conventions: docs/api/CONVENTIONS.md
-- Operations: docs/operations/RUNBOOK.md
-- Nepal compliance: docs/compliance/NEPAL_CHECKLIST.md
+- Market: Nepal; initial delivery area Kathmandu Valley (Kathmandu, Lalitpur and Bhaktapur).
+- Business model: single-vendor retail, not a marketplace.
+- Brand/domain: NollyJolly — `nollyjolly.com`.
+- Proposed legal owner: Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration is not yet completed.
+- Initial product direction: clothing/fashion, electronics/mobile accessories, household/daily-use goods.
+- Catalogue planning range: approximately 100–300 SKUs; working estimate approximately 200.
+- Languages: Nepali, English and Hindi; saved customer preference takes priority over browser detection.
+- Currency: NPR; COD is an important planned payment method.
+- Customer experience: mobile-first, clear and usable on slower connections.
+- Operating principle: customer-friendly, legally compliant, fair to the business and simple to operate.
 
-## Planning assumptions to confirm in Phase 1
-About 500 products; fashion, electronics/mobile accessories and household goods; Kathmandu Valley delivery first; Nepal sourcing and imports; NPR; English and Nepali.
+See [approved Phase 1 Business Discovery](docs/business/DISCOVERY.md) for the complete baseline, targets, assumptions and unresolved verification items.
 
-## Technology baseline
-Next.js, React, TypeScript, Tailwind CSS, Supabase PostgreSQL/Auth, Cloudflare R2, Cloudflare DNS/CDN/security, Linux VPS, GitHub and GitHub Actions. Initial VPS planning target: 2 vCPU, 4 GB RAM, 40–80 GB SSD; validate costs before purchase.
+## Approved technology direction
 
-One phase at a time. Inspect before editing. Wait for explicit approval before each phase and before advancing. Make small reviewable changes, run checks and report actual results. No open-source license is granted unless the owner explicitly adds one.
+Next.js, React, TypeScript, Tailwind CSS, Node.js runtime, modular monolith, Supabase PostgreSQL/Auth, Cloudflare R2, Cloudflare DNS/CDN/security, Linux VPS, GitHub and GitHub Actions.
+
+Hostinger KVM 2 is a planning selection only; it has not been purchased or activated. The previous VPS subscription has expired. The domain is registered with Hostinger but is not connected to an active VPS. Recheck provider checkout/renewal pricing, region, specifications and backup terms before any purchase.
+
+See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for the authoritative technical design.
+
+## Canonical project documents
+
+- [Master project prompt](PROJECT_MASTER_PROMPT.md)
+- [Master delivery and documentation plan](PROJECT_MASTER_PLAN.md)
+- [Business discovery baseline](docs/business/DISCOVERY.md)
+- [Architecture design](docs/architecture/ARCHITECTURE_DESIGN.md)
+- [Decision register](DECISIONS.md)
+- [Database/backend design](docs/database/DATABASE_BACKEND_DESIGN.md)
+- [Database standards](docs/database/STANDARDS.md)
+- [API conventions](docs/api/CONVENTIONS.md)
+- [Security baseline](SECURITY.md)
+- [Nepal legal/compliance checklist](docs/compliance/NEPAL_CHECKLIST.md)
+- [Deployment planning](DEPLOYMENT.md)
+- [Operations runbook](docs/operations/RUNBOOK.md)
+
+The detailed subject document is the source of truth. Short summaries elsewhere should link to it rather than repeat and drift.
+
+## Working rules
+
+- Documentation first; consolidate and approve all required documentation before coding.
+- One phase at a time, with explicit approval gates.
+- Preserve approved decisions; reopen them only when new evidence or a genuine gap requires it.
+- Do not invent legal requirements, provider features, costs, test results or implementation status.
+- No production database, live integration, infrastructure purchase, DNS change or deployment without explicit authorization.
+- No open-source license is granted unless the owner explicitly adds one.
