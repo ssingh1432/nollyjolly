@@ -25,7 +25,7 @@ Next.js, React, TypeScript, Tailwind CSS, Node.js runtime, modular monolith, Sup
 
 Hostinger KVM 2 is a planning selection only; it has not been purchased or activated. The previous VPS subscription has expired. The domain is registered with Hostinger but is not connected to an active VPS. Recheck provider checkout/renewal pricing, region, specifications and backup terms before any purchase.
 
-See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for the authoritative technical design. Database/backend specifications are being consolidated in the [Phase 3 design pack](docs/database/DATABASE_BACKEND_DESIGN.md).
+See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for the authoritative technical design. The approved database/backend design is documented in the [Phase 3 design pack](docs/database/DATABASE_BACKEND_DESIGN.md).
 
 ## Canonical project documents
 
