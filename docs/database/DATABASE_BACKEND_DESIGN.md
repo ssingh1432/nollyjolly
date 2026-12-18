@@ -16,8 +16,9 @@ This document is the entry point for the database/backend design pack. It gives 
 | Document | Authority |
 |---|---|
 | [DOMAIN_MODEL.md](DOMAIN_MODEL.md) | Domain boundaries, core entities, ownership and relationships |
-| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Proposed relational tables, module coverage, constraints, indexes and retention |
-| [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Launch-critical typed fields, nullability, defaults and key constraints |
+| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Exhaustive table and field-name catalogue; detailed SQL types are in the data dictionary |
+| [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Canonical typed fields, nullability, defaults, field rules and relationships for the launch-support schema |
+| [INDEX_AND_CONSTRAINT_CATALOG.md](INDEX_AND_CONSTRAINT_CATALOG.md) | Exact uniqueness, check, foreign-key indexing, concurrency and currency integrity rules |
 | [TRACEABILITY_MATRIX.md](TRACEABILITY_MATRIX.md) | Maps DB-001 through DB-230 to design documents and open closure items |
 | [ACCESS_CONTROL_RLS.md](ACCESS_CONTROL_RLS.md) | Actors, roles, permissions, scope, approvals and RLS outcomes |
 | [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) | Checkout, order, payment, COD, stock, procurement, returns and approval state machines |
@@ -52,10 +53,10 @@ The design follows the approved architecture:
 |---|---|
 | Business and architecture baseline | Approved in Phases 1 and 2 |
 | Database engine and identity provider | Approved direction: PostgreSQL/Supabase and Supabase Auth |
-| Domain model | Proposed; review required |
-| Relational schema catalogue | Proposed; detailed type/constraint review required |
-| RLS and permission matrix | Proposed design; DB-007 remains open until approved |
-| API and workflow contracts | Proposed design; DB-008 remains open until approved |
+| Domain model | Reconciled proposed design; owner review required |
+| Relational schema and field dictionary | Reconciled across 93 tables and all field names; owner review required |
+| RLS and permission matrix | 93/93 table assignments with explicit client grant outcomes and safe projections; DB-007 awaits owner approval and implementation security tests |
+| API and workflow contracts | Reconciled checkout/order/payment/COD/inventory/procurement and customer order identifiers; DB-008 awaits owner approval and implementation contract tests |
 | Integration, storage, migration and test strategy | Proposed; provider/plan-specific verification remains open |
 | Legal/tax/invoice/retention rules | Require qualified Nepal professional review |
 | Provider API details | Require official current documentation and merchant/provider onboarding |
