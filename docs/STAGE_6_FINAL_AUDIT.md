@@ -1,9 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 has been reviewed and approved by the Business Owner and merged through PR #7. Stage 6 has produced the LTI-001 to LTI-006 technical resolution proposal; external confirmations and controlled design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. External legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Audit branch:** `docs/stage-6-final-audit`  
-**Audit baseline:** `main` after Stage 6 PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18` (18 December 2026). Stage 5 merge commit was `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Audit baseline:** `main` after PR #9 merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e` (18 December 2026). PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -28,7 +27,8 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 ### 3.1 Approval and project status
 
 - [x] PR #7 is closed and merged; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
-- [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18` is the current `main` baseline.
+- [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
+- [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e` is the current `main` baseline.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -64,8 +64,8 @@ The repository contained 37 Markdown documents at the Stage 5 merge baseline. Th
 - [x] After creating this document, the README-to-Stage-6 link and the Stage 6 document's own relative links were rechecked and resolve to existing repository files.
 - [x] No remaining stale “DB-007/DB-008 pending Business Owner approval” or “Stage 5 approval pending” wording was found in the reviewed canonical technical and operational documents after corrections.
 - [x] Final link and status scan for the Stage 6 PR #8 correction pack passed before merge.
-- [x] The LTI resolution proposal's eight changed documents have 62 internal Markdown links checked; no broken relative links were found.
-- [ ] Final link and status scan must be repeated against the LTI resolution PR head before merge.
+- [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
+- [x] PR #9 was merged to `main`; the current audit baseline is its merge commit. A full repository-wide link/status scan still remains part of final Stage 6 closure.
 
 ## 4. Unresolved legal, accounting, provider and business evidence register
 
@@ -103,23 +103,16 @@ The intended distinction is between:
 
 The legal/accounting interpretation and controlled design amendment are still required. Do not silently edit the approved data dictionary, workflow or API contract and do not implement the affected COD state mapping until the amendment is approved.
 
-## 5A. LTI resolution proposal prepared
+## 5A. LTI resolution proposal prepared and merged
 
-- [x] Created `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business disposition for LTI-001 through LTI-006.
-- [x] Separated technical proposals from external legal, accounting, customs and provider confirmations.
-- [x] Identified the exact Phase 3 documents and controls that may need a controlled amendment after evidence and approval.
+- [x] Created and merged `docs/compliance/LTI_RESOLUTION_DESIGN.md` through PR #9 (merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`).
+- [x] Recorded proposed technical/business dispositions for LTI-001 through LTI-006 and separated them from external professional confirmations.
+- [x] Identified Phase 3 documents and controls that may require controlled amendments after evidence and approval.
+- [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist, privacy design, README and this audit.
 - [ ] Obtain written Nepal legal/accounting/customs/provider responses.
-- [ ] Obtain Business Owner approval of the selected design directions.
-- [ ] Prepare and approve the controlled Phase 3 amendment; do not silently change approved documents.
-
-## 5A. LTI resolution proposal prepared
-
-- [x] Created `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed disposition for LTI-001 through LTI-006.
-- [x] Separated technical proposals from external legal, accounting, customs and provider confirmations.
-- [x] Identified Phase 3 documents that may need a controlled amendment after evidence and approval.
-- [ ] Obtain written Nepal legal/accounting/customs/provider responses.
-- [ ] Obtain Business Owner approval of selected design directions.
-- [ ] Prepare and approve the controlled Phase 3 amendment; do not silently change approved documents.
+- [ ] Obtain Business Owner approval of selected design directions after reviewing the evidence.
+- [ ] Prepare and approve controlled Phase 3 amendments; do not silently change approved documents.
+- [ ] Complete a repository-wide consistency, link, decision-traceability and status scan against the post-PR #9 `main` baseline.
 
 ## 6. Final approval criteria
 
@@ -141,13 +134,16 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 **Application coding remains blocked.** No code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments may be created or changed until the Business Owner explicitly approves the complete documentation programme and separately authorises implementation. LTI-001 through LTI-006 and the relevant external evidence gates remain blockers for affected modules even after documentation approval.
 
 
-## 11. Stage 6 follow-up after PR #8
+## 11. Stage 6 follow-up after PR #9
 
-- [x] Business Owner reviewed and merged PR #8 on 18 December 2026.
-- [x] PR #8 merge commit: `065da4cb4c4faf99689313282bacf856b23dac18`.
+- [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
+- [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
+- [x] Verified `main` points to the PR #9 merge commit.
 - [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for LTI-001 through LTI-006.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
 - [x] All six LTI issues are addressed by a proposed disposition; none is falsely marked legally closed.
-- [ ] Obtain written legal/accounting/customs/provider evidence and Business Owner decisions.
-- [ ] Submit and approve a controlled Phase 3 amendment for affected design elements.
+- [ ] Obtain written legal/accounting/customs/provider evidence and record the evidence sources, dates, scope and professional conclusions.
+- [ ] Obtain explicit Business Owner decisions on each affected design direction.
+- [ ] Submit and approve controlled Phase 3 amendments for affected design elements.
+- [ ] Complete the final repository-wide cross-document audit and obtain explicit approval of the complete documentation programme.
