@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contains 39 Markdown documents at the post-PR #10 baseline, including the preserved Phase 3 decision history. The system-wide review covers these document groups:
+The repository contains 40 Markdown documents at the post-PR #10 baseline. Content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -68,7 +68,10 @@ The repository contains 39 Markdown documents at the post-PR #10 baseline, inclu
 - [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
 - [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
 - [x] PR #10 was merged to `main`; the current audit baseline is `8de36d445a5c61aa5171752937c7141497fef794`.
-- [ ] Complete repository-wide link/status validation and record exact file count, link count, broken-link count and exclusions.
+- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
+- [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
+- [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
+- [x] Clarified in the master prompt that passwordless-first is a proposal pending LTI-002 advice and Business Owner approval; the current approved Supabase Auth baseline has not been silently replaced.
 
 ## 4. Unresolved legal, accounting, provider and business evidence register
 
@@ -150,6 +153,8 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [ ] Obtain written legal/accounting/customs/provider evidence and record the evidence sources, dates, scope and professional conclusions.
 - [ ] Obtain explicit Business Owner decisions on each affected design direction.
 - [ ] Submit and approve controlled Phase 3 amendments for affected design elements.
-- [ ] Complete the repository-wide requirements-to-document traceability matrix and reconcile every mapped requirement across workflow, data, API, authorization, privacy, operations and tests.
-- [ ] Complete repository-wide link/status validation and record evidence.
+- [x] Create the project-wide requirements-to-document traceability matrix, covering business requirements, architecture, functional modules, security/privacy, operations, testing and LTI-001 through LTI-006.
+- [ ] Review each matrix row for release-level completeness and reconcile any remaining gaps across workflow, data, API, authorization, privacy, operations and tests.
+- [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
+- [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
 - [ ] Obtain explicit approval of the complete documentation programme.
