@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Audit baseline:** PR #10 merge, `main` commit `8de36d445a5c61aa5171752937c7141497fef794`  
+**Audit baseline:** PR #11 merge, `main` commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`  
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence.
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -117,7 +117,7 @@ Whenever an approved requirement changes or a new requirement is accepted:
 - [x] DB-001 through DB-230 are cross-referenced to their detailed Phase 3 traceability matrix.
 - [x] LTI-001 through LTI-006 are individually mapped to affected technical, operational and verification documents.
 - [x] Authentication policy ambiguity is explicitly labelled as a proposal pending LTI-002, not an approved replacement for the current Supabase Auth baseline.
-- [x] First full-repository Markdown link validation completed: 39 of 40 files content-checked; 370 Markdown link references; zero broken internal links. The large historical Phase 3 decision history was excluded from automated content parsing; external URLs were not tested for live availability.
+- [x] Initial full-repository Markdown link validation recorded in PR #11: 39 of 40 Markdown files content-checked; 370 Markdown link references; zero broken internal links. The large historical Phase 3 decision history was excluded from automated content parsing; external URLs were not tested for live availability. This is an initial navigation check, not evidence that every requirement row is release-complete.
 - [ ] Confirm every row has an adequate release-level acceptance-test set before its implementation phase.
 - [ ] Complete the controlled Phase 3 amendment for any LTI issue where written professional advice requires a design change.
 - [ ] Add a detailed module-level traceability annex for future enterprise/AI capabilities when those capabilities are assigned to a release; do not treat placeholder schema entries as completed designs.
