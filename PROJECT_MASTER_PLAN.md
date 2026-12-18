@@ -1,6 +1,6 @@
 # NollyJolly — Master Delivery and Documentation Plan
 
-**Current status (18 December 2026):** Phase 1 Business Discovery is completed and approved. Phase 2 Architecture is completed and approved. Phase 3 Database & Backend design is in progress. The owner has directed that the entire documentation set must be completed, consolidated, reconciled and reviewed phase by phase before any application coding begins.
+**Current status (18 December 2026):** Phase 1 Business Discovery, Phase 2 Architecture and Phase 3 Database & Backend design are completed and approved. Stage 4 was approved by the Business Owner and merged to `main` through PR #5 on 18 December 2026. Stage 5 — Security, Legal, Operations, Deployment and Testing documentation — is now in progress. The complete documentation set must be consolidated, reconciled, reviewed and explicitly approved before any application coding begins.
 
 ## 1. How to use this plan
 
@@ -32,8 +32,8 @@ Canonical approved records:
 1. **Master prompt alignment — completed.** Reconcile the controlling project instructions with approved decisions and the documentation-first rule.
 2. **Business discovery and requirements consolidation — completed.** Make the approved Phase 1 baseline complete and canonical; reconcile README, master plan and decision register; list unresolved business/legal/provider verification items.
 3. **Architecture and technical documentation consolidation — completed.** Reconcile architecture summaries, topology, infrastructure assumptions, environments, integration boundaries, costs, reliability and deployment direction with the approved architecture document.
-4. **Database and backend design — in progress (documentation only).** Complete schema/domain model, data dictionary, constraints, RLS, role matrix, API contracts, state machines, jobs/webhooks, storage, migrations, backup/restore and tests. Keep the Phase 3 working branch separate until review.
-5. **Security, legal, operations, deployment and testing documentation — pending.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness.
+4. **Database and backend design — completed and approved (documentation only).** The reconciled design pack was approved and merged to `main` through PR #5 on 18 December 2026. No implementation was authorized.
+5. **Security, legal, operations, deployment and testing documentation — in progress.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness.
 6. **Full cross-document audit and final approval — pending.** Check every canonical source, resolve contradictions, verify links and decision traceability, publish an unresolved-items register and obtain explicit approval of the complete documentation set.
 
 ## 4. Eventual 17-phase delivery roadmap
