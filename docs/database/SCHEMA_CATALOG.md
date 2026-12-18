@@ -186,6 +186,7 @@ Order, payment, fulfilment and return states are separate. Detailed state values
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
 | integration_accounts | id, provider_key, environment, status, credential_reference, approved_scope jsonb | unique provider/environment; never store raw secrets | Provider configuration metadata |
+| service_principals | id, principal_key, principal_type, status, approved_scope jsonb, created_at, updated_at | unique principal_key; worker/provider/AI identity registry; no self-provisioning or self-scope change | Non-human actor identity registry |
 | webhook_inbox | id, provider_key, provider_event_id, received_at, signature_valid, processing_status, payload_object_key, attempt_count | unique provider/event; payload retention/redaction | Durable inbound event |
 | idempotency_records | id, scope_key, idempotency_key, request_hash, result_reference, status, expires_at | unique scope/key; reject same key with different request hash | Duplicate request protection |
 | outbox_events | id, event_type, aggregate_type, aggregate_id, payload jsonb, created_at, published_at, attempt_count | transactional event intent; minimise payload | External-effect queue |
