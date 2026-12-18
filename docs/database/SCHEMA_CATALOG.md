@@ -213,21 +213,6 @@ Every index must have a known query/use case and be reviewed against write overh
 - Storage objects are deleted only after reference, retention and legal-hold checks.
 - Retention durations require a Nepal legal/accounting schedule; do not invent statutory periods.
 
-## 14. Open schema decisions
-
-1. Currency-specific precision and rounding.
-2. Whether launch products require fractional quantities; default to integer units if not.
-3. Exact staff permission catalogue and location scope.
-4. Final state enumerations.
-5. Whether typed attribute-value tables meet all launch filter requirements.
-6. SKU/barcode generation standards.
-7. Invoice/tax document model after accountant review.
-8. Importer-of-record and landed-cost source-document requirements.
-9. Data retention schedule and legal holds.
-10. Supabase region, plan, exposed-schema grants and PITR availability.
-
-
-
 ## 14. Future capability extension catalogue
 
 These are planned module-level entity groups, not launch tables. Each requires a detailed data dictionary, access model, workflow and release approval before implementation.
@@ -252,9 +237,7 @@ These are planned module-level entity groups, not launch tables. Each requires a
 
 Future records reuse shared identity, permissions, approvals, audit, storage, notification and integration controls. Their presence in this catalogue does not authorise implementation.
 
-## 15. Explicit unresolved schema choices
-
-## 14. Open schema decisions
+## 15. Open schema decisions
 
 1. Currency-specific precision and rounding.
 2. Whether launch products require fractional quantities; default to integer units if not.
@@ -266,4 +249,3 @@ Future records reuse shared identity, permissions, approvals, audit, storage, no
 8. Importer-of-record and landed-cost source-document requirements.
 9. Data retention schedule and legal holds.
 10. Supabase region, plan, exposed-schema grants and PITR availability.
-
