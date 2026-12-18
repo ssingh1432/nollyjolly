@@ -124,7 +124,7 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
 | warehouses | id, warehouse_code, name, address_snapshot jsonb, location_state, is_active | unique warehouse code | Physical stock location |
-| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged | Transactional availability projection |
+| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, version, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged; version increments atomically | Transactional availability projection |
 | inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, actor_id, occurred_at, reason, idempotency_key | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
 | stock_reservations | id, order_id, status, idempotency_key, expires_at, created_at, released_at | order_id required; created atomically with order; no checkout-session-owned hold | Order-owned stock hold |
 | stock_reservation_items | id uuid, reservation_id uuid, variant_id uuid, warehouse_id uuid, quantity integer | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
