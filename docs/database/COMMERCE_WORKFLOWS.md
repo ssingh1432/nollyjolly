@@ -432,3 +432,37 @@ A reservation may be extended only through an explicit recorded event and policy
 - `completed` means fulfilment outcome and payment/COD receipt are verified; it does not mean statutory return/warranty rights are waived.
 - `closed` means the order's operational reconciliation is complete and any remaining post-sale obligations have their own active case/record owner.
 - A return, warranty or complaint remains independently trackable after order completion/closure; no historical order/payment/stock event is deleted or rewritten.
+
+
+### 12.9 Goods receipt state
+
+| Current state | Allowed next state | Conditions |
+|---|---|---|
+| in_progress | inspected, disputed | Physical receipt lines recorded; inspection may begin when quantities/evidence are complete |
+| inspected | partially_accepted, accepted, disputed | Every line inspection outcome recorded; accepted + damaged + rejected equals received |
+| partially_accepted | closed, disputed | Accepted quantities posted; remaining damaged/rejected quantities have documented supplier disposition or claim |
+| accepted | closed, disputed | All received units accepted and sellable stock posted; PO reconciliation complete |
+| disputed | inspected, partially_accepted, accepted, closed | Authorised human resolves discrepancy with evidence; no silent quantity rewrite |
+| closed | none | Terminal; later correction uses a new audited adjustment/claim record |
+
+A goods receipt may not be marked accepted while any received quantity remains unclassified. Rejected quantities do not enter inventory; damaged quantities are segregated and unavailable; accepted quantities are posted once using idempotent inventory movements.
+
+### 12.10 Order payment and fulfilment projection mapping
+
+| Source facts | Order-level projection |
+|---|---|
+| No successful attempt; no COD due created | unpaid |
+| Online attempt created/awaiting/pending provider | pending |
+| Verified payments total less than amount due | partially_paid |
+| Verified payments cover full payable amount and refunds do not reduce net paid below due | paid |
+| COD accepted, not yet collected | due_on_delivery |
+| Courier collection verified; remittance not yet verified | collected_pending_remittance |
+| Courier remittance verified; business receipt not yet verified | remitted_pending_receipt |
+| Verified net paid amount is positive but a refund is pending/partially completed | partially_refunded |
+| Full refundable amount successfully returned | refunded |
+| All attempts failed/expired and no COD fallback is active | failed |
+| Contradictory provider/COD evidence or unresolved variance | under_review |
+
+Fulfilment projection is derived from ordered quantities, shipment item quantities, verified tracking/delivery facts and exceptions. A shipment's delivered event cannot by itself set order payment to paid for COD.
+
+The projection writer is a trusted workflow operation. It records the source event/correlation ID and recalculates under transaction; staff cannot directly edit the projection field.
