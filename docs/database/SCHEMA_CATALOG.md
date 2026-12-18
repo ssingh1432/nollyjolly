@@ -1,5 +1,7 @@
 # NollyJolly — Logical Schema Catalogue
 
+**Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
+
 **Phase:** 3 — Database and Backend Design  
 **Status:** Proposed technical design — Business Owner review required  
 **Scope:** Logical relational schema; not executable SQL
