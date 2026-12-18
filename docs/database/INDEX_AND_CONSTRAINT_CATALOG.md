@@ -33,6 +33,8 @@ Never use a database constraint as a substitute for server authorization or RLS.
 
 ## 3. Required uniqueness and check constraints
 
+| service_principals | PK id; UQ principal_key; CHECK principal_type | Namespaced non-human actor identity; active scope is owner/security controlled |
+
 | Entity/table | Constraint | Rule |
 |---|---|---|
 | profiles | PK/FK id | One application profile per Auth user |
