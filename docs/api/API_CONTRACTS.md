@@ -185,3 +185,175 @@ Maintain OpenAPI documentation for stable route contracts. Every endpoint specif
 - Guest capability delivery and expiry parameters.
 - Public API exposure versus server-only routes for catalogue reads.
 - Whether partner/developer APIs are in launch scope; currently future scope only.
+
+
+## 13. Core request and response shapes
+
+The following shapes define the business contract, not executable TypeScript or provider-specific payloads. All identifiers exposed to customers are opaque public IDs/order references; internal database primary keys are not treated as secrets or authorization tokens.
+
+### 13.1 Product search
+
+**Request query fields**
+- q: optional search text.
+- category: optional public category slug.
+- language: required supported language or resolved from saved preference/browser suggestion.
+- sort: allow-listed sort key only.
+- page: positive integer; default bounded.
+- page_size: positive integer with a server maximum.
+- filters: allow-listed category attribute filters only.
+
+**Response**
+- items: published product cards with public ID/slug, translated name, image, current price/currency, safe availability label and approved badges.
+- pagination: page, page_size, total_count only where affordable/appropriate, has_next.
+- language_used and whether fallback translation was used.
+
+No supplier cost, internal stock quantity, unpublished attribute, margin or staff-only note may appear.
+
+### 13.2 Cart item mutation
+
+**Request fields**
+- variant_id: UUID/public opaque variant identifier.
+- quantity: positive integer for launch piece-count products.
+- expected_cart_version: optional optimistic concurrency version.
+
+**Response**
+- cart_id, cart_version, items with current indicative price/currency, availability label and quantity.
+- warnings for unavailable, inactive or changed catalogue items.
+
+The server may reject a cart item if the variant is no longer purchasable. Cart display price is indicative and is recalculated at checkout.
+
+### 13.3 Checkout quote
+
+**Request fields**
+- cart_id: required.
+- delivery_address_id: optional for a saved registered-customer address.
+- delivery_address: required for guest/new address; structured fields only.
+- coupon_code: optional; treated as untrusted input and never echoed in logs.
+- customer_note: optional and length-limited.
+- language: supported language for response/customer notices.
+
+**Response fields**
+- quote_id and expires_at.
+- currency_code.
+- items: variant reference, display name, selected options, quantity, unit_price, discount_amount, tax_amount and line_total.
+- subtotal, discount_total, tax_total, delivery_total, other_charges_total and grand_total as decimal strings.
+- delivery_zone/eligibility summary.
+- availability and preorder notices.
+- validation warnings and required customer verification steps.
+
+A quote is a calculation snapshot, not an order, payment confirmation or stock reservation unless the server explicitly creates a reservation record.
+
+### 13.4 Place order
+
+**Request fields**
+- quote_id: required and unexpired.
+- idempotency_key: required.
+- payment_method: COD or an enabled/approved provider method.
+- customer_contact: required for guest; registered details may be selected/confirmed.
+- accepted_terms_version: required policy/checkout terms version.
+- customer_note: optional if not already in quote.
+
+**Server-only actions**
+- Re-read cart, catalogue, price, promotion, tax and delivery rules.
+- Revalidate delivery serviceability and phone-verification/risk requirements.
+- Recheck stock and atomically reserve eligible variants.
+- Recalculate totals; ignore any client total.
+- Create order/item/address/price snapshots and payment attempt/COD due record.
+- Store idempotency outcome and transactional outbox events.
+
+**Response fields**
+- order_number.
+- order_status, payment_status and fulfilment_status.
+- currency_code and grand_total.
+- payment_next_action: none, provider_redirect or pending_manual_verification.
+- provider_redirect_url only when returned by a verified server-side provider initiation.
+- guest_access_delivery_state for guest orders; the raw reusable token is not logged or returned as a general API field.
+- request_id.
+
+Retrying with the same idempotency key and same request hash returns the original order result. Reuse with a different request hash returns 409 Conflict.
+
+### 13.5 Payment initiation
+
+**Request fields**
+- order_number or authorised order reference.
+- payment_method/provider path.
+- idempotency_key.
+
+The client does not submit an authoritative amount, currency, merchant ID or provider status.
+
+**Response fields**
+- payment_attempt_reference.
+- status.
+- amount and currency copied from the server-validated order.
+- provider_redirect_url when required.
+- expires_at when provider/session expiry is known.
+
+### 13.6 Payment webhook
+
+Provider-specific raw request schemas are defined only after the selected provider's official API version and merchant account are confirmed. The internal normalised event must contain:
+- provider_key and provider_event_id;
+- merchant/account identity;
+- provider transaction/reference;
+- internal order/payment attempt reference;
+- amount and currency;
+- provider event type/status;
+- provider event timestamp where supplied;
+- signature verification result and verification timestamp;
+- raw payload evidence reference under restricted retention.
+
+A webhook acknowledgement does not mean the payment has been settled in the business ledger. The event is processed/reconciled asynchronously.
+
+### 13.7 Customer cancellation/change request
+
+**Request fields**
+- request_type: cancel, address_change, contact_change or another explicitly enabled request.
+- reason_code and customer explanation.
+- requested_change: strict allow-listed object for the chosen request type.
+- order reference and guest capability where applicable.
+
+**Response fields**
+- request_id, current request status, submitted_at and next expected step.
+- No promise of approval or refund is implied by request acceptance.
+
+### 13.8 Inventory adjustment request
+
+**Request fields**
+- variant_id, warehouse_id.
+- quantity_delta: non-zero integer.
+- movement_reason and supporting evidence reference.
+- expected_balance_version.
+- idempotency_key.
+
+**Response fields**
+- adjustment_request_id and approval state.
+- No balance change occurs until required approval and atomic ledger posting complete.
+- Client cannot write inventory_balances directly.
+
+### 13.9 Refund request/approval
+
+**Request fields**
+- order/refund reference.
+- reason_code, amount requested, currency and item allocation where applicable.
+- evidence reference and requester reason.
+- idempotency key for execution submission.
+
+**Response fields**
+- refund reference, request/approval/provider state and amount/currency.
+- Provider success is reported only after verified provider evidence.
+- Approval and execution are distinct operations.
+
+## 14. Contract-to-schema and workflow mapping
+
+| API operation | Main records | Required workflow/permission |
+|---|---|---|
+| Catalogue search/detail | categories, products, translations, variants, media, prices | PUB read policy; published content only |
+| Cart mutation | carts, cart_items | OWN-SRV; cart ownership/guest capability |
+| Checkout quote/order | checkout_sessions, orders, order_items, reservations, idempotency_records | Checkout transaction; atomic stock reservation |
+| Payment initiation/webhook | payment_attempts, payment_events, webhook_inbox, outbox_events | Provider verification/idempotency; payment workflow |
+| Order read/change/cancel | orders, order_items, order_events, order_change_requests | OWN-SRV; order state and customer/guest verification |
+| Return/warranty/support | return_requests, return_items, warranty_cases, complaint_cases | OWN-SRV/STAFF; category policy and case assignment |
+| Inventory operations | inventory_balances, inventory_movements, reservations, stock counts/transfers | STAFF; warehouse scope and approval |
+| Procurement | suppliers, purchase_orders, receipts, landed-cost records | STAFF/FIN; approval before supplier commitment |
+| Refund/COD reconciliation | refunds, refund_items, cod_remittances | FIN; separation of duties and audit |
+| Notification dispatch | notification_outbox, notification_attempts, preferences | WORKER; consent/language/frequency checks |
+
