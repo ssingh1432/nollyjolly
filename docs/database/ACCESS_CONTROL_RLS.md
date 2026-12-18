@@ -115,6 +115,17 @@ This matrix is the intended policy outcome. Every table must be mapped to a conc
 - Storage policies must independently protect objects. Storage upsert requires the relevant INSERT, SELECT and UPDATE permissions.
 - Service-role operations bypass RLS; keep them centralised, server-only, narrowly scoped, explicitly authorised and audited. Do not use service_role as the default query path for customer requests.
 
+### 6.1 Request identity and database access path
+
+The normal authenticated application path must preserve the user's verified identity when accessing Supabase:
+- Next.js server code validates the session and performs current permission checks.
+- Where a database operation is performed on behalf of a customer or staff member, use a user-scoped Supabase client carrying that user's verified JWT so RLS can enforce the same identity.
+- Do not replace the user-scoped client with a service-role client merely to make a policy error disappear.
+- Direct client Data API access is enabled only for the explicitly listed public/customer operations. For all other tables, revoke direct client privileges and route access through documented server operations.
+- If a server operation legitimately needs a privileged service-role action (for example, a narrow Auth administration or storage administration task), isolate it in a dedicated server module, verify the human's permission and approval first, minimise the affected records, and write an audit event. The service-role key is never passed to the browser.
+
+For staff RLS, the proposed design is: the user-scoped JWT identifies the staff member; a private permission lookup validates the current role assignment and resource scope; the server independently validates the requested business action. The exact private helper implementation and grants remain open for security review. Any SECURITY DEFINER helper follows the restrictions above.
+
 ## 7. Server authorization contract
 
 Every server operation must:
