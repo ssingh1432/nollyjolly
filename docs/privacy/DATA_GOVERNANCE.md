@@ -154,3 +154,10 @@ Response deadlines and exact rights must be confirmed by Nepal counsel; do not i
 - Approve AI data-use rules and provider settings.
 
 **No privacy compliance certification is claimed.** This document defines design work and evidence required before implementation and launch.
+
+
+## 12. Legal interpretation dependency
+
+The Electronic Commerce Directive, 2082 uses an encryption requirement for passwords and sensitive authentication-related personal details. The current security design uses one-way salted adaptive password hashing for passwords and encryption for recoverable personal data. This distinction must be confirmed in writing by qualified Nepal privacy/security counsel before authentication implementation. Do not make passwords reversibly decryptable as a shortcut to apparent wording compliance.
+
+See [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md), LTI-002.
