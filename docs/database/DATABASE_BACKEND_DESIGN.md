@@ -16,7 +16,8 @@ This document is the entry point for the database/backend design pack. It gives 
 | Document | Authority |
 |---|---|
 | [DOMAIN_MODEL.md](DOMAIN_MODEL.md) | Domain boundaries, core entities, ownership and relationships |
-| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Proposed relational tables, key fields, constraints, indexes and retention |
+| [SCHEMA_CATALOG.md](SCHEMA_CATALOG.md) | Proposed relational tables, module coverage, constraints, indexes and retention |
+| [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md) | Launch-critical typed fields, nullability, defaults and key constraints |
 | [ACCESS_CONTROL_RLS.md](ACCESS_CONTROL_RLS.md) | Actors, roles, permissions, scope, approvals and RLS outcomes |
 | [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) | Checkout, order, payment, COD, stock, procurement, returns and approval state machines |
 | [API_CONTRACTS.md](../api/API_CONTRACTS.md) | Server endpoints, actors, validation, errors, idempotency and side effects |
@@ -74,7 +75,7 @@ The design follows the approved architecture:
 
 Phase 3 is not complete until:
 - The domain model and ERD cover launch-critical and approved extension domains.
-- Every launch-critical table has data types, nullability, keys, relationships, checks, indexes, sensitivity, retention and deletion behaviour.
+- Every launch-critical table has a complete typed field dictionary, nullability/defaults, keys, relationships, checks, indexes, sensitivity, retention and deletion behaviour.
 - Every exposed table has explicit grants/RLS policy design and negative authorization tests.
 - Checkout, order, payment, COD, inventory, procurement, returns and refund state machines are unambiguous.
 - API contracts match the workflows and permissions.
