@@ -1,14 +1,16 @@
 # Stage 5 — Security, Legal, Operations, Deployment and Testing Reconciliation Log
 
-**Status:** In progress — documentation-only working draft; Business Owner review and approval have not yet been requested.  
-**Working branch:** `docs/stage-5-security-legal-operations`  
-**Base:** `main` after Stage 4 PR #5 merge, commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`.  
+**Status:** In progress — PR #6 baseline merged; Stage 5 completion and cross-document audit in progress on a follow-up documentation branch. Not yet presented for final Stage 5 approval.  
+**Current working branch:** `docs/stage-5-completion`  
+**Stage 4 baseline:** PR #5 merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`. **Stage 5 initial baseline:** PR #6 merge commit `edd322697d7c5e81779b92c48b781b955008f507`.  
 **Current boundary:** No application code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments have been created or changed.
 
 ## 1. Stage 4 completion baseline
 
 - Phase 3 database/backend design was explicitly approved by the Business Owner on 18 December 2026.
 - Replacement PR #5 was merged to `main`; merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`.
+- Initial Stage 5 PR #6 was merged to `main` on 18 December 2026; 18 files changed, merge commit `edd322697d7c5e81779b92c48b781b955008f507`.
+- Follow-up branch `docs/stage-5-completion` was created from the PR #6 merged `main` baseline; it is documentation-only.
 - GitHub verification confirmed `main` points to that merge commit.
 - The 93-table schema/data dictionary, RLS assignments, API/workflow contracts and traceability DB-001 through DB-230 are approved design specifications.
 - Negative security tests, API contract tests, provider onboarding and actual implementation remain future gates.
@@ -66,10 +68,10 @@ The official E-Commerce Act text was reviewed for:
 - Personal-information confidentiality (section 12).
 - Product-specific licensing (section 13).
 - List-based business obligations and authenticity/returns/delivery duties (section 15).
-- Business responsibility for delivery despite using a delivery provider (section 18).
-- Online grievance handling and the 15-day business response/decision requirement (section 33).
+- Business responsibility for delivery despite using a delivery provider (section 18).\n- No exemption from grievance/complaint responsibility merely because goods were not manufactured, imported or directly made available by the business (section 20).\n- Payment made to a delivery service provider on behalf of the business is deemed payment received by the business, and invoice/payment receipt must be provided immediately (section 8(1), 8(3)).
+- Online grievance handling and the 15-day business response/decision requirement (section 33).\n- Directive 2082 section 12(3) adds a separate 15-day period for the Department-level complaint described there; business and Department clocks must not be conflated.
 
-The official Directive was reviewed for:
+The official Directive was reviewed in its Nepali-language source text, including its listing, data-security, payment, cash-invoice, refund, grievance and retention provisions. The official NRB Payment Systems Department page was also checked; its latest licensed PSO/PSP list located in this pass was dated 16 July 2026. A licence-list entry is not treated as proof that a specific gateway product or merchant account is approved.\n\nThe official Directive was reviewed for:
 - Mandatory Department portal listing and supporting documents.
 - Domain ownership/hosting evidence, privacy policy and return policy.
 - Cybersecurity testing evidence if a relevant government standard has been issued.
@@ -101,11 +103,11 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 - Obtain accountant advice on PAN/VAT, invoice/e-invoice authorisation, COD, refunds, tax treatment and statutory retention.
 - Verify customs/importer-of-record/title transfer and product-specific permits.
 - Verify current NRB-approved payment gateway and merchant eligibility; no provider is selected or connected.
-- Verify courier contracts, COD evidence and liability allocation.
+- Verify courier contracts, COD evidence and liability allocation. LTI-001 records a material COD semantic conflict between statutory customer-payment discharge and the approved Phase 3 workflow's later bank-receipt state; resolve through counsel and controlled Phase 3 change approval before implementation.
 - Verify current Supabase, R2, Cloudflare, Hostinger and GitHub/Codespaces capabilities, prices, regions, backup and recovery terms before any purchase/configuration.
 - Reconcile incident-response transaction-stop and public-notice language with counsel.
 - Review security controls and acceptance tests against current Supabase/provider documentation before implementation.
-- Run a full Stage 5 cross-document consistency and link audit.
+- Complete the full Stage 5 cross-document consistency, link, legal-impact and traceability audit.
 - Present the completed Stage 5 pack for Business Owner review and explicit approval.
 
 ## 7. Verification and approval boundary
@@ -113,13 +115,14 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 - [x] Stage 4 approval and PR #5 merge verified.
 - [x] Project status updated from Phase 3 in progress to Phase 3 approved.
 - [x] Stage 5 working branch created from current `main`.
-- [x] Stage 5 security, privacy, legal, operations, deployment, testing and release-readiness documents drafted.
-- [ ] Retention schedule and remaining legal/provider verification work completed.
+- [x] Initial Stage 5 security, privacy, legal, operations, deployment, testing and release-readiness baseline drafted and merged through PR #6.\n- [x] Follow-up responsibility, product compliance, provider due diligence and legal-to-technical impact registers drafted on `docs/stage-5-completion`.\n- [x] Phase 3 subdocument status labels reconciled to the approved design baseline; implementation and provider verification remain separate gates.\n- [x] COD statutory payment-vs-remittance issue identified and registered; no approved schema/workflow silently changed.
+- [x] Proposed record-by-record retention schedule and legal-hold workflow documented; legal/accounting approval remains external.\n- [ ] Resolve and approve the legal-to-technical impact register items before affected implementation.\n- [ ] Verify current provider terms/eligibility before any onboarding or production data connection.
 - [ ] Full Stage 5 consistency audit passed.
 - [ ] Business Owner reviews and explicitly approves Stage 5.
 
-**Stage 5 is not complete or approved.** This branch is a documentation working draft only. Do not merge it or begin implementation until the Stage 5 pack is complete, reviewed and explicitly approved.
+**Stage 5 is not yet complete or approved.** PR #6 merged the initial baseline only. The follow-up branch remains a documentation working draft. Do not merge it or begin implementation until the Stage 5 pack and cross-document audit are complete and explicitly approved.
 
 ## 8. Absolute implementation boundary
 
 No application coding, SQL, migration generation/application, Supabase project creation, database object creation, R2 bucket creation, payment/courier/messaging integration, infrastructure purchase, DNS change or deployment may begin until all documentation stages and the final cross-document audit are complete and explicitly approved by the Business Owner.
+\n\n## 9. Important cross-stage issue requiring formal disposition\n\nThe Act's section 8(1) deems payment to the delivery service provider on behalf of the business to be payment received by the business. The approved Phase 3 workflow currently describes COD order payment as becoming `paid` only after independently verified business receipt. This could misstate the customer's payment status while the courier is holding funds. The issue is documented as LTI-001 in `docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md`. Do not implement the affected COD transition until counsel/accountant advise and the Business Owner approves any necessary coordinated amendment to the Phase 3 data dictionary, workflow, API and tests.\n\n## 10. Documentation completion versus external launch gates\n\nStage 5 documentation may be presented for approval once its design specifications, source traceability, consistency checks, link checks and unresolved-items register are complete. Legal opinions, business registration, Department listing, accountant decisions, provider contracts, product certificates and live provider verification are external evidence gates; they must remain explicitly open until actually obtained. Their existence does not justify claiming legal/provider approval, and Stage 5 approval will not waive them.\n
