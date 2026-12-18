@@ -133,7 +133,8 @@ Response deadlines and exact rights must be confirmed by Nepal counsel; do not i
 ## 10. Security controls and incident handling
 
 - Encrypt data in transit and at rest using provider-supported controls; encrypt sensitive authentication-related personal data as required by the Directive.
-- Store passwords using a modern password-hashing scheme through the authentication provider; never store plaintext passwords.
+- Store passwords using a modern salted, adaptive one-way password-hashing scheme through the authentication provider; never store plaintext or reversibly encrypted passwords.
+- The Directive uses the term encrypted for passwords and other sensitive authentication-related data. The technical design uses one-way password hashing for passwords and encryption at rest/in transit for recoverable personal data such as phone numbers, addresses and dates of birth. Obtain written Nepal legal/security advice that this implementation interpretation satisfies the Directive and any applicable government cybersecurity standard; do not weaken password storage by making passwords decryptable.
 - Keep secrets server-side and rotate after suspected exposure.
 - Use RLS, column grants, private object storage, audit logs, access reviews and secure backups.
 - Redact tokens, OTPs, passwords, payment credentials and unnecessary personal data from logs.
