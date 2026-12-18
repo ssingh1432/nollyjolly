@@ -1,13 +1,32 @@
-# Architecture Baseline
+# Architecture Summary
 
-## Style and components
-Modular monolith; one Next.js application initially, no microservices until measured need. UI: Next.js App Router, React, TypeScript, Tailwind. Application/domain modules: catalogue, inventory, purchasing, customers, cart, orders, payments, delivery, returns, promotions, notifications and reporting. Data/identity: Supabase PostgreSQL/Auth. Media: Cloudflare R2. Edge: Cloudflare DNS/CDN/security. Runtime: Linux VPS behind Caddy or Nginx. Delivery: GitHub Actions, Vitest, Playwright, strict TypeScript and ESLint.
+**Source of truth:** [Approved Architecture Design Document](docs/architecture/ARCHITECTURE_DESIGN.md). This file is a short navigation summary only; detailed architecture decisions and verification caveats belong in that document.
 
-## Capacity and environments
-Initial VPS planning size: 2 vCPU, 4 GB RAM, 40–80 GB SSD. Not a load-tested guarantee or current quote. Confirm provider, region, bandwidth, backup options, database plan and monthly cost in Phase 2. Maintain local, staging and production with separate credentials/data. Never use production customer data in development.
+## Approved direction
 
-## Trust boundaries
-Browser input is untrusted. Server authenticates, authorizes and validates price, stock, promotions, delivery and totals. Database constraints enforce invariants. Payment callbacks are verified and idempotent. Media upload uses scoped authorization and size/type limits. Background jobs use bounded retries and observability.
+- Product: custom Nepal-focused, single-vendor e-commerce platform.
+- Architecture: modular monolith; one Next.js application initially. No microservices/Kubernetes without a demonstrated need.
+- Frontend and application runtime: Next.js App Router, React, TypeScript, Tailwind CSS and Node.js.
+- Backend approach: Next.js Route Handlers and Server Actions initially; keep business rules in server-side domain modules.
+- Data and identity: Supabase managed PostgreSQL and Supabase Auth.
+- Media: Cloudflare R2.
+- DNS/CDN/security: Cloudflare.
+- Hosting: Linux VPS. Hostinger KVM 2 is the current planning selection, based on the previously reviewed listing: 2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth. It has **not** been purchased or activated. Recheck live checkout and renewal pricing, region, specifications, bandwidth and backup terms before purchase.
+- Reverse proxy: Caddy or Nginx; final selection remains open.
+- Engineering workflow: GitHub, GitHub Actions, Vitest, Playwright, strict TypeScript and ESLint.
 
-## Portability and open decisions
-Keep business logic in app/PostgreSQL where practical; document provider dependencies and export/restore procedures. Open for Phase 2: VPS provider/region, Supabase plan, sizing, backup retention, gateway, SMS/email, delivery integrations, monitoring and domain routing.
+## Environments and trust boundaries
+
+- Keep development/staging and production isolated with separate credentials and data.
+- Never use production customer data in development or test environments.
+- Treat browser input as untrusted. Authenticate, authorize and validate privileged actions server-side.
+- Recalculate prices, discounts, stock, delivery and totals on the server.
+- Enforce critical invariants with database constraints and transactions.
+- Verify and idempotently process payment callbacks.
+- Scope and validate media uploads; use bounded retries and observable background jobs.
+
+## Capacity and portability
+
+No VPS capacity is load-tested or guaranteed. Confirm actual provider specifications and costs before procurement. Keep business logic and data export/restore procedures documented so provider-specific dependencies remain visible.
+
+For the complete topology, data rules, integrations, platform strategy, security, backup targets, performance targets, risks and open verification items, use the approved architecture document linked above.
