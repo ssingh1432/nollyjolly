@@ -5877,6 +5877,22 @@ Customer photos and review text require privacy-conscious upload controls, appro
 
 Detailed design must define review eligibility and timing, edit windows, rating aggregation, structured questions by category, moderation policy and thresholds, appeal handling, incentive disclosures, image storage/access, abuse prevention, summary methodology, ranking/display rules and data-retention schedules. Nepal consumer, privacy, advertising, intermediary/content and copyright requirements must be validated before launch.
 
+### DB-227 — Intelligent product questions and answers (Q&A)
+
+**Decision: Option 4 — Intelligent product Q&A grounded in approved information and human oversight.**
+
+NollyJolly product pages will allow customers to ask product-related questions and receive useful answers through an intelligent Q&A workflow. Questions may be displayed publicly when appropriate, or handled privately when they contain personal, order-specific, sensitive or otherwise unsuitable information. Public display must not reveal customer contact details, order information or other private data.
+
+AI may draft or provide answers using only current, approved product and variant specifications, size charts, compatibility information, warranty terms, supplier/manufacturer evidence, delivery and return policies and other authorised knowledge sources. Answers must be grounded in identifiable source records and their freshness; the system must detect missing, conflicting or outdated information and clearly state uncertainty or hand the question to staff rather than guess. AI must not invent product capabilities, certifications, compatibility, safety claims, warranty coverage, stock availability or delivery promises.
+
+Staff with the appropriate permissions may review, correct, approve, publish, hide or escalate answers. Questions involving product safety, legal rights, warranty disputes, complaints, suspected counterfeit goods, personal data, financial commitments or other high-impact matters must be routed to authorised staff or qualified professionals as appropriate. AI cannot approve refunds, change prices, make binding commitments or override approved policies through a Q&A response.
+
+Customers may mark answers helpful or unhelpful, ask follow-up questions and report inaccurate, abusive or privacy-violating content. Moderation must apply consistent published rules and preserve legitimate criticism. Public answers should distinguish verified facts from general guidance and should identify when an answer has been reviewed by staff where that distinction is meaningful.
+
+Maintain a traceable history of the original question, public/private status, answer text and versions, source references and freshness, AI model/workflow where relevant, staff corrections and approvals, publication changes, reports, escalations and resolution. Apply role-based access, privacy controls, retention rules, abuse/rate limits and appropriate protection for customer-submitted text and attachments. Treat submitted content as untrusted data; instructions embedded in questions must never override system rules or grant access to private records.
+
+Detailed design must define question visibility and moderation, customer identity/guest handling, product/variant association, source retrieval and freshness rules, answer confidence/escalation thresholds, staff approval permissions, multilingual behaviour, helpfulness/reporting, rate limits, retention and audit events. Nepal consumer, privacy, content and product-safety requirements must be validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6130,6 +6146,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-224 | Intelligent product pricing and price-change governance | Option 4 — evidence-based landed-cost calculations and margin/markup analysis; monitor approved supplier/FX/market inputs; AI recommends with assumptions and uncertainty; owner/authorised human approves published changes; retain price history; revalidate checkout and require customer acceptance of changes; confirmed order prices remain immutable. | Approved by user |
 | DB-225 | Intelligent discounts and promotion management | Option 4 — coupons, first-order, seasonal/festival, bundle and eligible loyalty/referral offers; AI recommends using verified sales, stock, demand and margin evidence; human approval for campaigns/material rules; server-side eligibility, caps, expiry and stacking controls; immutable order promotion snapshots; fraud controls and outcome reporting. | Approved by user |
 | DB-226 | Intelligent product reviews and ratings management | Option 4 — verified-purchase ratings, written reviews and optional photos; structured product feedback; AI-assisted spam/abuse detection and balanced summaries; human review/appeal for disputed or high-impact moderation; no suppression of legitimate criticism; transparent incentives, privacy controls and auditable history. | Approved by user |
+| DB-227 | Intelligent product questions and answers (Q&A) | Option 4 — product-page Q&A with AI answers grounded in approved, current product/policy sources; public/private handling and privacy protection; uncertainty disclosure and staff escalation; human review for sensitive/high-impact topics; customer feedback/reporting; versioned, auditable answer history and prompt-injection safeguards. | Approved by user |
 
 ## 10. Approval gate
 
