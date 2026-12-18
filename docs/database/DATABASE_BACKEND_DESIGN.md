@@ -5861,6 +5861,22 @@ Campaigns must have controlled activation and expiry, pause/cancellation procedu
 
 Detailed design must specify promotion types and precedence, stackability, discount allocation across order items, returns/refunds after a promotion, customer eligibility and limits, approval thresholds, margin/budget guardrails, abuse controls, reporting definitions and Nepal consumer/tax/accounting compliance. Legal and accounting treatment, including displayed prices and promotional claims, must be professionally validated before launch.
 
+### DB-226 — Intelligent product reviews and ratings management
+
+**Decision: Option 4 — Complete, verified and fairly moderated review management.**
+
+NollyJolly will support product reviews from verified purchasers, including star ratings, written feedback and optional customer photos. Reviews may include structured, optional feedback about relevant aspects such as quality, fit/size, value and delivery, without forcing customers to answer irrelevant questions. A verified-purchase label must be based on a genuine eligible order and must not imply that the review is positive or independently proven in every respect.
+
+Customers must have clear ways to submit, edit or report their own reviews under published, consistently applied rules. Moderation must distinguish spam, fraud, threats, unlawful content, privacy violations and other legitimate policy grounds from ordinary negative opinions. NollyJolly must not secretly suppress, manipulate, selectively hide or rewrite genuine criticism merely because it is unfavourable. Where content is restricted or removed, retain the reason, applicable policy version, reviewer notice and appeal/review route as appropriate.
+
+AI may flag suspected spam, duplicate submissions, suspicious review patterns, abusive content and possible conflicts of interest, and may produce summaries of genuine feedback. Risk scores are investigative signals, not proof. High-impact or disputed moderation decisions require authorised human review and a practical appeal route. Automated handling may be used only for clearly defined low-risk cases under approved rules, with auditability and recovery. AI summaries must preserve the balance and meaning of source reviews, disclose that they are summaries, avoid unsupported claims and link back to the underlying reviews where practical.
+
+Review incentives, if ever offered, must be transparently disclosed and must not depend on a positive rating. Staff, suppliers and other conflicted reviewers must not be presented as ordinary independent customers. Review ranking and display rules should be documented, fair and resistant to paid or manipulated placement; any sponsored content must be clearly identified.
+
+Customer photos and review text require privacy-conscious upload controls, appropriate content/security checks, consent and rights handling, restricted access where needed, retention rules and a reporting/removal process. Do not expose private order, address or account information through reviews or AI summaries. Preserve review versions, verified-purchase basis, moderation flags, human decisions, reports, appeals and relevant audit events while respecting applicable privacy and retention requirements.
+
+Detailed design must define review eligibility and timing, edit windows, rating aggregation, structured questions by category, moderation policy and thresholds, appeal handling, incentive disclosures, image storage/access, abuse prevention, summary methodology, ranking/display rules and data-retention schedules. Nepal consumer, privacy, advertising, intermediary/content and copyright requirements must be validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6113,6 +6129,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-223 | Intelligent out-of-stock and product availability management | Option 4 — accurate variant-level availability; back-in-stock alerts with consent/preferences and no reservation promise; owner-approved, quantity-capped preorders backed by validated supply/risk limits; evidence-based restock estimates; suitable available alternatives; atomic stock reservations and oversell prevention; AI advisory only for commitments and promises. | Approved by user |
 | DB-224 | Intelligent product pricing and price-change governance | Option 4 — evidence-based landed-cost calculations and margin/markup analysis; monitor approved supplier/FX/market inputs; AI recommends with assumptions and uncertainty; owner/authorised human approves published changes; retain price history; revalidate checkout and require customer acceptance of changes; confirmed order prices remain immutable. | Approved by user |
 | DB-225 | Intelligent discounts and promotion management | Option 4 — coupons, first-order, seasonal/festival, bundle and eligible loyalty/referral offers; AI recommends using verified sales, stock, demand and margin evidence; human approval for campaigns/material rules; server-side eligibility, caps, expiry and stacking controls; immutable order promotion snapshots; fraud controls and outcome reporting. | Approved by user |
+| DB-226 | Intelligent product reviews and ratings management | Option 4 — verified-purchase ratings, written reviews and optional photos; structured product feedback; AI-assisted spam/abuse detection and balanced summaries; human review/appeal for disputed or high-impact moderation; no suppression of legitimate criticism; transparent incentives, privacy controls and auditable history. | Approved by user |
 
 ## 10. Approval gate
 
