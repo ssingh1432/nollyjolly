@@ -151,3 +151,11 @@ The documentation reconciliation pass has resolved the identified cross-document
 ## 6. Absolute implementation boundary
 
 No coding, application development, SQL, migration generation/application, Supabase project creation, database object creation, R2 bucket creation, provider integration, infrastructure purchase, DNS change or deployment may begin until the full documentation programme is complete, consolidated, cross-audited and explicitly approved by the Business Owner.
+
+
+## 7. Business Owner review handoff
+
+- Replacement draft PR: [#5 — Stage 4: Reconciled database and backend design](https://github.com/ssingh1432/nollyjolly/pull/5).
+- PR #5 is based on current `main`, targets `main`, and GitHub reports the merge state as clean/mergeable.
+- PR #5 is intentionally a **draft** and must not be merged until the Business Owner has reviewed the complete document set and explicitly approved Stage 4.
+- Historical PR #4 remains open and conflicted. It is not the review target and must not be merged.
