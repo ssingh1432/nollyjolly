@@ -72,7 +72,7 @@ See:
 - [Security Threat Model](docs/security/THREAT_MODEL.md)
 - [Incident Response Plan](docs/operations/INCIDENT_RESPONSE.md)
 - [Backup, Restore and Disaster Recovery](docs/operations/BACKUP_RESTORE.md)
-- [Test Strategy](docs/testing/TEST_STRATEGY.md)
+- [Provider Due Diligence](docs/operations/PROVIDER_DUE_DILIGENCE.md)\n- [Legal-to-Technical Impact Register](docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md)\n- [Test Strategy](docs/testing/TEST_STRATEGY.md)
 - [Release and Launch Readiness Gate](docs/operations/RELEASE_READINESS.md)
 - [Operations Runbook](docs/operations/RUNBOOK.md)
 
