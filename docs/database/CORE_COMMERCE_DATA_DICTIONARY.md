@@ -247,7 +247,8 @@
 | quote_snapshot | jsonb | nullable | Immutable calculation snapshot; not a stock hold or price guarantee |
 | quoted_at | timestamptz | nullable | Set when a quote snapshot is created |
 | status | text | NN DEFAULT 'started' | CHECK started/quoted/placing/placed/expired/failed |
-| idempotency_key | text | NN | Unique within actor/operation scope |
+| actor_scope_hash | text | NN | Server-generated keyed hash of authenticated customer identity or verified guest capability scope; no raw token/contact value |
+| idempotency_key | text | NN | Unique within actor scope for checkout-session creation |
 | request_hash | text | NN | Detect same key with different request |
 | expires_at | timestamptz | NN | Quote/session expiry |
 | created_at | timestamptz | NN DEFAULT now() |  |
