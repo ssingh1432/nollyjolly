@@ -1,6 +1,6 @@
 # Stage 5 — Security, Legal, Operations, Deployment and Testing Reconciliation Log
 
-**Status:** In progress — PR #6 baseline merged; Stage 5 completion and cross-document audit in progress on a follow-up documentation branch. Not yet presented for final Stage 5 approval.  
+**Status:** Stage 5 documentation pack prepared for Business Owner review; final approval is pending. External legal, accounting and provider evidence gates remain open and are not represented as approved.  
 **Current working branch:** `docs/stage-5-completion`  
 **Stage 4 baseline:** PR #5 merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`. **Stage 5 initial baseline:** PR #6 merge commit `edd322697d7c5e81779b92c48b781b955008f507`.  
 **Current boundary:** No application code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments have been created or changed.
@@ -101,7 +101,7 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 - The planned Supabase Mumbai region, Cloudflare, Hostinger and other providers require cross-border processing and contractual review; no data-residency claim is made.
 - Caddy/Nginx, VPS plan purchase, Supabase plan/PITR and R2 backup/versioning remain unselected/unverified operational dependencies.
 
-## 6. Open Stage 5 work
+## 6. External legal, accounting, provider and implementation gates
 
 - Obtain legal/accounting review and final approval of the proposed record-by-record retention schedule and legal-hold matrix.
 - Obtain written Nepal legal advice on business registration, e-commerce listing, consumer returns/warranties, privacy, incident suspension/public notice and cross-border processing.
@@ -112,8 +112,10 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 - Verify current Supabase, R2, Cloudflare, Hostinger and GitHub/Codespaces capabilities, prices, regions, backup and recovery terms before any purchase/configuration.
 - Reconcile incident-response transaction-stop and public-notice language with counsel.
 - Review security controls and acceptance tests against current Supabase/provider documentation before implementation.
-- Complete the full Stage 5 cross-document consistency, link, legal-impact and traceability audit.
-- Present the completed Stage 5 pack for Business Owner review and explicit approval.
+- Before affected implementation, obtain written disposition for LTI-001 through LTI-006 and approve any necessary controlled design amendments.
+- Before onboarding, verify provider licence/approval, exact merchant eligibility, contract, pricing, data location and recovery terms.
+- Before launch, obtain the legal, accounting, customs, product and premises evidence listed in the Nepal compliance checklist.
+- Business Owner review and explicit Stage 5 approval remain pending.
 
 ## 7. Cross-document audit and verification results
 
@@ -134,7 +136,7 @@ Targeted consistency checks completed:
 - [x] 28 unique internal link targets across project navigation, Stage 5 and Phase 3 design documents were fetched successfully.
 - [x] No live provider, infrastructure, database or deployment action was performed.
 
-The targeted checks pass. The final full consistency/traceability review and Business Owner Stage 5 review are still pending.
+The targeted consistency, traceability and link checks pass. The remaining formal step is Business Owner review and Stage 5 approval; external legal/provider evidence remains a separate pre-implementation/pre-launch gate.
 
 ## 8. Verification and approval boundary
 
@@ -146,12 +148,15 @@ The targeted checks pass. The final full consistency/traceability review and Bus
 - [x] Phase 3 subdocument status labels reconciled to the approved design baseline; implementation and provider verification remain separate gates.
 - [x] COD statutory payment-vs-remittance issue identified and registered; no approved schema/workflow silently changed.
 - [x] Proposed record-by-record retention schedule and legal-hold workflow documented; legal/accounting approval remains external.
-- [ ] Resolve and approve the legal-to-technical impact register items before affected implementation.
-- [ ] Verify current provider terms/eligibility before any onboarding or production data connection.
-- [ ] Full Stage 5 consistency audit passed.
-- [ ] Business Owner reviews and explicitly approves Stage 5.
+- [x] Stage 5 cross-document consistency and targeted legal-impact audit passed.
+- [x] 28 unique internal link targets across the main project, Stage 5 and Phase 3 documents fetched successfully.
+- [x] 93 data-dictionary table names are present in the schema catalogue and all 93 have RLS/access assignments; no missing table names found.
+- [x] All changes on the follow-up branch are Markdown documentation; no application code, SQL or configuration implementation files changed.
+- [ ] Business Owner reviews and explicitly approves the Stage 5 documentation pack.
+- [ ] LTI-001 through LTI-006 receive written disposition before affected implementation.
+- [ ] External legal/accounting/provider/product evidence is obtained before the corresponding activity or launch.
 
-**Stage 5 is not yet complete or approved.** PR #6 merged the initial baseline only. The follow-up branch remains a documentation working draft. Do not merge it or begin implementation until the Stage 5 pack and cross-document audit are complete and explicitly approved.
+**Stage 5 documentation is prepared for review but is not approved yet.** PR #6 merged the initial baseline. This follow-up branch consolidates the remaining Stage 5 documentation and records open external/legal technical gates. Do not merge it until the Business Owner has reviewed and explicitly approved the pack. Do not begin implementation until the complete documentation programme is approved; affected modules remain blocked by unresolved legal/technical items.
 
 ## 9. Absolute implementation boundary
 
