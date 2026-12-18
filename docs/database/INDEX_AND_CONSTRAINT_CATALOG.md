@@ -53,11 +53,11 @@ Never use a database constraint as a substitute for server authorization or RLS.
 | customer_addresses | partial UQ customer_id where is_default | At most one default address per customer |
 | carts | exactly one identity owner | Either customer_id or guest_session_hash, never both/neither |
 | cart_items | UQ(cart_id, variant_id) | One line per variant in a cart |
-| checkout_sessions | UQ(actor_scope, idempotency_key) | One checkout result per retry identity |
+| checkout_sessions | UQ(actor_operation_scope, idempotency_key) | Scope is derived server-side from authenticated customer or hashed guest capability plus operation; same key/different request hash returns conflict |
 | warehouses | UQ warehouse_code | Stable warehouse code |
 | inventory_balances | composite PK variant_id/warehouse_id | One balance per variant/location |
-| inventory_movements | UQ(source_scope, idempotency_key) | No duplicate physical stock movement |
-| stock_reservations | exactly one owner reference | Either order_id or checkout_session_id |
+| inventory_movements | UQ(reference_type, reference_id, idempotency_key) | Exact source identity plus operation key; no undefined source_scope alias |
+| stock_reservations | NN order_id; UQ(idempotency_key) | Reservation is created only with an order; checkout quote never owns a stock hold |
 | stock_reservation_items | UQ(reservation_id, variant_id, warehouse_id) | One reservation line per stock location |
 | orders | UQ order_number | Unique human-readable order reference |
 | orders | non-negative money checks | All total components non-negative unless a documented credit model requires otherwise |
@@ -66,19 +66,19 @@ Never use a database constraint as a substitute for server authorization or RLS.
 | order_items | item total reconciliation | Line totals follow documented currency rounding |
 | payment_attempts | amount > 0 | Attempt amount must match server-validated order allocation |
 | payment_attempts | partial UQ provider reference | Unique provider transaction reference when present |
-| payment_events | UQ(provider_key, provider_event_id) | Duplicate provider event rejected |
+| payment_events | UQ(provider_key, provider_event_id); partial UQ(webhook_inbox_id) | One normalised payment fact per provider event and at most one payment fact per inbox receipt |
 | refunds | amount > 0 | Successful refund cannot exceed refundable amount |
-| shipments | partial UQ(provider, tracking_reference) | Provider tracking reference unique when present |
+| shipments | partial UQ(courier_provider_id, tracking_reference) | Courier provider and tracking reference unique when tracking_reference is present |
 | shipment_items | quantity > 0 | Shipment quantity positive |
 | suppliers | UQ supplier_code | Stable supplier identity |
 | purchase_orders | UQ po_number | Unique human-readable PO reference |
 | purchase_order_items | quantity > 0, unit_cost >= 0 | Valid purchase quantity/cost |
-| goods_receipt_items | quantity checks | accepted + damaged + rejected <= received |
-| landed_cost_allocations | UQ(expense_id, po_item_id) | One allocation per expense/item pair |
+| goods_receipt_items | quantity checks | accepted + damaged + rejected <= received while inspection is open; equality required when inspection is final |
+| landed_cost_allocations | UQ(landed_cost_expense_id, purchase_order_item_id) | One allocation per expense/item pair; names match dictionary FKs |
 | coupons | UQ code_hash | Redeemable secret code unique; store hash only |
-| coupon_redemptions | unique idempotency scope | Duplicate redemption cannot bypass usage limits |
+| coupon_redemptions | UQ(idempotency_key) plus UQ(coupon_id, order_id) | Retry dedupe plus at most one redemption of a given coupon on an order; per-customer/global caps are transactionally enforced under coupon-row lock |
 | promotion_campaigns | ends_at > starts_at | Valid effective period |
-| webhook_inbox | UQ(provider_key, provider_event_id) | One durable intake record per provider event |
+| webhook_inbox | UQ(provider_key, provider_event_id) | Durable transport receipt and provider-delivery deduplication boundary; raw receipt is not itself a payment fact |
 | idempotency_records | UQ(scope_key, idempotency_key) | Same key cannot represent different request body |
 | outbox_events | UQ idempotency_key | External effect is not enqueued twice |
 | background_jobs | UQ idempotency_key | Duplicate scheduled action prevented |
@@ -188,3 +188,31 @@ When implementation is authorised:
 - Run database advisors and migration checks after implementation, and test fresh database creation plus upgrade from the prior schema.
 - Never run SQL or create a migration during this documentation-only phase.
 
+
+
+## 10. Exact logical scope and cross-row integrity contracts
+
+The following definitions replace ambiguous shorthand in the earlier index list.
+
+- **Checkout idempotency scope:** server-derived `actor_operation_scope` is the authenticated customer UUID or a hash of the verified guest capability, combined with the endpoint operation. Raw guest tokens are never stored in the key scope. `checkout_sessions.id` is the canonical `quote_id`.
+- **Inventory movement uniqueness:** use `(reference_type, reference_id, idempotency_key)`; a source reference is mandatory and stable. The same key with a different request hash is a conflict, not a second movement.
+- **Reservation ownership:** `stock_reservations.order_id` is required. A quote never reserves inventory. Reservation creation, order creation and reserved-balance projection update commit atomically.
+- **Shipment tracking uniqueness:** use `(courier_provider_id, tracking_reference)` where tracking_reference is non-null.
+- **Landed-cost allocation uniqueness:** use `(landed_cost_expense_id, purchase_order_item_id)`.
+- **Coupon redemption:** use a unique idempotency key and unique `(coupon_id, order_id)`. Enforce global and per-customer usage caps while holding the coupon row lock in the same transaction as redemption creation. Guest identity uses the verified guest-order scope hash, not raw contact data or raw capability tokens.
+- **Payment webhook lineage:** `webhook_inbox` owns delivery deduplication. A verified payment business event references its source receipt through `payment_events.webhook_inbox_id`; a partial unique index permits at most one normalised payment event per inbox receipt. The provider/event unique key on `payment_events` remains a second domain-event guard. Non-payment provider events remain in the inbox and are processed by their own handler; they do not create payment_events.
+- **COD amounts:** expected, courier-collected, courier-remitted and business-received amounts are separate values in one currency. Amount changes and evidence references are audited as immutable audit-event snapshots. `received` requires independent bank/cash evidence; delivery tracking is not settlement proof.
+- **Shipment item aggregate:** total quantities across all shipment_items for an order_item cannot exceed its ordered quantity. Enforce in the shipment-creation transaction with row locking/conditional aggregate validation; a row CHECK is insufficient.
+- **Goods receipt aggregate:** each receipt line must satisfy accepted + damaged + rejected <= received while inspection is open; when inspection is final, the quantities must reconcile exactly. Only accepted quantities post sellable inventory.
+- **Approval actor rule:** requester may be a human or a registered non-human principal, but every approval/rejection decision is attributed to an authorised human profile; requester/approver separation is enforced for actions requiring it.
+- **Actor UUID convention:** event actor_id is a profile UUID for human actors and a stable registered service-principal UUID for worker/provider/AI actors. Non-human principals are never represented by fabricated profiles; the application validates the actor-type/identity mapping against its restricted principal registry.
+
+## 11. Currency precision and rounding contract
+
+- Store monetary values as exact `numeric(18,4)` with an explicit ISO currency code. Never use binary floating point for money.
+- The customer-facing payable amount is rounded to the currency's configured minor-unit precision at the documented finalisation point. Currency metadata must be configured and versioned; do not assume every currency has two decimal places.
+- Unit prices, landed costs and intermediate allocations may retain four decimal places where required for accurate costing. Persist both the calculation basis and the final rounded line/order amount.
+- Round each order line using the currency's configured rule, then calculate the order total as the sum of persisted line totals plus separately rounded shipping/tax/other charges. The persisted order grand total must equal the sum of persisted components exactly.
+- FX conversion records source amount/currency, target amount/currency, rate, rate source and timestamp. Never silently revalue an already placed order.
+- Landed-cost allocations must reconcile to the source expense exactly at the chosen precision; any residual rounding amount is assigned by a deterministic documented largest-remainder rule and recorded.
+- Exact tax treatment, invoice presentation and any legal rounding rule remain subject to Nepal accountant/legal verification before implementation.
