@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. Stage 5 security, legal, operations, deployment and testing documentation was reviewed and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 full cross-document audit and final approval are now in progress. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. Stage 5 security, legal, operations, deployment and testing documentation was reviewed and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 full cross-document audit and final approval are in progress. PR #8's audit corrections and PR #9's LTI-001 to LTI-006 technical proposal pack are merged; external professional confirmations and final cross-document reconciliation remain open. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
