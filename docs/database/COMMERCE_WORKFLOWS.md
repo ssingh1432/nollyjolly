@@ -1,7 +1,7 @@
 # NollyJolly — Commerce Workflows and State Machines
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; legal-to-technical impact register items must be resolved before affected implementation  
 **Scope:** Business workflow rules and transaction boundaries; documentation only
 
 > These are design specifications, not implemented workflows or SQL procedures.
