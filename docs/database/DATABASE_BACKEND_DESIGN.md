@@ -9,7 +9,7 @@
 
 ## 1. Purpose
 
-This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md).
+This document is the entry point for the database/backend design pack. It gives engineers one navigation point and establishes which document is authoritative for each technical subject. The historical working notes and approved decision detail are preserved separately in [PHASE_3_DECISION_HISTORY.md](PHASE_3_DECISION_HISTORY.md). Internal reconciliation findings are tracked in [STAGE_4_RECONCILIATION_LOG.md](STAGE_4_RECONCILIATION_LOG.md); this log is a review aid, not an approved technical specification.
 
 ## 2. Authoritative Phase 3 specifications
 
