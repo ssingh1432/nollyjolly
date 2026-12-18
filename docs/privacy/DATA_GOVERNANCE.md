@@ -161,3 +161,10 @@ Response deadlines and exact rights must be confirmed by Nepal counsel; do not i
 The Electronic Commerce Directive, 2082 uses an encryption requirement for passwords and sensitive authentication-related personal details. The current security design uses one-way salted adaptive password hashing for passwords and encryption for recoverable personal data. This distinction must be confirmed in writing by qualified Nepal privacy/security counsel before authentication implementation. Do not make passwords reversibly decryptable as a shortcut to apparent wording compliance.
 
 See [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md), LTI-002.
+
+
+## 11. LTI-002 authentication and encryption decision proposal
+
+The proposed v1 direction is passwordless-first customer authentication using short-lived OTP or supported magic-link/passkey flows. Do not collect or store customer passwords in the NollyJolly application. If password authentication is later approved, use the managed Auth provider's salted adaptive one-way hashing only; never use plaintext or reversible password encryption. Encrypt sensitive contact/profile data at rest and in transit, minimise date-of-birth collection, and document the provider's handling of authentication identifiers, OTPs, backups and support access.
+
+This is a proposed security design, not a legal interpretation of Directive 2082 section 5(1). Obtain written Nepal counsel/security confirmation and provider evidence before implementation. See [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md).
