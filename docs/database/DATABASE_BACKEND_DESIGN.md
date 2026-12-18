@@ -5725,6 +5725,16 @@ AI may assist with categorisation, summarisation, sentiment analysis and detecti
 
 The system must protect feedback from manipulation, retaliation and unauthorised alteration; distinguish verified-purchase reviews from other feedback; and preserve an auditable moderation and resolution history. Anonymous feedback should not be represented as fully anonymous if technical or operational metadata could identify the sender. Public reviews must not be fabricated, selectively misrepresented or suppressed merely because they are negative. Privacy, retention, access, moderation and customer-contact rules require review against applicable Nepal law and platform/provider requirements before launch.
 
+### DB-215 — Customer community and user-generated content management
+
+**Decision: Option 4 — Complete customer community and user-generated content management.**
+
+NollyJolly will support product questions and answers, customer-submitted product photos and experiences, verified-purchase labels, helpful votes and content reporting. Customer contributions must be clearly distinguished from official product specifications, seller statements and professional advice. Verified-purchase status must be based on reliable order records and must not imply that an opinion is objectively correct.
+
+AI may assist with spam, abuse, unsafe-content and policy-violation detection, but its classifications are advisory and must not alone determine serious account penalties or suppress legitimate criticism. Human moderation, reasoned decisions, appeals and audit history are required. Moderation rules must be consistently applied and must not favour positive reviews over negative ones.
+
+Before publication, users must receive clear information about visibility, attribution, reuse and available privacy controls. Collect only necessary personal data; protect private order/customer details; and provide reporting, correction and removal workflows consistent with applicable law and legitimate record-retention duties. Customer-uploaded media requires malware/file validation, secure storage and documented permission or lawful basis for publication and any further use. Copyright complaints and takedown requests need a documented review process. No fake reviews, purchased/manipulated ratings, undisclosed incentives or unauthorised publication are permitted. Nepal consumer, privacy, copyright and platform requirements must be professionally reviewed before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5966,6 +5976,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-212 | Subscriptions and recurring purchases | Option 4 — complete subscription management with customer controls, transparent renewal terms, stock/payment checks, idempotent renewal processing, human-approved rules and Nepal legal/provider validation before recurring billing. | Approved by user |
 | DB-213 | Customer referrals | Option 4 — intelligent referral links/codes, transparent configurable rewards, lifecycle tracking, abuse controls, customer history, AI campaign recommendations, owner approval and Nepal legal/tax/privacy review. | Approved by user |
 | DB-214 | Customer feedback and surveys | Option 4 — complete feedback and survey workflows, AI-assisted categorisation/trend detection, staff investigation and resolution, consent-aware follow-up, privacy and anti-manipulation safeguards. | Approved by user |
+| DB-215 | Customer community and user-generated content | Option 4 — product Q&A, customer photos/experiences, verified-purchase labels, helpful votes, AI-assisted moderation, human review/appeals, privacy and copyright safeguards. | Approved by user |
 
 ## 10. Approval gate
 
