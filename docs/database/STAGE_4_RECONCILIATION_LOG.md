@@ -116,11 +116,11 @@ The integration/test document now specifies acceptance cases for:
 
 These tests are written specifications. They have not been executed because no database or application implementation exists.
 
-## 4. Remaining external dependencies and approval items
+## 4. Remaining external verification dependencies and deferred scope
 
 These items are explicitly documented and must be resolved before the affected implementation or release:
 
-1. **Business Owner approval:** DB-007 RLS design and DB-008 API/workflow design require explicit review and approval.
+1. **Implementation verification:** DB-007 RLS and DB-008 API/workflow designs are approved. Their negative authorization, integration and contract tests remain mandatory during later implementation, before release.
 2. **Nepal legal/accounting review:** consumer return/warranty wording, tax/invoice/credit-note fields, statutory numbering, retention, legal holds and cross-border data handling.
 3. **Provider onboarding:** official current eSewa/Khalti/bank/courier API versions, merchant eligibility, webhook signatures, tracking/COD mappings, fees and settlement evidence.
 4. **Supabase project creation:** verify Mumbai-region availability, plan, exposed-schema configuration, backup/PITR capability, pricing and supported server database-role/identity-context design.
