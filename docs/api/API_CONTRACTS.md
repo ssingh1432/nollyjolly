@@ -369,3 +369,67 @@ A webhook acknowledgement does not mean the payment has been settled in the busi
 - Order placement creates the order, order-owned stock reservation, balance projection changes, payment/COD record, event/outbox and idempotency result atomically.
 - `expected_balance_version` maps to `inventory_balances.version`. Every committed balance projection change increments the version; stale update requests return 409 and must be re-read/re-submitted.
 - Customer responses never expose internal supplier cost, warehouse quantities, approval payloads, provider secrets, raw webhook payloads, internal risk signals or unrestricted audit events.
+
+
+## 16. Route-by-route authorization and operation controls
+
+The permission names below are the canonical permission keys. Public endpoints are rate-limited and expose only approved public data. Customer endpoints require ownership checks; guest endpoints require the scoped capability described in this document. Every mutation validates current state and input inside a transaction. Mutations that can be retried or create a business side effect require an idempotency key (or a single-use challenge nonce for authentication). Sensitive changes and all financial, inventory, approval, staff/security and provider actions create immutable audit evidence. External messages/provider calls are emitted through the outbox after commit.
+
+| Route | Permission / identity scope | Transaction, idempotency and audit requirement |
+|---|---|---|
+| POST /api/auth/phone/challenge | identity.phone.challenge; anonymous/customer, IP/device/channel rate limits | Create one short-lived challenge; dedupe/rate-limit issuance; security event only; never log OTP |
+| POST /api/auth/phone/verify | identity.phone.verify; challenge-bound identity | Single-use nonce, bounded attempts, atomic consume; audit outcome without OTP |
+| POST /api/auth/account/link | identity.account.link; authenticated user, reauthentication | Atomic identity link; idempotency; audit before/after identity references |
+| GET /api/account/profile | customer.profile.read; own profile | Read own profile; no mutation; safe fields only |
+| PATCH /api/account/profile | customer.profile.update; own profile and field whitelist | Atomic update with optimistic version where supplied; audit changed fields; no direct Auth identity edit |
+| GET /api/account/sessions | customer.session.read; own sessions | Read supported own-session metadata only |
+| POST /api/account/sessions/revoke | customer.session.revoke; own session, reauthentication | Idempotent revocation; audit; confirm session invalidation behaviour |
+| GET /api/catalog/categories | public.catalog.read; published rows only | Bounded read; no sensitive audit per request; security/rate-limit telemetry |
+| GET /api/catalog/products | public.catalog.read; published rows only | Bounded paginated read; query limits; no supplier/internal fields |
+| GET /api/catalog/products/{slug} | public.catalog.read; published translation | Bounded read; language resolution; safe public projection |
+| GET /api/catalog/products/{id}/availability | public.catalog.read; public product availability projection | Read safe availability label only; no exact warehouse quantity |
+| GET /api/catalog/search | public.catalog.read; published catalogue only | Bounded query and deterministic fallback; rate-limited |
+| POST /api/cart | cart.mutate; guest capability or own customer cart | Atomic create/resume; idempotency; guest capability hash only |
+| GET /api/cart | cart.read; own customer cart or valid guest capability | Own-cart read; no cross-cart lookup |
+| POST /api/cart/items | cart.mutate; own cart/capability | Atomic mutation; idempotency; validate active variant/quantity; increment carts.version |
+| PATCH /api/cart/items/{id} | cart.mutate; item belongs to own cart/capability | Atomic mutation; idempotency; expected_cart_version check; increment version |
+| DELETE /api/cart/items/{id} | cart.mutate; item belongs to own cart/capability | Atomic deletion; idempotency; expected_cart_version check where supplied; increment version |
+| POST /api/checkout/quote | checkout.quote; own cart/capability | Persist checkout_sessions quote snapshot; actor_scope_hash/idempotency; no stock reservation |
+| POST /api/checkout/orders | checkout.order.place; own valid quote/cart/capability | Atomic order + order-owned reservation + balance projection + payment/COD + outbox; idempotency required |
+| POST /api/orders/{orderNumber}/guest-access/challenge | guest.order_access.challenge; order/contact verification | Rate-limited challenge; order number is not proof; audit security outcome |
+| POST /api/orders/{orderNumber}/guest-access/verify | guest.order_access.verify; challenge-bound verified contact | Single-use verification; token hash only; audit issuance/rejection |
+| GET /api/orders/{orderNumber}/guest-access | guest.order_access.read; capability bound to one order/purpose | Read safe order projection; verify expiry/revocation every request |
+| GET /api/account/orders | customer.order.read; own customer orders | Bounded paginated read |
+| GET /api/orders/{orderNumber} | customer.order.read; own order or scoped guest capability | Read safe order projection; conceal unauthorized existence where appropriate |
+| POST /api/orders/{orderNumber}/change-requests | customer.order.change.request; own order or scoped guest capability | Atomic request record; idempotency; no order change until approved/executed workflow |
+| POST /api/orders/{orderNumber}/returns | customer.return.request; own order or scoped guest capability | Atomic return request; idempotency; eligibility and statutory rights checked |
+| GET /api/account/returns | customer.return.read; own cases | Bounded paginated read |
+| POST /api/support/cases | customer.support.create; verified customer/guest context | Atomic case creation; idempotency; minimise evidence and personal data |
+| POST /api/products/{id}/questions | customer.product_question.create; guest/customer with rate limits | Atomic moderated submission; idempotency; untrusted content treated as data |
+| POST /api/payments/{provider}/initiate | customer.payment.initiate; own order or scoped guest capability | Server-derived amount; idempotency; provider call via outbox/controlled integration; audit |
+| POST /api/webhooks/payments/{provider} | integration.payment_webhook.receive; provider credential/signature identity | Durable inbox insert and dedupe before acknowledgement; async idempotent processing; audit invalid/duplicate events |
+| GET /api/orders/{orderNumber}/payment-status | customer.payment_status.read; own order or scoped guest capability | Read safe payment projection; never expose raw provider payload |
+| POST /api/admin/refunds/{id}/approve | orders.refund.approve; authorised human approver distinct from requester | Atomic approval decision; step-up auth; audit immutable decision; AI/worker forbidden |
+| POST /api/admin/refunds/{id}/execute | orders.refund.execute; authorised workflow after approval | Recheck approval and refundable balance; idempotency; provider reconciliation; audit |
+| GET /api/admin/products | catalog.product.view; staff permission and scope | Read scoped catalogue records |
+| POST /api/admin/products | catalog.product.create; staff permission and scope | Atomic draft creation; idempotency; audit |
+| PATCH /api/admin/products/{id} | catalog.product.edit; staff permission and scope | Optimistic concurrency; audit changed fields; price/publish actions remain separate |
+| POST /api/admin/products/{id}/publish | catalog.product.publish; authorised publisher | Validate content/media/translation; approval where required; idempotency and audit |
+| GET /api/admin/categories | catalog.category.view; staff permission and scope | Read scoped category records |
+| POST /api/admin/categories | catalog.category.manage; staff permission and scope | Atomic category creation; idempotency and audit |
+| GET /api/admin/orders | orders.order.view; staff assignment/location scope | Bounded queue read; redact financial/customer fields by role |
+| POST /api/admin/orders/{id}/actions | orders.order.process; assigned order and action-specific permission | Atomic state transition; expected state/version; idempotency and audit |
+| GET /api/admin/inventory/adjustments | inventory.stock.view; assigned warehouse scope | Read adjustment queue |
+| POST /api/admin/inventory/adjustments | inventory.stock.adjust.request; assigned warehouse scope | Create request only; idempotency; approval before ledger posting |
+| GET /api/admin/purchase-orders | procurement.po.view; supplier/warehouse scope | Read procurement queue |
+| POST /api/admin/purchase-orders | procurement.po.create; procurement scope | Draft PO only; idempotency; no supplier commitment |
+| POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve; authorised human approver | Approval separation; step-up and immutable audit; send to supplier only after approval |
+| GET /api/admin/returns | returns.case.view; assigned case scope | Read returns queue with field filtering |
+| POST /api/admin/returns/{id}/decisions | returns.case.review; assigned reviewer and case scope | Atomic decision; policy/legal checks; audit; remedy execution is separate |
+| GET /api/admin/reconciliation | finance.reconciliation.view; finance scope | Read masked reconciliation evidence |
+| POST /api/admin/reconciliation/{id}/resolve | finance.reconciliation.resolve; authorised finance human | Atomic evidence-backed resolution; idempotency and immutable audit |
+| GET /api/admin/staff/permissions | staff.permission.view; owner/delegated security admin | Read permission assignments; never expose secrets |
+| POST /api/admin/staff/permissions | staff.permission.manage; owner/delegated security admin | Approval/step-up where required; atomic grant/revoke with expiry; immutable audit |
+| GET /api/admin/audit-events | security.audit.view; restricted security/owner scope | Bounded read; immutable records; redact sensitive snapshots by role |
+
+Any route not listed above is not implicitly authorised. A new route must be added to this matrix before implementation. Permission keys are checked against current server-side role/scope data, not user-editable metadata or stale UI state.
