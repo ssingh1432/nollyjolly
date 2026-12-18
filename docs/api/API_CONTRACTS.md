@@ -102,7 +102,8 @@ A quote is not a stock reservation or price guarantee unless the workflow explic
 |---|---|---|---|
 | GET /api/account/orders | Customer | List own orders | Customer ownership; pagination |
 | GET /api/orders/{orderNumber} | Customer/guest | Read one order | Own order or valid guest capability |
-| POST /api/orders/{id}/cancel-requests | Customer/guest | Request cancellation | Recheck order state and category policy |
+| POST /api/orders/{id}/cancel-requests | Customer/guest | Request cancellation | Recheck order state and category policy; create order_change_request |
+| POST /api/orders/{id}/change-requests | Customer/guest | Request an eligible address/contact/quantity change | Strict allow-list; validate dispatch state, price/stock effects and customer consent; staff review when needed |
 | POST /api/orders/{id}/address-change-requests | Customer/guest | Request address change | Revalidate dispatch state and serviceability |
 | POST /api/orders/{id}/returns | Customer/guest | Request return/exchange | Policy/legal rules, evidence and eligible quantity |
 | GET /api/account/returns | Customer | List own cases | Ownership |
