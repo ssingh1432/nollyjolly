@@ -69,9 +69,9 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
-| categories | id, parent_id nullable, category_key, slug, is_active, sort_order | unique key/slug; parent cannot equal self; prevent cycles | Category tree |
+| categories | id uuid, parent_id uuid null, category_key text, is_active boolean, sort_order integer | unique category_key; parent cannot equal self; prevent cycles | Category tree |
 | category_translations | category_id, language_code, name, description, seo_title, seo_description | composite PK category/language; language ne/en/hi | Multilingual category content |
-| products | id, product_code, primary_category_id, brand_id nullable, publication_state, condition, published_at | unique product_code; category FK; constrained state | Product identity |
+| products | id uuid, product_code text, primary_category_id uuid, brand_id uuid null, publication_state text, published_at timestamptz null | unique product_code; primary category FK; constrained publication state | Product identity |
 | product_translations | product_id, language_code, name, slug, short_description, description, seo fields, content_state | unique language/slug; approved translation required for publication | Multilingual product content |
 | product_categories | product_id uuid, category_id uuid | composite PK; additional categories only; category_id differs from products.primary_category_id | Additional category assignments |
 | brands | id, name, slug, website_url nullable, verification_state | unique slug; provenance for material brand claims | Brand reference |
@@ -122,7 +122,7 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 | Table | Principal columns | Key constraints and relationships | Purpose |
 |---|---|---|---|
 | warehouses | id, warehouse_code, name, address_snapshot jsonb, location_state, is_active | unique warehouse code | Physical stock location |
-| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; available = on_hand-reserved-damaged | Transactional availability projection |
+| inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged | Transactional availability projection |
 | inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, actor_id, occurred_at, reason, idempotency_key | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
 | stock_reservations | id, order_id nullable, checkout_session_id nullable, status, expires_at, created_at, released_at | exactly one owner reference; expiry and idempotency key required | Temporary stock hold |
 | stock_reservation_items | id uuid, reservation_id uuid, variant_id uuid, warehouse_id uuid, quantity integer | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
