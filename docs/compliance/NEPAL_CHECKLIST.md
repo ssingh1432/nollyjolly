@@ -205,3 +205,15 @@ The official [Nepal Rastra Bank Payment Systems Department](https://www.nrb.org.
 ### 8.5 Legal-to-technical issues
 
 The [Legal-to-Technical Impact Register](LEGAL_TECHNICAL_IMPACT_REGISTER.md) records six issues requiring written legal/accounting disposition and/or a controlled Phase 3 design amendment. These issues are implementation gates; do not silently alter approved schema or workflows.
+
+
+## LTI-001 to LTI-006 operational control additions
+
+See the [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md) for the full proposed disposition and adviser questions. The following are planning controls, not proof of legal sign-off:
+
+- COD: record customer payment when authorised courier collection is verified; track courier remittance and business bank receipt separately. Do not automate the payment-state mapping until the legal/accounting review and Phase 3 amendment are approved.
+- Authentication: passwordless-first is proposed for v1. Do not store plaintext or reversibly encrypted passwords. Obtain written counsel/security confirmation of Directive section 5(1) and provider encryption controls before implementation.
+- Grievances: maintain separate business-level and Department-level 15-day case records. Use an internal target earlier than the statutory deadline; counsel must confirm date-counting and holidays.
+- Invoices: provide the required invoice and payment receipt immediately after payment; cash payments require an electronic invoice. Confirm fiscal format, numbering and COD courier receipt responsibilities with the accountant. Track the Directive's seven-day refund requirement for refunds under Act section 10(4).
+- Supplier/importer/courier: NollyJolly remains the customer-facing business. Verify importer-of-record, title, customs, product permits and contract chain before purchasing/listing stock.
+- Business changes: update public platform information within 48 hours where Act section 4(3) applies; update the Department portal within seven days for changes covered by Directive section 3(3)/Act section 5(4). Internal targets are 24 hours and three days respectively.
