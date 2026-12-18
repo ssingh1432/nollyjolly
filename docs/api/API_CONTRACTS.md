@@ -96,7 +96,7 @@ Product API responses must distinguish missing/untranslated content from fallbac
 | POST /api/orders/{orderNumber}/guest-access/verify | Guest | Complete guest-order access verification | Issue narrowly scoped, expiring capability; store only token hash; never log reusable raw token |
 | GET /api/orders/{orderNumber}/guest-access | Guest with capability | Access guest order | Capability bound to one order/purpose; expiry and revocation checked on every request |
 
-A quote is not a stock reservation or price guarantee unless the workflow explicitly records those protections. The order-creation endpoint is the authoritative checkout transaction.
+A quote is an indicative calculation snapshot, not a stock reservation or price guarantee. `quote_id` maps to `checkout_sessions.id`; order placement revalidates all commercial and inventory facts and creates the order-owned reservation atomically.
 
 ## 7. Customer order and service endpoints
 
@@ -214,7 +214,7 @@ No supplier cost, internal stock quantity, unpublished attribute, margin or staf
 **Request fields**
 - variant_id: UUID/public opaque variant identifier.
 - quantity: positive integer for launch piece-count products.
-- expected_cart_version: optional optimistic concurrency version.
+- expected_cart_version: optional optimistic concurrency version mapped to `carts.version`; stale supplied values return 409 Conflict.
 
 **Response**
 - cart_id, cart_version, items with current indicative price/currency, availability label and quantity.
