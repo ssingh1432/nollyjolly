@@ -26,8 +26,8 @@ Treat these as the current planning baseline, not as facts that cannot change. C
 - Market: Nepal.
 - Initial delivery coverage: Kathmandu, Lalitpur and Bhaktapur (Kathmandu Valley), with other districts configurable later.
 - Currency: Nepalese rupees (NPR).
-- Languages: English and Nepali.
-- Initial catalogue planning target: approximately 500 products.
+- Languages: Nepali, English and Hindi. Customer-facing language should follow the customer's explicit preference; browser-language detection may suggest a default but must not override a saved choice.
+- Initial catalogue planning target: approximately 100–300 SKUs, with approximately 200 as the current working estimate. This is a planning range, not a launch commitment.
 - Initial categories: clothing/fashion, electronics and mobile accessories, household and daily-use goods.
 - Sourcing: Kathmandu wholesalers and imports from India/China through an existing export-import company.
 - Customer behaviour: mobile-first; Cash on Delivery (COD) is important.
@@ -159,7 +159,7 @@ Use this stack as the approved baseline:
 - Authentication: Supabase Auth; phone OTP and email, with optional Google sign-in.
 - Media storage: Cloudflare R2 for product images and short videos.
 - DNS/CDN/security: Cloudflare.
-- Application hosting: Linux VPS. Initial planning target is 2 vCPU, 4 GB RAM and 40–80 GB SSD. This is a planning baseline, not a verified performance guarantee or current price.
+- Application hosting: Linux VPS. Current planning selection is Hostinger KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth, based on the previously reviewed plan listing). It has not been purchased or activated. Recheck live checkout price, renewal price, region, backup terms and specifications before purchase. This is not a verified performance guarantee.
 - Reverse proxy: Caddy or Nginx; decide during Phase 2.
 - Source control: GitHub.
 - CI/CD: GitHub Actions.
@@ -251,7 +251,7 @@ Document the allocation method used to distribute shared expenses across product
 
 ## 9. AI automation target and human control
 
-The long-term objective is to automate approximately 95% of repetitive and low-risk operational work where technically and commercially practical. This is a target, not a promise that every task can safely be automated.
+The long-term objective is to automate more than 90% of eligible routine and low-risk workflows where technically, legally and commercially practical. This is a target, not a promise that every task can safely be automated. Human review, editing and approval remain mandatory for protected or consequential actions. Measure automation coverage against clearly defined eligible workflows; do not inflate the figure by counting unsafe or unsuitable tasks.
 
 AI may assist with:
 - Product-description drafts and translation between Nepali and English.
@@ -336,7 +336,7 @@ Owner/admin experience:
 
 ## 13. Seventeen-phase development roadmap
 
-Work sequentially. Never skip ahead or build every module at once.
+Work sequentially. Never skip ahead or build every module at once. **Documentation-first rule:** complete, reconcile and obtain approval for all required planning and design documentation across the relevant phases before beginning application coding. Each phase may produce and refine documentation; implementation starts only after the documentation programme and its approval gates are complete. Do not interpret this as permission to implement code while later documentation remains incomplete.
 
 1. **Business Discovery & MVP Scope** — products, catalogue, margins, pricing, import landed cost, competitors, customer profile, MVP versus later features, budget, KPIs and 90-day timeline.
 2. **Architecture & Technical Design** — application topology, environments, data flows, integration choices, cost model, threat model and final architecture decisions.
@@ -449,4 +449,4 @@ A push to GitHub confirms only that GitHub accepted the commit. It does not prov
 11. Keep costs lean and justify every paid service.
 12. Wait for explicit approval before starting the next phase.
 
-**Immediate project instruction:** inspect the current NollyJolly GitHub repository and project documents, then work on Phase 1 — Business Discovery & MVP Scope only. Do not generate the application or start Phase 2 until Phase 1 has been completed, reported and explicitly approved.
+**Current project state and immediate instruction (updated 18 December 2026):** Phase 1 — Business Discovery & MVP Scope is completed and approved. Phase 2 — Architecture & Technical Design is completed and approved. Phase 3 — Database & Backend design is in progress and remains documentation-only. The owner has instructed that all project documentation must first be completed, consolidated, reconciled and reviewed phase by phase before any application coding begins. Continue with Phase 3 documentation only; do not create application code, production database objects, live integrations or deploy infrastructure. Do not start Phase 4 or coding until Phase 3 and the complete documentation programme have been reported and explicitly approved. Keep the Phase 1 and Phase 2 approvals intact.
