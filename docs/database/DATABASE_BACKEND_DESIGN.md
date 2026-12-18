@@ -5787,6 +5787,18 @@ Maintain versioned multilingual templates, delivery status, bounded retries, saf
 
 Provider capabilities, regional availability, pricing, delivery reliability, Nepal telecommunications and privacy requirements, and the precise legal treatment of transactional versus promotional messages must be verified before launch. Define frequency caps, grouping windows, quiet-hour rules, fallback logic and per-channel preference behaviour during detailed workflow design.
 
+### DB-221 — Smart customer notification frequency and fatigue management
+
+**Decision: Option 4 — Smart notification management.**
+
+Customers will be able to choose supported notification channels and frequency preferences, including immediate notifications, daily summaries and weekly summaries where suitable. NollyJolly will group routine updates, deduplicate repeated events and avoid sending multiple messages for the same underlying status change. The system must not treat every internal event as a reason to contact the customer.
+
+Essential order and security notifications will remain distinguishable from optional updates and promotional messages. Quiet hours and frequency limits apply to non-urgent communications; essential messages may be sent when necessary, subject to applicable law and clear customer expectations. Promotional messages remain subject to separate consent and opt-out rules and must stop after the relevant opt-out.
+
+Customers can review and change their preferences at any time. The system should explain which messages are essential and which can be summarised or disabled. Any fallback channel must respect disclosed preferences and applicable consent requirements; a fallback must not silently become a way around an opt-out.
+
+Detailed design must define event grouping windows, duplicate keys, per-channel frequency caps, summary schedules, quiet-hour handling, urgent-message exceptions, preference precedence, delivery retries and audit events. Provider capabilities, legal requirements and operational behaviour must be verified before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6034,6 +6046,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-218 | Customer location-based services | Option 4 — map pins and manual addresses, serviceability/delivery calculations, location-aware availability, provider integration, optional purpose-bound GPS, no background tracking and location privacy controls. | Approved by user |
 | DB-219 | Customer order history and shopping insights | Option 4 — secure order/payment/delivery/return/refund history, invoices, spending summaries, reorder suggestions, purchase-based reminders, privacy controls and non-manipulative AI insights. | Approved by user |
 | DB-220 | Customer notifications and communication preferences | Option 4 — multilingual, customer-controlled multi-channel communication with consent/opt-out history, delivery tracking, deduplication, grouping, frequency controls, quiet hours and safeguards against notification fatigue; use the customer's preferred language. | Approved by user |
+| DB-221 | Smart customer notification frequency and fatigue management | Option 4 — customer-selectable channels and immediate/daily/weekly frequency where suitable; group routine updates, deduplicate events, avoid unnecessary messages, respect quiet hours, preserve essential order/security notices, honour promotional opt-outs and allow preference changes at any time. | Approved by user |
 
 ## 10. Approval gate
 
