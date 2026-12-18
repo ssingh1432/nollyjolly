@@ -5763,6 +5763,16 @@ GPS access must be optional and requested only when needed for a customer-select
 
 Location and routing providers, coverage, accuracy, fees, regional availability, data-processing terms and fallback arrangements must be verified before launch. Delivery calculations must be server-validated and auditable; AI may recommend but cannot invent coverage, fees or delivery promises. Nepal privacy, consumer and e-commerce requirements must be reviewed before launch.
 
+### DB-219 — Customer order history and personal shopping insights
+
+**Decision: Option 4 — Complete intelligent customer shopping history.**
+
+Customers will have a secure history of their orders, payments, shipments/deliveries, returns and refunds, with access to applicable invoices and receipts. The system may provide personal spending summaries, purchase trends and reorder suggestions based on permitted and appropriately retained data. It may also provide warranty and return-period reminders using the actual terms and dates recorded for the relevant purchase; reminders must not misstate or reduce statutory rights.
+
+Customer-facing summaries must distinguish completed and reconciled amounts from pending, estimated, disputed or refunded amounts. Reorder suggestions must check current product availability, price and suitability and must never create an order or payment without the customer's explicit confirmation. AI insights are advisory, explain their basis where practical, avoid pressure-based or manipulative spending prompts, and must not infer sensitive traits or create hidden profiling.
+
+Customers must have clear access to applicable data controls and privacy information. Access to order and financial records requires authentication and authorisation; household membership does not grant automatic access to another person's history. Preserve legally required transaction and accounting records while applying approved retention, access and deletion rules to other personal data. Nepal consumer, tax, accounting and privacy requirements must be professionally validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6008,6 +6018,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-216 | Customer live chat and real-time assistance | Option 4 — 24/7 multilingual AI assistance, real-time authorised information, transparent AI identity, human handover, verified access to private data, escalation, privacy and approval safeguards. | Approved by user |
 | DB-217 | Household and shared shopping | Option 4 — optional household groups, secure invitations, shared lists, configurable permissions, separate personal/shared data, individual financial ownership, access revocation and privacy safeguards. | Approved by user |
 | DB-218 | Customer location-based services | Option 4 — map pins and manual addresses, serviceability/delivery calculations, location-aware availability, provider integration, optional purpose-bound GPS, no background tracking and location privacy controls. | Approved by user |
+| DB-219 | Customer order history and shopping insights | Option 4 — secure order/payment/delivery/return/refund history, invoices, spending summaries, reorder suggestions, purchase-based reminders, privacy controls and non-manipulative AI insights. | Approved by user |
 
 ## 10. Approval gate
 
