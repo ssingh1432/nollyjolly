@@ -1,13 +1,13 @@
 # NollyJolly — Architecture Design Document
 
-**Document status:** Draft for Business Owner review  
+**Document status:** Approved by Business Owner on 16 December 2026  
 **Phase:** 2 — Architecture and Technical Design  
 **Version:** 1.0  
 **Date:** 16 December 2026  
 **Repository:** `ssingh1432/nollyjolly`  
 **Product domain:** `nollyjolly.com`
 
-> This document consolidates the 120-question discovery and architecture decisions. It is the technical design baseline for review; it is not evidence that the system has been built, legally approved, load-tested, or deployed. A decision marked “planned”, “target” or “subject to verification” must not be treated as an implemented capability or guaranteed provider feature.
+> This document consolidates the approved discovery and architecture decisions. The Business Owner approved this architecture document on 16 December 2026. Approval confirms the documented design direction only; it is not evidence that the system has been built, legally approved, load-tested, or deployed. A decision marked “planned”, “target” or “subject to verification” must not be treated as an implemented capability or guaranteed provider feature.
 
 ---
 
