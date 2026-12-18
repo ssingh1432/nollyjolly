@@ -239,15 +239,17 @@
 ### checkout_sessions
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
-| id | uuid | NN | PK |
+| id | uuid | NN | PK; canonical API quote_id for this checkout session |
 | cart_id | uuid | NN | FK carts.id |
 | customer_id | uuid | nullable | FK profiles.id |
 | guest_contact_snapshot | jsonb | nullable | Validated and minimal |
 | delivery_snapshot | jsonb | NN | Server-validated address snapshot |
+| quote_snapshot | jsonb | nullable | Immutable calculation snapshot; not a stock hold or price guarantee |
+| quoted_at | timestamptz | nullable | Set when a quote snapshot is created |
 | status | text | NN DEFAULT 'started' | CHECK started/quoted/placing/placed/expired/failed |
 | idempotency_key | text | NN | Unique within actor/operation scope |
 | request_hash | text | NN | Detect same key with different request |
-| expires_at | timestamptz | NN |  |
+| expires_at | timestamptz | NN | Quote/session expiry |
 | created_at | timestamptz | NN DEFAULT now() |  |
 
 ## 5. Inventory
@@ -284,8 +286,8 @@
 | reference_type | text | NN |  |
 | reference_id | uuid | NN | Source record |
 | idempotency_key | text | NN | UQ within movement source scope |
-| actor_type | text | NN | customer/staff/system/provider |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | human/worker/provider/ai; human covers customer/staff/owner |
+| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
@@ -293,12 +295,11 @@
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| order_id | uuid | nullable | FK orders.id |
-| checkout_session_id | uuid | nullable | FK checkout_sessions.id |
+| order_id | uuid | NN | FK orders.id; reservations are created only in the order-placement transaction |
 | status | text | NN DEFAULT 'active' | CHECK active/consumed/released/expired |
-| idempotency_key | text | NN | UQ |
-| expires_at | timestamptz | NN | Configured based on checkout/payment expiry |
-| created_at | timestamptz | NN DEFAULT now() | Exactly one owner reference |
+| idempotency_key | text | NN | UQ within order/reservation operation scope |
+| expires_at | timestamptz | NN | Configured from payment/order policy |
+| created_at | timestamptz | NN DEFAULT now() | Order is the sole owner |
 | released_at | timestamptz | nullable |  |
 
 ### stock_reservation_items
@@ -317,8 +318,8 @@
 | id | uuid | NN | PK |
 | reservation_id | uuid | NN | FK stock_reservations.id |
 | event_type | text | NN | created/extended/consumed/released/expired |
-| actor_type | text | NN | customer/staff/system |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | human/worker/provider/ai |
+| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
 | reason | text | nullable |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
 
@@ -371,8 +372,8 @@
 | event_type | text | NN |  |
 | from_state | text | nullable |  |
 | to_state | text | nullable |  |
-| actor_type | text | NN | customer/staff/system/provider |
-| actor_id | uuid | nullable |  |
+| actor_type | text | NN | human/worker/provider/ai |
+| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
 | reason | text | nullable |  |
 | correlation_id | uuid | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Append-only |
@@ -396,8 +397,9 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | payment_attempt_id | uuid | NN | FK payment_attempts.id |
+| webhook_inbox_id | uuid | nullable | FK webhook_inbox.id; UQ when present; source receipt lineage |
 | provider_key | text | NN |  |
-| provider_event_id | text | NN | UQ provider_key/provider_event_id |
+| provider_event_id | text | NN | UQ provider_key/provider_event_id; normalised business-event dedupe |
 | event_type | text | NN |  |
 | verified_state | text | NN |  |
 | provider_occurred_at | timestamptz | nullable |  |
@@ -537,7 +539,7 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | actor_type | text | NN | human/worker/provider/ai |
-| actor_id | uuid | nullable |  |
+| actor_id | uuid | nullable | Human: profiles.id; non-human: stable registered service-principal UUID; required by actor-type rule |
 | action_key | text | NN |  |
 | resource_type | text | NN |  |
 | resource_id | uuid | nullable |  |
@@ -712,8 +714,10 @@ These tables support the approved launch operating model. Where a provider/legal
 | id | uuid | NN | PK |
 | coupon_id | uuid | NN | FK coupons.id |
 | order_id | uuid | NN | FK orders.id |
-| customer_id | uuid | nullable | FK profiles.id; guest reference handled separately |
-| redeemed_at | timestamptz | NN DEFAULT now() | Transactionally enforce usage limits |
+| customer_id | uuid | nullable | FK profiles.id; guest reference handled through the order's verified guest scope |
+| idempotency_key | text | NN | UQ; one redemption operation per retry identity |
+| request_hash | text | NN | Same key with different payload returns conflict |
+| redeemed_at | timestamptz | NN DEFAULT now() | Transactionally enforce global/per-customer limits under coupon-row lock |
 
 ### order_promotions
 | Column | Type | Nullability/default | Rule |
@@ -774,7 +778,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | warehouse_id | uuid | NN | FK warehouses.id |
 | received_at | timestamptz | NN DEFAULT now() |  |
 | received_by | uuid | NN | FK profiles.id |
-| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/accepted/disputed/closed |
+| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/partially_accepted/accepted/disputed/closed |
 
 ### goods_receipt_items
 | Column | Type | Nullability/default | Rule |
@@ -883,13 +887,19 @@ These tables support the approved launch operating model. Where a provider/legal
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| shipment_id | uuid | NN | FK shipments.id |
+| shipment_id | uuid | NN | FK shipments.id; one COD settlement record per shipment |
 | courier_provider_id | uuid | NN | FK courier_providers.id |
-| expected_amount | numeric(18,4) | NN | >= 0 |
-| received_amount | numeric(18,4) | nullable |  |
+| expected_amount | numeric(18,4) | NN | >= 0; order-time amount due |
+| collected_amount | numeric(18,4) | nullable | Amount courier confirms collected from customer |
+| remitted_amount | numeric(18,4) | nullable | Amount courier confirms remitted to business |
+| received_amount | numeric(18,4) | nullable | Amount independently verified as received by business |
 | currency_code | char(3) | NN | Matches order |
 | status | text | NN DEFAULT 'expected' | expected/collected/remitted/received/reconciled/disputed |
-| settled_at | timestamptz | nullable |  |
+| collection_evidence_reference | text | nullable | Restricted courier evidence reference |
+| remittance_evidence_reference | text | nullable | Restricted courier statement/payment evidence |
+| receipt_evidence_reference | text | nullable | Restricted bank/cash receipt evidence |
+| variance_reason | text | nullable | Required for authorised discrepancy resolution |
+| settled_at | timestamptz | nullable | Set only after reconciliation
 
 ## 15. Customer consent and notification records
 
