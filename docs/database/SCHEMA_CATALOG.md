@@ -3,7 +3,7 @@
 **Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
 
 **Phase:** 3 — Database and Backend Design  
-**Status:** Proposed technical design — Business Owner review required  
+**Status:** Approved logical design — Business Owner approval recorded 18 December 2026; provider/legal-dependent implementation details require verification before migrations  
 **Scope:** Logical relational schema; not executable SQL
 
 > This is a logical data dictionary for engineering review. It is not a migration file and must not be executed as SQL.
