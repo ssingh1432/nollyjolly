@@ -1,29 +1,79 @@
-# 17-Phase Delivery Plan
+# NollyJolly — Master Delivery and Documentation Plan
 
-Work sequentially. Explicit approval is required before implementing each phase and before advancing.
+**Current status (18 December 2026):** Phase 1 Business Discovery is completed and approved. Phase 2 Architecture is completed and approved. Phase 3 Database & Backend design is in progress. The owner has directed that the entire documentation set must be completed, consolidated, reconciled and reviewed phase by phase before any application coding begins.
 
-1. Business discovery and MVP scope — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and 90-day plan.
-2. Architecture and technical design — topology, environments, integrations, cost model, threat model and final decisions.
-3. Database and backend — PostgreSQL schema, migrations, constraints, RLS, validation and domain services.
-4. Authentication and accounts — customer login/recovery, staff roles and session security.
-5. Storefront — responsive home, categories, search, product pages, media and SEO.
-6. Cart, checkout and orders — server-calculated totals, stock checks, order lifecycle and confirmation.
-7. Nepal payments — COD reconciliation and approved gateways using official documentation.
-8. Inventory, suppliers and logistics — stock ledger, purchase orders, import batches, landed cost, delivery zones and dispatch.
-9. Owner/admin dashboard — simple catalogue, order, stock and approval workflows.
-10. Security hardening — authorization/RLS tests, rate limits, secrets, dependencies, logging and recovery.
-11. Nepal legal and compliance — validate business, tax, consumer, privacy, e-commerce, import and payment obligations with local professionals.
-12. Marketing and growth — SEO, content, campaigns and measurable acquisition experiments.
-13. Notifications and support — email/SMS/approved messaging, FAQs, tickets and escalation.
-14. Analytics and reporting — sales, margin, stock, delivery and customer reports with privacy controls.
-15. Performance and reliability — load tests, caching, media optimization, monitoring, backups and restore drills.
-16. Testing and QA — end-to-end, devices/browsers, accessibility, security and operational rehearsal.
-17. Launch and operations — controlled launch, rollback, support, monitoring, reconciliation and review.
+## 1. How to use this plan
 
-## Phase 1 discovery
-Confirm legal form/registration/PAN/VAT; product/SKU/variant list; pricing and margin rules; supplier evidence; import and landed-cost allocation; courier rates/coverage/COD remittance/failed delivery; payment merchant eligibility; cancellation/return/exchange/refund/warranty policy; support channels; capital allocation; launch KPIs; MVP exclusions.
+The 17 phases below describe the eventual delivery roadmap. They are **not permission to begin coding**. The current work is a documentation programme: complete and approve the design, operational, legal-validation, security, testing and release documents for all relevant phases first.
 
-Phase 1 exit: approved MVP scope, operating model, budget, KPIs and 90-day plan. No later phase is authorized by this document alone.
+- Work sequentially and preserve explicit approval gates.
+- Complete documentation for each phase before treating its design as settled.
+- Keep one canonical source for each subject and link to it from other documents rather than maintaining conflicting copies.
+- Record open questions as verification items; do not invent answers.
+- No application code, production database objects, live integrations, VPS purchase, DNS changes or deployment during the documentation-only programme unless the owner separately authorizes a specific action.
+- No implementation phase begins until the complete documentation programme has passed cross-document review and the owner explicitly approves the transition.
 
-## Definition of done
-Scope and acceptance criteria documented; changes reviewed and version-controlled; checks run with actual results; security/privacy/cost/operations reviewed; limitations listed; user explicitly approves completion and next phase.
+## 2. Current phase status
+
+| Phase | Subject | Status |
+|---|---|---|
+| 1 | Business discovery and MVP scope | **Completed and approved** |
+| 2 | Architecture and technical design | **Completed and approved** |
+| 3 | Database and backend design | **Documentation in progress** |
+| 4–17 | Remaining product, implementation, compliance, QA and launch phases | Not started; documentation requirements must be prepared before coding |
+
+Canonical approved records:
+- Phase 1 business baseline: `docs/business/DISCOVERY.md`.
+- Phase 2 architecture: `docs/architecture/ARCHITECTURE_DESIGN.md`.
+- Project-wide operating instructions: `PROJECT_MASTER_PROMPT.md`.
+
+## 3. Documentation consolidation stages
+
+1. **Master prompt alignment — completed.** Reconcile the controlling project instructions with approved decisions and the documentation-first rule.
+2. **Business discovery and requirements consolidation — in progress.** Make the approved Phase 1 baseline complete and canonical; reconcile README, master plan and decision register; list unresolved business/legal/provider verification items.
+3. **Architecture and technical documentation consolidation — pending.** Reconcile architecture summaries, topology, infrastructure assumptions, environments, integration boundaries, costs, reliability and deployment direction with the approved architecture document.
+4. **Database and backend design — in progress.** Complete schema/domain model, data dictionary, constraints, RLS, role matrix, API contracts, state machines, jobs/webhooks, storage, migrations, backup/restore and tests. Keep the Phase 3 working branch separate until review.
+5. **Security, legal, operations, deployment and testing documentation — pending.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness.
+6. **Full cross-document audit and final approval — pending.** Check every canonical source, resolve contradictions, verify links and decision traceability, publish an unresolved-items register and obtain explicit approval of the complete documentation set.
+
+## 4. Eventual 17-phase delivery roadmap
+
+1. **Business Discovery & MVP Scope** — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and launch plan. Exit document: `docs/business/DISCOVERY.md`. Completed and approved.
+2. **Architecture & Technical Design** — topology, environments, integrations, cost model, threat model and final decisions. Exit document: `docs/architecture/ARCHITECTURE_DESIGN.md`. Completed and approved.
+3. **Database & Backend Design/Implementation** — PostgreSQL schema, migrations, constraints, RLS, validation, domain services and API contracts. Design is currently documentation-only; implementation remains blocked.
+4. **Authentication & Accounts** — customer login/recovery, staff roles, permissions and session security.
+5. **Storefront** — responsive home, categories, search, product pages, media and SEO.
+6. **Cart, Checkout & Orders** — server-calculated totals, stock checks, order lifecycle and confirmation.
+7. **Nepal Payments** — COD reconciliation and approved gateways using current official documentation.
+8. **Inventory, Suppliers & Logistics** — stock ledger, purchase orders, import batches, landed cost, delivery zones and dispatch.
+9. **Owner/Admin Dashboard** — simple catalogue, order, stock and approval workflows.
+10. **Security Hardening** — authorization/RLS tests, rate limits, secrets, dependencies, logging and recovery.
+11. **Nepal Legal & Compliance** — validate business, tax, consumer, privacy, e-commerce, import and payment obligations with qualified local professionals.
+12. **Marketing & Growth** — SEO, content, campaigns and measurable acquisition experiments.
+13. **Notifications & Support** — email/SMS/approved messaging, FAQs, tickets and escalation.
+14. **Analytics & Reporting** — sales, margin, stock, delivery and customer reports with privacy controls.
+15. **Performance & Reliability** — load tests, caching, media optimization, monitoring, backups and restore drills.
+16. **Testing & QA** — end-to-end, devices/browsers, accessibility, security and operational rehearsal.
+17. **Launch & Operations** — controlled launch, rollback, support, monitoring, reconciliation and review.
+
+## 5. Phase exit and definition of done
+
+For each phase, maintain:
+- Approved scope, assumptions, exclusions and acceptance criteria.
+- Canonical design and operating documents.
+- Dependencies, risks, cost assumptions and unresolved verification items.
+- Security, privacy, legal and data-integrity review where relevant.
+- Change history and links to affected documents.
+- Actual test/check evidence when implementation is eventually authorized.
+
+A phase is complete only after deliverables are reviewed, gaps are disclosed and the Business Owner explicitly approves completion. Approval of an individual design document does not by itself authorize implementation or public launch.
+
+## 6. Current restrictions
+
+Until the full documentation programme is complete and explicitly approved:
+- Do not start application coding.
+- Do not create or alter production database objects.
+- Do not connect live payment, courier, messaging or other business integrations.
+- Do not purchase or activate hosting, change DNS or deploy infrastructure.
+- Do not treat planning estimates, provider listings or legal checklists as verified facts.
+- Do not reopen approved discovery decisions without new evidence or a clearly identified gap.
