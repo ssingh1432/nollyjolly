@@ -49,7 +49,7 @@
 | user_id | uuid | NN | PK/FK profiles.id |
 | employee_reference | text | nullable | UQ when present |
 | employment_state | text | NN DEFAULT 'invited' | CHECK invited/active/suspended/ended |
-| primary_location_id | uuid | nullable | FK locations/warehouses when that module is active |
+| primary_warehouse_id | uuid | nullable | FK warehouses.id for launch staff scope; future locations are a separate extension |
 | joined_on | date | nullable |  |
 | ended_on | date | nullable | Must not precede joined_on |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -1019,7 +1019,8 @@ These tables support the approved launch operating model. Where a provider/legal
 | id | uuid | NN | PK |
 | variant_id | uuid | NN | FK product_variants.id |
 | maximum_preorder_quantity | integer | NN | > 0; owner-approved cap |
-| supplier_commitment_reference | uuid | nullable | Must refer to validated supply/PO evidence |
+| supplier_product_id | uuid | NN | FK supplier_products.id; validated supplier quote/availability |
+| purchase_order_id | uuid | nullable | FK purchase_orders.id when a binding approved PO exists |
 | expected_availability_date | date | nullable | Estimate, not guaranteed promise |
 | customer_terms_version | text | NN |  |
 | status | text | NN DEFAULT 'draft' | draft/review/approved/active/paused/closed |
@@ -1163,13 +1164,14 @@ These tables support the approved launch operating model. Where a provider/legal
 |---|---|---|---|
 | id | uuid | NN | PK |
 | order_id | uuid | nullable | FK orders.id |
-| customer_id | uuid | nullable | FK profiles.id; guest contact handled separately |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_contact_reference | text | nullable | Opaque verified guest reference, not raw contact data |
 | category | text | NN |  |
 | priority | text | NN DEFAULT 'normal' | low/normal/high/urgent |
 | status | text | NN DEFAULT 'open' | open/assigned/waiting_customer/under_review/resolved/closed |
 | assigned_to | uuid | nullable | FK profiles.id |
 | opened_at | timestamptz | NN DEFAULT now() |  |
-| closed_at | timestamptz | nullable | At least customer or order context required |
+| closed_at | timestamptz | nullable | At least customer, guest reference or order context required |
 
 ### warranty_cases
 | Column | Type | Nullability/default | Rule |
@@ -1187,7 +1189,8 @@ These tables support the approved launch operating model. Where a provider/legal
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
-| customer_id | uuid | nullable | FK profiles.id; guest requests require verified identity |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_reference | text | nullable | Opaque verified guest reference when requester has no account |
 | request_type | text | NN | access/correction/deletion/export/objection/other |
 | status | text | NN DEFAULT 'received' | received/identity_check/under_review/approved/rejected/processing/completed |
 | received_at | timestamptz | NN DEFAULT now() |  |
