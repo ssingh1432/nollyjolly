@@ -5753,6 +5753,16 @@ Individual customer accounts remain private by default. Customers may optionally
 
 Orders, payments, refunds, loyalty balances, gift cards, store credit and other financial rights must remain attributable to the correct individual or explicitly authorised purchaser. Household membership alone does not grant access to another member's private orders, account data, payment credentials or financial balances. Do not share passwords, OTPs or payment credentials. Where child-related profiles or parental controls are offered, collect the minimum necessary data and obtain appropriate guardian authority and consent; do not expose child profiles to unrelated household members. Maintain secure invitations, permission checks, activity history and immediate access revocation. Applicable Nepal privacy, consumer, child-protection and electronic-commerce requirements must be reviewed before launch.
 
+### DB-218 — Customer location-based services
+
+**Decision: Option 4 — Complete intelligent location management.**
+
+NollyJolly will support map-based address selection with editable pins, manual address entry and delivery-zone/serviceability checks. The system may calculate delivery fees and estimated delivery times using approved zone, warehouse, courier and operational data. It may display location-aware product and service availability only when supported by reliable, current information; estimates and coverage must be clearly distinguished from confirmed delivery commitments.
+
+GPS access must be optional and requested only when needed for a customer-selected purpose. Customers must be able to enter or correct an address manually, review the selected pin and delivery instructions, and manage saved addresses. No continuous or background location tracking is permitted for ordinary shopping. Store only the location precision and history necessary to fulfil orders, protect accounts or meet verified legal obligations; restrict access, protect coordinates and define retention/deletion rules. A map pin is a customer-provided location aid, not proof of a precise postal address or guaranteed courier access.
+
+Location and routing providers, coverage, accuracy, fees, regional availability, data-processing terms and fallback arrangements must be verified before launch. Delivery calculations must be server-validated and auditable; AI may recommend but cannot invent coverage, fees or delivery promises. Nepal privacy, consumer and e-commerce requirements must be reviewed before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -5997,6 +6007,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-215 | Customer community and user-generated content | Option 4 — product Q&A, customer photos/experiences, verified-purchase labels, helpful votes, AI-assisted moderation, human review/appeals, privacy and copyright safeguards. | Approved by user |
 | DB-216 | Customer live chat and real-time assistance | Option 4 — 24/7 multilingual AI assistance, real-time authorised information, transparent AI identity, human handover, verified access to private data, escalation, privacy and approval safeguards. | Approved by user |
 | DB-217 | Household and shared shopping | Option 4 — optional household groups, secure invitations, shared lists, configurable permissions, separate personal/shared data, individual financial ownership, access revocation and privacy safeguards. | Approved by user |
+| DB-218 | Customer location-based services | Option 4 — map pins and manual addresses, serviceability/delivery calculations, location-aware availability, provider integration, optional purpose-bound GPS, no background tracking and location privacy controls. | Approved by user |
 
 ## 10. Approval gate
 
