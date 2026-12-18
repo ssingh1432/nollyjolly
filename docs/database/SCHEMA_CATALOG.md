@@ -1,3 +1,4 @@
+# NollyJolly — Logical Schema Catalogue
 
 **Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
 
