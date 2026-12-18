@@ -82,6 +82,8 @@ Before production:
 - Do not claim a data-residency guarantee without provider evidence.
 - Record the approved provider, region, contract version, review date and owner.
 
+See the [Data Retention and Deletion Schedule](RETENTION_SCHEDULE.md) for the proposed record-by-record matrix.
+
 ## 7. Retention and deletion
 
 The Electronic Commerce Directive, 2082 states that transaction records, invoices, consumer complaints/resolutions and Department inspection/supervision records must be retained for at least five years. Other tax, customs, accounting, employment, warranty, payment, dispute or legal rules may require longer periods.
