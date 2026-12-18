@@ -19,7 +19,7 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 |---|---|---|
 | 1 | Business discovery and MVP scope | **Completed and approved** |
 | 2 | Architecture and technical design | **Completed and approved** |
-| 3 | Database and backend design | **Documentation in progress** |
+| 3 | Database and backend design | **Documentation in progress — no implementation** |
 | 4–17 | Remaining product, implementation, compliance, QA and launch phases | Not started; documentation requirements must be prepared before coding |
 
 Canonical approved records:
@@ -30,9 +30,9 @@ Canonical approved records:
 ## 3. Documentation consolidation stages
 
 1. **Master prompt alignment — completed.** Reconcile the controlling project instructions with approved decisions and the documentation-first rule.
-2. **Business discovery and requirements consolidation — in progress.** Make the approved Phase 1 baseline complete and canonical; reconcile README, master plan and decision register; list unresolved business/legal/provider verification items.
-3. **Architecture and technical documentation consolidation — pending.** Reconcile architecture summaries, topology, infrastructure assumptions, environments, integration boundaries, costs, reliability and deployment direction with the approved architecture document.
-4. **Database and backend design — in progress.** Complete schema/domain model, data dictionary, constraints, RLS, role matrix, API contracts, state machines, jobs/webhooks, storage, migrations, backup/restore and tests. Keep the Phase 3 working branch separate until review.
+2. **Business discovery and requirements consolidation — completed.** Make the approved Phase 1 baseline complete and canonical; reconcile README, master plan and decision register; list unresolved business/legal/provider verification items.
+3. **Architecture and technical documentation consolidation — completed.** Reconcile architecture summaries, topology, infrastructure assumptions, environments, integration boundaries, costs, reliability and deployment direction with the approved architecture document.
+4. **Database and backend design — in progress (documentation only).** Complete schema/domain model, data dictionary, constraints, RLS, role matrix, API contracts, state machines, jobs/webhooks, storage, migrations, backup/restore and tests. Keep the Phase 3 working branch separate until review.
 5. **Security, legal, operations, deployment and testing documentation — pending.** Consolidate security/privacy, Nepal legal validation, operational workflows, incident response, deployment, backup/restore, QA, accessibility, performance and launch readiness.
 6. **Full cross-document audit and final approval — pending.** Check every canonical source, resolve contradictions, verify links and decision traceability, publish an unresolved-items register and obtain explicit approval of the complete documentation set.
 
@@ -40,7 +40,7 @@ Canonical approved records:
 
 1. **Business Discovery & MVP Scope** — products, customers, pricing/margins, suppliers, landed cost, delivery, policies, competitors, budget, KPIs and launch plan. Exit document: `docs/business/DISCOVERY.md`. Completed and approved.
 2. **Architecture & Technical Design** — topology, environments, integrations, cost model, threat model and final decisions. Exit document: `docs/architecture/ARCHITECTURE_DESIGN.md`. Completed and approved.
-3. **Database & Backend Design/Implementation** — PostgreSQL schema, migrations, constraints, RLS, validation, domain services and API contracts. Design is currently documentation-only; implementation remains blocked.
+3. **Database & Backend Design (documentation only)** — logical domain model, ERD, typed data dictionary, constraints/indexes, RLS/permissions, state machines, API contracts, webhook/jobs, storage, migration/seed/backup/rollback strategy and test design. No SQL migrations, database objects or application code are created in this documentation phase.
 4. **Authentication & Accounts** — customer login/recovery, staff roles, permissions and session security.
 5. **Storefront** — responsive home, categories, search, product pages, media and SEO.
 6. **Cart, Checkout & Orders** — server-calculated totals, stock checks, order lifecycle and confirmation.

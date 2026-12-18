@@ -1,0 +1,1200 @@
+# NollyJolly — Core Commerce Data Dictionary
+
+**Phase:** 3 — Database and Backend Design  
+**Status:** Proposed technical design — Business Owner review required  
+**Scope:** Launch-critical relational fields, types, nullability and defaults  
+**Related:** SCHEMA_CATALOG.md, DOMAIN_MODEL.md
+
+> Logical specification only. This is not executable SQL or a migration. Exact provider/legal-dependent fields remain subject to verification.
+
+## 1. Notation and global rules
+
+- **PK** = primary key; **FK** = foreign key; **UQ** = unique; **NN** = NOT NULL.
+- Unless stated otherwise, entity identifiers are UUID; timestamps are timestamptz; timestamps are stored as UTC instants.
+- Nullable means the value may be absent. Required fields must be NOT NULL.
+- Defaults are database defaults only where deterministic. Do not use a default to hide missing business input.
+- Monetary fields use numeric(18,4) and a companion currency_code char(3). API JSON serialises money as decimal strings.
+- Quantities use integer for piece-count stock unless a launch product genuinely requires fractional units; any fractional unit requires explicit owner approval.
+- Status is text with CHECK constraints and application transition validation.
+- Immutable event/ledger tables do not receive updated_at or updated_by.
+- Do not cascade-delete transactional history.
+
+## 2. Identity and access
+
+### profiles
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK; FK auth.users.id |
+| display_name | text | nullable | Customer/staff display name |
+| preferred_language | text | nullable | CHECK ne/en/hi; null means no saved preference |
+| email_display | text | nullable | Display/contact snapshot only; Auth remains identity source |
+| phone_display | text | nullable | Display/contact snapshot only; verification state kept separately |
+| avatar_object_key | text | nullable | Private or approved public object reference |
+| created_at | timestamptz | NN DEFAULT now() | Creation time |
+| updated_at | timestamptz | NN DEFAULT now() | Updated transactionally |
+
+### customer_profiles
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| user_id | uuid | NN | PK/FK profiles.id |
+| customer_state | text | NN DEFAULT 'active' | CHECK active/restricted/closed |
+| marketing_consent_state | text | NN DEFAULT 'unknown' | CHECK unknown/granted/denied/withdrawn |
+| marketing_consent_updated_at | timestamptz | nullable | Consent evidence is also recorded in consent events |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### staff_members
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| user_id | uuid | NN | PK/FK profiles.id |
+| employee_reference | text | nullable | UQ when present |
+| employment_state | text | NN DEFAULT 'invited' | CHECK invited/active/suspended/ended |
+| primary_warehouse_id | uuid | nullable | FK warehouses.id for launch staff scope; future locations are a separate extension |
+| joined_on | date | nullable |  |
+| ended_on | date | nullable | Must not precede joined_on |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### roles
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| role_key | text | NN | UQ; stable machine key |
+| display_name | text | NN | Human-readable |
+| is_system_role | boolean | NN DEFAULT false | Protected roles cannot be deleted through UI |
+| is_active | boolean | NN DEFAULT true |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### permissions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| permission_key | text | NN | UQ; module.resource.action |
+| module_key | text | NN |  |
+| action_key | text | NN |  |
+| description | text | NN |  |
+| created_at | timestamptz | NN DEFAULT now() | Permission catalogue controlled by reviewed schema releases |
+
+### role_permissions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| role_id | uuid | NN | PK part; FK roles.id |
+| permission_id | uuid | NN | PK part; FK permissions.id |
+| granted_by | uuid | nullable | FK profiles.id |
+| granted_at | timestamptz | NN DEFAULT now() |  |
+
+### user_role_assignments
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| user_id | uuid | NN | FK profiles.id |
+| role_id | uuid | NN | FK roles.id |
+| scope_type | text | NN | CHECK own/assigned/location/team/business |
+| scope_id | uuid | nullable | Required for scopes that identify a specific resource |
+| valid_from | timestamptz | NN DEFAULT now() |  |
+| valid_until | timestamptz | nullable | Must be later than valid_from |
+| granted_by | uuid | NN | FK profiles.id |
+| reason | text | NN | Audit rationale |
+
+## 3. Catalogue and pricing
+
+### categories
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| parent_id | uuid | nullable | FK categories.id; cannot equal id; cycles prevented |
+| category_key | text | NN | UQ |
+| is_active | boolean | NN DEFAULT true |  |
+| sort_order | integer | NN DEFAULT 0 |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### category_translations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| category_id | uuid | NN | PK part/FK categories.id |
+| language_code | text | NN | PK part; CHECK ne/en/hi |
+| name | text | NN |  |
+| description | text | nullable |  |
+| seo_title | text | nullable |  |
+| seo_description | text | nullable |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### products
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| product_code | text | NN | UQ internal stable reference |
+| primary_category_id | uuid | NN | FK categories.id; canonical primary category |
+| brand_id | uuid | nullable | FK brands.id |
+| publication_state | text | NN DEFAULT 'draft' | CHECK draft/review/approved/published/unpublished/archived |
+| published_at | timestamptz | nullable | Required when state is published |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### product_translations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| product_id | uuid | NN | PK part/FK products.id |
+| language_code | text | NN | PK part; CHECK ne/en/hi |
+| name | text | NN |  |
+| slug | text | NN | UQ with language_code |
+| short_description | text | nullable |  |
+| description | text | NN |  |
+| seo_title | text | nullable |  |
+| seo_description | text | nullable |  |
+| content_state | text | NN DEFAULT 'draft' | CHECK draft/review/approved |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### product_categories
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| product_id | uuid | NN | PK part/FK products.id |
+| category_id | uuid | NN | PK part/FK categories.id |
+
+### product_variants
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| product_id | uuid | NN | FK products.id |
+| sku | text | NN | UQ |
+| barcode | text | nullable | UQ when present |
+| variant_label | text | NN | Customer-friendly option label |
+| is_active | boolean | NN DEFAULT true |  |
+| fulfilment_mode | text | NN DEFAULT 'stocked' | CHECK stocked/preorder |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### variant_prices
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| currency_code | char(3) | NN DEFAULT 'NPR' | Customer-facing launch currency |
+| selling_price | numeric(18,4) | NN | Must be >= 0 |
+| compare_at_price | numeric(18,4) | nullable | Must be >= selling_price where used |
+| effective_from | timestamptz | NN |  |
+| effective_until | timestamptz | nullable | Later than effective_from |
+| approval_reference | uuid | nullable | FK approval_requests.id where approval required |
+| created_by | uuid | NN | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() | No overlapping active price periods for same variant/currency |
+
+### price_history
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| old_price | numeric(18,4) | nullable | Null only for first price |
+| new_price | numeric(18,4) | NN |  |
+| currency_code | char(3) | NN |  |
+| reason | text | NN |  |
+| source_evidence | jsonb | nullable | Validated reference, not arbitrary executable content |
+| changed_by | uuid | NN | FK profiles.id |
+| approved_by | uuid | nullable | FK profiles.id |
+| effective_at | timestamptz | NN | Append-only |
+
+## 4. Customer and checkout
+
+### customer_addresses
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | NN | FK profiles.id |
+| label | text | NN |  |
+| recipient_name | text | NN |  |
+| phone | text | NN | Verification/contact handling applies |
+| address_line_1 | text | NN |  |
+| address_line_2 | text | nullable |  |
+| municipality | text | NN |  |
+| district | text | NN |  |
+| province | text | nullable |  |
+| postal_code | text | nullable |  |
+| latitude | numeric(9,6) | nullable | Range -90 to 90 |
+| longitude | numeric(9,6) | nullable | Range -180 to 180 |
+| delivery_instructions | text | nullable |  |
+| is_default | boolean | NN DEFAULT false | One default per customer, transactionally maintained |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### carts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_session_hash | text | nullable | Hash only; never raw guest token |
+| status | text | NN DEFAULT 'active' | CHECK active/converted/expired/abandoned |
+| currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| expires_at | timestamptz | NN |  |
+| created_at | timestamptz | NN DEFAULT now() | Exactly one of customer_id or guest_session_hash |
+
+### cart_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| cart_id | uuid | NN | FK carts.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| quantity | integer | NN | CHECK > 0 |
+| added_at | timestamptz | NN DEFAULT now() | UQ cart_id/variant_id |
+
+### checkout_sessions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| cart_id | uuid | NN | FK carts.id |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_contact_snapshot | jsonb | nullable | Validated and minimal |
+| delivery_snapshot | jsonb | NN | Server-validated address snapshot |
+| status | text | NN DEFAULT 'started' | CHECK started/quoted/placing/placed/expired/failed |
+| idempotency_key | text | NN | Unique within actor/operation scope |
+| request_hash | text | NN | Detect same key with different request |
+| expires_at | timestamptz | NN |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+## 5. Inventory
+
+### warehouses
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| warehouse_code | text | NN | UQ |
+| name | text | NN |  |
+| address_snapshot | jsonb | NN | Structured validated address |
+| location_state | text | NN DEFAULT 'active' | CHECK active/inactive/closed |
+| is_active | boolean | NN DEFAULT true |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### inventory_balances
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| variant_id | uuid | NN | PK part/FK product_variants.id |
+| warehouse_id | uuid | NN | PK part/FK warehouses.id |
+| on_hand | integer | NN DEFAULT 0 | CHECK >= 0 |
+| reserved | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
+| damaged | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
+| updated_at | timestamptz | NN DEFAULT now() | Projection; not source of truth |
+
+### inventory_movements
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| warehouse_id | uuid | NN | FK warehouses.id |
+| movement_type | text | NN | CHECK against approved movement catalogue |
+| quantity_delta | integer | NN | Non-zero physical movement |
+| reference_type | text | NN |  |
+| reference_id | uuid | NN | Source record |
+| idempotency_key | text | NN | UQ within movement source scope |
+| actor_type | text | NN | customer/staff/system/provider |
+| actor_id | uuid | nullable |  |
+| reason | text | NN |  |
+| occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
+
+### stock_reservations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | nullable | FK orders.id |
+| checkout_session_id | uuid | nullable | FK checkout_sessions.id |
+| status | text | NN DEFAULT 'active' | CHECK active/consumed/released/expired |
+| idempotency_key | text | NN | UQ |
+| expires_at | timestamptz | NN | Configured based on checkout/payment expiry |
+| created_at | timestamptz | NN DEFAULT now() | Exactly one owner reference |
+| released_at | timestamptz | nullable |  |
+
+### stock_reservation_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| reservation_id | uuid | NN | FK stock_reservations.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| warehouse_id | uuid | NN | FK warehouses.id |
+| quantity | integer | NN | CHECK > 0 |
+| created_at | timestamptz | NN DEFAULT now() | UQ reservation/variant/warehouse |
+
+### stock_reservation_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| reservation_id | uuid | NN | FK stock_reservations.id |
+| event_type | text | NN | created/extended/consumed/released/expired |
+| actor_type | text | NN | customer/staff/system |
+| actor_id | uuid | nullable |  |
+| reason | text | nullable |  |
+| occurred_at | timestamptz | NN DEFAULT now() | Append-only |
+
+## 6. Orders and payments
+
+### orders
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_number | text | NN | UQ human reference; not an access secret |
+| customer_id | uuid | nullable | FK profiles.id; null for guest |
+| guest_contact_snapshot | jsonb | nullable | Required for guest orders; minimised |
+| delivery_address_snapshot | jsonb | NN | Immutable order-time snapshot |
+| currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| subtotal | numeric(18,4) | NN | >= 0 |
+| discount_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
+| tax_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
+| delivery_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
+| other_charges_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
+| grand_total | numeric(18,4) | NN | Reconciles exactly to components |
+| order_status | text | NN | Controlled order state |
+| payment_status | text | NN | Independent payment state |
+| fulfilment_status | text | NN | Independent fulfilment state |
+| placed_at | timestamptz | NN DEFAULT now() |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() | Commercial snapshot fields immutable after placement |
+
+### order_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| product_id | uuid | nullable | Historical reference; snapshot survives catalogue archive |
+| variant_id | uuid | nullable | Historical reference; snapshot survives variant archive |
+| product_name_snapshot | text | NN |  |
+| sku_snapshot | text | NN |  |
+| variant_snapshot | jsonb | NN | Selected options |
+| quantity | integer | NN | CHECK > 0 |
+| unit_price | numeric(18,4) | NN |  |
+| discount_amount | numeric(18,4) | NN DEFAULT 0 |  |
+| tax_amount | numeric(18,4) | NN DEFAULT 0 |  |
+| line_total | numeric(18,4) | NN | Reconciles under documented rounding |
+| currency_code | char(3) | NN | Matches order currency |
+
+### order_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| event_type | text | NN |  |
+| from_state | text | nullable |  |
+| to_state | text | nullable |  |
+| actor_type | text | NN | customer/staff/system/provider |
+| actor_id | uuid | nullable |  |
+| reason | text | nullable |  |
+| correlation_id | uuid | NN |  |
+| occurred_at | timestamptz | NN DEFAULT now() | Append-only |
+
+### payment_attempts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| provider_key | text | NN | cod/esewa/khalti/bank/other approved key |
+| payment_method | text | NN |  |
+| provider_reference | text | nullable | UQ within provider where present |
+| amount | numeric(18,4) | NN | > 0 |
+| currency_code | char(3) | NN | Matches order |
+| status | text | NN | Controlled payment-attempt state |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| expires_at | timestamptz | nullable |  |
+
+### payment_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| payment_attempt_id | uuid | NN | FK payment_attempts.id |
+| provider_key | text | NN |  |
+| provider_event_id | text | NN | UQ provider_key/provider_event_id |
+| event_type | text | NN |  |
+| verified_state | text | NN |  |
+| provider_occurred_at | timestamptz | nullable |  |
+| received_at | timestamptz | NN DEFAULT now() | Immutable |
+| payload_reference | text | nullable | Reference to restricted retained payload |
+
+### refunds
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| payment_attempt_id | uuid | nullable | FK payment_attempts.id |
+| amount | numeric(18,4) | NN | > 0 and within refundable balance |
+| currency_code | char(3) | NN | Matches original payment |
+| reason_code | text | NN |  |
+| status | text | NN | Controlled refund state |
+| requested_by | uuid | NN | FK profiles.id or system actor model |
+| approved_by | uuid | nullable | FK profiles.id |
+| provider_reference | text | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+## 7. Fulfilment and procurement
+
+### shipments
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| courier_provider_id | uuid | nullable | FK courier provider registry |
+| tracking_reference | text | nullable | UQ per provider where present |
+| shipment_status | text | NN | Controlled fulfilment state |
+| dispatched_at | timestamptz | nullable |  |
+| delivered_at | timestamptz | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### shipment_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| shipment_id | uuid | NN | FK shipments.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | NN | > 0; total shipped cannot exceed ordered quantity |
+
+### tracking_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| shipment_id | uuid | NN | FK shipments.id |
+| provider_event_id | text | nullable | UQ per provider when supplied |
+| event_code | text | NN | Provider-neutral mapped code |
+| description | text | NN | Sanitised |
+| occurred_at | timestamptz | nullable | Provider event time |
+| received_at | timestamptz | NN DEFAULT now() | Internal receipt time |
+| source | text | NN | provider/manual |
+| raw_payload_reference | text | nullable | Restricted evidence reference |
+
+### suppliers
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| supplier_code | text | NN | UQ |
+| legal_name | text | NN |  |
+| country_code | char(2) | NN | ISO country |
+| supplier_state | text | NN DEFAULT 'prospect' | Controlled supplier lifecycle |
+| risk_state | text | NN DEFAULT 'unassessed' |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### purchase_orders
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| po_number | text | NN | UQ |
+| supplier_id | uuid | NN | FK suppliers.id |
+| status | text | NN DEFAULT 'draft' | Controlled PO state |
+| currency_code | char(3) | NN | NPR/INR/USD initially |
+| ordered_at | timestamptz | nullable | Set when actually sent/committed |
+| approved_by | uuid | nullable | FK profiles.id |
+| expected_at | date | nullable |  |
+| subtotal | numeric(18,4) | NN DEFAULT 0 |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### purchase_order_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| purchase_order_id | uuid | NN | FK purchase_orders.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| description_snapshot | text | NN |  |
+| quantity_ordered | integer | NN | > 0 |
+| unit_cost | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN | Matches PO |
+
+## 8. Integration and audit essentials
+
+### webhook_inbox
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| provider_key | text | NN |  |
+| provider_event_id | text | NN | UQ provider/event |
+| received_at | timestamptz | NN DEFAULT now() |  |
+| signature_valid | boolean | NN |  |
+| processing_status | text | NN DEFAULT 'received' | received/processing/processed/duplicate/rejected/manual_review |
+| payload_object_key | text | nullable | Restricted storage only |
+| attempt_count | integer | NN DEFAULT 0 | >= 0 |
+| last_error_code | text | nullable | Safe code only |
+
+### outbox_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| event_type | text | NN |  |
+| aggregate_type | text | NN |  |
+| aggregate_id | uuid | NN |  |
+| payload | jsonb | NN | Minimise personal data |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| published_at | timestamptz | nullable |  |
+| attempt_count | integer | NN DEFAULT 0 | >= 0 |
+| idempotency_key | text | NN | UQ |
+
+### background_jobs
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| job_type | text | NN | Allow-listed job type |
+| status | text | NN DEFAULT 'pending' | pending/running/retry/dead_letter/completed/cancelled |
+| run_after | timestamptz | NN DEFAULT now() |  |
+| locked_at | timestamptz | nullable | Lease/claim |
+| attempt_count | integer | NN DEFAULT 0 | >= 0 |
+| idempotency_key | text | NN | UQ |
+| last_error_code | text | nullable | No secrets/stack traces |
+
+### audit_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| actor_type | text | NN | human/worker/provider/ai |
+| actor_id | uuid | nullable |  |
+| action_key | text | NN |  |
+| resource_type | text | NN |  |
+| resource_id | uuid | nullable |  |
+| outcome | text | NN | success/denied/failure |
+| reason | text | nullable |  |
+| before_snapshot | jsonb | nullable | Redacted/minimised |
+| after_snapshot | jsonb | nullable | Redacted/minimised |
+| correlation_id | uuid | NN |  |
+| occurred_at | timestamptz | NN DEFAULT now() | Append-only; no application update/delete |
+
+## 9. Required indexes and uniqueness
+
+At minimum:
+- unique product_variants.sku;
+- unique product_translations(language_code, slug);
+- unique orders.order_number;
+- unique purchase_orders.po_number;
+- unique payment_events(provider_key, provider_event_id);
+- unique webhook_inbox(provider_key, provider_event_id);
+- unique outbox_events.idempotency_key and background_jobs.idempotency_key;
+- unique inventory_balances(variant_id, warehouse_id);
+- unique cart_items(cart_id, variant_id);
+- unique role_permissions(role_id, permission_id);
+- partial unique index for one primary category per product;
+- indexes for customer order history, active reservations by expiry, warehouse/variant balance, pending outbox/jobs, order status queues, payment reconciliation and shipment tracking.
+
+Additional indexes require a documented query path and query-plan evidence. Do not over-index write-heavy ledger/event tables.
+
+## 10. Decisions that remain open
+
+Exact tax/invoice fields, retention durations, staff role catalogue, provider-specific identifiers, courier data mapping, supplier/importer evidence, currency rounding and fractional quantity needs must be confirmed before migration design. These are not safe to invent.
+
+
+## 11. Additional launch-support tables
+
+These tables support the approved launch operating model. Where a provider/legal decision is still open, the field is a proposed logical field and must be validated before migration approval.
+
+### product_attribute_definitions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| category_id | uuid | NN | FK categories.id |
+| attribute_key | text | NN | Unique within category |
+| label | text | NN | Customer/admin label |
+| data_type | text | NN | CHECK text/number/boolean/option/multi_option |
+| unit_code | text | nullable | Controlled unit catalogue |
+| is_variant_defining | boolean | NN DEFAULT false |  |
+| is_filterable | boolean | NN DEFAULT false |  |
+| is_required | boolean | NN DEFAULT false |  |
+| validation_rules | jsonb | NN DEFAULT '{}' | Strictly validated schema, never executable code |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### product_attribute_values
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| product_id | uuid | NN | FK products.id |
+| attribute_definition_id | uuid | NN | FK product_attribute_definitions.id |
+| value_text | text | nullable |  |
+| value_numeric | numeric(18,4) | nullable |  |
+| value_boolean | boolean | nullable |  |
+| value_json | jsonb | nullable | For validated option structures only |
+| updated_at | timestamptz | NN DEFAULT now() | Exactly one typed value field is populated |
+
+### variant_attribute_values
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| attribute_definition_id | uuid | NN | FK definition; must be variant-defining |
+| value_text | text | nullable |  |
+| value_numeric | numeric(18,4) | nullable |  |
+| value_boolean | boolean | nullable |  |
+| value_json | jsonb | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() | Exactly one typed value field; unique variant/definition |
+
+### product_media
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| product_id | uuid | NN | FK products.id |
+| variant_id | uuid | nullable | FK product_variants.id; if set, variant belongs to product |
+| object_key | text | NN | Opaque storage key; UQ |
+| media_type | text | NN | image/video/document allow-list |
+| alt_text | text | NN | Accessible text in language-specific media metadata |
+| sort_order | integer | NN DEFAULT 0 |  |
+| publication_state | text | NN DEFAULT 'quarantine' | quarantine/approved/published/rejected |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### size_chart_templates
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| category_id | uuid | NN | FK categories.id |
+| chart_name | text | NN |  |
+| measurement_subject | text | NN | body or garment |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### size_chart_versions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| template_id | uuid | NN | FK size_chart_templates.id |
+| version_number | integer | NN | > 0; unique per template |
+| unit_code | text | NN DEFAULT 'cm' | Approved unit |
+| publication_state | text | NN DEFAULT 'draft' | draft/review/published/retired |
+| published_at | timestamptz | nullable | Required when published |
+| created_at | timestamptz | NN DEFAULT now() | Published version immutable |
+
+### size_chart_measurements
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| chart_version_id | uuid | NN | FK size_chart_versions.id |
+| measurement_key | text | NN | Unique within chart version |
+| label | text | NN |  |
+| sort_order | integer | NN DEFAULT 0 |  |
+
+### size_chart_values
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| chart_version_id | uuid | NN | FK size_chart_versions.id |
+| measurement_id | uuid | NN | FK size_chart_measurements.id |
+| size_label | text | NN |  |
+| minimum_value | numeric(8,2) | nullable |  |
+| maximum_value | numeric(8,2) | nullable |  |
+| nominal_value | numeric(8,2) | nullable | At least one value required; min <= max |
+| created_at | timestamptz | NN DEFAULT now() | Unique chart/size/measurement |
+
+### product_size_chart_assignments
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| product_id | uuid | NN | PK/FK products.id |
+| chart_version_id | uuid | NN | FK size_chart_versions.id |
+| override_state | text | NN DEFAULT 'category_default' | category_default/product_override |
+| assigned_by | uuid | NN | FK profiles.id |
+| assigned_at | timestamptz | NN DEFAULT now() |  |
+
+## 12. Pricing, promotion and discount tables
+
+### promotion_campaigns
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| campaign_key | text | NN | UQ |
+| status | text | NN DEFAULT 'draft' | draft/review/approved/scheduled/active/paused/expired/cancelled |
+| starts_at | timestamptz | NN |  |
+| ends_at | timestamptz | NN | > starts_at |
+| discount_type | text | NN | fixed/percentage/bundle/shipping |
+| discount_value | numeric(18,4) | NN | Non-negative; capped by rule |
+| budget_cap | numeric(18,4) | nullable |  |
+| approval_reference | uuid | nullable | Required before activation |
+| created_by | uuid | NN | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### coupons
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| promotion_id | uuid | NN | FK promotion_campaigns.id |
+| code_hash | text | NN | UQ; raw redeemable code not stored |
+| usage_limit | integer | nullable | > 0 when set |
+| per_customer_limit | integer | nullable | > 0 when set |
+| is_active | boolean | NN DEFAULT true |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### coupon_redemptions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| coupon_id | uuid | NN | FK coupons.id |
+| order_id | uuid | NN | FK orders.id |
+| customer_id | uuid | nullable | FK profiles.id; guest reference handled separately |
+| redeemed_at | timestamptz | NN DEFAULT now() | Transactionally enforce usage limits |
+
+### order_promotions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| promotion_id | uuid | NN | FK promotion_campaigns.id |
+| coupon_id | uuid | nullable | FK coupons.id |
+| discount_amount | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN | Matches order |
+| rule_snapshot | jsonb | NN | Immutable applied-rule snapshot |
+
+## 13. Supplier, receipt and landed-cost tables
+
+### supplier_contacts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| supplier_id | uuid | NN | FK suppliers.id |
+| name | text | NN |  |
+| role | text | nullable |  |
+| email | text | nullable |  |
+| phone | text | nullable |  |
+| is_primary | boolean | NN DEFAULT false |  |
+
+### supplier_documents
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| supplier_id | uuid | NN | FK suppliers.id |
+| document_type | text | NN |  |
+| object_key | text | NN | Private object key |
+| issued_on | date | nullable |  |
+| expires_on | date | nullable |  |
+| verification_state | text | NN DEFAULT 'pending' | pending/verified/rejected/expired |
+| verified_by | uuid | nullable | FK profiles.id |
+| verified_at | timestamptz | nullable |  |
+
+### supplier_products
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| supplier_id | uuid | NN | FK suppliers.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| supplier_sku | text | nullable |  |
+| minimum_order_quantity | integer | nullable | > 0 |
+| lead_time_days | integer | nullable | >= 0 |
+| quoted_cost | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN | NPR/INR/USD initially |
+| valid_from | date | NN |  |
+| valid_until | date | nullable | >= valid_from |
+
+### goods_receipts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| purchase_order_id | uuid | NN | FK purchase_orders.id |
+| warehouse_id | uuid | NN | FK warehouses.id |
+| received_at | timestamptz | NN DEFAULT now() |  |
+| received_by | uuid | NN | FK profiles.id |
+| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/accepted/disputed/closed |
+
+### goods_receipt_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| goods_receipt_id | uuid | NN | FK goods_receipts.id |
+| purchase_order_item_id | uuid | NN | FK purchase_order_items.id |
+| quantity_received | integer | NN | >= 0 |
+| quantity_accepted | integer | NN DEFAULT 0 | >= 0 |
+| quantity_damaged | integer | NN DEFAULT 0 | >= 0 |
+| quantity_rejected | integer | NN DEFAULT 0 | >= 0 |
+| inspection_notes | text | nullable | accepted+damaged+rejected <= received |
+
+### landed_cost_batches
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| purchase_order_id | uuid | NN | FK purchase_orders.id |
+| currency_code | char(3) | NN | Reporting/allocation currency |
+| allocation_method | text | NN | value/weight/quantity/manual |
+| status | text | NN DEFAULT 'draft' | draft/review/approved/posted |
+| approved_by | uuid | nullable | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### landed_cost_expenses
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| batch_id | uuid | NN | FK landed_cost_batches.id |
+| expense_type | text | NN | freight/customs/insurance/tax/handling/other |
+| amount | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN | Original expense currency |
+| source_reference | text | nullable | Invoice/reference |
+| evidence_object_key | text | nullable | Private evidence |
+| fx_rate | numeric(18,8) | nullable | Required when converted |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### landed_cost_allocations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| landed_cost_expense_id | uuid | NN | FK landed_cost_expenses.id |
+| purchase_order_item_id | uuid | NN | FK purchase_order_items.id |
+| allocated_amount | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN | Allocation currency |
+| allocation_basis | numeric(18,6) | NN | >= 0; records basis used |
+| created_at | timestamptz | NN DEFAULT now() | Batch totals reconcile to source expenses |
+
+## 14. Delivery, returns and COD
+
+### courier_providers
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| provider_key | text | NN | UQ |
+| display_name | text | NN |  |
+| status | text | NN DEFAULT 'inactive' | inactive/testing/active/suspended |
+| capabilities | jsonb | NN DEFAULT '{}' | Only verified capabilities |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### delivery_zones
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| zone_key | text | NN | UQ |
+| name | text | NN |  |
+| coverage_definition | jsonb | NN | Versioned validated coverage |
+| is_active | boolean | NN DEFAULT true |  |
+| effective_from | timestamptz | NN |  |
+| effective_until | timestamptz | nullable |  |
+
+### return_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| customer_id | uuid | nullable | FK profiles.id; guest verification handled by capability |
+| reason_code | text | NN | Controlled reason catalogue |
+| description | text | NN | Customer claim |
+| status | text | NN DEFAULT 'requested' | Controlled return state |
+| requested_at | timestamptz | NN DEFAULT now() |  |
+| reviewed_by | uuid | nullable | FK profiles.id |
+
+### return_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| return_request_id | uuid | NN | FK return_requests.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | NN | > 0; not greater than remaining eligible quantity |
+| requested_remedy | text | NN | refund/exchange/repair/other lawful remedy |
+| condition_report | text | nullable |  |
+
+### return_inspections
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| return_item_id | uuid | NN | FK return_items.id |
+| inspected_by | uuid | NN | FK profiles.id |
+| condition | text | NN | Controlled condition catalogue |
+| findings | text | NN |  |
+| evidence_object_keys | jsonb | NN DEFAULT '[]' | Private object references |
+| inspected_at | timestamptz | NN DEFAULT now() | Append-only |
+
+### cod_remittances
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| shipment_id | uuid | NN | FK shipments.id |
+| courier_provider_id | uuid | NN | FK courier_providers.id |
+| expected_amount | numeric(18,4) | NN | >= 0 |
+| received_amount | numeric(18,4) | nullable |  |
+| currency_code | char(3) | NN | Matches order |
+| status | text | NN DEFAULT 'expected' | expected/collected/remitted/received/reconciled/disputed |
+| settled_at | timestamptz | nullable |  |
+
+## 15. Customer consent and notification records
+
+### customer_consent_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_reference | text | nullable | Opaque reference for guest consent |
+| consent_type | text | NN | Specific purpose/channel |
+| decision | text | NN | granted/denied/withdrawn |
+| policy_version | text | NN | Notice/policy shown |
+| source | text | NN | web/checkout/account/support |
+| captured_at | timestamptz | NN DEFAULT now() | Append-only; one actor/customer/guest context required |
+
+### notification_preferences
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | NN | FK profiles.id |
+| channel | text | NN | email/sms/whatsapp/push |
+| message_type | text | NN | transactional/security/marketing |
+| language_code | text | NN | ne/en/hi |
+| frequency | text | NN DEFAULT 'immediate' | immediate/daily/weekly/disabled where suitable |
+| quiet_hours | jsonb | nullable | Validated local-time range and timezone |
+| enabled | boolean | NN DEFAULT true | Marketing opt-out and essential message rules are distinct |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
+### notification_outbox
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | nullable | FK profiles.id |
+| recipient_snapshot | jsonb | NN | Minimise and protect contact data |
+| channel | text | NN |  |
+| template_key | text | NN | Approved template |
+| language_code | text | NN | ne/en/hi |
+| message_class | text | NN | transactional/security/marketing |
+| status | text | NN DEFAULT 'pending' | pending/scheduled/sending/sent/failed/cancelled |
+| dedupe_key | text | NN | UQ |
+| scheduled_at | timestamptz | NN DEFAULT now() |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### notification_attempts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| notification_id | uuid | NN | FK notification_outbox.id |
+| provider_key | text | NN |  |
+| provider_message_id | text | nullable |  |
+| status | text | NN | accepted/delivered/failed/unknown |
+| failure_code | text | nullable | Safe code only |
+| attempted_at | timestamptz | NN DEFAULT now() | Append-only |
+
+
+
+## 16. Additional customer and order-control records
+
+### brands
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| name | text | NN |  |
+| slug | text | NN | UQ |
+| website_url | text | nullable | Validated URL |
+| verification_state | text | NN DEFAULT 'unverified' | unverified/verified/disputed |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### guest_order_access_tokens
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| token_hash | text | NN | UQ; raw token never stored |
+| purpose | text | NN | view_order/request_support/request_change |
+| verified_channel | text | NN | email/phone |
+| issued_at | timestamptz | NN DEFAULT now() |  |
+| expires_at | timestamptz | NN |  |
+| last_used_at | timestamptz | nullable |  |
+| revoked_at | timestamptz | nullable | Revoke on suspicious use or customer request |
+
+### order_change_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| requester_customer_id | uuid | nullable | FK profiles.id; guest uses verified capability |
+| request_type | text | NN | cancel/address_change/contact_change/quantity_change/other |
+| requested_change | jsonb | NN | Strictly validated allow-listed fields |
+| reason | text | NN |  |
+| status | text | NN DEFAULT 'requested' | requested/under_review/approved/rejected/executed/expired |
+| reviewed_by | uuid | nullable | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| resolved_at | timestamptz | nullable | Approval is distinct from execution |
+
+### order_documents
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | NN | FK orders.id |
+| document_type | text | NN | invoice/receipt/credit_note/dispatch_note/other |
+| document_number | text | nullable | Unique within legally defined document series |
+| document_state | text | NN DEFAULT 'draft' | draft/issued/voided/superseded |
+| object_key | text | nullable | Private generated document |
+| currency_code | char(3) | NN |  |
+| totals_snapshot | jsonb | NN | Immutable issued values |
+| issued_at | timestamptz | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() | Invoice numbering/tax fields subject to Nepal accountant/legal approval |
+
+### delivery_rate_rules
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| delivery_zone_id | uuid | NN | FK delivery_zones.id |
+| rule_key | text | NN |  |
+| fee_amount | numeric(18,4) | NN | >= 0 |
+| currency_code | char(3) | NN DEFAULT 'NPR' |  |
+| free_delivery_minimum | numeric(18,4) | nullable | Owner-approved threshold |
+| effective_from | timestamptz | NN |  |
+| effective_until | timestamptz | nullable |  |
+| approval_reference | uuid | nullable | FK approval_requests.id |
+| is_active | boolean | NN DEFAULT false | Activate only after owner approval |
+
+### preorder_rules
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| variant_id | uuid | NN | FK product_variants.id |
+| maximum_preorder_quantity | integer | NN | > 0; owner-approved cap |
+| supplier_product_id | uuid | NN | FK supplier_products.id; validated supplier quote/availability |
+| purchase_order_id | uuid | nullable | FK purchase_orders.id when a binding approved PO exists |
+| expected_availability_date | date | nullable | Estimate, not guaranteed promise |
+| customer_terms_version | text | NN |  |
+| status | text | NN DEFAULT 'draft' | draft/review/approved/active/paused/closed |
+| approved_by | uuid | nullable | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() | No preorder sale before approval |
+
+### preorder_allocations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| preorder_rule_id | uuid | NN | FK preorder_rules.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | NN | > 0 |
+| status | text | NN DEFAULT 'reserved' | reserved/confirmed/fulfilled/cancelled |
+| created_at | timestamptz | NN DEFAULT now() | Enforce approved quantity cap transactionally |
+
+
+
+## 17. Additional access, inventory and operational control tables
+
+### user_permission_overrides
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| user_id | uuid | NN | FK profiles.id |
+| permission_id | uuid | NN | FK permissions.id |
+| effect | text | NN | allow/deny |
+| scope_type | text | NN | own/assigned/location/team/business |
+| scope_id | uuid | nullable | Scope target where required |
+| reason | text | NN |  |
+| approved_by | uuid | NN | FK profiles.id |
+| valid_from | timestamptz | NN DEFAULT now() |  |
+| valid_until | timestamptz | NN | Temporary override must expire |
+
+### approval_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| action_type | text | NN | Allow-listed consequential action |
+| resource_type | text | NN |  |
+| resource_id | uuid | nullable |  |
+| requested_by | uuid | NN | FK profiles.id |
+| assigned_approver_id | uuid | nullable | FK profiles.id |
+| status | text | NN DEFAULT 'pending' | pending/approved/rejected/expired/cancelled/executed |
+| reason | text | NN |  |
+| payload_snapshot | jsonb | NN | Immutable requested values |
+| expires_at | timestamptz | nullable |  |
+| created_at | timestamptz | NN DEFAULT now() |  |
+| resolved_at | timestamptz | nullable |  |
+
+### approval_decisions
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| approval_request_id | uuid | NN | FK approval_requests.id |
+| decided_by | uuid | NN | FK profiles.id |
+| decision | text | NN | approved/rejected |
+| reason | text | NN |  |
+| decided_at | timestamptz | NN DEFAULT now() | Append-only; requester/approver separation enforced |
+
+### stock_counts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| warehouse_id | uuid | NN | FK warehouses.id |
+| status | text | NN DEFAULT 'draft' | draft/in_progress/submitted/approved/rejected/closed |
+| started_at | timestamptz | nullable |  |
+| completed_at | timestamptz | nullable |  |
+| approved_by | uuid | nullable | FK profiles.id |
+| created_by | uuid | NN | FK profiles.id |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### stock_count_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| stock_count_id | uuid | NN | FK stock_counts.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| system_quantity | integer | NN | Snapshot at count start |
+| counted_quantity | integer | nullable | Entered count |
+| variance | integer | nullable | Derived; adjustment requires approval |
+| notes | text | nullable | UQ stock_count/variant |
+
+### stock_transfers
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| from_warehouse_id | uuid | NN | FK warehouses.id |
+| to_warehouse_id | uuid | NN | FK warehouses.id; must differ from source |
+| status | text | NN DEFAULT 'draft' | draft/requested/approved/dispatched/partially_received/received/disputed/cancelled |
+| requested_by | uuid | NN | FK profiles.id |
+| approved_by | uuid | nullable | FK profiles.id |
+| dispatched_at | timestamptz | nullable |  |
+| received_at | timestamptz | nullable |  |
+
+### stock_transfer_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| transfer_id | uuid | NN | FK stock_transfers.id |
+| variant_id | uuid | NN | FK product_variants.id |
+| quantity_requested | integer | NN | > 0 |
+| quantity_dispatched | integer | NN DEFAULT 0 | >= 0 |
+| quantity_received | integer | NN DEFAULT 0 | >= 0 and <= dispatched |
+
+### refund_items
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| refund_id | uuid | NN | FK refunds.id |
+| order_item_id | uuid | NN | FK order_items.id |
+| quantity | integer | nullable | Required for quantity-based remedy |
+| amount | numeric(18,4) | NN | >= 0 |
+| created_at | timestamptz | NN DEFAULT now() | Prevent item-level over-refund transactionally |
+
+### integration_accounts
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| provider_key | text | NN |  |
+| environment | text | NN | development/staging/production |
+| status | text | NN DEFAULT 'inactive' | inactive/testing/active/suspended/revoked |
+| credential_reference | text | NN | Reference to external secret manager; no raw secret |
+| approved_scope | jsonb | NN DEFAULT '{}' | Approved data/action scope |
+| created_at | timestamptz | NN DEFAULT now() | Unique provider/environment |
+
+### idempotency_records
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| scope_key | text | NN | Actor/operation scope |
+| idempotency_key | text | NN | Unique within scope |
+| request_hash | text | NN | Same key with different request hash returns conflict |
+| result_reference | text | nullable |  |
+| status | text | NN DEFAULT 'processing' | processing/completed/failed |
+| expires_at | timestamptz | NN | Retention/cleanup policy |
+| created_at | timestamptz | NN DEFAULT now() |  |
+
+### complaint_cases
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_id | uuid | nullable | FK orders.id |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_contact_reference | text | nullable | Opaque verified guest reference, not raw contact data |
+| category | text | NN |  |
+| priority | text | NN DEFAULT 'normal' | low/normal/high/urgent |
+| status | text | NN DEFAULT 'open' | open/assigned/waiting_customer/under_review/resolved/closed |
+| assigned_to | uuid | nullable | FK profiles.id |
+| opened_at | timestamptz | NN DEFAULT now() |  |
+| closed_at | timestamptz | nullable | At least customer, guest reference or order context required |
+
+### warranty_cases
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| order_item_id | uuid | NN | FK order_items.id |
+| customer_id | uuid | nullable | FK profiles.id |
+| supplier_id | uuid | nullable | FK suppliers.id |
+| warranty_reference | text | nullable |  |
+| warranty_terms_snapshot | jsonb | NN | Terms at sale time |
+| status | text | NN DEFAULT 'opened' | opened/under_review/approved/rejected/repair/replacement/resolved/closed |
+| opened_at | timestamptz | NN DEFAULT now() |  |
+
+### data_subject_requests
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| customer_id | uuid | nullable | FK profiles.id |
+| guest_reference | text | nullable | Opaque verified guest reference when requester has no account |
+| request_type | text | NN | access/correction/deletion/export/objection/other |
+| status | text | NN DEFAULT 'received' | received/identity_check/under_review/approved/rejected/processing/completed |
+| received_at | timestamptz | NN DEFAULT now() |  |
+| verified_at | timestamptz | nullable |  |
+| completed_at | timestamptz | nullable |  |
+| decision_reason | text | nullable | Legal retention/exception reason where relevant |
+
