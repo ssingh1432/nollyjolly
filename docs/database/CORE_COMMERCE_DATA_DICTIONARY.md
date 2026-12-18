@@ -104,7 +104,6 @@
 | id | uuid | NN | PK |
 | parent_id | uuid | nullable | FK categories.id; cannot equal id; cycles prevented |
 | category_key | text | NN | UQ |
-| slug | text | NN | UQ per language only if slug is stored here; otherwise translation table |
 | is_active | boolean | NN DEFAULT true |  |
 | sort_order | integer | NN DEFAULT 0 |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -126,6 +125,7 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | product_code | text | NN | UQ internal stable reference |
+| primary_category_id | uuid | NN | FK categories.id; canonical primary category |
 | brand_id | uuid | nullable | FK brands.id |
 | publication_state | text | NN DEFAULT 'draft' | CHECK draft/review/approved/published/unpublished/archived |
 | published_at | timestamptz | nullable | Required when state is published |
@@ -270,7 +270,7 @@
 | warehouse_id | uuid | NN | PK part/FK warehouses.id |
 | on_hand | integer | NN DEFAULT 0 | CHECK >= 0 |
 | reserved | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
-| damaged | integer | NN DEFAULT 0 | CHECK >= 0 and <= on_hand |
+| damaged | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
 | updated_at | timestamptz | NN DEFAULT now() | Projection; not source of truth |
 
 ### inventory_movements
@@ -310,6 +310,17 @@
 | warehouse_id | uuid | NN | FK warehouses.id |
 | quantity | integer | NN | CHECK > 0 |
 | created_at | timestamptz | NN DEFAULT now() | UQ reservation/variant/warehouse |
+
+### stock_reservation_events
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| reservation_id | uuid | NN | FK stock_reservations.id |
+| event_type | text | NN | created/extended/consumed/released/expired |
+| actor_type | text | NN | customer/staff/system |
+| actor_id | uuid | nullable |  |
+| reason | text | nullable |  |
+| occurred_at | timestamptz | NN DEFAULT now() | Append-only |
 
 ## 6. Orders and payments
 
