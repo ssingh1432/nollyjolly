@@ -86,6 +86,17 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 | size_chart_values | id, chart_version_id, size_label, measurement_id, minimum_value, maximum_value, nominal_value | unique chart/size/measurement; range checks | Size values |
 | product_size_chart_assignments | product_id, chart_version_id, override_state | product PK; explicit chosen chart | Product chart assignment |
 
+### Pricing and promotions
+
+| Table | Key columns and types | Constraints / relationships | Purpose |
+|---|---|---|---|
+| variant_prices | id uuid, variant_id uuid, currency_code char(3), selling_price numeric(18,4), compare_at_price numeric(18,4) null, effective_from timestamptz, effective_until timestamptz null, approval_reference uuid null | no overlapping effective price periods for same variant/currency; approved change reference | Current and scheduled approved prices |
+| price_history | id uuid, variant_id uuid, old_price numeric(18,4) null, new_price numeric(18,4), currency_code char(3), reason text, changed_by uuid, approved_by uuid null, effective_at timestamptz | append-only; link to approval where required | Price audit history |
+| promotion_campaigns | id uuid, campaign_key text, status text, starts_at timestamptz, ends_at timestamptz, discount_type text, discount_value numeric(18,4), budget_cap numeric(18,4) null, approval_reference uuid | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
+| coupons | id uuid, promotion_id uuid, code_hash text, usage_limit integer null, per_customer_limit integer null, is_active boolean | unique code hash; usage limits enforced transactionally | Coupon codes; raw secret code is not stored |
+| coupon_redemptions | id uuid, coupon_id uuid, order_id uuid, customer_id uuid null, redeemed_at timestamptz | usage limits and idempotency enforced | Coupon usage history |
+| order_promotions | id uuid, order_id uuid, promotion_id uuid, coupon_id uuid null, discount_amount numeric(18,4), currency_code char(3), rule_snapshot jsonb | immutable order-time snapshot | Applied promotion and discount allocation |
+
 Product variants must not carry independent free-text prices that can drift from the approved pricing model. Current price is resolved from pricing records and snapshotted into orders.
 
 ## 6. Supplier and procurement tables
@@ -141,9 +152,11 @@ Every balance change must occur in the same transaction as its inventory movemen
 | order_items | id, order_id, product_id nullable, variant_id nullable, product/name/SKU/variant snapshots, quantity, unit/discount/tax/line totals | positive quantity; preserve snapshot even if catalogue changes | Purchased item snapshot |
 | order_events | id, order_id, event_type, from_state, to_state, actor_type, actor_id, reason, occurred_at | append-only timeline | Order history |
 | payment_attempts | id, order_id, provider_key, payment_method, provider_reference, amount, currency_code, status, created_at, expires_at | unique provider reference when present; amount/currency reconciles to order | Payment attempt |
-| payment_events | id, payment_attempt_id, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider/event identity; immutable | Verified provider event history |
+| payment_events | id, payment_attempt_id, provider_key, provider_event_id, event_type, verified_state, provider_occurred_at, received_at, payload_reference | unique provider_key/provider_event_id; immutable | Verified provider event history |
 | refunds | id, order_id, payment_attempt_id nullable, amount, currency_code, reason_code, status, requested_by, approved_by, provider_reference | amount within refundable balance; approval policy | Refund request/execution |
 | refund_items | id, refund_id, order_item_id, quantity nullable, amount | item/order consistency; transactional over-refund prevention | Item refund allocation |
+| courier_providers | id, provider_key, display_name, status, capabilities jsonb | unique provider key; capabilities verified before activation | Approved courier registry |
+| delivery_zones | id, zone_key, name, coverage_definition jsonb, is_active | unique zone key; coverage versioned and verified | Delivery serviceability zones |
 | shipments | id, order_id, courier_provider_id nullable, tracking_reference, shipment_status, dispatched_at, delivered_at | order FK; unique provider tracking reference when present | Shipment |
 | shipment_items | id, shipment_id, order_item_id, quantity | cannot exceed ordered/unshipped quantity | Shipment contents |
 | tracking_events | id, shipment_id, provider_event_id, event_code, description, occurred_at, received_at, source | deduplicate provider events; append-only | Courier timeline |
@@ -199,6 +212,47 @@ Every index must have a known query/use case and be reviewed against write overh
 - Product removal means unpublish/archive where historical orders reference it.
 - Storage objects are deleted only after reference, retention and legal-hold checks.
 - Retention durations require a Nepal legal/accounting schedule; do not invent statutory periods.
+
+## 14. Open schema decisions
+
+1. Currency-specific precision and rounding.
+2. Whether launch products require fractional quantities; default to integer units if not.
+3. Exact staff permission catalogue and location scope.
+4. Final state enumerations.
+5. Whether typed attribute-value tables meet all launch filter requirements.
+6. SKU/barcode generation standards.
+7. Invoice/tax document model after accountant review.
+8. Importer-of-record and landed-cost source-document requirements.
+9. Data retention schedule and legal holds.
+10. Supabase region, plan, exposed-schema grants and PITR availability.
+
+
+
+## 14. Future capability extension catalogue
+
+These are planned module-level entity groups, not launch tables. Each requires a detailed data dictionary, access model, workflow and release approval before implementation.
+
+| Capability group | Planned logical records | Related approved requirements |
+|---|---|---|
+| Reviews, ratings and Q&A | product_reviews, review_media, product_questions, product_answers, helpful_votes, moderation_cases | DB-215, DB-226, DB-227 |
+| Wishlists and comparison | wishlists, wishlist_items, wishlist_shares, saved_product_alerts, comparison_sessions | DB-209, DB-228, DB-229 |
+| Bundles and kits | product_bundles, bundle_versions, bundle_components, bundle_price_snapshots | DB-210 |
+| Gift cards, store credit and gift orders | gift_instruments, gift_transactions, gift_order_details, gift_messages, gift_redemptions | DB-211, DB-230 |
+| Subscriptions and recurring orders | subscriptions, subscription_items, subscription_events, renewal_attempts | DB-212 |
+| Referrals and loyalty | referral_codes, referral_events, referral_rewards, reward_accounts, reward_transactions, loyalty_tiers | DB-201, DB-213 |
+| Feedback and surveys | surveys, survey_questions, survey_responses, feedback_cases | DB-214 |
+| Customer community and live assistance | conversations, conversation_messages, handoff_events, customer_ugc, moderation_actions | DB-215, DB-216 |
+| Household/shared shopping | households, household_members, shared_lists, shared_list_items, invitations | DB-217 |
+| Customer retention and personalisation | customer_segments, campaign_definitions, campaign_recipients, personalisation_preferences, experiments, suppression_records | DB-205, DB-206, DB-222 |
+| Search and recommendations | search_events, recommendation_events, product_impressions, ranking_experiments | DB-203, DB-204 |
+| Fraud/risk governance | risk_assessments, risk_signals, investigations, customer_appeals | DB-202 |
+| AI governance | ai_agents, agent_permissions, agent_runs, agent_tool_calls, agent_approvals, evaluation_results, provider_cost_events | DB-171–DB-200 |
+| Business/enterprise operations | accounting journals, expenses, payroll, HR, contracts, compliance registers, fleet, projects, tasks, knowledge and document records | DB-063–DB-107, DB-119–DB-170 |
+| Multi-location operations | locations, location_assignments, stock_transfer_extensions, location_service_areas | DB-088, DB-092 and later expansion |
+
+Future records reuse shared identity, permissions, approvals, audit, storage, notification and integration controls. Their presence in this catalogue does not authorise implementation.
+
+## 15. Explicit unresolved schema choices
 
 ## 14. Open schema decisions
 
