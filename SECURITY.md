@@ -33,6 +33,8 @@ This is the project-wide security summary. It is a navigation document; detailed
 
 Define encrypted backup scope, retention, independent access, recovery objectives and restore tests in the database/operations specifications. A backup success indicator is not proof of recoverability. Test restoration and reconcile orders, payments, inventory and object references. Document containment, credential revocation, evidence preservation, recovery and customer/legal notification paths.
 
+See also [Threat Model](docs/security/THREAT_MODEL.md), [Data Governance](docs/privacy/DATA_GOVERNANCE.md), [Incident Response](docs/operations/INCIDENT_RESPONSE.md), [Backup/Restore](docs/operations/BACKUP_RESTORE.md) and [Provider Due Diligence](docs/operations/PROVIDER_DUE_DILIGENCE.md).
+
 ## Production release gate
 
 No production release until access control, RLS, secrets handling, payment integrity, webhook replay protection, backup/restore, dependency review, incident response, performance and core abuse cases are tested and documented. Nepal legal/privacy obligations and provider contracts require qualified review.
