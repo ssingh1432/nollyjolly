@@ -42,6 +42,12 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Nepal legal/compliance checklist](docs/compliance/NEPAL_CHECKLIST.md)
 - [Deployment planning](DEPLOYMENT.md)
 - [Operations runbook](docs/operations/RUNBOOK.md)
+- [Security threat model](docs/security/THREAT_MODEL.md)
+- [Data governance and privacy design](docs/privacy/DATA_GOVERNANCE.md)
+- [Incident response plan](docs/operations/INCIDENT_RESPONSE.md)
+- [Backup and disaster recovery](docs/operations/BACKUP_RESTORE.md)
+- [Test strategy](docs/testing/TEST_STRATEGY.md)
+- [Release and launch readiness](docs/operations/RELEASE_READINESS.md)
 
 The detailed subject document is the source of truth. Short summaries elsewhere should link to it rather than repeat and drift.
 
