@@ -176,100 +176,126 @@ Policy classes:
 - **WORKER:** no direct anon/customer access; exact server/worker identity and job scope only.
 - **PRIVATE:** non-exposed schema, no direct Data API access; specific server operation only.
 
-| Table | Policy class | Intended access outcome |
+| Table | Policy class | Direct client grants | Authorised access path / operation scope |
 |---|---|---|
-| profiles | OWN | Own profile read; update only whitelisted display/preference fields; verified email/phone changes use Auth verification workflow |
-| customer_profiles | OWN-SRV | Own safe summary; consent/state changes through validated server operations |
-| staff_members | STAFF | Own minimal employment/access summary; HR/owner access requires explicit permission |
-| roles | FIN/SEC | Owner/delegated access administrator only; no self-role management |
-| permissions | STAFF | Read permission catalogue only through authorised admin interface; no direct grants |
-| role_permissions | FIN/SEC | Owner/delegated permission administrator; immutable/audited changes |
-| user_role_assignments | FIN/SEC | Owner/delegated permission administrator; users cannot grant/revoke themselves |
-| categories | PUB | Active/published category rows only |
-| category_translations | PUB | Translations for active/published categories only |
-| products | PUB | Published products only; drafts/unpublished products hidden |
-| product_translations | PUB | Approved translations attached to published products only |
-| product_categories | PUB | Links only for published products and active categories |
-| product_variants | PUB | Active variants of published products; no internal supplier or stock-cost fields |
-| variant_prices | PUB | Current approved effective customer-facing price only; future/private prices hidden |
-| price_history | FIN/SEC | Owner/authorised pricing or finance users only |
-| customer_addresses | OWN-SRV | Own address list; create/edit/delete through server validation and address ownership checks |
-| carts | OWN-SRV | Own cart or valid guest capability; no cross-customer access |
-| cart_items | OWN-SRV | Access only through owning cart; quantity writes via server |
-| checkout_sessions | PRIVATE | Checkout server only; contains transient guest/contact/delivery state |
-| warehouses | STAFF | Inventory staff and owner only; no public warehouse detail |
-| inventory_balances | STAFF | Base table is not directly customer-readable; public availability is served only through a safe endpoint or restricted projection without exact quantities; staff sees exact quantity within warehouse scope |
-| inventory_movements | STAFF | Inventory staff/owner with warehouse scope; append-only; no customer access |
-| stock_reservations | WORKER | Checkout/reservation service and expiry worker only |
-| stock_reservation_items | WORKER | Checkout/reservation service and expiry worker only |
-| stock_reservation_events | WORKER | Append-only server/worker events; restricted operational read |
-| orders | OWN-SRV | Customer reads own order via server-safe projection; guest requires capability; all writes through workflow service |
-| order_items | OWN-SRV | Customer reads own item snapshots through order endpoint; immutable after placement |
-| order_events | OWN-SRV | Customer sees safe customer-facing events only; internal/security events filtered by server |
-| payment_attempts | OWN-SRV/FIN | Customer receives limited own payment status; provider references and sensitive metadata restricted; finance access scoped |
-| payment_events | FIN/WORKER | Verified provider event evidence; customer has no direct table access |
-| refunds | OWN-SRV/FIN | Customer sees own request/status through API; request/approval/execution controlled by workflow and finance permissions |
-| shipments | OWN-SRV/STAFF | Customer sees own safe shipment status; dispatch staff sees assigned shipment data |
-| shipment_items | OWN-SRV/STAFF | Customer sees own order quantities through API; staff sees fulfilment scope |
-| tracking_events | OWN-SRV/STAFF | Customer sees mapped/sanitised tracking events for own shipment; internal payload remains private |
-| suppliers | STAFF | Procurement/finance staff within scope; owner access |
-| purchase_orders | STAFF | Procurement users may draft/track; approval and commitment permissions separate |
-| purchase_order_items | STAFF | Procurement users within supplier/PO scope; cost fields restricted to approved roles |
-| webhook_inbox | WORKER | Integration worker only; no customer/staff direct access |
-| outbox_events | WORKER | Worker claims/updates delivery state through restricted operation; no client access |
-| background_jobs | WORKER | Worker-only claim/update; operational staff see safe status through server dashboard |
-| audit_events | FIN/SEC | Append-only writer; restricted owner/security read; no application update/delete |
-| product_attribute_definitions | PUB/STAFF | Public definitions only for active published categories; editing by catalogue permission |
-| product_attribute_values | PUB/STAFF | Public values only for published products; staff edit permission |
-| variant_attribute_values | PUB/STAFF | Public values only for active variants of published products; staff edit permission |
-| product_media | PUB/STAFF | Public read only after moderation/publication; upload and moderation by authorised staff |
-| size_chart_templates | PUB/STAFF | Public read only when referenced by published products; owner/catalogue management |
-| size_chart_versions | PUB/STAFF | Published immutable versions public when referenced; draft/review versions staff only |
-| size_chart_measurements | PUB/STAFF | Public read through published chart; staff manage drafts |
-| size_chart_values | PUB/STAFF | Public read through published chart; staff manage drafts |
-| product_size_chart_assignments | PUB/STAFF | Public sees applicable published chart; catalogue staff manage assignments |
-| promotion_campaigns | PUB/STAFF | Public sees active, customer-eligible campaign details only; owner/marketing permission manages |
-| coupons | OWN-SRV/STAFF | Redemption only through checkout server; raw coupon secrets never exposed from table |
-| coupon_redemptions | WORKER/FIN | Checkout service and finance audit only; customers see applied discount on their own order |
-| order_promotions | OWN-SRV/FIN | Customer sees own applied discount snapshot via order API; finance/owner can audit |
-| supplier_contacts | STAFF | Procurement roles only; contact details masked where not needed |
-| supplier_documents | STAFF/FIN | Procurement/compliance/finance permission; private storage object |
-| supplier_products | STAFF | Procurement users; supplier cost and lead-time data not public |
-| goods_receipts | STAFF | Inventory/procurement staff at assigned warehouse; owner oversight |
-| goods_receipt_items | STAFF | Inventory/procurement staff; adjustments and damage records audited |
-| landed_cost_batches | FIN | Finance/procurement roles; owner approval for posting |
-| landed_cost_expenses | FIN | Finance/procurement roles; evidence objects private |
-| landed_cost_allocations | FIN | Finance/procurement roles; append/correct through controlled workflow |
-| courier_providers | STAFF | Owner/operations staff; provider configuration restricted |
-| delivery_zones | PUB/STAFF | Public serviceability only through safe endpoint; operations manages versioned coverage |
-| return_requests | OWN-SRV/STAFF | Customer/guest creates and reads own case via API; assigned support/returns staff review |
-| return_items | OWN-SRV/STAFF | Customer sees own request lines; staff review/inspection scope |
-| return_inspections | STAFF | Assigned returns/warehouse staff and owner; private evidence |
-| cod_remittances | FIN | Finance/owner only; courier evidence and reconciliation |
-| customer_consent_events | OWN-SRV/FIN | Customer may view consent history; writes append-only through consent service; privacy/owner audit |
-| notification_preferences | OWN-SRV | Customer reads/updates own allowed preferences via server; transactional/security rules protected |
-| notification_outbox | WORKER | Notification worker only; staff sees safe delivery status through server |
-| notification_attempts | WORKER/STAFF | Worker writes; support/operations sees safe status only |
-| brands | PUB/STAFF | Public read for approved brand records; catalogue staff manage |
-| guest_order_access_tokens | PRIVATE | Server-only token hash; no direct customer/staff Data API access |
-| order_change_requests | OWN-SRV/STAFF | Customer/guest submits and reads own request via API; staff reviews assigned orders |
-| order_documents | OWN-SRV/FIN | Customer gets own document through authorised short-lived download; finance controls issuance/voiding |
-| delivery_rate_rules | PUB/STAFF | Public receives calculated fee only; owner/operations manages approved rules |
-| preorder_rules | PUB/STAFF | Public sees only approved active terms/availability; procurement/owner controls activation and caps |
-| preorder_allocations | WORKER/STAFF | Checkout/fulfilment service and authorised procurement staff; transactional cap enforcement |
-| user_permission_overrides | FIN/SEC | Owner/delegated access administrator only; temporary grants expire and are audited |
-| approval_requests | OWN-SRV/FIN | Requester sees own requests; assigned approver sees assigned requests; owner has authorised oversight |
-| approval_decisions | OWN-SRV/FIN | Requester/approver see permitted decision history; append-only and separation-of-duty enforced |
-| stock_counts | STAFF | Assigned inventory staff may count; approval and adjustment permissions separate |
-| stock_count_items | STAFF | Assigned inventory staff; variance approval and ledger posting controlled |
-| stock_transfers | STAFF | Source/destination warehouse staff by scope; approval before dispatch |
-| stock_transfer_items | STAFF | Same scope as parent transfer; quantities reconciled |
-| refund_items | OWN-SRV/FIN | Customer sees own refund allocation through API; finance controls calculation/approval |
-| integration_accounts | PRIVATE | Owner/security/integration administration only; credentials remain in external secret storage |
-| idempotency_records | WORKER | Server/worker only; no direct client access |
-| complaint_cases | OWN-SRV/STAFF | Customer/guest creates and reads own case; assigned support staff and owner access |
-| warranty_cases | OWN-SRV/STAFF | Customer sees own case; assigned after-sales staff and owner manage |
-| data_subject_requests | OWN-SRV/FIN | Verified requester sees own request; privacy owner/security staff process and audit |
+| profiles | OWN | SELECT; column-limited UPDATE only where specified | RLS own-row predicate; updates limited to approved profile fields; no role/identity changes; Own profile read; update only whitelisted display/preference fields; verified email/phone changes use Auth verification workflow |
+| customer_profiles | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Own safe summary; consent/state changes through validated server operations |
+| staff_members | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Own minimal employment/access summary; HR/owner access requires explicit permission |
+| roles | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Owner/delegated access administrator only; no self-role management |
+| permissions | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Read permission catalogue only through authorised admin interface; no direct grants |
+| role_permissions | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Owner/delegated permission administrator; immutable/audited changes |
+| user_role_assignments | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Owner/delegated permission administrator; users cannot grant/revoke themselves |
+| categories | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Active/published category rows only |
+| category_translations | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Translations for active/published categories only |
+| products | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Published products only; drafts/unpublished products hidden |
+| product_translations | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Approved translations attached to published products only |
+| product_categories | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Links only for published products and active categories |
+| product_variants | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Active variants of published products; no internal supplier or stock-cost fields |
+| variant_prices | PUB | SELECT on approved public projection only | Anon/authenticated SELECT on published safe view; base-table writes denied; Current approved effective customer-facing price only; future/private prices hidden |
+| price_history | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Owner/authorised pricing or finance users only |
+| customer_addresses | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Own address list; create/edit/delete through server validation and address ownership checks |
+| carts | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Own cart or valid guest capability; no cross-customer access |
+| cart_items | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Access only through owning cart; quantity writes via server |
+| checkout_sessions | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed schema; specific server operation only; Checkout server only; contains transient guest/contact/delivery state |
+| warehouses | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory staff and owner only; no public warehouse detail |
+| inventory_balances | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Base table is not directly customer-readable; public availability is served only through a safe endpoint or restricted projection without exact quantities; staff sees exact quantity within warehouse scope |
+| inventory_movements | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory staff/owner with warehouse scope; append-only; no customer access |
+| stock_reservations | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Checkout/reservation service and expiry worker only |
+| stock_reservation_items | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Checkout/reservation service and expiry worker only |
+| stock_reservation_events | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Append-only server/worker events; restricted operational read |
+| orders | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer reads own order via server-safe projection; guest requires capability; all writes through workflow service |
+| order_items | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer reads own item snapshots through order endpoint; immutable after placement |
+| order_events | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees safe customer-facing events only; internal/security events filtered by server |
+| payment_attempts | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer receives limited own payment status; provider references and sensitive metadata restricted; finance access scoped |
+| payment_events | FIN/WORKER | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Verified provider event evidence; customer has no direct table access |
+| refunds | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own request/status through API; request/approval/execution controlled by workflow and finance permissions |
+| shipments | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own safe shipment status; dispatch staff sees assigned shipment data |
+| shipment_items | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own order quantities through API; staff sees fulfilment scope |
+| tracking_events | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees mapped/sanitised tracking events for own shipment; internal payload remains private |
+| suppliers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement/finance staff within scope; owner access |
+| purchase_orders | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement users may draft/track; approval and commitment permissions separate |
+| purchase_order_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement users within supplier/PO scope; cost fields restricted to approved roles |
+| webhook_inbox | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Integration worker only; no customer/staff direct access |
+| outbox_events | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Worker claims/updates delivery state through restricted operation; no client access |
+| background_jobs | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Worker-only claim/update; operational staff see safe status through server dashboard |
+| audit_events | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Append-only writer; restricted owner/security read; no application update/delete |
+| product_attribute_definitions | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public definitions only for active published categories; editing by catalogue permission |
+| product_attribute_values | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public values only for published products; staff edit permission |
+| variant_attribute_values | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public values only for active variants of published products; staff edit permission |
+| product_media | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read only after moderation/publication; upload and moderation by authorised staff |
+| size_chart_templates | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read only when referenced by published products; owner/catalogue management |
+| size_chart_versions | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Published immutable versions public when referenced; draft/review versions staff only |
+| size_chart_measurements | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read through published chart; staff manage drafts |
+| size_chart_values | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read through published chart; staff manage drafts |
+| product_size_chart_assignments | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public sees applicable published chart; catalogue staff manage assignments |
+| promotion_campaigns | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public sees active, customer-eligible campaign details only; owner/marketing permission manages |
+| coupons | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Redemption only through checkout server; raw coupon secrets never exposed from table |
+| coupon_redemptions | WORKER/FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Checkout service and finance audit only; customers see applied discount on their own order |
+| order_promotions | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own applied discount snapshot via order API; finance/owner can audit |
+| supplier_contacts | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement roles only; contact details masked where not needed |
+| supplier_documents | STAFF/FIN | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement/compliance/finance permission; private storage object |
+| supplier_products | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement users; supplier cost and lead-time data not public |
+| goods_receipts | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory/procurement staff at assigned warehouse; owner oversight |
+| goods_receipt_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory/procurement staff; adjustments and damage records audited |
+| landed_cost_batches | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/procurement roles; owner approval for posting |
+| landed_cost_expenses | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/procurement roles; evidence objects private |
+| landed_cost_allocations | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/procurement roles; append/correct through controlled workflow |
+| courier_providers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Owner/operations staff; provider configuration restricted |
+| delivery_zones | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public serviceability only through safe endpoint; operations manages versioned coverage |
+| return_requests | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case via API; assigned support/returns staff review |
+| return_items | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own request lines; staff review/inspection scope |
+| return_inspections | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Assigned returns/warehouse staff and owner; private evidence |
+| cod_remittances | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/owner only; courier evidence and reconciliation |
+| customer_consent_events | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer may view consent history; writes append-only through consent service; privacy/owner audit |
+| notification_preferences | OWN-SRV | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer reads/updates own allowed preferences via server; transactional/security rules protected |
+| notification_outbox | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Notification worker only; staff sees safe delivery status through server |
+| notification_attempts | WORKER/STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Worker writes; support/operations sees safe status only |
+| brands | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read for approved brand records; catalogue staff manage |
+| guest_order_access_tokens | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed schema; specific server operation only; Server-only token hash; no direct customer/staff Data API access |
+| order_change_requests | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest submits and reads own request via API; staff reviews assigned orders |
+| order_documents | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer gets own document through authorised short-lived download; finance controls issuance/voiding |
+| delivery_rate_rules | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public receives calculated fee only; owner/operations manages approved rules |
+| preorder_rules | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public sees only approved active terms/availability; procurement/owner controls activation and caps |
+| preorder_allocations | WORKER/STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Checkout/fulfilment service and authorised procurement staff; transactional cap enforcement |
+| user_permission_overrides | FIN/SEC | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Owner/delegated access administrator only; temporary grants expire and are audited |
+| approval_requests | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Requester sees own requests; assigned approver sees assigned requests; owner has authorised oversight |
+| approval_decisions | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Requester/approver see permitted decision history; append-only and separation-of-duty enforced |
+| stock_counts | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Assigned inventory staff may count; approval and adjustment permissions separate |
+| stock_count_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Assigned inventory staff; variance approval and ledger posting controlled |
+| stock_transfers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Source/destination warehouse staff by scope; approval before dispatch |
+| stock_transfer_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Same scope as parent transfer; quantities reconciled |
+| refund_items | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own refund allocation through API; finance controls calculation/approval |
+| integration_accounts | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed schema; specific server operation only; Owner/security/integration administration only; credentials remain in external secret storage |
+| idempotency_records | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Server/worker only; no direct client access |
+| complaint_cases | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case; assigned support staff and owner access |
+| warranty_cases | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own case; assigned after-sales staff and owner manage |
+| data_subject_requests | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Verified requester sees own request; privacy owner/security staff process and audit |
 
 If a table is not directly exposed, revoke anon/authenticated table privileges and expose only a documented endpoint or safe view. Do not create a permissive RLS policy merely to make a client query work.
 
+
+
+## 11. Explicit grant and policy operation contract
+
+The per-table appendix above is the authoritative operation assignment. Apply these global rules when translating it into PostgreSQL grants and RLS policies:
+
+1. **No implicit access:** revoke broad default table privileges from `anon` and `authenticated`; grant only the exact public projection operations described in the table. A table's presence in the Data API schema list does not grant permission.
+2. **PUB:** anonymous and authenticated users receive SELECT only on safe published projections. Do not grant base-table SELECT where a row contains mixed public and internal columns. No client INSERT/UPDATE/DELETE.
+3. **OWN:** direct access is limited to explicitly listed self-service rows. Use `TO authenticated` with an ownership predicate based on `(select auth.uid())`. UPDATE requires both USING and WITH CHECK. Use column-level UPDATE grants for display name, avatar and saved language only; email/phone identity changes remain in the verified Auth workflow.
+4. **OWN-SRV, STAFF, FIN/SEC, WORKER and PRIVATE:** no direct `anon` or `authenticated` table grants. The named server operation is the only supported access path. Server authorization must independently validate the caller and business rule. A service-role key must not be used as a general query shortcut.
+5. **Views:** any exposed safe projection must use `WITH (security_invoker = true)` where supported. If that cannot be guaranteed, keep the view in an unexposed schema and serve it through a server endpoint. A view must not expose internal cost, supplier, approval, risk, raw provider payload, exact stock or private contact fields.
+6. **Server database role:** if route-only access needs database privileges beyond the user-scoped Data API, use a dedicated server-only database role without `BYPASSRLS`, with only required schema/table/function grants. Its identity context must be set transaction-locally from a verified server session and cannot be caller-controlled. Do not use the Supabase `service_role` as this role because it bypasses RLS. Validate the exact supported connection/claim propagation mechanism against current Supabase documentation and prove it with negative tests before implementation.
+7. **Worker/provider identities:** use separate credentials/roles per named purpose. A worker cannot inherit broad owner permissions; provider webhooks can only enqueue verified inbox receipts. Human approvals always reference a real authorised profile and cannot be performed by the requester where separation is required.
+8. **RLS policy operation semantics:** every granted SELECT has a restrictive row predicate; every INSERT has a WITH CHECK; every UPDATE has both USING and WITH CHECK plus a SELECT policy; DELETE is denied by default and granted only for explicitly disposable non-financial/non-audit records with a defined retention policy.
+9. **Column protection:** RLS controls rows, not columns. Mixed-sensitivity records require column-level grants or a safe projection. A row-level policy alone is never evidence that internal columns are hidden.
+10. **Required negative tests:** direct Data API access to every route-only table must fail; customer A cannot read/update customer B; guest capability cannot cross orders; staff cannot cross assigned scope; AI/worker cannot approve or elevate; public projections cannot expose hidden fields; revoked staff/session cannot continue privileged access.
+
+## 12. Safe projection requirements for mixed-sensitivity records
+
+- `products`, `product_variants`, `variant_prices`, `product_media`, `promotion_campaigns`, `preorder_rules`, `delivery_zones` and `delivery_rate_rules` expose only the approved public fields through catalogue/checkout projections.
+- Public promotion projection excludes budget caps, internal approval references, creator IDs and campaign performance.
+- Public preorder projection excludes supplier product IDs, purchase-order IDs, internal quantity caps, procurement costs and approver identity. It exposes only owner-approved customer terms, availability estimate and customer-facing limits.
+- Public delivery projection returns serviceability and calculated fee only; it never exposes internal rule configuration or approval references.
+- Payment/refund projections exclude provider secrets, raw payloads, internal risk flags and staff-only reconciliation notes.
+- Approval request/decision payload snapshots are visible only to the requester/assigned approver/authorised owner through a field-filtered server response; no blanket table SELECT.
+- Customer order/document/support projections return only the authenticated customer's own records and approved fields; storage object access is independently authorised and short-lived.
