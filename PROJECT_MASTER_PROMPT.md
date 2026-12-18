@@ -160,7 +160,7 @@ Use this stack as the approved baseline:
 - Media storage: Cloudflare R2 for product images and short videos.
 - DNS/CDN/security: Cloudflare.
 - Application hosting: Linux VPS. Current planning selection is Hostinger KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe and 8 TB bandwidth, based on the previously reviewed plan listing). It has not been purchased or activated. Recheck live checkout price, renewal price, region, backup terms and specifications before purchase. This is not a verified performance guarantee.
-- Reverse proxy: Caddy or Nginx; decide during Phase 2.
+- Reverse proxy: Caddy or Nginx; finalize the selection in the deployment design before VPS provisioning, based on certificate automation, configuration simplicity, security, observability and operational fit.
 - Source control: GitHub.
 - CI/CD: GitHub Actions.
 - Tests: Vitest and Playwright.
