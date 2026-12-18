@@ -69,7 +69,7 @@ Never use a database constraint as a substitute for server authorization or RLS.
 | payment_attempts | amount > 0 | Attempt amount must match server-validated order allocation |
 | payment_attempts | partial UQ provider reference | Unique provider transaction reference when present |
 | payment_events | UQ(provider_key, provider_event_id); partial UQ(webhook_inbox_id) | One normalised payment fact per provider event and at most one payment fact per inbox receipt |
-| refunds | amount > 0 | Successful refund cannot exceed refundable amount |
+| refunds | amount > 0; FK index on return_request_id | Successful refund cannot exceed refundable amount; optional originating return case supports goodwill refunds too |
 | shipments | partial UQ(courier_provider_id, tracking_reference) | Courier provider and tracking reference unique when tracking_reference is present |
 | shipment_items | quantity > 0 | Shipment quantity positive |
 | suppliers | UQ supplier_code | Stable supplier identity |
