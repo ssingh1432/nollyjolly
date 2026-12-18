@@ -5813,6 +5813,24 @@ Maintain event and consent provenance, reminder history, suppression/opt-out sta
 
 Detailed design must specify abandonment thresholds, reminder schedule/caps, eligibility and identity rules, channel-specific legal basis/consent, suppression logic, stock/price revalidation, incentive approval limits, retention and performance measures. Nepal consumer, privacy, electronic-commerce and telecommunications requirements, and provider capabilities, must be verified before launch.
 
+### DB-223 — Intelligent out-of-stock and product availability management
+
+**Decision: Option 4 — Intelligent availability management.**
+
+NollyJolly will display accurate, current product and variant availability using the server-side inventory position as the source of truth. Product pages and search results should clearly distinguish in-stock, low-stock where disclosure is appropriate, temporarily unavailable, discontinued, preorder-eligible and other approved availability states. Availability shown to customers is informational and must be revalidated before checkout and order confirmation.
+
+Customers may request back-in-stock notifications for a selected product/variant and chosen supported channel. Requests must respect language, consent, notification preferences, frequency caps, deduplication, expiry and opt-out controls. A notification is a notice of possible availability, not a stock reservation; stock may be purchased by another customer before the recipient checks out.
+
+Preorders may be enabled only for products explicitly approved by the owner or an authorised delegate under documented product, supplier, quantity, timing, payment and cancellation rules. Preorder quantities must be capped against a validated supply commitment or an explicitly approved risk limit. A supplier quote or AI forecast alone is not a confirmed supply commitment. Preorder status, expected timing, payment terms, delivery uncertainty and cancellation/refund terms must be disclosed before customer confirmation. Do not accept unlimited or unsupported preorders.
+
+Restock estimates may be shown only when supported by sufficiently reliable supplier or operational evidence. Clearly label estimates as estimates, show uncertainty where appropriate, and do not present unconfirmed dates as guarantees. If the estimate changes materially or supply fails, notify affected customers in their preferred language and provide the applicable lawful options; do not silently substitute products or extend dates indefinitely.
+
+Recommend relevant alternatives only when they are genuinely suitable and currently available, with accurate differences in price, specifications, size/compatibility and warranty. Do not use misleading scarcity, fake stock counts or pressure tactics. Prevent overselling through atomic server-side reservations, concurrency-safe checkout, idempotent order processing and strict separation of available, reserved, damaged, in-transit and preorder quantities. A preorder must never be represented as ordinary on-hand stock.
+
+Maintain availability-change history, stock source/freshness, preorder approvals and caps, supplier evidence, customer alert requests and delivery outcomes, estimate revisions, cancellations and audit records. AI may forecast restocks, suggest alternatives and recommend preorder settings, but cannot create supplier commitments, approve preorder risk limits or promise delivery dates.
+
+Detailed design must define availability states, stock calculation and freshness, alert subscriptions, reservation expiry, preorder eligibility/caps/payment and cancellation workflows, supplier-evidence requirements, estimate confidence rules, customer remedies and audit retention. Nepal consumer/e-commerce, payment, tax and privacy requirements, plus provider capabilities, must be verified before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6062,6 +6080,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-220 | Customer notifications and communication preferences | Option 4 — multilingual, customer-controlled multi-channel communication with consent/opt-out history, delivery tracking, deduplication, grouping, frequency controls, quiet hours and safeguards against notification fatigue; use the customer's preferred language. | Approved by user |
 | DB-221 | Smart customer notification frequency and fatigue management | Option 4 — customer-selectable channels and immediate/daily/weekly frequency where suitable; group routine updates, deduplicate events, avoid unnecessary messages, respect quiet hours, preserve essential order/security notices, honour promotional opt-outs and allow preference changes at any time. | Approved by user |
 | DB-222 | Intelligent abandoned-cart recovery | Option 4 — consent- and preference-aware, limited reminders; deduplication and quiet hours; stop after purchase, cart clearance or opt-out; verify current price/stock before messaging; disclose that carts are not reserved; incentives require owner-approved rules; protect guest identity and measure incremental outcomes and customer harm. | Approved by user |
+| DB-223 | Intelligent out-of-stock and product availability management | Option 4 — accurate variant-level availability; back-in-stock alerts with consent/preferences and no reservation promise; owner-approved, quantity-capped preorders backed by validated supply/risk limits; evidence-based restock estimates; suitable available alternatives; atomic stock reservations and oversell prevention; AI advisory only for commitments and promises. | Approved by user |
 
 ## 10. Approval gate
 
