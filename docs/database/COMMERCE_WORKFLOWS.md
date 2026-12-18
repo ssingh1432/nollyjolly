@@ -434,7 +434,7 @@ A reservation may be extended only through an explicit recorded event and policy
 - A return, warranty or complaint remains independently trackable after order completion/closure; no historical order/payment/stock event is deleted or rewritten.
 
 
-### 12.9 Goods receipt state
+### 14.7 Goods receipt state
 
 | Current state | Allowed next state | Conditions |
 |---|---|---|
@@ -447,7 +447,7 @@ A reservation may be extended only through an explicit recorded event and policy
 
 A goods receipt may not be marked accepted while any received quantity remains unclassified. Rejected quantities do not enter inventory; damaged quantities are segregated and unavailable; accepted quantities are posted once using idempotent inventory movements.
 
-### 12.10 Order payment and fulfilment projection mapping
+### 14.8 Order payment and fulfilment projection mapping
 
 | Source facts | Order-level projection |
 |---|---|
