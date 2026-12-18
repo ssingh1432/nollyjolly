@@ -32,16 +32,20 @@ The server must re-read and validate:
 - Checkout idempotency key and request hash.
 
 ### 2.2 Atomic checkout boundary
-Within one database transaction:
-1. Lock the relevant variant/warehouse balance rows in a deterministic order.
-2. Revalidate available quantity and applicable price/discount/tax/delivery calculations.
-3. Create or confirm a time-limited stock reservation for stocked items.
-4. Create the order and immutable order-item/address/price snapshots.
-5. Create the payment attempt or COD due record.
-6. Append order/stock events and outbox messages.
-7. Persist the idempotency result.
+The quote endpoint creates/updates a `checkout_sessions` record. Its `id` is the public API `quote_id`. It stores an immutable `quote_snapshot` and `quoted_at`; the quote is indicative, expires at `expires_at`, and does not reserve stock or guarantee the displayed price.
 
-If any required step fails, the transaction rolls back. The checkout endpoint must not create duplicate orders on retry. Reservation duration is configurable and must be aligned with payment-provider expiry and customer checkout behaviour; do not hardcode an arbitrary duration.
+Within one database transaction when placing an order:
+1. Lock the relevant variant/warehouse balance rows in deterministic sorted order.
+2. Re-read the checkout session and verify quote ownership, expiry, idempotency key and request hash.
+3. Revalidate available quantity, current price, discounts, tax, delivery and preorder eligibility; never trust client totals.
+4. Create the order and immutable order-item/address/price snapshots.
+5. Create an order-owned stock reservation with required `order_id` and reservation items for stocked quantities; do not create a checkout-session-owned reservation.
+6. Update each affected `inventory_balances.reserved` projection and increment its `version`.
+7. Create the payment attempt or COD due record.
+8. Append order/reservation events and transactional outbox messages.
+9. Mark the checkout session placed and persist the idempotency result.
+
+If any required step fails, the transaction rolls back. The order, order-owned reservation, reserved-balance projection, events and idempotency result either all commit or none commit. Retrying the same key and request hash returns the original order result. Reusing the key with a different hash returns conflict. Reservation duration is configured against payment/provider expiry and business policy; no arbitrary fixed duration is assumed.
 
 ### 2.3 Order state model
 Suggested order states:
@@ -56,7 +60,7 @@ Suggested order states:
 - cancelled
 - closed
 
-Permitted transitions are explicit and validated. A cancellation request is not itself a cancellation. An order becomes completed only after the defined delivery, payment and exception conditions are met. The detailed acceptance rule for completion must be consistent with COD reconciliation and return windows.
+Permitted transitions are explicit and validated. A cancellation request is not itself a cancellation. An order becomes completed only after all order quantities have a terminal delivery outcome (delivered or an authorised exception resolution), payment is settled (including verified COD business receipt), and no unresolved fulfilment/payment discrepancy blocks completion. Return, warranty and complaint rights continue as separate post-sale cases; their existence does not silently rewrite the delivery fact or the original commercial snapshot. The order becomes closed only after operational exceptions and the applicable post-sale case/record obligations are resolved or formally transferred to their own case lifecycle.
 
 Separate fields track:
 - order_status;
@@ -118,7 +122,7 @@ COD must distinguish:
 6. Business bank/cash receipt verified.
 7. Difference investigated and reconciled.
 
-A courier delivery event is not proof that the business received the money. Reconcile expected, collected, remitted and received amounts.
+A courier delivery event is not proof that the business received the money. The `cod_remittances` record separately stores `expected_amount`, `collected_amount`, `remitted_amount` and `received_amount`, with a common currency and separate restricted evidence references. Each verified stage is recorded in an immutable audit event with before/after amount and evidence references. A variance requires a reason and authorised finance resolution. Only independently verified receipt evidence may move the record to received; reconciliation requires all amounts to match or a documented variance resolution.
 
 ## 4. Inventory reservation and stock ledger
 
@@ -163,7 +167,7 @@ Goods receipt states:
 - disputed
 - closed
 
-Record ordered, received, accepted, damaged and rejected quantities separately. Only accepted quantities create sellable inventory movements. Damaged/quarantined items are tracked separately.
+Record ordered, received, accepted, damaged and rejected quantities separately. Goods-receipt state transitions are: in_progress → inspected → partially_accepted or accepted; any state may move to disputed where evidence conflicts; a resolved disputed receipt may move to inspected, partially_accepted or accepted; partially_accepted may move to closed only when all remaining quantities are explicitly resolved; accepted may move to closed after PO reconciliation. A receipt is partially_accepted when at least one unit is accepted and at least one received unit is damaged/rejected or remains unresolved. It is accepted only when all received quantities are accepted. Final inspection requires accepted + damaged + rejected = received for each line. Only accepted quantities create sellable inventory movements. Damaged/quarantined items are tracked separately and never increase sellable on-hand stock.
 
 ## 6. Returns, exchanges and refunds
 
@@ -377,3 +381,54 @@ A reservation may be extended only through an explicit recorded event and policy
 - Repeated/out-of-order events are deduplicated and reconciled without reversing a later verified state.
 - Terminal states are immutable except for append-only correction/appeal events explicitly allowed by policy.
 - State transition tests include every allowed edge, every forbidden edge and concurrent transition races.
+
+
+## 14. Canonical lifecycle and projection rules
+
+### 14.1 Reservation and inventory balance projection
+
+- `inventory_movements` is the append-only physical-stock ledger. Reservations do not create physical movement rows.
+- `inventory_balances.on_hand` is the projection of physical stock movements; `reserved` is the projection of active reservation-item quantities; `damaged` is the projection of stock designated damaged/unavailable.
+- On reservation create: lock the balance row, verify `on_hand - reserved - damaged` is sufficient, insert reservation and items, increment `reserved`, increment `version`.
+- On release/expiry: lock the same rows, decrement `reserved` exactly once, mark reservation terminal, append event, increment `version`.
+- On dispatch/consumption: in one transaction decrement `on_hand` and `reserved`, append the physical dispatch movement, mark reservation consumed and append event; no separate decrement is allowed later.
+- A scheduled reconciliation compares `reserved` with the sum of active reservation items by variant/warehouse. Mismatches alert and enter controlled repair; do not silently overwrite ledger evidence.
+
+### 14.2 Order-level payment and fulfilment projections
+
+- `payment_status` is a projection of verified payment-attempt and COD reconciliation facts. Canonical values: `unpaid`, `pending`, `partially_paid`, `paid`, `due_on_delivery`, `collected_pending_remittance`, `remitted_pending_receipt`, `partially_refunded`, `refunded`, `failed`, `under_review`.
+- `fulfilment_status` is a projection of shipment and order-item quantities: `unfulfilled`, `partially_fulfilled`, `fulfilled`, `delivery_in_progress`, `partially_delivered`, `delivered`, `delivery_exception`, `returned_to_sender`.
+- Projections are recomputed transactionally from underlying facts and may not be directly edited by customers or ordinary staff.
+- A successful payment attempt is not overwritten by a later failed attempt. Multiple attempts remain separate immutable histories; the order projection reflects the net verified amount paid and any refunds.
+- COD order payment status advances from `due_on_delivery` to `collected_pending_remittance`, then `remitted_pending_receipt`, then `paid` only after verified business receipt and reconciliation. Disputes move it to `under_review`.
+
+### 14.3 Webhook receipt and payment event lineage
+
+- `webhook_inbox` is the durable receipt and deduplicates the provider delivery by `(provider_key, provider_event_id)`.
+- Signature verification and expected merchant/account, amount, currency and reference validation happen before a payment business event is accepted.
+- A valid payment event is normalised into one `payment_events` row linked by `webhook_inbox_id`; the inbox is marked processed in the same transaction as the domain event/state transition/outbox write.
+- A non-payment event remains an inbox receipt and is routed to its own typed handler; it does not create a `payment_events` row.
+- Duplicate receipts are acknowledged idempotently; a repeated or contradictory business event cannot repeat an order/payment transition.
+- A provider status query or manual reconciliation must be represented as a separately identified internal reconciliation action with evidence; it must not fabricate a provider webhook receipt.
+
+### 14.4 Goods receipt and procurement reconciliation
+
+- Every receipt line references one purchase-order item and its warehouse.
+- Received quantities are accumulated across receipts and cannot exceed ordered quantity unless a separately approved over-delivery exception exists.
+- Final inspection reconciles accepted + damaged + rejected to received exactly.
+- Only accepted quantity posts a positive physical stock movement. Damaged stock is placed in the damaged/unavailable projection; rejected stock does not enter sellable inventory and is documented for supplier return/credit.
+- PO status is derived from cumulative received/accepted quantities and supplier dispute state; a delivered package is not a fully received PO until inspection and quantity reconciliation finish.
+
+### 14.5 Money, currency and rounding
+
+- All monetary columns use exact numeric storage and carry an explicit currency code.
+- Currency-specific minor-unit precision and rounding mode are configuration data and are applied at the customer-payable finalisation point.
+- Persisted line totals are rounded first using the currency rule; order totals equal the sum of persisted lines and separately rounded tax, delivery and other charges.
+- Intermediate unit prices and landed-cost allocations may retain four decimal places. Allocation residuals are assigned deterministically and recorded.
+- An order's currency and commercial snapshot are immutable after placement. FX changes apply only to new quotes/orders, never retroactively to confirmed orders.
+
+### 14.6 Completion and closure
+
+- `completed` means fulfilment outcome and payment/COD receipt are verified; it does not mean statutory return/warranty rights are waived.
+- `closed` means the order's operational reconciliation is complete and any remaining post-sale obligations have their own active case/record owner.
+- A return, warranty or complaint remains independently trackable after order completion/closure; no historical order/payment/stock event is deleted or rewritten.
