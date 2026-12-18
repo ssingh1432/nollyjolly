@@ -218,3 +218,5 @@ The following definitions replace ambiguous shorthand in the earlier index list.
 - FX conversion records source amount/currency, target amount/currency, rate, rate source and timestamp. Never silently revalue an already placed order.
 - Landed-cost allocations must reconcile to the source expense exactly at the chosen precision; any residual rounding amount is assigned by a deterministic documented largest-remainder rule and recorded.
 - Exact tax treatment, invoice presentation and any legal rounding rule remain subject to Nepal accountant/legal verification before implementation.
+
+- **Cart concurrency:** `carts.version` increments on each committed cart mutation. Mutations with a supplied `expected_cart_version` must match the locked current version or return 409 Conflict; the server must not silently overwrite a newer cart state.
