@@ -21,7 +21,7 @@ The platform is intended to serve customers in Nepal. It must be mobile-first, u
 
 ## 2. Business baseline and assumptions to verify
 
-Treat these as the current planning baseline, not as facts that cannot change. Confirm them during Phase 1.
+These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVERY.md` as the canonical record for details, assumptions, exclusions and outstanding verification; update only through documented change control.
 
 - Market: Nepal.
 - Initial delivery coverage: Kathmandu, Lalitpur and Bhaktapur (Kathmandu Valley), with other districts configurable later.
