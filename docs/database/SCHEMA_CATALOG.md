@@ -1,4 +1,3 @@
-| landed_cost_allocations | id uuid, landed_cost_expense_id uuid, purchase_order_item_id uuid, allocated_amount numeric(18,4), currency_code char(3), allocation_basis numeric(18,6) | FK to source expense and PO item; unique expense/item pair; batch reconciliation | Item-level allocated landed cost |
 
 **Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
 
@@ -115,7 +114,7 @@ Product variants must not carry independent free-text prices that can drift from
 | goods_receipt_items | id, goods_receipt_id, purchase_order_item_id, quantity_received, quantity_accepted, quantity_damaged, quantity_rejected | non-negative; accepted+damaged+rejected <= received | Inspection outcome |
 | landed_cost_batches | id, purchase_order_id, currency_code, allocation_method, status | PO FK; batch totals reconcile | Cost allocation batch |
 | landed_cost_expenses | id, batch_id, expense_type, amount, currency_code, source_reference, evidence_object_key | positive amount; evidence/actor recorded | Freight/customs/insurance/etc. |
-| landed_cost_allocations | id, batch_id, purchase_order_item_id, allocated_amount, currency_code, allocation_basis | unique expense/item allocation as modelled; batch reconciliation | Item-level landed cost |
+| landed_cost_allocations | id uuid, landed_cost_expense_id uuid, purchase_order_item_id uuid, allocated_amount numeric(18,4), currency_code char(3), allocation_basis numeric(18,6) | FK to source expense and PO item; unique expense/item pair; batch reconciliation | Item-level allocated landed cost |
 
 A purchase order is not proof of payment or receipt. Supplier invoice approval, payment and goods receipt are separate controls.
 
