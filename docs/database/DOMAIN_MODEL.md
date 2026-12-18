@@ -174,3 +174,39 @@ Related specifications:
 - [COMMERCE_WORKFLOWS.md](COMMERCE_WORKFLOWS.md) — state machines and transaction rules.
 - [API_CONTRACTS.md](../api/API_CONTRACTS.md) — server API boundaries and contracts.
 - [INTEGRATIONS_STORAGE_TESTING.md](INTEGRATIONS_STORAGE_TESTING.md) — external events, jobs, storage, migrations and tests.
+
+
+## 12. Canonical relationship and transaction contracts
+
+### 12.1 Actor identity and approval separation
+
+- Human identities are Auth users mapped one-to-one to `profiles.id`.
+- Non-human identities are registered in `service_principals`, with stable `principal_key`, immutable `principal_type` (worker/provider/ai), active/revoked status and owner/security-approved scope.
+- Event `actor_id` references `profiles.id` for human actors or `service_principals.id` for non-human actors according to `actor_type`. The polymorphic relationship must be validated by a restricted transaction operation; if the implementation cannot guarantee this, use two explicit nullable FK columns with an exactly-one check instead.
+- Human requester/approver fields such as refund requester, approval requester, approval decision and reviewer always reference a real profile. AI/worker principals can draft recommendations and supporting evidence but cannot impersonate a human or approve their own proposal.
+
+### 12.2 Checkout quote and order-owned stock
+
+- `checkout_sessions.id` is the canonical `quote_id`; the session persists an immutable indicative quote snapshot and expiry.
+- A quote is not an order and does not reserve stock.
+- Order placement atomically creates the order, order snapshots, order-owned stock reservation, reservation items, reserved-balance projection changes, payment/COD record, events, outbox records and idempotency result.
+- `stock_reservations.order_id` is mandatory. A checkout session is never the owner of a stock reservation.
+
+### 12.3 Inventory projection
+
+- Physical on-hand quantity is derived from append-only `inventory_movements`.
+- Reserved quantity is derived from active `stock_reservation_items`; damaged quantity is separately tracked as unavailable stock.
+- `inventory_balances` is a transactionally maintained projection with a monotonically increasing `version`.
+- A reservation is not a physical stock movement. Dispatch consumes the reservation and decrements on-hand in one transaction.
+
+### 12.4 Payment and webhook relationship
+
+- `webhook_inbox` records the durable provider delivery and owns provider-delivery deduplication.
+- `payment_events` records the verified normalised payment business fact and optionally references its inbox receipt using `webhook_inbox_id`.
+- Non-payment provider events remain inbox records and are handled by their own event processors.
+- Payment attempts, verified events, order payment projection and refunds are separate lifecycle facts.
+
+### 12.5 COD and goods receipt
+
+- COD settlement distinguishes expected, collected, remitted and independently received amounts. Evidence references and each transition are audited; delivery tracking is not proof of cash receipt.
+- Goods receipt line quantities distinguish received, accepted, damaged and rejected. Only accepted quantities become sellable stock; final inspection must reconcile the full received quantity.
