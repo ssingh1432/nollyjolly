@@ -332,6 +332,28 @@ The per-table appendix above is the authoritative operation assignment. Apply th
 ## 12. Safe projection requirements for mixed-sensitivity records
 
 - `products`, `product_variants`, `variant_prices`, `product_media`, `promotion_campaigns`, `preorder_rules`, `delivery_zones` and `delivery_rate_rules` expose only the approved public fields through catalogue/checkout projections.
+
+### 12.1 Public field allow-lists
+
+These are the maximum public column sets for direct public reads or `security_invoker` projections. Published-row RLS and current-state filtering still apply. Any field not listed is server-only/staff-only.
+
+| Table | Publicly selectable columns | Additional rule |
+|---|---|---|
+| categories | id, parent_id, sort_order | Only active categories; category_key may be returned by the API as a slug only if approved as public identifier |
+| category_translations | category_id, language_code, name, description, seo_title, seo_description | Only translations of active categories |
+| products | id, primary_category_id, brand_id | Only published products; product_code and internal publication workflow fields are not public |
+| product_translations | product_id, language_code, name, slug, short_description, description, seo_title, seo_description | Only approved translations attached to published products; content_state is not public |
+| brands | id, name, slug, website_url | Only approved/verified public brand records; internal verification notes are private |
+| product_variants | id, product_id, variant_label | Only active variants of published products; SKU, barcode and internal fulfilment mode are not public |
+| variant_prices | variant_id, currency_code, selling_price, compare_at_price | Only current approved effective price; approval_reference, created_by and future/private rows are not public |
+| product_media | id, product_id, variant_id, object_key, media_type, alt_text, sort_order | Only approved/published media; quarantine/rejected object keys never public |
+| promotion_campaigns | id, campaign_key, starts_at, ends_at, discount_type, discount_value | Active customer-eligible campaigns only; never budget_cap, approval_reference, creator or performance fields |
+| preorder_rules | id, variant_id, expected_availability_date, customer_terms_version | Active owner-approved rules only; no supplier_product_id, purchase_order_id, internal cap or approver fields |
+| delivery_zones | id, zone_key, name | Only active serviceable zones; do not expose raw coverage_definition if it contains operational/private data |
+| delivery_rate_rules | none | No direct base-table public SELECT; endpoint returns only calculated delivery fee and serviceability result |
+
+Column-level SELECT grants must match this table exactly. If the chosen Supabase/PostgreSQL access path cannot safely express a table's allow-list and row predicate together, revoke direct access and use the documented server projection instead.
+
 - Public promotion projection excludes budget caps, internal approval references, creator IDs and campaign performance.
 - Public preorder projection excludes supplier product IDs, purchase-order IDs, internal quantity caps, procurement costs and approver identity. It exposes only owner-approved customer terms, availability estimate and customer-facing limits.
 - Public delivery projection returns serviceability and calculated fee only; it never exposes internal rule configuration or approval references.
