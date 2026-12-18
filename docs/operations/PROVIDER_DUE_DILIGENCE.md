@@ -92,3 +92,8 @@ Before purchase or connection:
 - Review at renewal, material contract/API/region/subprocessor change, security incident or regulator notice.
 - Recheck regulated provider licence/approval immediately before onboarding and periodically while active.
 - Record Business Owner approval for material spend, cross-border processing, customer-data sharing and provider substitution.
+
+
+## 7. Nepal regulatory source checked
+
+The Nepal Rastra Bank Payment Systems Department publishes the current licensed PSO/PSP register and payment-system directives at [nrb.org.np/departments/psd](https://www.nrb.org.np/departments/psd/). The latest list located during this documentation review was dated 16 July 2026. Recheck the live register and obtain written confirmation of the exact approved gateway product and merchant eligibility immediately before onboarding. A licence listing alone does not prove the specific NollyJolly integration is authorised.
