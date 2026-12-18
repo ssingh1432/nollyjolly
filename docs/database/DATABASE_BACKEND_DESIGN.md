@@ -5893,6 +5893,20 @@ Maintain a traceable history of the original question, public/private status, an
 
 Detailed design must define question visibility and moderation, customer identity/guest handling, product/variant association, source retrieval and freshness rules, answer confidence/escalation thresholds, staff approval permissions, multilingual behaviour, helpfulness/reporting, rate limits, retention and audit events. Nepal consumer, privacy, content and product-safety requirements must be validated before launch.
 
+### DB-228 — Intelligent product comparison
+
+**Decision: Option 4 — Complete, evidence-based product comparison and recommendations.**
+
+NollyJolly will allow customers to select multiple products or variants and compare relevant attributes side by side. Depending on the product category, comparisons may include current selling price, approved specifications, features, size and measurements, compatibility, warranty terms, included accessories, condition, delivery information and availability. The comparison must use consistent units and clearly identify missing, non-comparable, estimated or unverified information rather than treating blanks as equivalent values.
+
+Comparison data must come from the current approved catalogue and other authorised sources. Prices, promotions and availability must be revalidated at checkout; a comparison display is informational and does not reserve stock or guarantee a price. Product-specific attributes and category definitions must support meaningful comparisons without presenting unlike products as directly equivalent.
+
+AI may explain material differences and recommend products based on the customer's stated needs, budget and permitted preferences. Recommendations must identify the relevant reasons and trade-offs, use accurate evidence, disclose uncertainty and avoid unsupported superiority claims. Do not manipulate rankings or hide relevant differences to favour a particular product, supplier or higher-margin item. Sponsored placements, if ever used, must be clearly labelled and kept distinct from objective comparison results.
+
+Customers must be able to remove products, change selections and use the comparison experience on mobile and desktop with accessible, understandable layouts. Do not require an account for basic comparison unless a justified feature needs one. Personalisation must respect privacy settings and must not use sensitive traits or hidden discriminatory proxies.
+
+Maintain versioned source data and relevant ranking/recommendation configuration so material comparison claims can be investigated. Measure comparison usefulness, errors, engagement, conversion, returns and customer feedback without equating clicks with customer benefit. Detailed design must define category comparison attributes, units/normalisation, variant handling, missing-data presentation, ranking rules, recommendation explanations, sponsored-content disclosure, caching/freshness and accessibility tests. Consumer, advertising and privacy requirements in Nepal must be validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6147,6 +6161,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-225 | Intelligent discounts and promotion management | Option 4 — coupons, first-order, seasonal/festival, bundle and eligible loyalty/referral offers; AI recommends using verified sales, stock, demand and margin evidence; human approval for campaigns/material rules; server-side eligibility, caps, expiry and stacking controls; immutable order promotion snapshots; fraud controls and outcome reporting. | Approved by user |
 | DB-226 | Intelligent product reviews and ratings management | Option 4 — verified-purchase ratings, written reviews and optional photos; structured product feedback; AI-assisted spam/abuse detection and balanced summaries; human review/appeal for disputed or high-impact moderation; no suppression of legitimate criticism; transparent incentives, privacy controls and auditable history. | Approved by user |
 | DB-227 | Intelligent product questions and answers (Q&A) | Option 4 — product-page Q&A with AI answers grounded in approved, current product/policy sources; public/private handling and privacy protection; uncertainty disclosure and staff escalation; human review for sensitive/high-impact topics; customer feedback/reporting; versioned, auditable answer history and prompt-injection safeguards. | Approved by user |
+| DB-228 | Intelligent product comparison | Option 4 — side-by-side comparison of relevant category-specific attributes, prices, warranty and availability; consistent units and explicit missing/unverified data; AI explains trade-offs and recommends from customer needs using approved evidence; no manipulated rankings or hidden bias; mobile-accessible and privacy-conscious. | Approved by user |
 
 ## 10. Approval gate
 
