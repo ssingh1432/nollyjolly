@@ -273,6 +273,7 @@
 | on_hand | integer | NN DEFAULT 0 | CHECK >= 0 |
 | reserved | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
 | damaged | integer | NN DEFAULT 0 | CHECK >= 0; reserved + damaged <= on_hand |
+| version | bigint | NN DEFAULT 1 | Incremented on every committed balance projection change; supports optimistic concurrency |
 | updated_at | timestamptz | NN DEFAULT now() | Projection; not source of truth |
 
 ### inventory_movements
