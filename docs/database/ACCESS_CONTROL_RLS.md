@@ -35,6 +35,8 @@ Permissions use the form module.resource.action, for example:
 - catalog.product.create
 - catalog.product.edit
 - catalog.product.publish
+- catalog.category.view
+- catalog.category.manage
 - inventory.stock.view
 - inventory.stock.adjust.request
 - orders.order.view
