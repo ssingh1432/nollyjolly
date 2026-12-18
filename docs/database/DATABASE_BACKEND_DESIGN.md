@@ -5831,6 +5831,20 @@ Maintain availability-change history, stock source/freshness, preorder approvals
 
 Detailed design must define availability states, stock calculation and freshness, alert subscriptions, reservation expiry, preorder eligibility/caps/payment and cancellation workflows, supplier-evidence requirements, estimate confidence rules, customer remedies and audit retention. Nepal consumer/e-commerce, payment, tax and privacy requirements, plus provider capabilities, must be verified before launch.
 
+### DB-224 — Intelligent product pricing and price-change governance
+
+**Decision: Option 4 — Intelligent price management with human approval and customer-price protection.**
+
+NollyJolly will maintain a traceable product and variant cost model and calculate suggested selling prices using verified purchase cost, supplier currency and exchange-rate evidence, freight, customs/clearing, insurance, local transport, packaging, payment fees, delivery subsidies and other applicable landed or operating costs. Cost allocation methods and effective dates must be recorded so the same costs are not silently double-counted or omitted. The system must distinguish gross margin from markup and show the assumptions, cost components, expected contribution/profit and uncertainty behind each recommendation.
+
+The pricing service may monitor authorised supplier quotations, approved market information and currency rates, identify cost or margin changes, run scenarios and recommend price adjustments. It must identify stale or incomplete cost inputs and avoid presenting an unreliable recommendation as precise. Competitor prices are context, not proof of equivalent quality, authenticity, warranty, stock or service. AI may explain and challenge recommendations but cannot invent costs, change protected prices or approve its own recommendations.
+
+All new selling prices, discounts and material price changes require approval by the owner or a specifically authorised approver under documented limits before publication. Any bounded automation introduced later must be separately defined, explicitly owner-approved, tested and restricted to reversible changes within hard price floors/ceilings, margin limits, time windows and audit controls; no such autonomous price-changing authority is granted by this decision.
+
+A customer's confirmed order must retain its accepted item price, discounts, taxes, delivery charges and relevant terms as an immutable order snapshot. A later catalogue price change must not silently alter an existing order. Before order confirmation, the checkout must revalidate the current price and clearly request customer acceptance if it changed; do not charge or confirm against a changed amount without explicit confirmation. Preserve effective-dated price history, approver, reason, evidence, prior/new values and publication time. Corrections must be audited and must not rewrite historical order prices.
+
+Detailed design must define cost components and allocation, FX source and timestamp, tax treatment, margin/markup formulas, recommendation thresholds, price floors/ceilings, approval matrix, promotion/stacking interactions, customer price display and checkout-change handling. Nepal tax, consumer/e-commerce and accounting requirements, as well as supplier/FX data sources, must be validated before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6081,6 +6095,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-221 | Smart customer notification frequency and fatigue management | Option 4 — customer-selectable channels and immediate/daily/weekly frequency where suitable; group routine updates, deduplicate events, avoid unnecessary messages, respect quiet hours, preserve essential order/security notices, honour promotional opt-outs and allow preference changes at any time. | Approved by user |
 | DB-222 | Intelligent abandoned-cart recovery | Option 4 — consent- and preference-aware, limited reminders; deduplication and quiet hours; stop after purchase, cart clearance or opt-out; verify current price/stock before messaging; disclose that carts are not reserved; incentives require owner-approved rules; protect guest identity and measure incremental outcomes and customer harm. | Approved by user |
 | DB-223 | Intelligent out-of-stock and product availability management | Option 4 — accurate variant-level availability; back-in-stock alerts with consent/preferences and no reservation promise; owner-approved, quantity-capped preorders backed by validated supply/risk limits; evidence-based restock estimates; suitable available alternatives; atomic stock reservations and oversell prevention; AI advisory only for commitments and promises. | Approved by user |
+| DB-224 | Intelligent product pricing and price-change governance | Option 4 — evidence-based landed-cost calculations and margin/markup analysis; monitor approved supplier/FX/market inputs; AI recommends with assumptions and uncertainty; owner/authorised human approves published changes; retain price history; revalidate checkout and require customer acceptance of changes; confirmed order prices remain immutable. | Approved by user |
 
 ## 10. Approval gate
 
