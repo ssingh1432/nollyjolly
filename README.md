@@ -44,6 +44,7 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Operations runbook](docs/operations/RUNBOOK.md)
 - [Security threat model](docs/security/THREAT_MODEL.md)
 - [Data governance and privacy design](docs/privacy/DATA_GOVERNANCE.md)
+- [Data retention and deletion schedule](docs/privacy/RETENTION_SCHEDULE.md)
 - [Incident response plan](docs/operations/INCIDENT_RESPONSE.md)
 - [Backup and disaster recovery](docs/operations/BACKUP_RESTORE.md)
 - [Test strategy](docs/testing/TEST_STRATEGY.md)
