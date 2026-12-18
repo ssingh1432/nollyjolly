@@ -5923,6 +5923,20 @@ The system should handle discontinued, deleted, recalled, unavailable or materia
 
 Detailed design must define guest identity and merge rules, list limits, sharing permissions and token expiry, item/variant snapshots, price-alert thresholds, notification suppression, discontinued-product handling, access controls, abuse protection, audit events and retention. Nepal privacy, consumer and electronic-commerce requirements and messaging-provider capabilities must be validated before launch.
 
+### DB-230 — Intelligent gift-order management
+
+**Decision: Option 4 — Complete gift-order management, integrated with the existing gift-card and store-credit design.**
+
+Customers may mark an eligible order or selected items as gifts and choose from owner-approved gift wrapping or presentation options, with any charges disclosed before checkout. Customers may add a gift message subject to clear length and content rules. The system should support gift receipts that omit purchase prices while preserving the legally required invoice, tax and accounting records for the purchaser and business.
+
+Where supported by the delivery workflow, the purchaser may enter a recipient and delivery address distinct from their own, and may request a delivery date or time window. Requested delivery timing must be clearly distinguished from courier-confirmed availability; do not promise scheduled delivery unless the relevant service and capacity have been verified. Gift orders must use the same validated stock reservation, payment, delivery, cancellation, return, refund and proof-of-delivery controls as other orders.
+
+Protect purchaser and recipient privacy through purpose-limited access. The recipient should see only information needed to receive the gift and any gift message; they must not automatically gain access to the purchaser's account, payment details, order history or private contact information. The purchaser must be told what recipient information is collected and how it is used. Staff access is role-restricted and audited.
+
+Existing gift cards, vouchers and store credit must use the separately governed DB-211 capability; this decision does not create a duplicate gift-card balance or liability system. Gift wrapping, message and delivery charges, discounts, tax treatment, refunds and partial returns must be itemised and handled consistently in order snapshots and accounting records. If a gift item is returned, apply the approved return policy and clearly identify who is eligible to receive the remedy, subject to law and the original payment method/provider rules.
+
+Detailed design must define gift eligibility, wrapping catalogue and inventory, message moderation, gift receipt format, recipient identity and notification rules, separate purchaser/recipient permissions, delivery scheduling capability, cancellation/return/refund handling, tax/invoice treatment, retention and audit events. Nepal consumer, e-commerce, privacy and tax requirements, plus courier/payment-provider capabilities, must be verified before launch.
+
 ## 8. Current design status and audit boundary
 
 No detailed schema has been approved yet. Entity lists in the Phase 2 architecture are conceptual only and must be normalised and validated in this phase. Do not create database objects from the conceptual list without an approved schema and migration plan.
@@ -6179,7 +6193,7 @@ A genuine implementation audit must be performed after the relevant application 
 | DB-227 | Intelligent product questions and answers (Q&A) | Option 4 — product-page Q&A with AI answers grounded in approved, current product/policy sources; public/private handling and privacy protection; uncertainty disclosure and staff escalation; human review for sensitive/high-impact topics; customer feedback/reporting; versioned, auditable answer history and prompt-injection safeguards. | Approved by user |
 | DB-228 | Intelligent product comparison | Option 4 — side-by-side comparison of relevant category-specific attributes, prices, warranty and availability; consistent units and explicit missing/unverified data; AI explains trade-offs and recommends from customer needs using approved evidence; no manipulated rankings or hidden bias; mobile-accessible and privacy-conscious. | Approved by user |
 | DB-229 | Intelligent customer wishlists and saved products | Option 4 — guest and registered wishlists with multiple named lists; optional revocable sharing; opt-in price-drop/back-in-stock alerts respecting consent and frequency controls; AI suggestions from permitted preferences; transparent unavailable/discontinued status; privacy controls; no automatic purchases or false urgency. | Approved by user |
-
+| DB-230 | Intelligent gift-order management | Option 4 — optional gift wrapping and disclosed charges, personalised messages, price-free gift receipts while preserving required purchaser/business records, separate recipient delivery details, scheduled delivery only where confirmed, strict purchaser/recipient privacy, and integration with the existing DB-211 gift-card/store-credit design; standard order, payment, inventory, return and audit controls apply. | Approved by user |
 ## 10. Approval gate
 
 At the end of Phase 3, the Business Owner reviews and approves the database/backend specification. Approval is required before creating or modifying a Supabase project, applying migrations, implementing APIs, or deploying backend code.
