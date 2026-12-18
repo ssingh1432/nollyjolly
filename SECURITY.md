@@ -1,6 +1,8 @@
 # Security Baseline
 
-This is the project-wide security summary. Detailed database and application controls are specified in:
+This is the project-wide security summary. It is a navigation document; detailed controls are specified in:
+- [Security Threat Model](docs/security/THREAT_MODEL.md)
+- [Data Governance and Privacy Design](docs/privacy/DATA_GOVERNANCE.md)
 - [Access Control and RLS](docs/database/ACCESS_CONTROL_RLS.md)
 - [Commerce Workflows](docs/database/COMMERCE_WORKFLOWS.md)
 - [Integration, Storage and Testing](docs/database/INTEGRATIONS_STORAGE_TESTING.md)
