@@ -109,6 +109,15 @@ The legal/accounting interpretation and controlled design amendment are still re
 - [ ] Obtain Business Owner approval of the selected design directions.
 - [ ] Prepare and approve the controlled Phase 3 amendment; do not silently change approved documents.
 
+## 5A. LTI resolution proposal prepared
+
+- [x] Created `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed disposition for LTI-001 through LTI-006.
+- [x] Separated technical proposals from external legal, accounting, customs and provider confirmations.
+- [x] Identified Phase 3 documents that may need a controlled amendment after evidence and approval.
+- [ ] Obtain written Nepal legal/accounting/customs/provider responses.
+- [ ] Obtain Business Owner approval of selected design directions.
+- [ ] Prepare and approve the controlled Phase 3 amendment; do not silently change approved documents.
+
 ## 6. Final approval criteria
 
 Stage 6 can be presented for final Business Owner approval when:
