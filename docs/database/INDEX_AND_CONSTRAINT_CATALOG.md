@@ -101,7 +101,7 @@ At minimum, review indexes for:
 - warehouse_id on balances, movements, counts and transfers;
 - supplier_id on supplier contacts/documents/products/purchase orders;
 - reservation_id, shipment_id, purchase_order_id and goods_receipt_id on their child tables;
-- actor_id, assigned_to, approver/requester IDs used in staff queues and audit queries.
+- actor_profile_id, actor_service_principal_id, assigned_to and approver/requester IDs used in staff queues and audit queries.
 
 Do not create duplicate indexes where a primary key, unique constraint or composite index already covers the same leading key.
 
