@@ -115,7 +115,28 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 - Complete the full Stage 5 cross-document consistency, link, legal-impact and traceability audit.
 - Present the completed Stage 5 pack for Business Owner review and explicit approval.
 
-## 7. Verification and approval boundary
+## 7. Cross-document audit and verification results
+
+Latest GitHub comparison against `main`:
+- Follow-up branch: `docs/stage-5-completion`.
+- 30 commits ahead, 0 behind.
+- 24 changed files; all changed paths are Markdown documentation files.
+- No application source, SQL migration, workflow code, configuration secret, database object or infrastructure file is included.
+
+Targeted consistency checks completed:
+- [x] PR #6 merge commit and branch ancestry verified.
+- [x] Master prompt, README and master plan agree that Stage 5 is active and coding remains blocked.
+- [x] Phase 3 subdocument status labels no longer incorrectly say Business Owner approval is pending.
+- [x] Six legal-to-technical impacts are recorded; the COD payment-versus-remittance conflict is explicitly held for formal disposition.
+- [x] E-Commerce Act courier-payment, seller-liability, invoice and grievance requirements are represented in legal, operational and test documentation.
+- [x] Business-level and Department-level grievance timelines are distinguished.
+- [x] Product SKU compliance, provider due diligence, responsibility assignment and retention schedule are linked from project navigation.
+- [x] 28 unique internal link targets across project navigation, Stage 5 and Phase 3 design documents were fetched successfully.
+- [x] No live provider, infrastructure, database or deployment action was performed.
+
+The targeted checks pass. The final full consistency/traceability review and Business Owner Stage 5 review are still pending.
+
+## 8. Verification and approval boundary
 
 - [x] Stage 4 approval and PR #5 merge verified.
 - [x] Project status updated from Phase 3 in progress to Phase 3 approved.
@@ -132,15 +153,15 @@ This is issue-spotting, not a legal opinion. A Nepal-based lawyer/accountant mus
 
 **Stage 5 is not yet complete or approved.** PR #6 merged the initial baseline only. The follow-up branch remains a documentation working draft. Do not merge it or begin implementation until the Stage 5 pack and cross-document audit are complete and explicitly approved.
 
-## 8. Absolute implementation boundary
+## 9. Absolute implementation boundary
 
 No application coding, SQL, migration generation/application, Supabase project creation, database object creation, R2 bucket creation, payment/courier/messaging integration, infrastructure purchase, DNS change or deployment may begin until all documentation stages and the final cross-document audit are complete and explicitly approved by the Business Owner.
 
 
-## 9. Important cross-stage issue requiring formal disposition
+## 10. Important cross-stage issue requiring formal disposition
 
 The Act's section 8(1) deems payment to the delivery service provider on behalf of the business to be payment received by the business. The approved Phase 3 workflow currently describes COD order payment as becoming `paid` only after independently verified business receipt. This could misstate the customer's payment status while the courier is holding funds. The issue is documented as LTI-001 in `docs/compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md`. Do not implement the affected COD transition until counsel/accountant advise and the Business Owner approves any necessary coordinated amendment to the Phase 3 data dictionary, workflow, API and tests.
 
-## 10. Documentation completion versus external launch gates
+## 11. Documentation completion versus external launch gates
 
 Stage 5 documentation may be presented for approval once its design specifications, source traceability, consistency checks, link checks and unresolved-items register are complete. Legal opinions, business registration, Department listing, accountant decisions, provider contracts, product certificates and live provider verification are external evidence gates; they must remain explicitly open until actually obtained. Their existence does not justify claiming legal/provider approval, and Stage 5 approval will not waive them.
