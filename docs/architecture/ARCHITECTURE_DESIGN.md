@@ -35,7 +35,7 @@ The design is deliberately staged. The complete product vision includes advanced
 - Import arrangement: a third-party importer/freight forwarder is expected to clear goods under its own name and invoice NollyJolly. The legal ownership, resale, invoice chain, tax treatment and customs documentation must be validated before this is used operationally.
 - Customer channels: website first; social channels and additional sales channels are phased.
 - Checkout: guest and registered customers.
-- Languages: Nepali, English and Hindi. First-visit browser-language detection may suggest a language; English is the fallback; customers can change and retain their selection.
+- Languages: Nepali, English and Hindi. A customer's explicit saved language preference takes priority. On a first visit with no saved preference, browser-language detection may suggest a default; use English if no supported language can be determined. Customers can change and retain their selection.
 - Customer support channels planned: WhatsApp, phone, web form/live chat, email, Facebook Messenger and Instagram, subject to channel/API availability.
 - Initial capital planning figure: NPR 200,000, expected before launch. It is not assumed to be currently available.
 - Revenue target: NPR 200,000 per month during the first six months; this is a sales target, not a profit forecast.
@@ -213,7 +213,7 @@ Future developer portal, API keys, sandbox, SDKs and public API access are plann
 
 - Responsive, mobile-first storefront and installable PWA.
 - Nepali, English and Hindi localisation.
-- Browser-language detection on first visit with a remembered user override.
+- A saved customer language preference always takes priority. On a first visit with no saved preference, browser-language detection may suggest a supported language; English is the fallback when no supported language can be determined.
 - Guest and registered checkout.
 - Product filters, category-specific specifications, search/autocomplete and typo tolerance.
 - Advanced multilingual search, Romanised Nepali, semantic, image and voice search are later capabilities.
