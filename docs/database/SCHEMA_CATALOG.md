@@ -73,9 +73,9 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 | category_translations | category_id, language_code, name, description, seo_title, seo_description | composite PK category/language; language ne/en/hi | Multilingual category content |
 | products | id, product_code, primary_category_id, brand_id nullable, publication_state, condition, published_at | unique product_code; category FK; constrained state | Product identity |
 | product_translations | product_id, language_code, name, slug, short_description, description, seo fields, content_state | unique language/slug; approved translation required for publication | Multilingual product content |
-| product_categories | product_id, category_id, is_primary | composite PK; exactly one primary assignment per product | Primary/additional categories |
+| product_categories | product_id uuid, category_id uuid | composite PK; additional categories only; category_id differs from products.primary_category_id | Additional category assignments |
 | brands | id, name, slug, website_url nullable, verification_state | unique slug; provenance for material brand claims | Brand reference |
-| product_variants | id, product_id, sku, barcode nullable, variant_label, variant_attributes jsonb, is_active, fulfilment_mode | unique SKU; validated attribute schema; unique barcode when present | Independently purchasable item |
+| product_variants | id uuid, product_id uuid, sku text, barcode text null, variant_label text, is_active boolean, fulfilment_mode text | unique SKU; unique barcode when present; FK to product | Independently purchasable item |
 | product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules jsonb | unique category/key; data type constrained | Category data rules |
 | product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | exactly one typed value; unique product/definition | Product specifications |
 | variant_attribute_values | id, variant_id, attribute_definition_id, typed value fields | exactly one typed value; only variant-defining attributes | Size/colour/capacity options |
@@ -125,7 +125,8 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 | inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, updated_at | composite PK; non-negative quantities; available = on_hand-reserved-damaged | Transactional availability projection |
 | inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, actor_id, occurred_at, reason, idempotency_key | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
 | stock_reservations | id, order_id nullable, checkout_session_id nullable, status, expires_at, created_at, released_at | exactly one owner reference; expiry and idempotency key required | Temporary stock hold |
-| stock_reservation_items | id, reservation_id, variant_id, warehouse_id, quantity | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
+| stock_reservation_items | id uuid, reservation_id uuid, variant_id uuid, warehouse_id uuid, quantity integer | positive quantity; unique reservation/variant/warehouse | Reserved quantities |
+| stock_reservation_events | id uuid, reservation_id uuid, event_type text, actor_type text, actor_id uuid null, reason text null, occurred_at timestamptz | append-only; controlled event types | Reservation lifecycle history |
 | stock_counts | id, warehouse_id, status, started_at, completed_at, approved_by | controlled transitions; approval before adjustment | Stocktake |
 | stock_count_items | id, stock_count_id, variant_id, system_quantity, counted_quantity, variance | unique count/variant | Count evidence |
 | stock_transfers | id, from_warehouse_id, to_warehouse_id, status, requested_by, approved_by | source and destination differ | Inter-warehouse transfer |
