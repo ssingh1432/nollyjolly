@@ -100,6 +100,10 @@ This was a documentary review of repository content. It did not constitute a Nep
 | LTI-005 | **Conditional — importer model unresolved** | Counsel/customs/accountant selects lawful Model A or B for each sourcing/product route; prove title, customs, tax, permits and contracts. NollyJolly remains customer-facing seller. |
 | LTI-006 | **Conditional — update process incomplete** | Counsel/Department confirms field scope, 48-hour public-platform and seven-day portal triggers, outlet/warehouse classification and downtime evidence; assign owner/deputy and track each update with evidence. |
 
+## 3.4 Current-matrix scope note
+
+The original row-by-row review above remains a historical review of 39 rows at the recorded baseline. Later additions brought the current Requirements Traceability Matrix to 41 rows, including BIZ-FUTURE-SELLER and LTI-007. Those two later rows were not part of the original 39-row review. The Stage 6 Audit Area 9 register check does not claim to be a new row-by-row completeness review of all 41 current rows.
+
 ## 4. Consolidated cross-document findings
 
 The following findings should be treated as the working reconciliation register. They are grouped to avoid creating duplicate issues for the same root cause.
@@ -199,3 +203,10 @@ The following two requirement rows were added after the historical 39-row review
 | F-26 | Future marketplace-seller provider and lifecycle tests were not separately called out in the integration and QA plans. | Added conditional pre-activation test requirements for seller verification, listing/price approval, customer collection, commission/discount accounting, refunds/chargebacks/reserves, verified-bank payout, reconciliation, access isolation and audit. These are specifications only and depend on the six open decisions and LTI-007 evidence. |
 
 **Supplementary review status:** These documentary corrections were merged in the earlier Stage 6 follow-up. They remain a historical record of the BIZ-FUTURE-SELLER/LTI-007 traceability addition and conditional test-planning corrections. They do not change approved Phase 1–3 design decisions, resolve F-01–F-21, close LTI-001–LTI-007, establish external evidence or authorise implementation.
+
+
+## 10. Stage 6 Audit Area 9 — register-level reconciliation (19 December 2026)
+
+The F-01–F-21 consolidated findings remain open as recorded. The Stage 6 Audit Area 9 check compared the finding register with the current matrix and linked requirement-to-test register; it did not re-review every canonical subject document or establish closure evidence. F-12 and F-20 remain deliberately open. Later matrix additions BIZ-FUTURE-SELLER and LTI-007 are outside the original 39-row review baseline. The current matrix contains 41 rows; a fresh row-by-row review of all 41 remains outstanding.
+
+No finding is closed, downgraded or reclassified by this check. Proposed controls, partial documentation, planned tests and historical scans are not acceptance or execution evidence. LTI-001–LTI-007 and external evidence gates remain open/conditional. Stage 6 remains in progress.

@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #25 merge commit `aa081bc8abed3ad650080c4c9bde02186084a00f` (19 December 2026). Audit Areas 1–7 are completed focused documentary passes; Audit Area 8 is reconciling canonical status, source-of-truth references, supplemental section numbering and protected finding/evidence-gate dispositions. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
+**Current Stage 6 baseline:** PR #26 merge commit `4667efbc38c23f0b8075520ec303d5cd6ca256ce` (19 December 2026). Audit Areas 1–8 are completed focused documentary passes; Audit Area 9 is reconciling the requirements-completeness finding register against the current matrix. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -112,9 +112,13 @@ No release-specific evidence index, executed test results, signed operational ac
 
 ## 3F. Stage 6 Audit Area 8 — canonical status, source-of-truth and protected gate reconciliation
 
-The focused status and protected-gate reconciliation is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5I. README, Master Project Plan, Master Project Prompt and the Stage 6 audit now identify PR #25 (`aa081bc8abed3ad650080c4c9bde02186084a00f`) as the latest merged baseline and Audit Area 8 as the current focused pass. The PR #16 / 41-document baseline, PR #11 link scan and PR #13 initial 39-row review remain historical measurements, not fresh repository-wide results.
+The focused status and protected-gate reconciliation is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5I. README, Master Project Plan, Master Project Prompt and the Stage 6 audit identify PR #26 (`4667efbc38c23f0b8075520ec303d5cd6ca256ce`) as the latest merged baseline and Audit Area 9 as the current focused pass. The PR #16 / 41-document baseline, PR #11 link scan and PR #13 initial 39-row review remain historical measurements, not fresh repository-wide results.
 
 The supplemental Stage 6 sections are numbered uniquely and ordered by audit area. F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. The approved Phase 1–3 decisions and design are unchanged; planned tests remain unexecuted specifications. This reconciliation does not constitute final Stage 6 approval or implementation authority.
+
+## 3G. Stage 6 Audit Area 9 — requirements-completeness finding register
+
+The [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md) preserves its original 39-row review as a historical baseline. The current matrix contains 41 rows after the later BIZ-FUTURE-SELLER and LTI-007 additions; the historical review is not represented as covering those later rows. Stage 6 Audit Area 9 reconciles the F-01–F-21 register at register level only. All F-01–F-21 remain open as recorded, including protected F-12 and F-20. Proposed controls and partial documentation do not constitute closure. LTI-001–LTI-007 and external evidence gates remain open/conditional. No test execution or final Stage 6 approval is implied.
 
 ## 4. Nepal legal-to-technical impact traceability
 
