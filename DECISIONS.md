@@ -6,7 +6,7 @@ This is the concise index of material business and architecture decisions. Canon
 
 | ID | Decision | Status / source |
 |---|---|---|
-| B-001 | NollyJolly is a Nepal-focused, sole-owner single-vendor retail store, not a marketplace; no third-party sellers | Approved — [Business Discovery](docs/business/DISCOVERY.md) |
+| B-001 | NollyJolly launches as a Nepal-focused, sole-owner single-vendor retail store. A future verified-business seller facility is a conditional roadmap capability, disabled at launch and not activatable until legal authorisation, compliance readiness and explicit owner approval. | Approved launch scope and conditional future direction — [Business Discovery](docs/business/DISCOVERY.md) |
 | B-002 | Proposed legal owner is Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration in Kathmandu Metropolitan City is not yet completed | Approved planning baseline; registration and legal status must be verified |
 | B-003 | Initial delivery area is Kathmandu Valley: Kathmandu, Lalitpur and Bhaktapur | Approved planning baseline; courier coverage/rates remain unverified |
 | B-004 | Customer-facing languages are Nepali, English and Hindi; saved preference takes priority over browser detection | Approved |
@@ -65,3 +65,21 @@ For any proposed change to an approved decision:
 5. Update this register and every affected canonical document in the same reviewable change.
 
 A planning assumption or item requiring verification must not be represented as a completed purchase, legal conclusion, provider commitment or tested capability.
+
+
+## Future conditional verified-business seller capability (not enabled at launch)
+
+The launch operating model remains NollyJolly's own single-vendor retail operation. A future seller facility may be present in the product roadmap/design, but it must remain disabled and inaccessible to applicants, customers and sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorization and tax/compliance steps, approved the seller agreement and operating policies, and explicitly authorised activation. No third-party seller onboarding, seller product publication, seller checkout or seller settlement is permitted before that gate.
+
+If activated after those gates, the intended commercial model is a managed multi-seller/intermediary arrangement inspired by common marketplace settlement practice:
+
+- Only Nepal-registered businesses that pass documented verification may apply. Verify the applicant's legal identity, business registration, PAN, VAT registration where applicable, authorised representative, verified bank account and other documents required by current Nepal law and NollyJolly policy. Record verification status, reviewer, evidence reference, decision and expiry/reverification requirements. An application is not approval.
+- The seller proposes the product information and selling price. NollyJolly reviews and approves the product, required disclosures, evidence and proposed price before publication. The owner may reject or suspend a listing for legal, safety, authenticity, customer-trust, quality or commercial reasons. No unapproved seller listing may become purchasable.
+- The seller remains responsible for the accuracy and legality of its product, stock, fulfilment commitments, warranties and seller-side obligations under the eventual agreement and applicable law. NollyJolly retains its own statutory platform/intermediary, payment-handling, disclosure, customer-support and other legal responsibilities; contracts cannot waive customer rights.
+- Customer checkout and payment collection are handled by NollyJolly through payment methods and merchant arrangements that are expressly authorised for the future model. Funds must be recorded and reconciled separately by order, seller, payment provider and settlement batch. Do not assume that existing single-vendor merchant accounts may lawfully receive or hold seller funds; obtain written provider/bank and Nepal legal/accounting confirmation first.
+- NollyJolly deducts the commission and only other clearly disclosed, contractually agreed and legally permissible fees/adjustments. The commission rate, tax treatment, fee basis, discount funding, refunds, chargebacks, reserves and settlement schedule are not yet decided and must be approved before activation. Do not hard-code an assumed percentage.
+- Seller payouts are made only to the seller's verified nominated bank account after the applicable delivery, return/refund, dispute and reconciliation rules permit release. Provide an auditable seller statement showing gross customer amount, discounts and who funded them, commission, taxes/fees/adjustments, refunds/chargebacks, reserve/hold, net payable, payout reference and status. Corrections require an immutable audit trail and authorised review.
+- The owner controls seller approval, commission terms, listing approval, suspension, payout policy and exceptions. The dashboard is an internal operational control surface; it does not itself grant seller authority. Role-based access, maker/checker or documented compensating review, immutable financial evidence and dispute handling are required.
+- Before activation, complete the future seller legal classification and registration analysis, seller agreement, consumer disclosures, payment-provider approval, safeguarding/settlement/accounting design, tax/invoice treatment, privacy/data-sharing terms, returns/refunds/disputes, product compliance, logistics/fulfilment responsibilities, audit controls and end-to-end test plan. The exact regulatory category and legal permissions must be confirmed by qualified Nepal counsel and the relevant authorities.
+
+This future-state description is a planning requirement, not a statement that NollyJolly is currently registered, authorised, licensed or operating a marketplace. It does not authorise implementation or activation. The single-vendor launch scope and all existing approval gates remain unchanged.
