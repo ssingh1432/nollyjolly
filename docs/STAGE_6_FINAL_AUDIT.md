@@ -127,6 +127,8 @@ The focused audit identified and corrected the following documentary inconsisten
 - [x] Added the return-request `cancelled` state to the state inventory and defined its limited pre-collection use and terminal behaviour.
 - [x] Added explicit shipment transitions for `dispatch_failed` and `under_review`, including evidence-backed exits and terminal-state definitions.
 - [x] Reconciled the return and shipment state definitions with their data-dictionary constraints.
+- [x] Replaced generic controlled-state placeholders with explicit data-dictionary CHECK allow-lists for payment attempts, refunds and purchase orders; corrected the shipment-state rule cell.
+- [x] Added explicit terminal refund rows for rejected and cancelled states.
 - [x] Added acceptance scenarios for state-inventory parity, every allowed/forbidden transition, terminal immutability, duplicate/out-of-order events and concurrency.
 - [x] Preserved LTI-001 as open. The approved Phase 3 COD projection and completion baseline remains unchanged and implementation-blocked pending written legal/accounting advice and explicit Business Owner approval of a coordinated amendment.
 - [ ] Re-run full-repository state/enum/API/permission/test parity after subsequent audit areas and changes.
