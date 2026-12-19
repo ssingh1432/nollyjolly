@@ -37,7 +37,7 @@
 - [ ] Delivery zones, charges, estimated times and exceptions are configured.
 - [ ] Nepali, English and Hindi content and saved-language behaviour are reviewed.
 - [ ] Guest and registered checkout work.
-- [ ] Customer support channels are staffed and escalation routes tested.
+- [ ] Customer support channels are covered by the named two-person team during explicitly approved operating hours; escalation and unavailable-contact procedures are tested. Any external/contracted coverage is documented separately. Do not imply 24/7 staffing or support unless actually contracted and tested.
 - [ ] Transactional and promotional notification rules are separated; opt-outs work.
 - [ ] Customer complaints, returns, exchanges and refund procedures are rehearsed.
 
@@ -66,7 +66,7 @@
 - [ ] Application rollback tested with payment/inventory side-effect controls.
 - [ ] Payment, courier, messaging and background-job failures have safe fallback procedures.
 - [ ] Domain/DNS and provider account recovery access confirmed.
-- [ ] Support, order processing, COD and finance reconciliation runbooks rehearsed.
+- [ ] Support, order processing, COD and finance reconciliation runbooks rehearsed with the actual two-person team and agreed coverage; any external adviser/provider role is limited to its documented engagement.
 
 ## 6. Quality evidence
 
