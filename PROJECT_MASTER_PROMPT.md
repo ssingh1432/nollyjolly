@@ -33,7 +33,7 @@ These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVE
 - Initial categories: clothing/fashion, electronics and mobile accessories, household and daily-use goods.
 - Sourcing: Nepal-based wholesalers and suppliers in India/China. NollyJolly will instruct Chinese and Indian suppliers to dispatch goods through a Nepal-authorized import freight company. The company's legal role, importer-of-record/customs-declarant status, title transfer, invoices, tax and SKU authority remain subject to written Nepal professional verification.
 - Customer behaviour: mobile-first; Cash on Delivery (COD) is important.
-- Business model: single-vendor retail operation at launch; a future verified-business seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
+- Business model: single-vendor retail operation at launch; a future verified-business marketplace-seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
 - Initial business capital is NPR 200,000. Confirm cash availability, whether this is paid-in/registered capital or the total startup budget, and its allocation before commitments. Avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
