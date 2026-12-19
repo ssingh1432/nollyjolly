@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation). Audit Area 10 is the current 41-row requirements-completeness and test-index integrity review. Audit Areas 1–8 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation). Audit Area 11 is the current Phase 1 business-baseline consistency and evidence-gap review. Audit Areas 1–8 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026). PRs #18–#27 completed or documented Audit Areas 1–9 and the brand identity guidelines. The current focused pass is Audit Area 10 (41-row requirements-completeness and test-index integrity review). F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #28 merge commit `36aad062a008a9d8fc17f991aa29f264b97f150d` (19 December 2026). PRs #18–#28 completed or documented Stage 6 Audit Areas 1–10 and the brand identity guidelines. The current focused pass is Audit Area 11 (Phase 1 business-baseline consistency and remaining business, UX and ownership evidence gaps). F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -396,6 +396,44 @@ This pass verifies register-level consistency and historical row-count provenanc
 
 **Disposition:** Audit Area 10's row-level traceability reconciliation is complete. No finding or external gate is closed; F-12 and F-20 remain deliberately open; Stage 6 remains in progress; final approval and implementation authority remain withheld.
 
+
+## 5L. Phase 1 business-baseline consistency and evidence gaps — Stage 6 Audit Area 11
+
+**Baseline:** PR #28 merge commit `36aad062a008a9d8fc17f991aa29f264b97f150d` (19 December 2026). This is a documentary consistency and readiness review; it does not reopen or amend the approved Phase 1 baseline.
+
+### Reconciliation results
+
+- The canonical Business Discovery, Decision Register, Master Prompt and Architecture Design consistently retain the Nepal-focused, sole-owner, single-vendor launch model; the future verified-business marketplace-seller facility remains conditional and disabled at launch.
+- The planning figures reconcile across the reviewed sources: NPR 200,000 initial business capital; NPR 3,000–5,000 monthly marketing planning range; NPR 200,000 monthly revenue target during the first six months (revenue, not profit); NPR 500–1,000 working AOV with NPR 750 midpoint; approximately 100–300 planned SKUs with approximately 200 as the working estimate; and a conditional 90-day launch horizon.
+- Kathmandu Valley remains the initial delivery area; Nepali, English and Hindi remain the customer-facing language direction; COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer remain the planned payment methods, with QR support and provider capability subject to verification.
+- The two-person core-team model and separation between Business Owner authority and developer technical responsibility remain consistent. Proposed legal ownership and registration are not represented as completed legal status.
+- Architecture and business documents preserve the supplier-directed import route as a planning direction only; importer-of-record, customs, title, invoice and tax treatment remain subject to professional verification.
+- The canonical discovery document explicitly states that Phase 1 is approved and that outstanding verification items do not automatically require repeating the discovery interview. No approved Phase 1 decision is reopened by this pass.
+
+### Remaining evidence and decision register
+
+| Item | Current documentary position | Classification / next gate |
+|---|---|---|
+| Competitor analysis | Not present as a completed evidence-backed analysis in the canonical discovery pack. | Missing Phase 1 supporting evidence; owner decision on whether/when to commission it. |
+| Explicit launch MVP versus later feature list | The architecture has a staged roadmap and the project has a launch scope, but no single approved, page/module-level MVP-versus-later backlog with estimates and acceptance criteria is recorded. | Scope-control gap; prepare and obtain owner approval before implementation planning is treated as complete. |
+| Detailed budget and unit economics | Capital and marketing planning figures exist; allocation, working capital, contingency, recurring-cost total, unit economics and cash-flow model remain unverified. | Financial evidence gap; verified supplier, logistics, payment, infrastructure and operating costs plus owner/accountant review required. |
+| Canonical page inventory and wireframes | No approved page inventory or wireframes are recorded. | UX/design deliverable gap; requires a separate controlled design pass and owner review. |
+| Domain legal owner/account holder | Hostinger registration is recorded, but evidence identifying the registered legal owner/account holder is not in the reviewed documentation. | Ownership evidence gate; verify against registrar records without publishing credentials or sensitive account details. |
+| Final launch milestones and staffing coverage | A conditional 90-day horizon is recorded, but dated milestones and operational coverage are not finalised. | Delivery/operations planning gap; depends on legal, supplier, courier, payment, storage and budget readiness. |
+| Registration, PAN/VAT and business bank account | Proposed legal owner and registration route are documented; registration and account setup remain unverified. | Legal/financial prerequisite; requires official records and qualified Nepal professional review. |
+| Suppliers, catalogue, SKU costs and import chain | Categories and sourcing direction are approved; final suppliers, product evidence, SKU costs and freight/import contract and legal chain remain open. | Commercial and legal evidence gate; do not convert the intended route into an asserted legal conclusion. |
+| Courier, payment providers and customer charges | Intended methods and delivery scope are recorded; provider onboarding, rates, COD remittance, settlement/refund capability and final delivery charges remain unverified. | External provider and commercial readiness gate. |
+| Storage permission and customer policies | Storage location direction and policy categories are documented; permission/suitability and final category-specific terms/legal review remain open. | Premises and legal/customer-protection gate. |
+
+### Review limits and protected status
+
+1. This review compared the canonical Business Discovery, Decision Register, Master Prompt, Architecture Design, README, Master Plan and Stage 6 audit. It did not conduct market research, contact competitors, verify registrar/provider accounts, obtain legal/accounting advice, price suppliers or calculate a complete budget.
+2. The Phase 1 approval remains intact. Missing supporting detail is recorded as a gap; it is not silently promoted into an approved business decision or used to invalidate the completed phase.
+3. The single-vendor launch boundary remains unchanged. The future marketplace-seller facility remains disabled and subject to its existing legal, provider and explicit activation gates.
+4. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and all external evidence gates remain open/conditional.
+5. No tests were executed. No code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were changed.
+
+**Disposition:** Audit Area 11's business-baseline consistency review is complete. The listed evidence gaps remain open and must be handled through controlled follow-up, owner decisions and evidence-backed updates. Stage 6 remains in progress; final approval and implementation authority remain withheld.
 
 ## 6. Final approval criteria
 
