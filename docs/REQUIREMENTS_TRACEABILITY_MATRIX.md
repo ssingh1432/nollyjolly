@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #26 merge commit `4667efbc38c23f0b8075520ec303d5cd6ca256ce` (19 December 2026). Audit Areas 1–8 are completed focused documentary passes; Audit Area 9 is reconciling the requirements-completeness finding register against the current matrix. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
+**Current Stage 6 baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026). Audit Areas 1–9 are completed focused documentary passes; Audit Area 10 reconciles all 41 requirement rows with the test index and planned test catalogue. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -119,6 +119,10 @@ The supplemental Stage 6 sections are numbered uniquely and ordered by audit are
 ## 3G. Stage 6 Audit Area 9 — requirements-completeness finding register
 
 The [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md) preserves its original 39-row review as a historical baseline. The current matrix contains 41 rows after the later BIZ-FUTURE-SELLER and LTI-007 additions; the historical review is not represented as covering those later rows. Stage 6 Audit Area 9 reconciles the F-01–F-21 register at register level only. All F-01–F-21 remain open as recorded, including protected F-12 and F-20. Proposed controls and partial documentation do not constitute closure. LTI-001–LTI-007 and external evidence gates remain open/conditional. No test execution or final Stage 6 approval is implied.
+
+## 3H. Stage 6 Audit Area 10 — 41-row traceability reconciliation
+
+All 41 requirement IDs in this matrix have a matching row in the Requirement-to-Test Traceability Register. The test catalogue contains 77 unique planned cases; the five BIZ-FUTURE-SELLER cases are now listed individually as NJ-SELLER-01 through NJ-SELLER-05. This confirms index integrity only. Many requirements remain foundation-only, detailed-design-required, conditional or externally gated. No planned test is executed evidence. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. See [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md) §11 and [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5K.
 
 ## 4. Nepal legal-to-technical impact traceability
 

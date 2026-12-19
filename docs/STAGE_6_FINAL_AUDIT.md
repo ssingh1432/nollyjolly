@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation). Audit Area 9 is the current focused reconciliation of the requirements-completeness findings register against the current matrix. Audit Areas 1–8 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation). Audit Area 10 is the current 41-row requirements-completeness and test-index integrity review. Audit Areas 1–8 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #26 merge commit `4667efbc38c23f0b8075520ec303d5cd6ca256ce` (19 December 2026). PRs #18–#26 completed or documented Audit Areas 1–8 and the brand identity guidelines. The current focused pass is Audit Area 9 (requirements-completeness finding register and current traceability-baseline reconciliation). F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026). PRs #18–#27 completed or documented Audit Areas 1–9 and the brand identity guidelines. The current focused pass is Audit Area 10 (41-row requirements-completeness and test-index integrity review). F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -373,6 +373,29 @@ F-01–F-21 are retained as open working findings. This pass does not close, dow
 This pass verifies register-level consistency and historical row-count provenance. It does not establish that all 21 findings have been fully re-audited against every named canonical document. Each finding still requires its stated evidence and coordinated subject-level review. The 41-row current matrix has not yet received a fresh full row-by-row completeness review. No historical repository-wide link scan is being represented as current.
 
 **Disposition:** Audit Area 9's register-level reconciliation is complete in this proposed change set. All findings remain open; Stage 6 remains in progress; final approval and implementation authority remain withheld.
+
+## 5K. Requirements completeness and test-index integrity — Stage 6 Audit Area 10
+
+**Baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026).
+
+### Row-by-row reconciliation
+
+- The Project Requirements Traceability Matrix contains **41 unique requirement rows**: 20 BIZ rows, BIZ-FUTURE-SELLER, ARCH-001/002, SEC-001–004, PRIV-001, OPS-001–003, QA-001–003 and LTI-001–007.
+- The Requirement-to-Test Traceability Register contains the same **41 requirement IDs**, with no missing, duplicate or extra requirement rows.
+- The test catalogue contains **77 unique planned test cases**. The index previously represented the five seller tests as a range phrase rather than explicit identifiers. The index now lists NJ-SELLER-01 through NJ-SELLER-05 individually; all 77 indexed IDs match one catalogue case each, with no missing or orphan cases.
+- A targeted check of the matrix's **268 internal Markdown file-target references** found no missing target files. Heading anchors, external URL availability and every repository link were not checked.
+- The original 39-row review remains a historical content review. BIZ-FUTURE-SELLER and LTI-007 are included in this row-level traceability reconciliation; their future-state and legal/provider gates remain conditional.
+
+### Findings and limits
+
+1. **Traceability integrity:** all 41 current requirement IDs have a corresponding test-index row; all 77 test cases are represented exactly once after expanding the seller-test range into explicit IDs.
+2. **Completeness is not closure:** multiple rows remain foundation-only, detailed-design-required, conditional or externally gated. A test ID does not establish that the underlying workflow, data/API contract, permission, operational control or external evidence is complete.
+3. **Historical finding disposition is preserved:** F-01–F-21 remain open as recorded. F-12 and F-20 remain deliberately open. Historical F-22–F-26 corrections remain as previously documented; this pass does not reopen or silently change their dispositions.
+4. **External gates remain open:** LTI-001–LTI-007 and related legal, accounting, customs, government, product, bank and provider evidence remain open/conditional.
+5. **Review boundary:** this is a 41-row matrix/index/test-catalogue reconciliation informed by the existing 39-row documentary review. It is not a fresh content-level re-reading of every canonical subject document, legal/provider validation, database/application review or test execution. Later subject-document discrepancies require controlled review.
+
+**Disposition:** Audit Area 10's row-level traceability reconciliation is complete. No finding or external gate is closed; F-12 and F-20 remain deliberately open; Stage 6 remains in progress; final approval and implementation authority remain withheld.
+
 
 ## 6. Final approval criteria
 
