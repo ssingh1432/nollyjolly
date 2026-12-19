@@ -23,7 +23,7 @@ The design is deliberately staged. The complete product vision includes advanced
 
 ### 2.1 Confirmed planning direction
 
-- Business model: single-vendor online retail, not a multi-vendor marketplace.
+- Business model: sole-owner, single-vendor online retail, not a multi-vendor marketplace and not a platform for third-party sellers.
 - Brand and domain: NollyJolly; `nollyjolly.com`.
 - Market and customer-facing currency: Nepal; NPR.
 - Initial delivery coverage: Kathmandu Valley; additional districts may be configured later.
