@@ -34,7 +34,7 @@ The core team has two people only. Routine operational ownership stays with the 
 - Review delivery exceptions and failed attempts.
 - Reconcile expected COD against courier-collected, courier-remitted and independently business-received amounts.
 - Attach courier statements, receipts or other evidence.
-- Record variance reason and escalate unresolved differences to finance/owner.
+- Record variance reason and escalate unresolved differences to Business Owner.
 - A tracking event alone is not proof that the business received the money.
 
 ### Customer support and grievances
@@ -122,7 +122,7 @@ E-Commerce Act section 8(1) says payment to a delivery service provider on the b
 2. Record verified customer payment/collection as a distinct event; do not wait for bank remittance to decide whether the customer has paid.
 3. Keep courier-held funds, remittance instruction, remittance evidence, actual bank receipt and variance as separate reconciliation facts.
 4. Reconcile the courier statement to bank/cash evidence independently.
-5. Open an exception for short collection, non-remittance, mismatch, missing evidence or late remittance; preserve evidence and notify Finance/Business Owner.
+5. Open an exception for short collection, non-remittance, mismatch, missing evidence or late remittance; preserve evidence and notify Business Owner.
 6. Do not treat “delivered” tracking status alone as proof that money was collected.
 7. Issue the required invoice and payment receipt at the legally appropriate time; confirm exact COD invoice mechanics with the accountant.
 8. Until LTI-001 is resolved and the approved Phase 3 workflow is amended if necessary, do not implement automated COD payment-state transitions.
@@ -144,7 +144,7 @@ See LTI-003 in the [Legal-to-Technical Impact Register](../compliance/LEGAL_TECH
 
 - On every verified customer payment, trigger the approved invoice and payment-receipt workflow immediately; for cash, ensure the required electronic invoice is issued.
 - For COD, the courier must provide a customer collection receipt at collection and transmit evidence promptly. NollyJolly's invoice/receipt duties must be satisfied at the legally required time; do not launch COD with a courier whose process cannot support this. The exact invoice/courier split requires accountant confirmation.
-- Track refunds under E-Commerce Directive section 6(3) with a seven-day deadline where applicable under Act section 10(4); alert the finance owner before the due date.
+- Track refunds under E-Commerce Directive section 6(3) with a seven-day deadline where applicable under Act section 10(4); alert the Business Owner before the due date.
 - Any change to business details triggers two tasks: public platform update (internal target 24 hours; legal outer limit 48 hours under Act section 4(3) where applicable) and Department portal update (internal target three days; outer limit seven days under Directive section 3(3)/Act section 5(4) where applicable).
 - Record the effective change time, approver, old/new details, website proof, portal submission/confirmation and completion times.
 - Use the [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md) and [Legal-to-Technical Impact Register](../compliance/LEGAL_TECHNICAL_IMPACT_REGISTER.md) as the controlling reference. These controls remain subject to written professional confirmation.
