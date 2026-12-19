@@ -167,3 +167,8 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
 - [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
 - [ ] Obtain explicit approval of the complete documentation programme.
+
+
+## Owner clarification — future seller capability
+
+The future verified-business seller capability is a conditional roadmap requirement, disabled at launch. NollyJolly remains single-vendor at launch. If later authorised, sellers apply with verified Nepal business/identity/PAN/VAT evidence as applicable; seller-proposed prices and listings require NollyJolly approval; customer funds are collected by NollyJolly under provider-approved arrangements; NollyJolly deducts a disclosed, agreed commission and permitted adjustments and settles the net amount to verified seller bank accounts. This creates a future multi-seller/intermediary operating model whose legal classification and permissions must be confirmed by Nepal counsel and relevant authorities. No commission rate, settlement schedule, legal status or activation is approved. Update the requirements matrix and affected canonical documents before considering final documentation approval.
