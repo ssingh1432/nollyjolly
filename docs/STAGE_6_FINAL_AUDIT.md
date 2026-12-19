@@ -30,7 +30,7 @@ The repository contained 41 Markdown documents at the PR #17 merge baseline. His
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
 - [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
-- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #16 is the last audited commit; later documentation-only merges do not change this baseline until re-audited.
+- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #17 is the latest recorded audit baseline (`0a21c3a2994ac7c44520d5816e0912d637f0399d`); this focused follow-up documents its own scope and does not claim a fresh full-repository audit.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -118,7 +118,7 @@ The intended distinction is between:
 
 The legal/accounting interpretation and controlled design amendment are still required. Do not silently edit the approved data dictionary, workflow or API contract and do not implement the affected COD state mapping until the amendment is approved.
 
-## 5B. Workflow state, database and API reconciliation (current Stage 6 workstream)
+## 5A. Workflow state, database and API reconciliation (current Stage 6 workstream)
 
 The focused audit identified and corrected the following documentary inconsistencies without changing the approved Phase 3 business baseline:
 
@@ -134,7 +134,7 @@ The focused audit identified and corrected the following documentary inconsisten
 
 This work resolves the identified documentation mismatches; it does not resolve LTI-001's external legal/accounting question, authorise COD implementation, or close broader Stage 6 findings.
 
-## 5A. LTI resolution proposal prepared and merged
+## 5B. LTI resolution proposal prepared and merged
 
 - [x] Created and merged `docs/compliance/LTI_RESOLUTION_DESIGN.md` through PR #9 (merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`).
 - [x] Recorded proposed technical/business dispositions for LTI-001 through LTI-006 and separated them from external professional confirmations.
