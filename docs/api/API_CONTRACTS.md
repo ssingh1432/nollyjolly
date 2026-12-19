@@ -121,7 +121,7 @@ Customer requests create workflow records; they do not automatically guarantee c
 | POST /api/payments/{provider}/initiate | Customer/guest | Start provider payment | Server derives amount/order; provider credentials server-only |
 | POST /api/webhooks/payments/{provider} | Provider | Receive payment event | Signature verification, durable inbox, dedupe, idempotent state transition |
 | GET /api/orders/{orderNumber}/payment-status | Customer/guest | Read safe payment state | Own order/capability; never reveal secret payload |
-| POST /api/admin/refunds/{id}/approve | Authorised staff/owner | Approve refund | Permission, approval threshold, step-up auth, separation of duties |
+| POST /api/admin/refunds/{id}/approve | Business Owner at launch | Approve refund | Owner approval, applicable threshold, step-up auth, documented separation/compensating review |
 | POST /api/admin/refunds/{id}/execute | Authorised workflow | Submit approved refund | Recheck approval/state; idempotency; provider reconciliation |
 
 Provider-specific callback schemas and signature algorithms are intentionally not invented. They must be documented from current official eSewa, Khalti, IME Pay, ConnectIPS and selected-bank documentation after merchant eligibility and API/version are confirmed. The approved method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method. QR is not assumed to be a uniform protocol or a separate provider; define and verify the exact initiation, presentation, collection and confirmation flow for each method before implementation.
