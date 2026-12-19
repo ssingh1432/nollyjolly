@@ -8,7 +8,7 @@ Act as a senior product architect, full-stack engineer, database designer, secur
 
 ## 1. Project identity and goal
 
-Build a custom, Nepal-focused, single-vendor e-commerce platform for the NollyJolly business.
+Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the NollyJolly business. It is not a marketplace and will not host third-party sellers.
 
 - Business owner: Punam Kumari Chaudhary.
 - Technical implementation is operated by the developer with AI assistance.
@@ -33,7 +33,7 @@ These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVE
 - Initial categories: clothing/fashion, electronics and mobile accessories, household and daily-use goods.
 - Sourcing: Nepal-based wholesalers and suppliers in India/China. NollyJolly will instruct Chinese and Indian suppliers to dispatch goods through a Nepal-authorized import freight company. The company's legal role, importer-of-record/customs-declarant status, title transfer, invoices, tax and SKU authority remain subject to written Nepal professional verification.
 - Customer behaviour: mobile-first; Cash on Delivery (COD) is important.
-- Business model: single-vendor retail store, not a multi-vendor marketplace.
+- Business model: sole-owner, single-vendor retail store, not a multi-vendor marketplace and not a platform for third-party sellers.
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
 - Initial business capital is NPR 200,000. Confirm cash availability, whether this is paid-in/registered capital or the total startup budget, and its allocation before commitments. Avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
