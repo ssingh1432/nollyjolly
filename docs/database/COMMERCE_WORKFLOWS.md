@@ -122,7 +122,7 @@ COD must distinguish:
 6. Business bank/cash receipt verified.
 7. Difference investigated and reconciled.
 
-A courier delivery event is not proof that the business received the money. The `cod_remittances` record separately stores `expected_amount`, `collected_amount`, `remitted_amount` and `received_amount`, with a common currency and separate restricted evidence references. Each verified stage is recorded in an immutable audit event with before/after amount and evidence references. A variance requires a reason and authorised finance resolution. Only independently verified receipt evidence may move the record to received; reconciliation requires all amounts to match or a documented variance resolution.
+A courier delivery event is not proof that the business received the money. The `cod_remittances` record separately stores `expected_amount`, `collected_amount`, `remitted_amount` and `received_amount`, with a common currency and separate restricted evidence references. Each verified stage is recorded in an immutable audit event with before/after amount and evidence references. A variance requires a reason, independent supporting evidence and Business Owner-authorised resolution. The Developer / Technical Lead may prepare the evidence and maintain the exception record but cannot approve the financial resolution. Only independently verified receipt evidence may move the record to received; reconciliation requires all amounts to match or a documented variance resolution.
 
 ## 4. Inventory reservation and stock ledger
 
