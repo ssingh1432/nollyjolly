@@ -7,7 +7,7 @@ Custom-built, Nepal-focused, single-vendor e-commerce platform.
 ## Business baseline
 
 - Market: Nepal; initial delivery area Kathmandu Valley (Kathmandu, Lalitpur and Bhaktapur).
-- Business model: single-vendor retail operation at launch; a future verified-business seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
+- Business model: single-vendor retail operation at launch; the future verified-business marketplace-seller facility is an approved owner decision for the roadmap, disabled at launch and subject to separate legal authorisation and explicit activation approval.
 - Brand/domain: NollyJolly — `nollyjolly.com`.
 - Proposed legal owner: Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration is not yet completed. The two-person core team is the Business Owner and the developer; external advisers/providers are not internal team members.
 - Import dispatch direction: Chinese and Indian suppliers will be instructed to dispatch goods through a Nepal-authorized import freight company; its legal role and the importer/title/customs chain remain subject to professional verification.
