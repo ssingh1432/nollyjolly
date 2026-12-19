@@ -2,7 +2,7 @@
 
 **Status:** Planning target; no production database, storage bucket or backup job is configured.  
 **Source of truth:** Approved Architecture Design and this recovery procedure.  
-**Owner:** Business Owner accepts recovery objectives and cost; technical lead designs, tests and records recovery.
+**Owner:** Business Owner accepts recovery objectives and cost; Developer / Technical Lead designs, tests and records recovery.
 
 ## 1. Recovery objectives
 
@@ -65,7 +65,7 @@ Do not put live secrets, private keys or production credentials into Git or ordi
 9. Run schema and data integrity checks.
 10. Reconcile orders, payments, refunds, COD, stock reservations, inventory ledger, invoices, shipments and audit events against provider/bank/courier evidence.
 11. Run smoke, security and critical workflow tests.
-12. Obtain technical lead confirmation and Business Owner approval before public traffic is restored.
+12. Obtain Developer / Technical Lead confirmation and Business Owner approval before public traffic is restored.
 13. Record elapsed recovery time, estimated data loss, discrepancies and follow-up actions.
 
 ## 5. Minimum restore validation
