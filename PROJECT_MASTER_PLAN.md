@@ -15,25 +15,27 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 
 ## 2. Current phase status
 
+**Current business baseline:** NollyJolly is a sole-owner, single-vendor store operated by Punam Kumari Chaudhary and the developer. Initial business capital is NPR 200,000. Supported payment methods are COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method subject to provider/bank verification. Chinese and Indian suppliers are to be instructed to dispatch through a Nepal-authorized import freight company; its legal import/title role remains unverified. See `DECISIONS.md` and `docs/business/DISCOVERY.md` for the canonical details.
+
 | Phase | Subject | Documentation status | Implementation status |
 |---|---|---|---|
 | 1 | Business discovery and MVP scope | **Completed and approved** — canonical Phase 1 baseline exists | No application implementation authorised |
 | 2 | Architecture and technical design | **Completed and approved** — canonical architecture exists | No application implementation authorised |
 | 3 | Database and backend design | **Completed and approved as logical design only** — 93-table design, RLS, API and workflows documented | No SQL/database implementation authorised |
-| 4 | Authentication and accounts | **Documented foundation** — Master Prompt, architecture, Auth/RLS/API/privacy/security docs; LTI-002 and provider evidence remain open | Not started; blocked pending documentation approval |
+| 4 | Authentication and accounts | **Documented foundation** — Master Prompt, architecture, Auth/RLS/API/privacy/security docs; LTI-002 and provider evidence remain open | Deferred — implementation gate remains closed pending final documentation approval |
 | 5 | Storefront | **Partially documented** — storefront, catalogue, content and SEO requirements exist; detailed release acceptance and content workflows need reconciliation | Not started; blocked pending documentation approval |
 | 6 | Cart, checkout and orders | **Documented foundation** — Phase 3 domain, workflow, API and data design exist; COD/payment and acceptance gaps remain | Not started; blocked pending documentation approval |
-| 7 | Nepal payments | **Documented, conditional** — payment lifecycle and reconciliation design exist; LTI-001/LTI-004 and provider/QR verification remain open | Not started; blocked pending documentation approval and provider approval |
+| 7 | Nepal payments | **Documented, conditional** — payment lifecycle and reconciliation design exist; LTI-001/LTI-004 and provider/QR verification remain open | Deferred — implementation gate remains closed pending final documentation and provider approval |
 | 8 | Inventory, suppliers and logistics | **Documented foundation** — inventory, procurement, landed-cost and delivery designs exist; import/title chain, courier/POD and SKU evidence remain open | Not started; blocked pending documentation approval |
 | 9 | Owner/admin dashboard | **Partially documented** — roles, permissions, operational workflows and API foundations exist; screen-level workflows and acceptance remain incomplete | Not started; blocked pending documentation approval |
-| 10 | Security hardening | **Stage 5 security documentation completed and approved** — SECURITY, Threat Model, RLS, incident and privacy controls exist; technical verification remains future work | Not started; implementation security tests not run |
+| 10 | Security hardening | **Stage 5 security documentation completed and approved** — SECURITY, Threat Model, RLS, incident and privacy controls exist; technical verification remains future work | Deferred — implementation security tests have not run |
 | 11 | Nepal legal and compliance | **Stage 5 legal/compliance documentation completed and approved** — checklist, product compliance and LTI registers exist; LTI-001–006 and external professional evidence remain open | Not started; legal/operational gates block affected releases |
 | 12 | Marketing and growth | **Partially documented** — SEO, content and marketing principles exist; campaign, referral and consent workflows need detailed scope | Not started; blocked pending documentation approval |
 | 13 | Notifications and support | **Documented foundation** — notification, privacy, support and grievance requirements exist; providers, templates and case workflow reconciliation remain open | Not started; blocked pending documentation approval/provider verification |
 | 14 | Analytics and reporting | **Partially documented** — reporting and privacy/access foundations exist; metric definitions, report catalogue and acceptance criteria remain open | Not started; blocked pending documentation approval |
 | 15 | Performance and reliability | **Stage 5 operational/reliability documentation completed** — deployment, monitoring, backup/restore and incident plans exist; measurable thresholds/provider recovery evidence remain open | Not started; no infrastructure or recovery tests executed |
-| 16 | Testing and QA | **Stage 5 QA documentation completed and approved** — Test Strategy and release checks exist; requirement-to-test traceability and executed evidence remain open | Not started; no application tests executed |
-| 17 | Launch and operations | **Stage 5 release/operations documentation completed and approved** — Runbook, Responsibility Matrix, Provider Due Diligence and Release Readiness exist; two-person staffing details, provider/legal evidence and rehearsals remain open | Not started; no launch authorised |
+| 16 | Testing and QA | **Stage 5 QA documentation completed and approved** — Test Strategy and release checks exist; requirement-to-test traceability and executed evidence remain open | Deferred — no application tests have been executed |
+| 17 | Launch and operations | **Stage 5 release/operations documentation completed and approved** — Runbook, Responsibility Matrix, Provider Due Diligence and Release Readiness exist; two-person staffing details, provider/legal evidence and rehearsals remain open | Deferred — no launch has been authorised |
 
 Canonical approved records:
 - Phase 1 business baseline: `docs/business/DISCOVERY.md`.
