@@ -120,7 +120,7 @@ The incident lead must record:
 - Customer communications completed or scheduled.
 - Monitoring and heightened review in place.
 
-The Business Owner authorises business resumption after the Developer / Technical Lead confirms system safety and any legal/provider prerequisites are met. A Developer / Technical Lead cannot independently override a legal transaction suspension or financial control.
+The Business Owner authorises business resumption after the Developer / Technical Lead confirms system safety and any legal/provider prerequisites are met. The Developer / Technical Lead cannot independently override a legal transaction suspension or financial control.
 
 ## 8. Evidence and post-incident review
 
