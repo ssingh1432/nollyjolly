@@ -343,6 +343,16 @@ A webhook acknowledgement does not mean the payment has been settled in the busi
 - Provider success is reported only after verified provider evidence.
 - Approval and execution are distinct operations.
 
+### 13.10 Canonical order and payment status response contract
+
+The `order_status`, `payment_status` and `fulfilment_status` fields returned by order creation, order reads and payment-status reads use the following canonical allow-lists. The same values must be used by the workflow projections and the data-dictionary CHECK definitions; provider-specific raw status strings are never returned as these fields.
+
+- `order_status`: `pending_confirmation`, `confirmed`, `processing`, `partially_fulfilled`, `fulfilled`, `completed`, `on_hold`, `cancellation_requested`, `cancelled`, `closed`.
+- `payment_status`: `unpaid`, `pending`, `partially_paid`, `paid`, `due_on_delivery`, `collected_pending_remittance`, `remitted_pending_receipt`, `partially_refunded`, `refunded`, `failed`, `under_review`.
+- `fulfilment_status`: `unfulfilled`, `partially_fulfilled`, `fulfilled`, `delivery_in_progress`, `partially_delivered`, `delivered`, `delivery_exception`, `returned_to_sender`.
+
+These are business projections, not provider event values. They are server-derived and cannot be supplied or directly changed by a customer. Customer responses expose only the order-level projection; they do not expose raw courier settlement evidence or internal COD finance case details. The COD projection mapping and order-completion condition remain the currently approved Phase 3 baseline and are blocked from implementation pending LTI-001 written legal/accounting disposition and explicit Business Owner approval of any coordinated amendment.
+
 ## 14. Contract-to-schema and workflow mapping
 
 | API operation | Main records | Required workflow/permission |
