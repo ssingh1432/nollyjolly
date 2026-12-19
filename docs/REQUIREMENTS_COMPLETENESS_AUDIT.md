@@ -99,7 +99,6 @@ This was a documentary review of repository content. It did not constitute a Nep
 | LTI-004 | **Conditional — invoice/refund controls incomplete** | Accountant confirms invoice/receipt format, numbering, tax/VAT/e-invoice authority, COD receipt role and seven-day refund trigger/calculation; update data model and tests. |
 | LTI-005 | **Conditional — importer model unresolved** | Counsel/customs/accountant selects lawful Model A or B for each sourcing/product route; prove title, customs, tax, permits and contracts. NollyJolly remains customer-facing seller. |
 | LTI-006 | **Conditional — update process incomplete** | Counsel/Department confirms field scope, 48-hour public-platform and seven-day portal triggers, outlet/warehouse classification and downtime evidence; assign owner/deputy and track each update with evidence. |
-| LTI-007 | **Open and gated — future marketplace-seller facility disabled at launch** | Written legal classification and exact government authorisation; tax/accounting treatment; provider/bank approval for the exact customer collection, custody and seller settlement flow; seller agreements and customer disclosures; separate detailed workflow/data/API/security/privacy/test design; explicit Business Owner activation approval. All six commercial decisions remain open. |
 
 ## 4. Consolidated cross-document findings
 
@@ -186,6 +185,10 @@ The Business Owner clarified that the website may contain a future facility for 
 ## 9. Supplementary cross-document audit after PR #16
 
 The following two requirement rows were added after the historical 39-row review: **BIZ-FUTURE-SELLER** (owner-approved future marketplace-seller capability, disabled at launch) and **LTI-007** (the legal/provider/activation gate for that capability). They are now included in the 41-row Project Requirements Traceability Matrix. This supplement does not close the original F-01–F-21 findings or any LTI item.
+
+| Supplemental ID | Current status | Required closure |
+|---|---|---|
+| LTI-007 | **Open and gated — future marketplace-seller facility disabled at launch** | Written legal classification and exact government authorisation; tax/accounting treatment; provider/bank approval for the exact customer collection, custody and settlement flow; marketplace-seller agreements and customer disclosures; separate detailed workflow/data/API/security/privacy/test design; explicit Business Owner activation approval. All six commercial decisions remain open. |
 
 | Finding | Cross-document issue | Audit disposition |
 |---|---|---|
