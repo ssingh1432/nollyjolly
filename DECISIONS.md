@@ -12,14 +12,15 @@ This is the concise index of material business and architecture decisions. Canon
 | B-004 | Customer-facing languages are Nepali, English and Hindi; saved preference takes priority over browser detection | Approved |
 | B-005 | Initial product categories are clothing/fashion, electronics/mobile accessories, and household/daily-use goods | Approved direction; final assortment/suppliers remain open |
 | B-006 | Initial catalogue planning range is approximately 100–300 SKUs, working estimate approximately 200 | Approved planning estimate; not a committed launch count |
-| B-007 | Sourcing may include Nepal, India and China; third-party import/clearing arrangement requires legal, title, invoice, customs and accounting verification | Approved sourcing direction; arrangement not validated |
+| B-007 | Sourcing may include Nepal-based wholesalers and suppliers in India/China; NollyJolly will instruct Chinese and Indian suppliers to dispatch goods through a Nepal-authorized import freight company. Its legal role, importer-of-record status, title/invoice/customs/tax chain and SKU authority require verification | Dispatch-route direction approved; legal import/title model not validated |
 | B-008 | Hybrid inventory: stock popular goods and offer selected expensive/supplier-dependent products as preorders | Approved direction; product-specific rules to be documented |
-| B-009 | Cash on Delivery is important; online gateways require merchant eligibility and official technical/settlement verification | Approved direction; providers unselected |
+| B-009 | Supported payment methods: COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer. QR support is required for each method; exact QR and collection flows, merchant eligibility, fees, settlement, refunds and reconciliation require provider/bank verification | Payment-method scope approved; no provider integration or QR capability is verified |
 | B-010 | Proposed free-delivery threshold is conditional on courier rates and product economics | Proposed; amount not approved |
-| B-011 | Working startup budget NPR 200,000; marketing planning NPR 3,000–5,000/month | Planning assumptions; funds and costs not verified |
+| B-011 | Initial business capital: NPR 200,000; marketing planning NPR 3,000–5,000/month | Capital amount owner-stated; availability, classification and allocation require confirmation |
 | B-012 | First-six-month sales revenue target NPR 200,000/month; working AOV NPR 500–1,000 (midpoint NPR 750) | Planning targets, not profit or guaranteed forecast |
 | B-013 | Business operating principle: customer-friendly, legally compliant, fair to the business and simple to operate | Approved |
 | B-014 | Owner approval is required for sensitive pricing, promotions, refunds, financial actions, privileged access and binding customer policies | Approved governance principle |
+| B-015 | The two-person core team is Punam Kumari Chaudhary (Business Owner) and the developer. External advisers and service providers are not core-team members | Approved operating-team baseline; developer identity and external contacts to be recorded before launch |
 
 ## Architecture and engineering decisions
 
@@ -35,7 +36,7 @@ This is the concise index of material business and architecture decisions. Canon
 | D-008 | Hostinger KVM 2 planning selection: 2 vCPU, 8 GB RAM, 100 GB NVMe, 8 TB bandwidth | Planning selection only; not purchased/activated; recheck current checkout/renewal/region/backup/specifications |
 | D-009 | Caddy or Nginx reverse proxy | Open; final choice belongs to deployment design |
 | D-010 | Vitest, Playwright, strict TypeScript and ESLint | Approved baseline |
-| D-011 | COD first; evaluate eSewa/Khalti/bank options using official merchant documentation | Approved direction; gateway unselected |
+| D-011 | Support COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method; verify each provider/bank's official merchant eligibility, QR flow, fees, settlement, refund and technical requirements before activation | Approved payment-method scope; provider-specific verification and onboarding remain open |
 | D-012 | Human approval for sensitive business, financial, access and security actions | Approved |
 | D-013 | Separate non-production and production Supabase projects; no production customer data in development/test | Approved architecture decision |
 | D-014 | Mumbai, India region planning selection, subject to actual plan availability at project creation | Planning choice; verify before project creation |
