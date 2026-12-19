@@ -2,7 +2,7 @@
 
 **Status:** In progress. The wider Stage 6 cross-document audit is continuing after PR #17 was merged. The current controlled workstream reconciles workflow state inventories, transition tables, data-dictionary constraints, API projections and acceptance tests. This is a documentation-only consistency correction; it does not amend approved business/legal decisions or close external evidence gates. Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Last audited commit:** PR #17 merge commit `0a21c3a2994ac7c44520d5816e0912d637f0399d` (19 December 2026). This Stage 6 follow-up records the specific workflow/API/data-dictionary/test reconciliation in this PR; it is not a claim that the entire repository has received a fresh final audit. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Last audit baseline:** PR #18 merge commit `ff7021eac61dc4f00733df4b3d4f04a4be9841d2` (19 December 2026). PR #18 completed the focused workflow-state/API/data-dictionary/test reconciliation. The current follow-up records Audit Area 2 (API permissions versus human approval authority); neither focused audit is a claim that the entire repository has received final approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -147,6 +147,22 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - [ ] Prepare and approve controlled Phase 3 amendments; do not silently change approved documents.
 - [x] Complete the initial repository-wide navigation, link, decision-traceability and project-status scan against the post-PR #11 `main` baseline; the initial scan is recorded in this audit and the central requirements matrix.
 - [ ] Complete the row-by-row requirements completeness review and resolve or assign every remaining cross-document gap; do not treat the initial scan as final approval.
+
+
+## 5C. API permissions versus human approval authority (Stage 6 Audit Area 2)
+
+**Baseline:** main after PR #18 merge (`ff7021eac61dc4f00733df4b3d4f04a4be9841d2`). This is a focused documentary reconciliation, not implementation verification.
+
+- [x] Reconfirmed the launch authority model: the Business Owner holds business, commercial, financial, customer-policy and privileged-access approval authority; the Developer / Technical Lead performs approved technical work and evidence preparation, not business approval.
+- [x] Clarified in the API contract that permission keys are capability identifiers, not role grants, and that no generic staff, manager or delegated security-administrator role is presumed at launch.
+- [x] Aligned privileged route descriptions with the two-person authority model for refund approval/execution, purchase-order approval, return decisions, reconciliation resolution, staff access and product publication.
+- [x] Split inventory adjustment request from approval and added an explicit owner-approval route/permission before an adjustment requiring approval can post to the ledger. No materiality or quantity threshold has been invented.
+- [x] Clarified that the Developer may provision approved access and execute approved technical/provider workflows but may not approve their own privileged access or reserved business decisions.
+- [ ] Finalise exact role bundles, grants, scopes, routine/material thresholds, delegation rules and owner/admin dashboard workflows; F-12 remains open.
+- [ ] Complete the full route-by-route permission-to-RLS/grant mapping and acceptance-test IDs, including negative tests for each actor/action/scope combination.
+- [ ] Obtain Business Owner approval of the final permission catalogue and operational authority matrix before implementation.
+
+**Open boundary:** This reconciliation does not create actual grants, RLS policies, API routes or staff roles. It does not close F-12, authorise implementation, or change the approved Phase 3 logical design beyond clarifying its intended authority boundary. Future staff/delegation remains conditional on named appointment, explicit owner approval, scope, expiry/review and audit.
 
 ## 6. Final approval criteria
 
