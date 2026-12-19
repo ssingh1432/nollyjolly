@@ -158,6 +158,7 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - [x] Aligned privileged route descriptions with the two-person authority model for refund approval/execution, purchase-order approval, return decisions, reconciliation resolution, staff access and product publication.
 - [x] Split inventory adjustment request from approval and added an explicit owner-approval route/permission before an adjustment requiring approval can post to the ledger. No materiality or quantity threshold has been invented.
 - [x] Clarified that the Developer may provision approved access and execute approved technical/provider workflows but may not approve their own privileged access or reserved business decisions.
+- [x] Added future negative acceptance scenarios for Developer-denied business approvals, self-grant prevention, unappointed-role denial, approval-before-side-effect, revocation/expiry and compensating-review evidence.
 - [ ] Finalise exact role bundles, grants, scopes, routine/material thresholds, delegation rules and owner/admin dashboard workflows; F-12 remains open.
 - [ ] Complete the full route-by-route permission-to-RLS/grant mapping and acceptance-test IDs, including negative tests for each actor/action/scope combination.
 - [ ] Obtain Business Owner approval of the final permission catalogue and operational authority matrix before implementation.
