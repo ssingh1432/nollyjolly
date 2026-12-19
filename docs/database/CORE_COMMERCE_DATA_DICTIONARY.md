@@ -397,7 +397,7 @@
 | provider_reference | text | nullable | UQ within provider where present |
 | amount | numeric(18,4) | NN | > 0 |
 | currency_code | char(3) | NN | Matches order |
-| status | text | NN | Controlled payment-attempt state |
+| status | text | NN | CHECK created/awaiting_customer/pending_provider/succeeded/failed/expired/cancelled/under_review; payment-attempt lifecycle |
 | created_at | timestamptz | NN DEFAULT now() |  |
 | expires_at | timestamptz | nullable |  |
 
@@ -425,7 +425,7 @@
 | amount | numeric(18,4) | NN | > 0 and within refundable balance |
 | currency_code | char(3) | NN | Matches original payment |
 | reason_code | text | NN |  |
-| status | text | NN | Controlled refund state |
+| status | text | NN | CHECK requested/pending_approval/approved/rejected/submitted_to_provider/succeeded/failed/cancelled/under_review; refund lifecycle |
 | requested_by | uuid | NN | FK profiles.id; refund requests are submitted by a human customer/staff actor; AI/worker may recommend but cannot create an unattributed financial request |
 | approved_by | uuid | nullable | FK profiles.id |
 | provider_reference | text | nullable |  |
@@ -441,7 +441,7 @@
 | order_id | uuid | NN | FK orders.id |
 | courier_provider_id | uuid | nullable | FK courier provider registry |
 | tracking_reference | text | nullable | UQ per provider where present |
-| shipment_status | text | NN | CHECK planned/ready_for_pickup/picked_up/in_transit/delivery_attempted/delivered/exception/failed_delivery/dispatch_failed/under_review/returned_to_sender/cancelled; transition rules in Commerce Workflows §12.6 | Controlled fulfilment state |
+| shipment_status | text | NN | CHECK planned/ready_for_pickup/picked_up/in_transit/delivery_attempted/delivered/exception/failed_delivery/dispatch_failed/under_review/returned_to_sender/cancelled; transition rules in Commerce Workflows §12.6; controlled shipment lifecycle |
 | dispatched_at | timestamptz | nullable |  |
 | delivered_at | timestamptz | nullable |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -484,7 +484,7 @@
 | id | uuid | NN | PK |
 | po_number | text | NN | UQ |
 | supplier_id | uuid | NN | FK suppliers.id |
-| status | text | NN DEFAULT 'draft' | Controlled PO state |
+| status | text | NN DEFAULT 'draft' | CHECK draft/submitted_for_approval/approved/sent_to_supplier/partially_received/fully_received/closed/cancelled/disputed; purchase-order lifecycle |
 | currency_code | char(3) | NN | NPR/INR/USD initially |
 | ordered_at | timestamptz | nullable | Set when actually sent/committed |
 | approved_by | uuid | nullable | FK profiles.id |
