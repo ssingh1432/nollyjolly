@@ -1,6 +1,6 @@
 # NollyJolly Operations Responsibility and Escalation Matrix
 
-**Status:** Two-person operating model documented for Business Owner approval and launch preparation.  
+**Status:** Two-person operating model documented; final permission catalogue, role bundles, exact grants, thresholds, delegation, owner/admin workflows and operational sign-off remain open under F-12.  
 **Core team:** Punam Kumari Chaudhary (Business Owner) and the developer.  
 **Scope:** Initial single-vendor Kathmandu Valley operation. External legal/accounting/customs advisers and contracted service providers are not core-team members.  
 **Authority:** The Business Owner retains final business, financial, legal-policy and go-live authority.
@@ -28,6 +28,8 @@
 ## 3. Responsibility assignment (two-person RACI)
 
 R = performs the work; A = accountable/approves; C = consulted; I = informed. “External” means a qualified adviser or contracted provider only where relevant.
+
+**API authority rule:** route permission keys are capability checks, not independent grants of business authority. For launch, the Business Owner approves refunds, supplier commitments, material stock exceptions, customer remedy/policy decisions, financial reconciliation resolutions and staff/privileged access. The Developer may prepare requests/evidence and provision or execute approved technical workflows only; the Developer cannot approve these business decisions or their own access. Exact role bundles, routine-versus-material thresholds and any delegation remain open under F-12.
 
 | Activity | Business Owner | Developer | External |
 |---|---|---|---|
