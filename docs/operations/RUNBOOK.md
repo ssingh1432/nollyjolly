@@ -6,13 +6,11 @@
 
 ## 1. Roles and authority
 
-- **Business Owner:** approves commercial policies, prices, discounts, refunds, settlements, supplier commitments, privileged access and launch decisions.
-- **Operations operator:** handles routine order, inventory, delivery and support tasks within assigned permissions.
-- **Finance operator:** records invoices, payments, COD and reconciliation evidence; cannot approve their own high-risk financial corrections.
-- **Technical operator:** monitors platform, access, integrations, backups and incidents; cannot self-authorise business refunds or commercial changes.
-- **Support operator:** registers and investigates customer complaints, communicates outcomes and escalates legal, safety, payment or privacy issues.
+- **Business Owner (Punam Kumari Chaudhary):** owns daily business operations, customer/support decisions, order and fulfilment oversight, inventory/procurement decisions, invoices and financial records, COD/payment reconciliation review, refunds/settlements and all reserved commercial/legal approvals.
+- **Developer / Technical Lead:** operates and monitors the technical platform, access controls, integrations, backups and technical incident response; prepares system-generated order/payment/COD reports and preserves supporting evidence. The developer may assist with routine operational administration only within explicit least-privilege permissions and cannot approve their own privileged access, business refunds, supplier payments, pricing or financial corrections.
+- **External accountant/adviser (when engaged):** provides independent periodic or material-variance review and qualified accounting/tax advice; this is an external assurance role, not an internal finance-operator position.
 
-Roles may be combined in a small team, but sensitive actions require explicit approval and audit. Do not grant blanket administrator access merely because staffing is limited.
+The core team has two people only. Routine operational ownership stays with the Business Owner; the Developer / Technical Lead provides technical execution and evidence support. Where independent maker/checker separation is not possible, use immutable records, independent bank/provider/courier evidence, documented owner review and external accountant review for material or periodic reconciliation. Do not create fictional operations, finance or support staff roles or grant blanket administrator access.
 
 ## 2. Daily operating checklist
 
