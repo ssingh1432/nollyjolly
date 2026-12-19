@@ -348,7 +348,7 @@
 | other_charges_total | numeric(18,4) | NN DEFAULT 0 | >= 0 |
 | grand_total | numeric(18,4) | NN | Reconciles exactly to components |
 | order_status | text | NN | CHECK pending_confirmation/confirmed/processing/partially_fulfilled/fulfilled/completed/on_hold/cancellation_requested/cancelled/closed |
-| payment_status | text | NN | CHECK unpaid/pending/partially_paid/paid/due_on_delivery/collected_pending_remittance/remitted_pending_receipt/partially_refunded/refunded/failed/under_review; derived projection |
+| payment_status | text | NN | CHECK unpaid/pending/partially_paid/paid/due_on_delivery/collected_pending_remittance/remitted_pending_receipt/partially_refunded/refunded/failed/under_review; exact canonical workflow/API projection; derived, not client-writable |
 | fulfilment_status | text | NN | CHECK unfulfilled/partially_fulfilled/fulfilled/delivery_in_progress/partially_delivered/delivered/delivery_exception/returned_to_sender; derived projection |
 | placed_at | timestamptz | NN DEFAULT now() |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -441,7 +441,7 @@
 | order_id | uuid | NN | FK orders.id |
 | courier_provider_id | uuid | nullable | FK courier provider registry |
 | tracking_reference | text | nullable | UQ per provider where present |
-| shipment_status | text | NN | Controlled fulfilment state |
+| shipment_status | text | NN | CHECK planned/ready_for_pickup/picked_up/in_transit/delivery_attempted/delivered/exception/failed_delivery/dispatch_failed/under_review/returned_to_sender/cancelled; transition rules in Commerce Workflows §12.6 | Controlled fulfilment state |
 | dispatched_at | timestamptz | nullable |  |
 | delivered_at | timestamptz | nullable |  |
 | created_at | timestamptz | NN DEFAULT now() |  |
@@ -870,7 +870,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | customer_id | uuid | nullable | FK profiles.id; guest verification handled by capability |
 | reason_code | text | NN | Controlled reason catalogue |
 | description | text | NN | Customer claim |
-| status | text | NN DEFAULT 'requested' | Controlled return state |
+| status | text | NN DEFAULT 'requested' | CHECK requested/awaiting_customer_evidence/under_review/approved_for_collection/collection_arranged/received/inspection_pending/inspected/approved_for_remedy/rejected/collection_failed/expired/resolved/closed/cancelled; controlled return-request lifecycle |
 | requested_at | timestamptz | NN DEFAULT now() |  |
 | reviewed_by | uuid | nullable | FK profiles.id |
 
@@ -906,7 +906,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | remitted_amount | numeric(18,4) | nullable | Amount courier confirms remitted to business |
 | received_amount | numeric(18,4) | nullable | Amount independently verified as received by business |
 | currency_code | char(3) | NN | Matches order |
-| status | text | NN DEFAULT 'expected' | expected/collected/remitted/received/reconciled/disputed |
+| status | text | NN DEFAULT 'expected' | CHECK expected/collected/remitted/received/reconciled/disputed; COD courier-settlement lifecycle, separate from customer payment projection |
 | collection_evidence_reference | text | nullable | Restricted courier evidence reference |
 | remittance_evidence_reference | text | nullable | Restricted courier statement/payment evidence |
 | receipt_evidence_reference | text | nullable | Restricted bank/cash receipt evidence |
