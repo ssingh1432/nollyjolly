@@ -237,3 +237,16 @@ If activated after those gates, the intended commercial model is a managed marke
 - Before activation, complete legal classification and registration analysis, marketplace-seller agreement, consumer disclosures, provider approval, safeguarding/settlement/accounting design, tax/invoice treatment, privacy/data-sharing terms, returns/refunds/disputes, product compliance, logistics/fulfilment responsibilities, audit controls and end-to-end test plan. Qualified Nepal counsel and relevant authorities must confirm the regulatory category and permissions. **Open owner decisions:** commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; payout schedule; refund, chargeback and reserve rules; and legal classification plus required government registration/listing/licensing/authorisation. No answer is assumed or approved.
 
 This is a future planning requirement, not a statement that NollyJolly is currently registered, authorised, licensed or operating a marketplace. It does not authorise implementation or activation. The single-vendor launch scope and existing approval gates remain unchanged.
+
+
+## Stage 6 Audit Area 11 — business-baseline evidence crosswalk (19 December 2026)
+
+This crosswalk records the current status of supporting evidence and delivery inputs without changing the approved Phase 1 business decisions above.
+
+- The approved business model, customer/market direction, planning figures, team/authority model, payment-method scope and conditional 90-day horizon were reconciled against the Decision Register, Master Prompt and Architecture Design. No material contradiction requiring amendment to the approved Phase 1 decisions was identified in this focused review.
+- Competitor analysis, a consolidated launch MVP-versus-later backlog, detailed budget/unit economics, canonical page inventory and approved wireframes remain incomplete or absent.
+- Registrar evidence for the domain's legal owner/account holder remains unverified.
+- Final dated milestones and staffing coverage, business registration/PAN/VAT/bank account, supplier and SKU-level costs, import legal chain, courier/payment-provider terms, final delivery charges, storage permission and category-specific customer policy/legal review remain open as listed in §15.
+- The 90-day target remains conditional, not a committed date. The initial capital and marketing figures remain planning baselines, not a verified budget or cash-availability statement.
+
+These gaps do not reopen Phase 1 or authorise new commercial, legal or technical decisions. Each item requires the appropriate evidence and, where it changes an approved decision, explicit Business Owner approval and coordinated change control. See [Stage 6 Final Audit](../STAGE_6_FINAL_AUDIT.md) §5L for the detailed gap register and review boundaries.
