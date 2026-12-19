@@ -195,3 +195,22 @@ Every release candidate must retain:
 - All evidence remains auditable and cannot be deleted by ordinary support users.
 
 These tests are specifications only. They cannot be marked passed until the legal interpretation and corresponding Phase 3 workflow amendment are approved and implemented.
+
+
+## 12. Future marketplace-seller acceptance scenarios (LTI-007; disabled at launch)
+
+These scenarios are future test specifications, not current implementation tests or launch scope. They must be expanded into uniquely identified cases and linked to BIZ-FUTURE-SELLER, LTI-007 and the approved future seller workflow/data/API/security design before any implementation or activation.
+
+- Feature is disabled at launch: applicants cannot register, sellers cannot manage products, seller-specific checkout is unavailable and no marketplace-seller payout can be initiated.
+- Seller onboarding blocks unregistered, unverified, expired, mismatched or prohibited applicants; an application never grants listing or transaction rights.
+- Seller-submitted products, claims, documents and prices remain untrusted until the Business Owner approves all required evidence, disclosures and proposed price.
+- Customers pay NollyJolly through the exact provider/bank-approved checkout. A seller cannot redirect checkout or receive customer payment directly under the approved intended model.
+- Commission, discounts and discount funding follow only the explicit approved calculation and contract terms; test both pre- and post-discount outcomes after the owner has decided the basis. Do not invent expected amounts before that decision.
+- Refund, chargeback, reserve/hold, cancellation, return, dispute and payout release scenarios follow the approved policy and provider permissions; unresolved exceptions block settlement where required.
+- Marketplace-seller payout is restricted to the verified bank account, with independent verification for bank-detail changes, immutable approval and settlement evidence, and no duplicate/replayed payout.
+- Separate seller balances and financial records are isolated; no marketplace seller can access another seller's records, customer payment credentials, private NollyJolly financial records or internal controls.
+- Prompt-injection and malicious seller-content tests prove external content cannot grant access, change commission/payout rules, approve listings, issue refunds or trigger privileged external side effects.
+- Reconciliation tests cover gross customer collection, discounts and funder, commission, permitted deductions, refunds/chargebacks, reserves, net payable, payout reference and unresolved variance.
+- Provider sandbox, legal/accounting evidence, operational rehearsals, recovery, audit and Business Owner sign-off are retained for each release candidate.
+
+The six commercial/legal decisions remain open: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; payout schedule; refund, chargeback and reserve rules; and legal classification/required government authorisation. The test suite cannot be considered complete or passed until these decisions and external evidence are approved. No marketplace-seller implementation or activation is authorised by this section.
