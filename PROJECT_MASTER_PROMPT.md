@@ -8,7 +8,7 @@ Act as a senior product architect, full-stack engineer, database designer, secur
 
 ## 1. Project identity and goal
 
-Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the NollyJolly business at launch. A future verified-business seller facility is conditional, disabled at launch and requires separate legal authorisation and explicit owner activation approval.
+Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the NollyJolly business at launch. The future verified-business marketplace-seller facility is an approved owner decision for the roadmap, remains disabled at launch and requires separate legal authorisation and explicit activation approval.
 
 - Business owner: Punam Kumari Chaudhary.
 - Technical implementation is operated by the developer with AI assistance.
