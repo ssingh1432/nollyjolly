@@ -1,6 +1,6 @@
 # NollyJolly Test Strategy and Quality Plan
 
-**Status:** Test design only. No application exists and no tests have been executed.  
+**Status:** Test design only. No application exists and no tests have been executed. Requirement-level test IDs and planned acceptance cases are indexed in the [Requirement-to-Test Traceability Register](REQUIREMENT_TEST_TRACEABILITY.md); IDs are not evidence of execution or pass status.  
 **Approved baseline:** Next.js/React/TypeScript modular monolith; Vitest and Playwright are the planned test tools.  
 **Release authority:** Business Owner accepts business behaviour and gives final go-live approval.
 
@@ -132,6 +132,10 @@ A green CI run is not legal approval, business acceptance or launch authorisatio
 - Revoked or expired grants and changed assignment/location scope take effect on the next privileged request; stale UI state or JWT claims cannot preserve access.
 
 These are future acceptance requirements, not evidence of implemented permissions or executed tests. Exact role bundles, thresholds and per-route grants remain subject to F-12 approval.
+
+## 5A. Requirement-level traceability index
+
+Use the [Requirement-to-Test Traceability Register](REQUIREMENT_TEST_TRACEABILITY.md) as the canonical index linking BIZ, ARCH, SEC, PRIV, OPS, QA and LTI requirements to stable planned test IDs, preconditions, expected outcomes, accountable roles and evidence types. Keep detailed behavioural scenarios in this Test Strategy and implementation-specific steps/results in the release test record. Any new requirement or material design change must update both the requirement matrix and this register before implementation.
 
 ## 6. Accessibility, language and device coverage
 
