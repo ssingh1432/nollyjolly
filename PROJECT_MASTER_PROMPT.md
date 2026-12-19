@@ -19,7 +19,7 @@ Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the
 
 The platform is intended to serve customers in Nepal. It must be mobile-first, understandable, trustworthy and usable on slower or inconsistent internet connections.
 
-**Latest focused Stage 6 baseline:** PR #25 merge commit `aa081bc8abed3ad650080c4c9bde02186084a00f` (19 December 2026). Audit Area 7 is complete as a documentary pass; Audit Area 8 is reconciling canonical status, source-of-truth alignment, matrix section numbering and protected finding/evidence-gate records. The earlier PR #16 / 41-Markdown-document audit and PR #11 link scan remain historical baselines, not fresh measurements of the current repository. The [Requirements Completeness Audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md) remains the historical initial 39-row review. Stage 6 reconciliation and final Business Owner approval remain in progress.
+**Latest focused Stage 6 baseline:** PR #26 merge commit `4667efbc38c23f0b8075520ec303d5cd6ca256ce` (19 December 2026). Audit Areas 1–8 are complete as focused documentary passes only; Audit Area 9 is reconciling the F-01–F-21 completeness finding register against the current 41-row matrix. The initial 39-row review, PR #16 document baseline and PR #11 link scan remain historical measurements, not fresh repository-wide results. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. Stage 6 and final Business Owner approval remain in progress.
 
 ## 2. Business baseline and assumptions to verify
 
