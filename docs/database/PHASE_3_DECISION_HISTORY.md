@@ -1436,7 +1436,7 @@ NollyJolly will provide controlled accounting-period management, including:
 - Corrections to closed periods through documented adjustment/reversal journal entries in an open period or another accountant-approved treatment; never silently rewrite or delete posted history.
 - Period-close reports and exportable accountant-ready records, including a record of outstanding exceptions and approved adjustments.
 
-**Approval and safety boundaries:** Only authorised finance/owner roles may close or reopen periods or approve adjustments. AI may identify possible issues and prepare explanations/checklists, but cannot close/reopen periods, post sensitive adjustments or submit statutory filings autonomously.
+**Approval and safety boundaries:** Only the Business Owner may approve period close/reopening and financial adjustments; an independent Nepal-qualified accountant must review material or periodic financial controls where engaged. AI may identify possible issues and prepare explanations/checklists, but cannot close/reopen periods, post sensitive adjustments or submit statutory filings autonomously.
 
 **Open design work:** Financial-year dates, mandatory close checklist, materiality thresholds, locking permissions, reopening procedure, accounting treatment of prior-period corrections and statutory record-retention requirements must be confirmed with a Nepal-qualified accountant and legal/tax advisers before launch.
 
@@ -2973,7 +2973,7 @@ Implementation details—including migration tooling, SQL review rules, CI pipel
 
 **Decision DB-135 — Option 4 approved.**
 
-NollyJolly will use a zero-trust approach for database and technical administration. No person or service receives broad access solely because they are a developer, technical lead, employee or trusted operator.
+NollyJolly will use a zero-trust approach for database and technical administration. No person or service receives broad access solely because they are a Developer / Technical Lead, employee or trusted operator.
 
 Requirements:
 
