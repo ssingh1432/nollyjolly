@@ -93,8 +93,8 @@ The ERD is a core relationship view, not an exhaustive diagram of every approved
 - Never use user-editable Supabase user_metadata for authorization.
 - Authorization claims in app_metadata can be stale until token refresh; revalidate sensitive actions against current permission records.
 
-### 4.2 Single-vendor ownership
-NollyJolly is a single-vendor business. Do not add marketplace seller/tenant tables or seller ownership columns without an approved business-model change. Staff access is constrained by permissions and, where relevant, assigned warehouse/location.
+### 4.2 Launch ownership and future marketplace-seller boundary
+NollyJolly launches as a single-vendor business. The Business Owner has approved a future marketplace-seller facility, but it remains disabled at launch. The approved Phase 3 schema is single-vendor; adding marketplace-seller tables, tenant ownership or seller ownership columns requires a separate documented design, legal/provider clearance and explicit approval under B-001 before implementation. Staff access is constrained by permissions and, where relevant, assigned warehouse/location.
 
 ### 4.3 Guest customers
 A guest order is valid without a registered profile. Store only the contact and delivery information needed to fulfil it, linked to the order and protected by server-mediated access. Do not create fake Auth users for guests.
