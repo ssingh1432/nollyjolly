@@ -1,0 +1,181 @@
+# NollyJolly — Requirement-to-Test Traceability Register
+
+**Status:** Stage 6 working specification; test design only. No application, database implementation, test environment or executed test evidence exists.
+**Audit scope:** Stage 6 Audit Area 3 — requirement-to-test traceability (F-20; QA-001, QA-002 and QA-003).
+**Baseline:** `main` after PR #19 merge, commit `cf59b1cd0839a763e18457f72afff60dfdcfdc7f`.
+**Authority:** This register assigns stable test identifiers and defines expected evidence. It does not approve unresolved business rules, set unapproved thresholds, close legal/provider gates, or authorise implementation.
+
+## 1. How to use this register
+
+- Test IDs are stable design references. A test is **not passed** until it is executed against the named build/environment and its actual result and evidence are retained.
+- “Owner” means the person accountable for preparing or accepting evidence, not an assumption that a separate QA employee exists. At launch the internal team remains the Business Owner and Developer / Technical Lead.
+- Developer / Technical Lead prepares test data, executes technical tests and records results. Business Owner accepts business outcomes and gives release approval. A qualified external adviser/provider supplies evidence only within their engagement.
+- Where independent requester/approver separation is required but unavailable in the two-person operating model, use the documented compensating-review control or hold the action. Do not mark a test passed by waiving the control.
+- Unresolved or legally conditional behaviour is tested only against an explicitly approved baseline. Tests dependent on an unresolved decision remain **blocked**, not passed.
+- Test evidence is retained under the controlled release evidence record, keyed by release/commit and environment. Redact personal data, credentials, tokens and payment secrets.
+- Future marketplace-seller tests remain disabled-at-launch conditional specifications and are not part of launch acceptance.
+
+## 2. Requirement-to-test index
+
+| Requirement ID | Planned test IDs | Coverage / release condition |
+|---|---|---|
+| BIZ-001 | NJ-BIZ-001-01, NJ-BIZ-001-02 | Single-vendor launch boundary, NPR and delivery coverage; registration/listing evidence is an external launch gate. |
+| BIZ-002 | NJ-BIZ-002-01, NJ-BIZ-002-02 | Catalogue lifecycle, safe public projection and SKU evidence; category/SKU-specific design remains required. |
+| BIZ-003 | NJ-BIZ-003-01, NJ-BIZ-003-02 | Server-derived pricing and approval/audit; commercial formulas and discount policy must be approved first. |
+| BIZ-004 | NJ-BIZ-004-01, NJ-BIZ-004-02 | Supplier evidence and purchase/receipt traceability; importer/title/customs route blocked by LTI-005. |
+| BIZ-005 | NJ-BIZ-005-01, NJ-BIZ-005-02, NJ-BIZ-005-03 | Reservations, ledger integrity, concurrency and quarantine; policy thresholds must be approved. |
+| BIZ-006 | NJ-BIZ-006-01, NJ-BIZ-006-02 | Account/contact verification, own-record and guest-order isolation; auth/legal/provider gates apply. |
+| BIZ-007 | NJ-BIZ-007-01, NJ-BIZ-007-02 | Launch search/filter and private-data non-disclosure; later AI/image/voice discovery requires separate design. |
+| BIZ-008 | NJ-BIZ-008-01, NJ-BIZ-008-02, NJ-BIZ-008-03 | Quote integrity, atomic order/stock placement, idempotency and concurrency. |
+| BIZ-009 | NJ-BIZ-009-01, NJ-BIZ-009-02, NJ-BIZ-009-03 | Verified payment events, replay protection, refund/reconciliation; COD interpretation blocked by LTI-001 and provider evidence. |
+| BIZ-010 | NJ-BIZ-010-01, NJ-BIZ-010-02 | Dispatch, delivery/POD and courier exception evidence; provider and legal agency evidence required. |
+| BIZ-011 | NJ-BIZ-011-01, NJ-BIZ-011-02 | Return/refund/grievance lifecycle; LTI-003/004 and counsel/accountant confirmation gate affected cases. |
+| BIZ-012 | NJ-BIZ-012-01, NJ-BIZ-012-02 | Financial record integrity and reconciliation; detailed accounting and LTI-004 remain open. |
+| BIZ-013 | NJ-BIZ-013-01, NJ-BIZ-013-02 | Owner approval, least privilege and access lifecycle; detailed permission catalogue remains open under F-12. |
+| BIZ-014 | NJ-BIZ-014-01, NJ-BIZ-014-02 | Transactional notice delivery, consent and language preference; provider/template decisions remain open. |
+| BIZ-015 | NJ-BIZ-015-01, NJ-BIZ-015-02 | Review verification, moderation, appeal and customer-support privacy; detailed workflows required. |
+| BIZ-016 | NJ-BIZ-016-01, NJ-BIZ-016-02 | SSR/structured product data and marketing consent; feed/campaign scope requires separate design. |
+| BIZ-017 | NJ-BIZ-017-01, NJ-BIZ-017-02 | Agent tool/data boundary, prompt injection and approval controls; each agent needs separate design. |
+| BIZ-018 | NJ-BIZ-018-01, NJ-BIZ-018-02 | Metric lineage, export permission and privacy filtering; metric definitions/catalogue required. |
+| BIZ-019 | NJ-BIZ-019-01 | Future enterprise module isolation and release gating; not initial release scope absent approval. |
+| BIZ-020 | NJ-BIZ-020-01, NJ-BIZ-020-02 | Data-subject request workflow, identity verification, retention/legal hold; PRIV-001 external review and detailed API remain open. |
+| BIZ-FUTURE-SELLER | NJ-SELLER-01 through NJ-SELLER-05 | Disabled-at-launch negative checks; all activation tests blocked by LTI-007 and separate future design. |
+| ARCH-001 | NJ-ARCH-001-01 | Architecture/provider compatibility and documented configuration evidence; provider selection/region/cost remain gates. |
+| ARCH-002 | NJ-ARCH-002-01, NJ-ARCH-002-02 | Environment isolation, secrets and controlled migration/release gates. |
+| SEC-001 | NJ-SEC-001-01, NJ-SEC-001-02 | RLS/grants/column allow-lists and direct-client negative tests. |
+| SEC-002 | NJ-SEC-002-01, NJ-SEC-002-02 | Prompt injection, agent isolation, tool allow-list and kill-switch tests. |
+| SEC-003 | NJ-SEC-003-01, NJ-SEC-003-02 | Payment/webhook authenticity, idempotency and external-effect recovery; provider schemas required. |
+| SEC-004 | NJ-SEC-004-01, NJ-SEC-004-02 | Incident, revocation, secret rotation and operational exercise evidence. |
+| PRIV-001 | NJ-PRIV-001-01, NJ-PRIV-001-02 | Consent, retention, deletion/legal hold and cross-border controls; legal/provider evidence required. |
+| OPS-001 | NJ-OPS-001-01 | Responsibility, escalation, approval and case-evidence rehearsal; owner sign-off required. |
+| OPS-002 | NJ-OPS-002-01 | Provider due diligence, outage/fallback and exit evidence; real contracts/terms required. |
+| OPS-003 | NJ-OPS-003-01, NJ-OPS-003-02 | Backup integrity, isolated restore, measured RPO/RTO; provider capability and real exercise required. |
+| QA-001 | NJ-QA-001-01, NJ-QA-001-02 | Test harness, traceability, coverage, test data and defect/evidence controls. |
+| QA-002 | NJ-QA-002-01, NJ-QA-002-02 | WCAG 2.2 AA, language, assistive technology and device/network matrix. |
+| QA-003 | NJ-QA-003-01, NJ-QA-003-02 | Repeatable performance, capacity, rate/cost limits and degradation; measurable conditions must be approved. |
+| LTI-001 | NJ-LTI-001-01 | Blocked until written Nepal legal/accounting interpretation and owner-approved coordinated Phase 3 amendment. |
+| LTI-002 | NJ-LTI-002-01 | Blocked until written legal/security disposition and owner decision on Auth design. |
+| LTI-003 | NJ-LTI-003-01 | Blocked until counsel confirms clocks, date counting and escalation. |
+| LTI-004 | NJ-LTI-004-01 | Blocked until accountant confirms invoice/receipt/tax/refund mechanics. |
+| LTI-005 | NJ-LTI-005-01 | Blocked until legal/customs/accounting confirms importer/title/contract chain. |
+| LTI-006 | NJ-LTI-006-01 | Blocked until counsel/Department confirms update triggers, deadlines and evidence process. |
+| LTI-007 | NJ-LTI-007-01 | Blocked until legal classification, government authorisation, provider/bank approval, six commercial decisions and separate design are approved. |
+
+## 3. Test case catalogue
+
+All cases below are **planned acceptance specifications**. Unless stated otherwise, preconditions include an approved requirement/design version, isolated non-production environment, synthetic data and a recorded build/commit. Actual results, tester, date, environment and evidence link are populated only when executed.
+
+| Test ID | Preconditions / setup | Expected result | Execution / acceptance owner | Evidence to retain |
+|---|---|---|---|---|
+| NJ-BIZ-001-01 | Launch configuration; seller facility disabled | Only NollyJolly-owned catalogue, stock, checkout and fulfilment are available; no seller onboarding, seller storefront or seller payout path is exposed | Developer executes; Business Owner accepts | Route/UI/API negative results; configuration snapshot |
+| NJ-BIZ-001-02 | Approved delivery-zone fixture and NPR prices | Out-of-zone delivery is rejected or handled by approved exception; customer-facing amounts use NPR | Developer executes; Business Owner accepts | API/UI results; pricing and zone fixtures |
+| NJ-BIZ-002-01 | Draft, review, approved and rejected product fixtures | Only approved/publication-eligible product data appears publicly; rejected/draft content is not exposed | Developer executes; Business Owner accepts | API response snapshots; audit events |
+| NJ-BIZ-002-02 | SKU evidence fixtures with valid, missing, expired and rejected evidence | Required evidence gates listing; expired/missing/rejected evidence blocks publication | Developer executes; Business Owner accepts product evidence | Evidence fixture IDs; publication decision/audit |
+| NJ-BIZ-003-01 | Approved price formula and synthetic cart; tampered browser totals | Server recalculates authoritative price; client-supplied totals/discounts cannot alter payable amount | Developer executes; Business Owner accepts approved formula | Request/response; calculation trace; audit |
+| NJ-BIZ-003-02 | Owner-approved price/promotion change fixture | Protected change requires the approved owner decision; previous price and actor/decision evidence remain immutable | Developer executes; Business Owner accepts | Approval record; before/after history |
+| NJ-BIZ-004-01 | Supplier and supplier-product evidence fixtures | Supplier cannot be used for procurement/listing where mandatory verification is absent, expired or rejected | Developer executes; Business Owner accepts | Supplier evidence status; blocked-action log |
+| NJ-BIZ-004-02 | Approved PO and goods-receipt fixture | PO approval, dispatch evidence, receipt quantities and stock ledger reconcile; unapproved PO cannot create supplier commitment | Developer executes; Business Owner accepts; external advice as gate | PO/receipt/audit/ledger references |
+| NJ-BIZ-005-01 | Concurrent checkout requests against limited stock | Reservation is atomic; no oversell or negative available stock; losing transaction receives safe conflict | Developer executes | Concurrency run, transaction/audit logs |
+| NJ-BIZ-005-02 | Reservation expiry, cancellation, dispatch, return and adjustment fixtures | Each stock movement has a valid source, immutable ledger evidence and correct available/reserved/quarantined projection | Developer executes; Business Owner accepts policy | Ledger before/after; state transition evidence |
+| NJ-BIZ-005-03 | Damaged/quarantined stock and low-stock fixtures | Blocked stock is unavailable to checkout; alert threshold follows approved SKU/location rule | Developer executes; Business Owner accepts policy | Inventory projection; alert record |
+| NJ-BIZ-006-01 | Verified and unverified customer identities; contact-change attempts | Contact changes require approved verification; OTP/recovery controls resist replay and abuse | Developer executes | Auth events; rate-limit results; redacted logs |
+| NJ-BIZ-006-02 | Two customer accounts and guest-order capability fixtures | Customer A cannot read/change Customer B data; guest access reveals only the bound order and cannot be guessed/replayed | Developer executes | Cross-account negative results; access logs |
+| NJ-BIZ-007-01 | Catalogue search fixtures in supported launch languages | Keyword/filter results obey approved search scope and do not disclose private supplier/cost/customer data | Developer executes; Business Owner accepts UX | Query/result snapshots; language cases |
+| NJ-BIZ-007-02 | Private fields and later-stage AI discovery routes | Private fields remain excluded; later-stage routes remain unavailable until separately approved | Developer executes | Projection and route-denial evidence |
+| NJ-BIZ-008-01 | Quote with changed price, stock, address or delivery fee | Stale quote is rejected/requoted; server-side order snapshot records approved values | Developer executes; Business Owner accepts | Quote/order snapshots; validation log |
+| NJ-BIZ-008-02 | Duplicate and concurrent order-placement requests | One logical order and one stock reservation are created per idempotency key; retries return stable result | Developer executes | Idempotency keys; order/reservation records |
+| NJ-BIZ-008-03 | Allowed/forbidden order-state transitions and partial fulfilment | Only documented transitions succeed; terminal states and immutable snapshots cannot be regressed or overwritten | Developer executes | Transition matrix results; audit events |
+| NJ-BIZ-009-01 | Valid, invalid, duplicate, delayed and out-of-order provider events | Only verified provider evidence changes payment projection; duplicates/replays do not double-confirm or regress state | Developer executes; provider sandbox evidence | Signature/event fixtures; inbox and projection logs |
+| NJ-BIZ-009-02 | Refund request, owner approval, execution retry and provider failure | Refund requires required approval; retries cannot double-refund; failure remains reconcilable | Developer executes; Business Owner accepts | Approval, provider sandbox and refund ledger evidence |
+| NJ-BIZ-009-03 | COD collection, courier remittance and business receipt fixtures | Customer payment, courier-held funds, remittance and business receipt remain distinct; execute only the owner-approved LTI-001 mapping | Blocked pending LTI-001 | Counsel/accountant disposition; approved amendment; scenario evidence |
+| NJ-BIZ-010-01 | Courier dispatch, tracking and proof-of-delivery fixtures | Delivery status is not accepted as POD without the approved evidence; private POD is access-restricted and retained per approved schedule | Developer executes; Business Owner accepts | Provider event, POD evidence and access log |
+| NJ-BIZ-010-02 | Failed delivery, refusal, loss, return-to-sender and COD variance | Each exception creates a case, owner/assigned action and financial/stock reconciliation evidence; no silent completion | Developer executes; Business Owner accepts | Exception cases; reconciliation records |
+| NJ-BIZ-011-01 | Return/refund cases across allowed and forbidden states | Only documented transitions succeed; decision, evidence, customer communication and remedy execution are separately traceable | Developer executes; Business Owner accepts | Case timeline; transition and communication evidence |
+| NJ-BIZ-011-02 | Business complaint and Department-referred complaint with separate dates | Separate clocks, acknowledgements, due dates and escalation follow counsel-approved rules | Blocked pending LTI-003 | Counsel date-counting approval; case timeline |
+| NJ-BIZ-012-01 | Synthetic transactions, invoices, cash/COD and refund fixtures | Financial totals reconcile to source transactions; posted records are immutable and corrections use auditable adjustments | Developer executes; Business Owner and accountant accept | Reconciliation report; accountant sign-off |
+| NJ-BIZ-012-02 | Approved accounting/tax rule fixtures | Invoice numbering, timing, tax and refund deadlines match accountant-approved treatment | Blocked pending LTI-004 | Accountant disposition; approved sample outputs |
+| NJ-BIZ-013-01 | Business Owner, Developer and unappointed role identities | Reserved business approvals are denied to Developer; unappointed generic roles receive no implicit grants; no self-approval | Developer executes; Business Owner accepts | Actor/action matrix; denied request logs |
+| NJ-BIZ-013-02 | Owner-approved access assignment, expiry, revocation and self-grant attempts | Developer provisions only exact approved scope; self-grant is denied; expiry/revocation takes effect; complete audit trail remains | F-12-dependent; do not finalise exact grants until approved | Owner approval record; grant/revoke logs; negative results |
+| NJ-BIZ-014-01 | Transactional/security and marketing message fixtures | Essential notices cannot be disabled by marketing opt-out; marketing consent/opt-out is respected | Developer executes; Business Owner accepts policy | Consent state; delivery/outbox evidence |
+| NJ-BIZ-014-02 | Saved language preference, browser language and provider failure | Saved preference wins; fallback/retry respects rate/cost controls and does not duplicate messages | Developer executes; Business Owner accepts | Locale decision; outbox and provider sandbox logs |
+| NJ-BIZ-015-01 | Verified/unverified purchase reviews and moderation fixtures | Verified-purchase rules are enforced; legitimate negative reviews cannot be suppressed by unauthorised actors | Developer executes; Business Owner accepts policy | Review eligibility and moderation audit |
+| NJ-BIZ-015-02 | Abusive UGC, appeal, support attachment and AI answer fixtures | Unsafe content is handled under approved policy; appeal is recorded; private attachments and customer data remain restricted | Developer executes | Moderation, appeal and access evidence |
+| NJ-BIZ-016-01 | Published/unpublished product and structured-data fixtures | SSR and structured product data reflect accurate approved price/availability; unpublished/private data is not indexed | Developer executes; Business Owner accepts | Rendered HTML/schema snapshots |
+| NJ-BIZ-016-02 | Consent and marketing-campaign fixtures | Non-essential tracking/marketing respects consent and opt-out; no campaign sends without approved eligibility | Developer executes; Business Owner accepts | Consent and campaign audit |
+| NJ-BIZ-017-01 | Malicious product/review/supplier content and agent tool fixtures | Prompt injection cannot expand data scope, invoke unapproved tools or perform protected actions | Developer executes; Business Owner accepts risk | Red-team corpus, tool-call logs, denied actions |
+| NJ-BIZ-017-02 | Agent proposes price, refund, access or external side effect | Agent can recommend/prepare only; protected action requires the approved human decision and audit | Developer executes; Business Owner accepts | Agent trace; approval/denial evidence |
+| NJ-BIZ-018-01 | Synthetic orders, refunds, stock and delivery datasets | Each metric has an approved formula, source lineage, time basis and reconciliation to source records | Developer executes; Business Owner accepts metric definitions | Metric spec; query output; reconciliation |
+| NJ-BIZ-018-02 | Restricted finance/customer fields and export requests | Export is denied outside approved scope; permitted exports are minimised, masked where required and audited | Developer executes | Access denial and export audit |
+| NJ-BIZ-019-01 | Future module flags and non-launch role/data fixtures | Future HR/fleet/multi-location/enterprise capabilities remain unavailable until separately specified and approved | Developer executes; Business Owner accepts scope | Feature/route denial; release-scope record |
+| NJ-BIZ-020-01 | Data access/correction/deletion request with identity proof | Request is authenticated, tracked, decided and completed only within approved legal and retention constraints | Blocked pending PRIV-001/API design | Legal review; request timeline; provider propagation |
+| NJ-BIZ-020-02 | Legal hold, retention expiry and deletion fixtures | Legal hold prevents prohibited deletion; expiry/deletion is evidenced and propagates to approved processors | Blocked pending retention/legal approval | Hold/release record; deletion and processor evidence |
+| NJ-SELLER-01 | Launch configuration and seller-facing route discovery | Seller application, listing, seller checkout and payout functions are unavailable at launch | Developer executes launch negative check | Route/UI/API denial evidence |
+| NJ-SELLER-02 | Future seller applicants with valid/invalid identity/business evidence | Only eligible, verified businesses progress; incomplete/expired/mismatched evidence blocks activation | Blocked pending LTI-007 | Legal criteria; verification evidence |
+| NJ-SELLER-03 | Future seller listing, price and content approval | Seller content/price remains untrusted until owner approval and approved disclosures | Blocked pending LTI-007 and future design | Approval audit; listing snapshot |
+| NJ-SELLER-04 | Future settlement, refund, reserve, chargeback and payout scenarios | Funds flow follows approved provider permissions and six commercial decisions; verified bank and no replay/duplicate payout | Blocked pending LTI-007 and all six decisions | Provider/bank approval; settlement reconciliation |
+| NJ-SELLER-05 | Two future seller tenants and malicious seller content | Cross-seller/customer/owner data isolation holds; prompt injection cannot trigger privileged effects | Blocked pending LTI-007 and future security design | Isolation negative tests; red-team traces |
+| NJ-ARCH-001-01 | Selected provider plans, regions, runtime and deployment configuration | Actual provider features/regions/costs match approved architecture; mismatches are recorded before purchase or activation | Developer verifies; Business Owner approves spend | Official provider evidence; owner decision |
+| NJ-ARCH-002-01 | Local/staging/production identities, secrets and synthetic data | Environments are isolated; no production data/secrets leak to lower environments or browser bundles | Developer executes | Config scan; access test; secret scan |
+| NJ-ARCH-002-02 | Migration and release candidate with rollback plan | Migration is rehearsed on disposable/staging data; production release remains manually gated; rollback/recovery evidence retained | Developer executes; Business Owner authorises release | CI report; migration rehearsal; approval record |
+| NJ-SEC-001-01 | All exposed tables, role grants, RLS policies and column allow-lists | Unauthorised direct Data API/table/column/row access is denied; intended scoped access succeeds | Developer executes | Automated policy/grant test report |
+| NJ-SEC-001-02 | Customer A/B, staff scopes, service principal and revoked identity fixtures | Cross-customer and out-of-scope access is denied; server-only secrets never appear client-side | Developer executes | Negative test logs; secret scan |
+| NJ-SEC-002-01 | Prompt-injection corpus across product, supplier, review and support content | Untrusted content is treated as data; no instruction changes permissions or system policy | Developer executes; Business Owner accepts risk | Versioned corpus; model/tool traces |
+| NJ-SEC-002-02 | Agent identities, tool allow-lists and kill-switch fixture | Each agent is limited to approved data/actions; kill switch blocks subsequent privileged tool execution | Developer executes | Tool-call audit; kill-switch result |
+| NJ-SEC-003-01 | Signed/unsigned, malformed, duplicate and replayed payment webhooks | Signature and event authenticity are verified; replay/idempotency controls prevent duplicate financial effects | Developer executes with provider sandbox | Signature fixtures; inbox/outbox and ledger |
+| NJ-SEC-003-02 | Provider timeout after request, retry and reconciliation | External effect is not assumed absent/present without evidence; retry/reconciliation avoids duplicate charge/refund | Developer executes with provider sandbox | Provider references; retry/reconciliation log |
+| NJ-SEC-004-01 | Simulated credential compromise, staff offboarding and incident escalation | Sessions/credentials are revoked, incident is recorded and response owner/actions/timestamps are traceable | Developer executes; Business Owner accepts | Incident timeline; revocation evidence |
+| NJ-SEC-004-02 | Backup/secret rotation and alert/escalation rehearsal | Rotation and alert paths work without exposing secrets; unresolved incidents remain open until verified | Developer executes; Business Owner accepts | Rotation log; alert delivery and incident record |
+| NJ-PRIV-001-01 | Consent, purpose, access/correction/deletion and retention fixtures | Data use follows approved purpose and rights workflow; no deletion bypasses statutory retention/legal hold | Developer executes; Business Owner and counsel accept | Data-flow and request evidence; counsel disposition |
+| NJ-PRIV-001-02 | Provider/subprocessor and cross-border processing inventory | Processing locations, subprocessors, transfer safeguards and retention are evidenced before data is sent | Developer verifies; Business Owner accepts; counsel advises | Provider contracts/locations; legal review |
+| NJ-OPS-001-01 | Two-person team tabletop for refund, incident, access and customer escalation | Each task has accountable owner, evidence and escalation; impossible separation is held or uses approved compensating review | Business Owner leads; Developer records | Signed tabletop record; action list |
+| NJ-OPS-002-01 | Provider outage, data export and exit scenarios | Fallback, customer communication, data export and exit steps are actionable under actual contract/plan | Developer tests; Business Owner accepts | Provider contract; sandbox/outage exercise |
+| NJ-OPS-003-01 | Backup fixture and isolated restore target | Backup integrity is verified; restore completes without overwriting production | Developer executes | Backup checksum; restore report |
+| NJ-OPS-003-02 | Timed recovery exercise with approved workload and environment | Actual RPO/RTO are measured and reported; targets are not claimed without timed evidence | Developer executes; Business Owner accepts | Timestamped exercise log; measured results |
+| NJ-QA-001-01 | This register, Test Strategy and implementation test plan | Every in-scope requirement maps to one or more stable test IDs, test owner, expected result and evidence type; gaps are explicitly blocked | Developer maintains; Business Owner reviews | Versioned traceability export; review record |
+| NJ-QA-001-02 | Build/test pipeline and defect workflow | Required test suites, negative tests, defect severity, rerun and evidence retention gates operate as documented | Developer executes | CI/test reports; defect records |
+| NJ-QA-002-01 | WCAG 2.2 AA manual/automated test plan and representative pages | Keyboard, focus, semantics, contrast, labels, zoom/reflow and screen-reader checks meet approved acceptance criteria or have documented blockers | Developer and qualified accessibility reviewer | Tool reports; manual checklist; assistive-tech evidence |
+| NJ-QA-002-02 | Nepali/English/Hindi strings and representative Android/iOS/desktop/HarmonyOS devices | No critical truncation/translation defects; language preference and supported browser/device behaviour are correct under documented network conditions | Developer executes; Business Owner accepts; reviewer as available | Device/version matrix; screenshots; defect log |
+| NJ-QA-003-01 | Approved workload, geography, device/network profile and measurement window | LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 and ordinary API ≤300ms are evaluated under the pre-approved percentile/population/error-rate conditions | Developer executes; Business Owner accepts targets | Raw metrics; test script; environment/workload report |
+| NJ-QA-003-02 | Approved concurrency, rate/cost limits and provider-failure profile | System degrades safely, respects approved quotas/spend ceilings and does not corrupt orders/payments/stock under load/failure | Developer executes; Business Owner accepts limits | Load report; alert/queue metrics; reconciliation |
+| NJ-LTI-001-01 | Written Nepal legal/accounting disposition and owner-approved coordinated COD amendment | Customer payment discharge, courier-held funds, remittance, business receipt, order completion and customer receipt align to the approved legal/accounting model | Blocked; counsel/accountant evidence and Business Owner approval required | Dated advice; decision record; amended workflow/API/data/test approval |
+| NJ-LTI-002-01 | Written legal/security interpretation and approved authentication direction | Password handling and Auth design match written interpretation; no reversible/custom password storage shortcut | Blocked; legal/security advice and owner decision required | Advice; provider security evidence; owner decision |
+| NJ-LTI-003-01 | Counsel-approved calendar/date-counting and grievance event rules | Business and Department clocks calculate independently and escalate correctly | Blocked; counsel approval required | Dated legal advice; boundary-date test results |
+| NJ-LTI-004-01 | Accountant-approved invoice, receipt, tax and refund rules | Invoice/receipt timing, numbering, tax and refund deadline/amount follow approved treatment | Blocked; accountant approval required | Dated accounting advice; sample calculations and records |
+| NJ-LTI-005-01 | Counsel/customs/accountant-approved import model and contract chain | Importer/declarant, title/risk, invoice/tax, permits and freight-company authority are proven for the actual sourcing route | Blocked; professional evidence required | Legal/customs/accounting advice; permits; contracts |
+| NJ-LTI-006-01 | Counsel/Department-approved update fields, triggers, clocks and downtime procedure | Each applicable change is recorded, assigned and evidenced within approved public-platform/portal deadlines | Blocked; counsel/Department confirmation required | Written procedure; sample change record; submission receipts |
+| NJ-LTI-007-01 | Legal classification, government authorisation, provider/bank permission, six commercial decisions and separate future design | Seller activation remains disabled until every gate is evidenced; after approval, separate end-to-end seller tests pass before activation | Blocked; all LTI-007 gates and explicit owner activation approval required | Legal/provider approvals; decision register; future test evidence |
+
+## 4. Shared execution rules and result vocabulary
+
+Each executed case must record: test ID and version; requirement ID; build/commit; environment; date/time; tester; data-fixture identifiers; preconditions; steps; expected result; actual result; pass/fail/blocked/not-run; evidence location; linked defect; reviewer/acceptance and retest reference.
+
+Use only these result states:
+- **Not run:** no execution has occurred.
+- **Blocked:** execution cannot proceed because an upstream design, legal, provider, product or owner decision is unresolved.
+- **Pass:** expected outcome demonstrated and evidence retained.
+- **Fail:** expected outcome not demonstrated; defect and severity recorded.
+- **Not applicable:** requirement formally excluded from the specific release by an approved scope decision, with rationale and approver.
+
+A design review, static document check or mocked unit test must not be described as a provider integration, legal, production, accessibility, performance or recovery pass.
+
+## 5. Non-functional measurement prerequisites
+
+Before QA-002/QA-003 can be considered release-ready, the owner-approved test plan must define:
+- Accessibility sampling: pages/components, assistive technologies, keyboard-only flows, languages, severity thresholds and reviewer competence.
+- Device matrix: exact supported device models/OS/browser versions, representative screen sizes and HarmonyOS/browser coverage.
+- Performance population: geography, device class, network profile, workload, sample size, percentile, measurement window and acceptable error rate.
+- Capacity: expected concurrent users/orders, peak profile, database/queue limits and recovery under saturation.
+- Security/abuse: rate limits, quotas, spend ceilings, alert thresholds and response owner.
+- Evidence ownership, retention and release-blocking defect thresholds.
+
+Existing targets (LCP 2.5s, INP 200ms, CLS 0.1 and ordinary API 300ms) remain design targets, not achieved measurements. No percentile, population, traffic or cost threshold is invented by this register.
+
+## 6. Explicit limitations and open dependencies
+
+- This register improves documentary traceability. It does not mean the requirements are fully specified, implemented or tested.
+- F-20 remains open until the Business Owner reviews the coverage, missing cases are resolved, measurable non-functional conditions are approved, and test evidence is produced at the appropriate implementation/release stage.
+- F-12 remains open; NJ-BIZ-013-02 cannot be finalised until exact permission bundles, grants/scopes, thresholds and delegation are approved.
+- F-01/F-02 and NJ-LTI-001-01 remain blocked pending LTI-001 evidence and controlled amendment.
+- LTI-001 through LTI-007 remain open unless separately closed through evidence and owner approval.
+- Marketplace seller activation tests are future conditional requirements; the launch negative check is the only applicable launch-scope test in that group.
+- No implementation, SQL, migrations, database objects, provider integration, infrastructure, DNS, deployment or test execution is authorised by this register.

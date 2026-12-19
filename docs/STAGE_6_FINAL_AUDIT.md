@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. The wider Stage 6 cross-document audit is continuing after PR #17 was merged. The current controlled workstream reconciles workflow state inventories, transition tables, data-dictionary constraints, API projections and acceptance tests. This is a documentation-only consistency correction; it does not amend approved business/legal decisions or close external evidence gates. Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. The wider Stage 6 cross-document audit continues after PR #19 was merged. Audit Area 1 reconciled workflow states/data/API projections; Audit Area 2 reconciled API permissions with human approval authority; Audit Area 3 is adding requirement-to-test traceability (F-20). These are focused documentation-only passes, not implementation verification or final programme approval. External evidence gates and remaining cross-document reconciliation remain open.
 
-**Last audit baseline:** PR #18 merge commit `ff7021eac61dc4f00733df4b3d4f04a4be9841d2` (19 December 2026). PR #18 completed the focused workflow-state/API/data-dictionary/test reconciliation. The current follow-up records Audit Area 2 (API permissions versus human approval authority); neither focused audit is a claim that the entire repository has received final approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Latest merged baseline:** PR #19 merge commit `cf59b1cd0839a763e18457f72afff60dfdcfdc7f` (19 December 2026). PR #18 completed the focused workflow-state/API/data-dictionary/test reconciliation; PR #19 completed the focused API-permission/human-authority reconciliation. The current follow-up records Audit Area 3 (requirement-to-test traceability). None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -30,7 +30,7 @@ The repository contained 41 Markdown documents at the PR #17 merge baseline. His
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
 - [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
-- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #17 is the latest recorded audit baseline (`0a21c3a2994ac7c44520d5816e0912d637f0399d`); this focused follow-up documents its own scope and does not claim a fresh full-repository audit.
+- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #19 is the latest merged audit correction baseline (`cf59b1cd0839a763e18457f72afff60dfdcfdc7f`); focused follow-ups do not claim a fresh full-repository audit.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -165,6 +165,23 @@ This work resolves the identified documentation mismatches; it does not resolve 
 
 **Open boundary:** This reconciliation does not create actual grants, RLS policies, API routes or staff roles. It does not close F-12, authorise implementation, or change the approved Phase 3 logical design beyond clarifying its intended authority boundary. Future staff/delegation remains conditional on named appointment, explicit owner approval, scope, expiry/review and audit.
 
+
+## 5D. Requirement-to-test traceability (Stage 6 Audit Area 3)
+
+**Baseline:** `main` after PR #19 merge (`cf59b1cd0839a763e18457f72afff60dfdcfdc7f`).
+
+- [x] Created `docs/testing/REQUIREMENT_TEST_TRACEABILITY.md` as the canonical requirement-level test index.
+- [x] Assigned stable planned test IDs to BIZ-001 through BIZ-020, BIZ-FUTURE-SELLER, ARCH-001/002, SEC-001 through SEC-004, PRIV-001, OPS-001 through OPS-003, QA-001 through QA-003 and LTI-001 through LTI-007.
+- [x] Specified planned preconditions, expected outcomes, accountable roles and evidence types for each catalogue test case.
+- [x] Distinguished Not run, Blocked, Pass, Fail and Not applicable; documentary review/mocked checks are not external-provider, legal, accessibility, performance or recovery passes.
+- [x] Recorded dependencies on F-12 and LTI-001 through LTI-007; future marketplace-seller activation cases remain blocked and launch-disabled.
+- [ ] Business Owner review of test coverage and acceptance ownership; resolve omissions and approve release-specific scope.
+- [ ] Approve QA-002 device/assistive-technology matrix and QA-003 population, percentile, workload, geography, network, error-rate, rate-limit and spend criteria.
+- [ ] Expand blocked legal/provider cases only after upstream decisions and controlled design amendments are approved.
+- [ ] Execute the test cases against implementation and retain release-specific actual results/evidence; no test has been run by this documentation pass.
+
+**Disposition:** F-20 remains open. This area establishes a stable planned test-ID foundation but does not claim complete release-level coverage, measurable non-functional criteria, implementation verification or Business Owner acceptance. F-12 remains open and is not being closed in this workstream.
+
 ## 6. Final approval criteria
 
 Stage 6 can be presented for final Business Owner approval when:
@@ -200,6 +217,7 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [ ] Submit and approve controlled Phase 3 amendments for affected design elements.
 - [x] Create the initial project-wide requirements-to-document traceability matrix, covering business requirements, architecture, functional modules, security/privacy, operations, testing and the original LTI-001 through LTI-006. The later LTI-007 requirement is now separately mapped in the current matrix.
 - [ ] Review each matrix row for release-level completeness and reconcile any remaining gaps across workflow, data, API, authorization, privacy, operations and tests.
+- [ ] Review and approve the requirement-to-test traceability register, then complete F-20 only when measurable non-functional criteria and appropriate execution evidence are available.
 - [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
 - [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
 - [ ] Obtain explicit approval of the complete documentation programme.
