@@ -203,7 +203,7 @@ The following tests are mandatory before any production migration/release. They 
 - Signature-valid but wrong merchant/order/amount/currency/reference events are rejected or held for review.
 - Out-of-order/contradictory callbacks cannot reverse a terminal successful attempt or duplicate a payment transition.
 - COD expected, collected, remitted and received amounts remain separately evidenced; delivery alone never sets received/paid.
-- A COD variance cannot be reconciled without reason, independent evidence and authorised finance resolution.
+- A COD variance cannot be reconciled without reason, independent evidence and Business Owner-authorised financial resolution.
 
 ### 10.4 Procurement and fulfilment
 - Goods-receipt line quantities never exceed received; final inspection requires accepted + damaged + rejected = received.
