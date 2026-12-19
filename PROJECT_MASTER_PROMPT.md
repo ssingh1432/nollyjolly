@@ -19,7 +19,7 @@ Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the
 
 The platform is intended to serve customers in Nepal. It must be mobile-first, understandable, trustworthy and usable on slower or inconsistent internet connections.
 
-**Last audited commit:** PR #15 merge commit `688f01d3e9926b238c19c8fab358480fafc94262` (19 December 2026); the repository contained 41 Markdown documents at that audit. Later documentation-only merges do not change this recorded baseline until the repository is re-audited. PR #13's 39-row Requirements Completeness Audit remains a historical baseline. PR #13's 39-row Requirements Completeness Audit remains part of the baseline. The [Requirements Completeness Audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md) records the initial 39-row review. Stage 6 reconciliation and final Business Owner approval remain in progress.
+**Last audited commit:** PR #15 merge commit `688f01d3e9926b238c19c8fab358480fafc94262` (19 December 2026); the repository contained 41 Markdown documents at that audit. Later documentation-only merges do not change this recorded baseline until the repository is re-audited. PR #13's 39-row Requirements Completeness Audit remains a historical review baseline. The [Requirements Completeness Audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md) records the initial 39-row review. Stage 6 reconciliation and final Business Owner approval remain in progress.
 
 ## 2. Business baseline and assumptions to verify
 
