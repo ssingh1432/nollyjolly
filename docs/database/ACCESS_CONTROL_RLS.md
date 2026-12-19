@@ -41,6 +41,7 @@ Permissions use the form module.resource.action, for example:
 - catalog.category.manage
 - inventory.stock.view
 - inventory.stock.adjust.request
+- inventory.stock.adjust.approve
 - orders.order.view
 - orders.order.cancel
 - orders.refund.request
@@ -110,6 +111,7 @@ The following actions require a recorded approval workflow:
 - Supplier payment, payout destination or bank-detail change.
 - Material purchase-order commitment.
 - Published product price/promotion rule changes.
+- Material stock adjustments and write-offs where owner approval is required.
 - Privileged role or security configuration changes.
 - Bulk export of confidential/restricted customer or financial data.
 - Destructive restore, retention override or legal-hold release.
@@ -117,7 +119,9 @@ The following actions require a recorded approval workflow:
 
 The requester cannot approve their own action where separation of duties is required. The approval record captures requester, approver, reason, immutable request snapshot, decision, time, step-up authentication result and outcome.
 
-Exact monetary thresholds, eligible approver roles, cooling-off periods and notification rules remain owner decisions and must not be invented by engineers.
+At launch, the Business Owner is the human approver for reserved business and financial actions; the Developer / Technical Lead may prepare evidence and execute only the approved technical workflow. The API contract must name this authority rather than infer it from a generic staff or manager permission. Where a requester/approver split cannot be maintained within the two-person team, use the documented compensating-review procedure or hold the action; do not silently waive separation.
+
+Exact monetary/quantity thresholds, final role bundles, per-endpoint grants, eligible approver roles, cooling-off periods and notification rules remain owner decisions and must not be invented by engineers. F-12 remains open until these items and the owner/admin interface are explicitly approved.
 
 ## 5. RLS policy matrix
 
