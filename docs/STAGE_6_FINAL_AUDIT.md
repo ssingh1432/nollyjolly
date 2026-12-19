@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed the focused requirement-to-test traceability pass (Audit Area 3); PR #21 added the separate brand identity guidelines. Stage 6 now continues with Audit Area 4: privacy, data governance, retention and customer data rights. Audit Areas 1–3 are focused documentary passes, not implementation verification or final programme approval. Area 4 records remaining API/data-model detail and external evidence gaps without changing approved Phase 3 design. External evidence gates and the final repository-wide reconciliation remain open.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed the documentary comparison for Audit Area 4 (privacy, retention and customer data rights). Stage 6 now continues with Audit Area 5: operational resilience, incident response, backup/recovery and provider continuity. Audit Areas 1–5 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
 
-**Latest merged baseline:** PR #21 merge commit `c616aea1e88ee83d19c9aec91e11aa1547cc4d14` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability, with F-20 still open); PR #21 added the separate brand identity guidelines. The current focused pass is Audit Area 4 (privacy, retention and customer data rights). None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Latest merged baseline:** PR #22 merge commit `0fc5913cabf459c39c8337a24f5790d87b872168` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the separate brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights). The current focused pass is Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -215,6 +215,40 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - LTI-002 and other legal/provider issues remain open. No existing finding or external evidence gate is closed by this pass.
 
 **Disposition:** Audit Area 4's documentary comparison is complete. The identified gaps are recorded, not silently resolved. No approved Phase 3 schema/API design is amended, no legal interpretation is asserted, and no implementation or test execution is authorised.
+
+## 5F. Operational resilience, incident response, backup/recovery and provider continuity (Stage 6 Audit Area 5)
+
+**Baseline:** `main` after PR #22 merge (`0fc5913cabf459c39c8337a24f5790d87b872168`). This is a focused documentation-only reconciliation of the Incident Response Plan, Backup/Restore Design, Responsibility Matrix, Runbook, Provider Due Diligence, Threat Model, Release Readiness and Requirements Traceability Matrix. It does not configure production monitoring, backups, provider accounts, emergency access or recovery tooling, and does not claim an executed incident or restore exercise.
+
+### Reconciliation results
+
+- [x] Confirmed that the two-person core-team model is the same across the Responsibility Matrix, Runbook and Incident Response Plan: Business Owner leads business/customer/legal decisions; Developer / Technical Lead leads technical containment, evidence, recovery and verification.
+- [x] Clarified that an incident coordinator/lead is assigned from those two named roles according to incident type; SEV-3/SEV-4 wording must not imply an unappointed internal incident-management role.
+- [x] Clarified that a “backup contact” means an agreed alternate contact route or external provider/adviser escalation contact, not an assumed third internal operator or automatic delegate of Business Owner authority.
+- [x] Aligned release-readiness support coverage with the two-person team's explicitly agreed operating hours; no 24/7 staffing or support promise is implied.
+- [x] Clarified that recovery permissions are subject to least privilege and the still-open F-12 permission catalogue; “recovery role” is not a pre-approved blanket administrator grant.
+- [x] Confirmed that the 1-hour RPO and 8-hour RTO remain conditional planning targets, not achieved service levels. Actual values require selected provider capabilities and a timed end-to-end restore exercise.
+- [x] Confirmed that provider outage, provider exit, recovery, reconciliation and safe resumption depend on verified provider terms, independent evidence and Business Owner approval.
+
+### Remaining operational and evidence gaps
+
+1. No production backup jobs, independent recovery copy, monitoring/alerting, emergency access route or provider support contract is configured or verified.
+2. Supabase PITR/backup features, R2 versioning/export, independent backup destination, encryption-key custody and actual provider recovery support remain unverified.
+3. No measured RPO/RTO or isolated restore/recovery exercise evidence exists; monthly and annual exercise requirements are plans only.
+4. Primary/alternate contacts, actual contact details, coverage hours, escalation channels and adviser/provider engagements remain to be recorded and tested before launch.
+5. Provider-specific SLA, incident notification, support escalation, data export, portability, deletion and termination assistance remain subject to exact plan/contract due diligence.
+6. The precise legal trigger, transaction suspension scope and public-information process remain subject to written Nepal legal confirmation, as already recorded in Area 4.
+7. Exact recovery access bundles, grants, scopes, emergency-access duration and review workflow remain unresolved under F-12. No access authority is inferred by this audit.
+
+### Test and finding disposition
+
+- `NJ-SEC-004-01` and `NJ-SEC-004-02` remain planned and unexecuted.
+- `NJ-OPS-001-01`, `NJ-OPS-002-01`, `NJ-OPS-003-01` and `NJ-OPS-003-02` remain planned and unexecuted; provider and real recovery evidence is still required.
+- F-12 remains deliberately open; this pass does not finalise grants, role bundles, delegation or emergency access.
+- F-20 remains deliberately open; planned test cases are not execution evidence or final acceptance.
+- LTI-002 and relevant provider/legal evidence gates remain open. No legal, provider, operational or recovery gate is closed by this pass.
+
+**Disposition:** Audit Area 5's documentary comparison and wording corrections are complete. Production readiness, provider approval, operational sign-off, measured recovery objectives and test execution remain open. No code, SQL, infrastructure, account, integration, monitoring, backup job or deployment is created or changed.
 
 ## 6. Final approval criteria
 
