@@ -2,7 +2,7 @@
 
 **Status:** Design for review; no production incident tooling is configured.  
 **Applies to:** Security, privacy, payment, data-integrity, availability and provider incidents.  
-**Accountability:** The Business Owner leads business/customer/legal decisions and authorises business suspension/resumption. The Developer / Developer / Technical Lead leads technical containment, evidence preservation, system recovery and technical verification. External legal/accounting/provider advisers are engaged when the incident requires their expertise.
+**Accountability:** The Business Owner leads business/customer/legal decisions and authorises business suspension/resumption. The Developer / Technical Lead leads technical containment, evidence preservation, system recovery and technical verification. External legal/accounting/provider advisers are engaged when the incident requires their expertise.
 
 ## 1. Objectives
 
@@ -25,7 +25,7 @@ Protect customers first, contain harm, preserve evidence, maintain financial and
 
 | Severity | Example | Initial response |
 |---|---|---|
-| SEV-1 Critical | Confirmed customer-data breach; privileged compromise; payment/refund integrity compromised; destructive data loss; active malicious control | Immediate escalation to Business Owner and Developer / Developer / Technical Lead; contain affected capability; preserve evidence; assess mandatory transaction suspension and public notice |
+| SEV-1 Critical | Confirmed customer-data breach; privileged compromise; payment/refund integrity compromised; destructive data loss; active malicious control | Immediate escalation to Business Owner and Developer / Technical Lead; contain affected capability; preserve evidence; assess mandatory transaction suspension and public notice |
 | SEV-2 High | Significant outage, repeated failed payments, suspected account compromise, major provider outage, material inventory/order inconsistency | Urgent response; pause affected workflow; owner notified; frequent status updates |
 | SEV-3 Medium | Limited service degradation, isolated suspicious activity, recoverable integration failure | Assign incident owner; mitigate within agreed operational window; document |
 | SEV-4 Low | Minor defect with no material customer/security/financial impact | Log, prioritise and fix through normal change process |
@@ -35,7 +35,7 @@ Severity may be raised as new evidence appears. When uncertain, start at the hig
 ## 4. First-response checklist
 
 1. Record incident ID, detection time, reporter, affected system and known symptoms.
-2. Notify the Business Owner and Developer / Developer / Technical Lead according to severity.
+2. Notify the Business Owner and Developer / Technical Lead according to severity.
 3. Identify affected customers, orders, payments, records, credentials and providers.
 4. Stop or isolate the affected unsafe operation. Do not disable unrelated functions without assessing impact.
 5. Preserve relevant logs, webhook payload references, timestamps, request IDs, provider tickets and system state.
@@ -51,7 +51,7 @@ The official Electronic Commerce Directive, 2082 states that where unauthorised 
 
 Until that legal interpretation is recorded:
 - Treat credible unauthorised access, personal-data leakage or serious platform malfunction as a potential transaction-stop trigger.
-- Escalate immediately to the Business Owner and Developer / Developer / Technical Lead.
+- Escalate immediately to the Business Owner and Developer / Technical Lead.
 - Preserve evidence and assess customer risk.
 - Do not resume the affected transaction path until the technical recovery checks and required human/legal approvals are recorded.
 - Keep a prepared status-page/customer-notice process, but publish only verified information approved by the responsible human.
@@ -120,7 +120,7 @@ The incident lead must record:
 - Customer communications completed or scheduled.
 - Monitoring and heightened review in place.
 
-The Business Owner authorises business resumption after the Developer / Developer / Technical Lead confirms system safety and any legal/provider prerequisites are met. The Developer / Developer / Technical Lead cannot independently override a legal transaction suspension or financial control.
+The Business Owner authorises business resumption after the Developer / Technical Lead confirms system safety and any legal/provider prerequisites are met. The Developer / Technical Lead cannot independently override a legal transaction suspension or financial control.
 
 ## 8. Evidence and post-incident review
 
