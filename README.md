@@ -2,18 +2,18 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. Stage 5 security, legal, operations, deployment and testing documentation was reviewed and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 full cross-document audit and final approval are in progress. PR #8's audit corrections, PR #9's LTI-001 to LTI-006 technical proposal pack, PR #10's project-status corrections and PR #11's initial system-wide traceability audit are merged. PR #11 is the current documentation audit baseline (`ee30c431b4e54b7a24616354f2e54e5048ad686a`). The initial repository-wide navigation/traceability pass and central matrix are complete; row-by-row requirement completeness review, remaining cross-document reconciliation and final approval are still in progress. External professional confirmations remain open. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 was merged through PR #5. Stage 5 security, legal, operations, deployment and testing documentation was reviewed and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 full cross-document audit and final approval are in progress. PR #8's audit corrections, PR #9's LTI-001 to LTI-006 technical proposal pack, PR #10's project-status corrections and PR #11's initial system-wide traceability audit and PR #13's 39-row requirements completeness audit are merged. PR #13 is the current documentation audit baseline (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`). The repository contains 41 Markdown documents. The initial repository-wide navigation/traceability pass and row-by-row documentary review are recorded; cross-document reconciliation, external confirmations and final approval remain in progress. External professional confirmations remain open. Application coding has not started and remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
 - Market: Nepal; initial delivery area Kathmandu Valley (Kathmandu, Lalitpur and Bhaktapur).
-- Business model: single-vendor retail, not a marketplace.
+- Business model: sole, single-vendor retail store, not a marketplace.
 - Brand/domain: NollyJolly — `nollyjolly.com`.
-- Proposed legal owner: Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration is not yet completed.
+- Proposed legal owner: Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration is not yet completed. The two-person core team is the Business Owner and the developer; external advisers/providers are not internal team members.
 - Initial product direction: clothing/fashion, electronics/mobile accessories, household/daily-use goods.
 - Catalogue planning range: approximately 100–300 SKUs; working estimate approximately 200.
-- Languages: Nepali, English and Hindi; saved customer preference takes priority over browser detection.
-- Currency: NPR; COD is an important planned payment method.
+- Languages: English, Nepali and Hindi; saved customer preference takes priority over browser detection.
+- Initial business capital: NPR 200,000. Currency: NPR. Payment methods: COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer; QR support is required for each, subject to provider/bank verification.
 - Customer experience: mobile-first, clear and usable on slower connections.
 - Operating principle: customer-friendly, legally compliant, fair to the business and simple to operate.
 
@@ -36,6 +36,7 @@ See [approved Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) for
 - [Decision register](DECISIONS.md)
 - [Database/backend design](docs/database/DATABASE_BACKEND_DESIGN.md)
 - [Project-wide requirements traceability matrix](docs/REQUIREMENTS_TRACEABILITY_MATRIX.md)
+- [Requirements completeness audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md)
 - [Phase 3 decision traceability](docs/database/TRACEABILITY_MATRIX.md)
 - [Database standards](docs/database/STANDARDS.md)
 - [API conventions](docs/api/CONVENTIONS.md)
