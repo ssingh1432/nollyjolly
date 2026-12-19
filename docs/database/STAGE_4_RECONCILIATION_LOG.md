@@ -91,7 +91,7 @@ This is a complete policy/grant design assignment, not evidence that SQL grants 
 - A normalised `payment_events` row links to its source inbox receipt; non-payment webhooks do not create payment events.
 - Payment attempts, verified payment facts, order payment projection and refunds are separate lifecycles.
 - COD stores expected, courier-collected, courier-remitted and independently business-received amounts with separate evidence references.
-- Delivery tracking is never treated as proof of business receipt. Variances require evidence, reason and authorised finance resolution.
+- Delivery tracking is never treated as proof of business receipt. Variances require evidence, reason and Business Owner-authorised financial resolution.
 
 ### 3.7 Procurement, fulfilment and customer API
 
