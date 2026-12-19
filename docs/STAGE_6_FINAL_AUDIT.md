@@ -155,7 +155,7 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 
 - [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
-- [x] Verified PR #11's historical merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`, PR #13's requirements-audit merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`, and PR #15's last-audited commit `688f01d3e9926b238c19c8fab358480fafc94262`.
+- [x] Verified PR #11's historical merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`, PR #13's requirements-audit merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`, and PR #16's last-audited commit `a6af247128315a16ab7c4bef7a18d4d59e0626d5`.
 - [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for the original LTI-001 through LTI-006 proposal; LTI-007 was added as a separate future marketplace-seller gate.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
