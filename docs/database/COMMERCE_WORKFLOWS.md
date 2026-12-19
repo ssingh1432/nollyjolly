@@ -105,12 +105,15 @@ Use an independent order-level status, for example:
 - paid
 - due_on_delivery
 - collected_pending_remittance
+- remitted_pending_receipt
 - partially_refunded
 - refunded
 - failed
 - under_review
 
-The exact set and mapping must be finalised after eSewa, Khalti, IME Pay, ConnectIPS and selected-bank onboarding and COD courier verification. The approved method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method. The QR flow for COD (if collection at delivery is intended) and the distinct QR flows offered by each digital provider/bank must be confirmed before the payment state/API contract is finalised.
+This is the canonical approved Phase 3 order-level projection vocabulary and is mirrored in the orders.payment_status CHECK definition and API response contract. Provider-specific event values remain unmapped until official onboarding evidence is verified. The approved method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method. The QR flow for COD (if collection at delivery is intended) and the distinct QR flows offered by each digital provider/bank must be confirmed before provider-specific mapping is finalised.
+
+The two COD intermediate values are distinct: `collected_pending_remittance` means courier collection is recorded but courier remittance is not; `remitted_pending_receipt` means remittance is evidenced but NollyJolly's bank/cash receipt is not independently verified. Under the currently approved Phase 3 baseline, `paid` is reached only after the business receipt/reconciliation condition is met. LTI-001 proposes a different customer-payment-discharge interpretation; that proposal is **not approved** and must not be silently substituted. The COD projection and order-completion rule remain implementation-blocked until written legal/accounting disposition and an explicit Business Owner-approved coordinated amendment.
 
 ### 3.4 COD lifecycle
 COD must distinguish:
@@ -186,6 +189,7 @@ Return states:
 - expired
 - resolved
 - closed
+- cancelled
 
 The system must apply the approved, legally reviewed category/product policy and distinguish:
 - defective, damaged, wrong, counterfeit, unsafe, misdescribed or otherwise legally protected claims;
@@ -317,6 +321,9 @@ A delayed provider success after local expiry enters reconciliation/under_review
 | rejected | closed, under_review | Appeal/reopen allowed under policy |
 | collection_failed | collection_arranged, under_review, closed | Reattempt or staff resolution |
 | expired | none | Reopen only through authorised review |
+| cancelled | none | Terminal after an authorised cancellation before collection/receipt; preserve the request and cancellation evidence |
+
+A return request may be cancelled only before physical collection/receipt and only where cancellation is lawful and permitted by the applicable category policy. Cancellation does not erase the request or any statutory customer right.
 
 ### 12.5 Purchase order state
 
@@ -340,14 +347,18 @@ Changing a material price, supplier, quantity or bank/payment destination after 
 |---|---|---|
 | planned | ready_for_pickup, cancelled | Stock allocated and order eligible |
 | ready_for_pickup | picked_up, dispatch_failed, cancelled | Courier handover evidence |
+| dispatch_failed | planned, ready_for_pickup, cancelled, under_review | No courier handover occurred; retry only after the failure is recorded and dispatch eligibility is rechecked |
 | picked_up | in_transit, delivery_attempted, exception | Verified tracking/manual event |
 | in_transit | delivery_attempted, delivered, exception, returned_to_sender | Courier event or verified staff evidence |
 | delivery_attempted | in_transit, delivered, failed_delivery, returned_to_sender | Attempt outcome |
 | exception | in_transit, delivery_attempted, returned_to_sender, under_review | Human/provider resolution |
+| under_review | in_transit, delivery_attempted, delivered, returned_to_sender, cancelled | Authorised evidence-backed resolution; no automatic transition from an unverified provider claim |
 | failed_delivery | in_transit, returned_to_sender, under_review | Reattempt policy and courier agreement |
 | delivered | none | Delivery fact immutable; corrections are appended events |
 | returned_to_sender | none | Terminal shipment outcome; new shipment requires new record |
 | cancelled | none | Terminal |
+
+The shipment state vocabulary is `planned`, `ready_for_pickup`, `picked_up`, `in_transit`, `delivery_attempted`, `delivered`, `exception`, `failed_delivery`, `dispatch_failed`, `under_review`, `returned_to_sender` and `cancelled`. `delivered`, `returned_to_sender` and `cancelled` are terminal facts; corrections are append-only events and do not rewrite the original shipment history.
 
 ### 12.7 Stock reservation state
 
@@ -400,7 +411,7 @@ A reservation may be extended only through an explicit recorded event and policy
 - `fulfilment_status` is a projection of shipment and order-item quantities: `unfulfilled`, `partially_fulfilled`, `fulfilled`, `delivery_in_progress`, `partially_delivered`, `delivered`, `delivery_exception`, `returned_to_sender`.
 - Projections are recomputed transactionally from underlying facts and may not be directly edited by customers or ordinary staff.
 - A successful payment attempt is not overwritten by a later failed attempt. Multiple attempts remain separate immutable histories; the order projection reflects the net verified amount paid and any refunds.
-- COD order payment status advances from `due_on_delivery` to `collected_pending_remittance`, then `remitted_pending_receipt`, then `paid` only after verified business receipt and reconciliation. Disputes move it to `under_review`.
+- Under the currently approved Phase 3 baseline, COD order payment status advances from `due_on_delivery` to `collected_pending_remittance`, then `remitted_pending_receipt`, then `paid` only after verified business receipt and reconciliation. Disputes move it to `under_review`. This is a provisional approved-design baseline, not a conclusion on LTI-001; do not implement COD projection/order-completion semantics until the written professional disposition and owner-approved amendment are complete.
 
 ### 14.3 Webhook receipt and payment event lineage
 
@@ -429,7 +440,7 @@ A reservation may be extended only through an explicit recorded event and policy
 
 ### 14.6 Completion and closure
 
-- `completed` means fulfilment outcome and payment/COD receipt are verified; it does not mean statutory return/warranty rights are waived.
+- Under the currently approved Phase 3 baseline, `completed` means fulfilment outcome and payment/COD business receipt are verified; it does not mean statutory return/warranty rights are waived. LTI-001 may require a controlled change to this COD completion condition after professional advice and Business Owner approval. Until then, retain the approved baseline and keep COD implementation blocked.
 - `closed` means the order's operational reconciliation is complete and any remaining post-sale obligations have their own active case/record owner.
 - A return, warranty or complaint remains independently trackable after order completion/closure; no historical order/payment/stock event is deleted or rewritten.
 
@@ -463,7 +474,7 @@ A goods receipt may not be marked accepted while any received quantity remains u
 | All attempts failed/expired and no COD fallback is active | failed |
 | Contradictory provider/COD evidence or unresolved variance | under_review |
 
-Fulfilment projection is derived from ordered quantities, shipment item quantities, verified tracking/delivery facts and exceptions. A shipment's delivered event cannot by itself set order payment to paid for COD.
+Fulfilment projection is derived from ordered quantities, shipment item quantities, verified tracking/delivery facts and exceptions. A shipment's delivered event cannot by itself set order payment to paid for COD. The COD mapping in this table is the currently approved Phase 3 baseline only; the LTI-001 proposal to recognise verified authorised courier collection as customer payment discharge remains unapproved and blocked pending written professional advice and owner-approved amendment.
 
 The projection writer is a trusted workflow operation. It records the source event/correlation ID and recalculates under transaction; staff cannot directly edit the projection field.
 
