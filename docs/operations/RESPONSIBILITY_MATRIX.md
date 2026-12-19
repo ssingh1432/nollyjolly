@@ -126,11 +126,19 @@ Before launch, record:
 - Nepal legal, accounting/tax and customs adviser contacts, as applicable.
 - Business bank, payment-provider and import freight/courier escalation contacts.
 - Hosting, database, storage and messaging provider support/recovery contacts.
-- A documented emergency access/recovery method that does not depend solely on one person's device.
+- A documented emergency access/recovery method that does not depend solely on one person's device, with exact access scope and approval/review rules approved under F-12. An alternate contact route is not a delegated authority grant.
 
-The two-person team must agree operating hours, order-processing coverage, grievance response coverage, holidays and after-hours incident escalation. Do not advertise 24/7 support unless a contracted and tested service actually provides it.
+The two-person team must agree operating hours, order-processing coverage, grievance response coverage, holidays and after-hours incident escalation. Record alternate contact routes for both internal people and external provider/adviser escalation contacts separately; no third internal operator or automatic substitute Business Owner is assumed. If the Business Owner is unavailable, hold reserved business approvals and irreversible actions; the Developer may perform only minimum reversible technical containment within the documented emergency procedure. Do not advertise 24/7 support unless a contracted and tested service actually provides it.
 
-## 7. Approval record
+## 7. Incident and recovery coordination
+
+- The Business Owner is accountable for business/customer/legal incident decisions, transaction suspension/resumption and risk acceptance.
+- The Developer / Technical Lead coordinates technical containment, evidence preservation, credential revocation/rotation, recovery execution and technical verification.
+- For a mixed incident, both coordinate within their authority; neither role transfers the other's reserved authority. If one person is unreachable, record the incident and perform only safe, reversible actions already authorised by the relevant procedure. Hold irreversible business actions and resumption until the required approver is available.
+- External provider support and professional advisers may supply technical service response or qualified advice under their contracts/engagements; they are not assumed to be internal incident commanders or business approvers.
+- Exact privileged/recovery grants, emergency access scope, expiry, review and compensating controls remain open under F-12.
+
+## 8. Approval record
 
 Before the first public order, record the effective date, Business Owner approval, developer identity/contact, external adviser/provider contacts, delegated limits, compensating-review procedure, emergency contacts and training/rehearsal evidence.
 

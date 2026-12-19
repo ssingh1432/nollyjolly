@@ -27,8 +27,8 @@ Protect customers first, contain harm, preserve evidence, maintain financial and
 |---|---|---|
 | SEV-1 Critical | Confirmed customer-data breach; privileged compromise; payment/refund integrity compromised; destructive data loss; active malicious control | Immediate escalation to Business Owner and Developer / Technical Lead; contain affected capability; preserve evidence; assess mandatory transaction suspension and public notice |
 | SEV-2 High | Significant outage, repeated failed payments, suspected account compromise, major provider outage, material inventory/order inconsistency | Urgent response; pause affected workflow; owner notified; frequent status updates |
-| SEV-3 Medium | Limited service degradation, isolated suspicious activity, recoverable integration failure | Assign incident owner; mitigate within agreed operational window; document |
-| SEV-4 Low | Minor defect with no material customer/security/financial impact | Log, prioritise and fix through normal change process |
+| SEV-3 Medium | Limited service degradation, isolated suspicious activity, recoverable integration failure | Assign the Business Owner or Developer / Technical Lead as incident coordinator according to business versus technical impact; mitigate within the agreed operating window and document |
+| SEV-4 Low | Minor defect with no material customer/security/financial impact | Business Owner or Developer / Technical Lead records and coordinates the item within their responsibility; prioritise through the normal change process |
 
 Severity may be raised as new evidence appears. When uncertain, start at the higher plausible level until impact is understood.
 
@@ -138,7 +138,9 @@ Complete a blameless but accountable review. Update the threat model, runbook, t
 ## 9. Preparedness requirements
 
 Before launch:
-- Name primary and backup incident contacts.
+- Record the Business Owner and Developer / Technical Lead as the two internal incident contacts, their agreed availability and an alternate contact route for each.
+- Record external provider support and appointed adviser escalation contacts separately; these contacts do not become internal operators or inherit Business Owner approval authority.
+- Define who coordinates each incident type and what happens if either internal contact is unreachable. Do not assume a third internal responder; hold business approvals and irreversible actions until the authorised person is available, except for the minimum reversible technical containment permitted by the Responsibility Matrix.
 - Confirm secure emergency access and recovery contacts.
 - Configure alerting for privileged changes, data exports, payment anomalies and provider failures.
 - Prepare customer/status notices in Nepali, English and Hindi.
