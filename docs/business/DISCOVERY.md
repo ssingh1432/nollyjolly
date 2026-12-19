@@ -12,7 +12,7 @@
 - Proposed legal owner: Punam Kumari Chaudhary, intended to hold 100% legal ownership.
 - Proposed registration route: sole proprietorship/private firm in Kathmandu Metropolitan City. Registration has not yet been completed.
 - The developer/technology lead supports technical implementation and operations coordination but is not the legal business owner.
-- A family member is expected to support daily business operations.
+- The two-person core team consists of Punam Kumari Chaudhary (Business Owner) and the developer. External legal, accounting, customs and other advisers, freight companies and service providers may be engaged as needed but are not core-team members.
 - The business must control its domain, source code, provider accounts, customer/business data, exports and recovery credentials.
 
 ## 2. Purpose, customers and service promise
@@ -43,10 +43,10 @@ The business intends to prioritize genuine suppliers, accurate product informati
 ### Sourcing
 - Intended sourcing markets: Nepal, India and China.
 - Nepal-based wholesalers may supply locally available products.
-- Imports may use a third-party export-import/import-clearing partner.
-- A proposed arrangement is for the partner to clear imported goods under its own name and invoice NollyJolly.
+- For goods sourced from China and India, NollyJolly will instruct suppliers to dispatch the goods through a Nepal-authorized import freight company selected/approved by the business. Nepal-based wholesalers may continue to supply local products.
+- This is the approved intended dispatch/logistics route. It does not, by itself, determine whether the freight company is importer of record, customs declarant, agent, reseller or freight forwarder, or when legal title transfers to NollyJolly.
 
-**Mandatory verification before purchasing/importing:** establish the legal chain of importer-of-record responsibility, ownership/title transfer, supplier and partner invoices, customs declarations, tax treatment, product compliance, resale authority, warranty responsibility and the records NollyJolly must retain. Do not assume that a partner's import clearance automatically establishes NollyJolly's legal right to resell or proves its landed cost.
+**Mandatory verification before purchasing/importing:** confirm the freight company's Nepal authorization and product/category scope; identify the importer of record and customs declarant; establish ownership/title transfer, supplier and freight-company invoices, customs declarations, tax treatment, product compliance, resale authority, warranty responsibility and the records NollyJolly must retain. Do not assume that supplier dispatch through a Nepal-authorized freight company automatically establishes NollyJolly's legal right to resell or proves its landed cost.
 
 ### Inventory and storage
 - Hybrid model: hold stock for popular products and offer pre-orders for selected expensive or supplier-dependent products.
@@ -84,14 +84,14 @@ The business intends to prioritize genuine suppliers, accurate product informati
 
 ### Payment methods
 - Cash on Delivery is an important initial payment option.
-- Online payments may include eSewa, Khalti and bank payment options only after merchant eligibility, official integration requirements, fees, settlement and refund processes are confirmed.
+- Supported payment methods are Cash on Delivery (COD), eSewa, Khalti, IME Pay, ConnectIPS and bank transfer. QR support is required for each method. The exact QR presentation, payment initiation, collection and verification flow must be defined for each method; do not assume that a provider offers a particular QR product.
 - Merchant accounts should be held in the legal owner's or registered business's approved name/details, not an unrelated person's personal account.
 - A dedicated business bank account is planned.
-- No payment gateway or courier has yet been finally selected.
+- No payment provider, bank-transfer process or courier has yet been onboarded or verified. Each provider/bank must pass official merchant/eligibility, QR capability, technical, fee, settlement, refund, security and reconciliation checks before activation.
 - Never treat a browser redirect as proof of payment; payment state must be verified server-side.
 
 ### Startup budget and targets
-- Working startup budget: **NPR 200,000**, expected to become available before launch; it is not currently confirmed as available cash.
+- Initial business capital: **NPR 200,000**. The amount is the approved planning baseline; cash availability, whether it represents paid-in/registered capital or the total startup budget, and its allocation must be confirmed before commitments.
 - Marketing budget planning range: **NPR 3,000–5,000 per month**.
 - First-six-month monthly sales revenue target: **NPR 200,000**. This is revenue, not profit.
 - Working average order value (AOV): NPR 500–1,000; planning midpoint NPR 750.
