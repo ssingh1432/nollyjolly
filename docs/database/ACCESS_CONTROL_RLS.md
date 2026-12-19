@@ -28,6 +28,8 @@ The user interface is never an authorization boundary. Hiding a button does not 
 | External provider | Provider identity verified by signature/credential | Only its specific webhook or API integration; never a general application user |
 | AI agent | Separate named agent identity | Read-only curated data by default; narrowly scoped approved actions; no self-granted permissions or self-approval |
 
+**Initial two-person role mapping:** The only internal core-team roles are the Business Owner and Developer / Technical Lead. Permission names and policy classes such as FIN, SEC, STAFF, procurement, support, marketing and operations describe restricted functional access scopes; they do not imply that separate employees or operators exist at launch. The Business Owner holds business, finance, procurement, support and commercial approval authority. The Developer / Technical Lead receives only approved technical/platform permissions and may prepare evidence or maintain exception records, but cannot approve their own privileged access, business refunds, supplier payments, financial reconciliations or legal/commercial decisions. Any future staff access requires explicit appointment, named identity, scoped delegation, expiry/review and audit under the Responsibility Matrix.
+
 ## 3. Permission model
 
 Permissions use the form module.resource.action, for example:
@@ -127,16 +129,16 @@ Exact monetary thresholds, eligible approver roles, cooling-off periods and noti
 | Customer addresses/consent/preferences | DENY | own records only | assigned support/order permissions, masked where possible | authorised access, audited | specific job only |
 | Carts/cart items | DENY direct | own records only | no general access | support access through audited server workflow | checkout cleanup only |
 | Orders/order items/events | DENY direct | own orders only; no privileged fields | permission + assignment/location scope | full access, audited | workflow-specific |
-| Payment attempts/events/refunds/COD | DENY | limited own payment/order status; no provider secrets | finance permission, masked by default | authorised finance access | payment/reconciliation only |
+| Payment attempts/events/refunds/COD | DENY | limited own payment/order status; no provider secrets | Business Owner finance permission, masked by default | Business Owner-authorised finance access | payment/reconciliation only |
 | Inventory balances/movements | DENY | availability only through public catalogue projection | warehouse scope + permission | full access, audited | reservation/reconciliation jobs |
-| Suppliers/POs/landed costs | DENY | DENY | procurement/finance scope | full access, audited | specific procurement integration |
+| Suppliers/POs/landed costs | DENY | DENY | Business Owner with scoped procurement/finance permissions | full access, audited | specific procurement integration |
 | Returns/warranty/complaints | DENY | own cases | assigned case permission | full access, audited | notification/triage only |
 | Webhook inbox, outbox, jobs, provider credentials | DENY | DENY | DENY direct | restricted operational view through server | exact worker scope |
 | Audit/security events | DENY | DENY | security permission, narrowly filtered | authorised owner/security view | append-only writer only |
 | Staff/roles/permissions/approvals | DENY | DENY | own access information only; no self-grant | owner/delegated access admin | no general access |
 | Reporting/exports | DENY | own permitted summaries | permission and scope | owner-authorised | curated aggregate jobs |
 | Guest access tokens and order-change requests | DENY | no direct token-table access; own request results only through server | assigned order/support permission | authorised access, audited | token issuance/expiry jobs only |
-| Invoices/order documents | DENY | own order documents through server-authorised access | finance/order permission and scope | authorised access, audited | document-generation job only |
+| Invoices/order documents | DENY | own order documents through server-authorised access | Business Owner finance/order permission and scope | authorised access, audited | document-generation job only |
 | Notification preferences | DENY | own preferences only | assigned support permission, masked | authorised access, audited | delivery job reads only required preference |
 | Notification outbox/attempts | DENY | DENY direct | DENY direct | restricted operational view | notification worker only |
 
@@ -250,7 +252,7 @@ Policy classes:
 | shipments | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own safe shipment status; dispatch staff sees assigned shipment data |
 | shipment_items | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own order quantities through API; staff sees fulfilment scope |
 | tracking_events | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees mapped/sanitised tracking events for own shipment; internal payload remains private |
-| suppliers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement/finance staff within scope; owner access |
+| suppliers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Business Owner; future procurement/finance staff only after explicit appointment and scoped permission |
 | purchase_orders | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement users may draft/track; approval and commitment permissions separate |
 | purchase_order_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Procurement users within supplier/PO scope; cost fields restricted to approved roles |
 | webhook_inbox | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Integration worker only; no customer/staff direct access |
@@ -276,11 +278,11 @@ Policy classes:
 | goods_receipts | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory/procurement staff at assigned warehouse; owner oversight |
 | goods_receipt_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Inventory/procurement staff; adjustments and damage records audited |
 | landed_cost_batches | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Business Owner with scoped procurement permission; owner approval for posting |
-| landed_cost_expenses | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/procurement roles; evidence objects private |
-| landed_cost_allocations | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Finance/procurement roles; append/correct through controlled workflow |
+| landed_cost_expenses | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Business Owner with scoped finance/procurement permissions; no separate finance/procurement staff role is assumed at launch; evidence objects private |
+| landed_cost_allocations | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Business Owner with scoped finance/procurement permissions; append/correct through controlled workflow |
 | courier_providers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Owner/operations staff; provider configuration restricted |
 | delivery_zones | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public serviceability only through safe endpoint; operations manages versioned coverage |
-| return_requests | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case via API; assigned support/returns staff review |
+| return_requests | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case via API; Business Owner; future support/returns staff only after explicit appointment and scoped permission |
 | return_items | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own request lines; staff review/inspection scope |
 | return_inspections | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Assigned returns/warehouse staff and owner; private evidence |
 | cod_remittances | FIN | REVOKE anon/authenticated table privileges | Restricted finance/security server operation; least privilege, step-up/approval where required, immutable audit; Business Owner only; courier evidence and reconciliation |
@@ -306,7 +308,7 @@ Policy classes:
 | service_principals | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed registry; owner/security provisioning only; event validation lookup through restricted server operation |
 | integration_accounts | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed schema; specific server operation only; Owner/security/integration administration only; credentials remain in external secret storage |
 | idempotency_records | WORKER | REVOKE anon/authenticated table privileges | Dedicated server/worker principal and named job scope only; idempotent and audited; Server/worker only; no direct client access |
-| complaint_cases | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case; assigned support staff and owner access |
+| complaint_cases | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer/guest creates and reads own case; Business Owner; future support staff only after explicit appointment and scoped permission |
 | warranty_cases | OWN-SRV/STAFF | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own case; assigned after-sales staff and owner manage |
 | data_subject_requests | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Verified requester sees own request; privacy owner/security staff process and audit |
 
