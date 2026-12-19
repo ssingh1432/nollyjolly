@@ -159,3 +159,19 @@ See [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md). None of the
 - [ ] Business Owner has separately authorised activation after every external evidence and design gate is closed.
 
 The future facility remains disabled at launch. These are future activation conditions, not evidence that legal authorisation, provider permission, implementation or testing exists. No marketplace-seller implementation or activation is authorised by this checklist.
+
+
+## 12. Stage 6 release-evidence index discipline
+
+This checklist is a template, not a completed approval. For each future release candidate, maintain a controlled evidence index containing:
+- Release identifier, commit/build digest, environment and deployment window.
+- Requirement-to-test IDs with actual result, timestamp, environment, evidence reference and accountable reviewer.
+- Defect register with severity, disposition, owner, mitigation, expiry/review date and permitted acceptance authority.
+- Provider sandbox/production approvals and external legal/accounting/product evidence applicable to the candidate.
+- Security review, vulnerability disposition, backup/restore and rollback exercise evidence.
+- Operational acceptance, support coverage and escalation confirmation.
+- Business Owner's explicit GO/NO-GO decision and conditions.
+
+Do not mark an item complete based on a planned test, a blank approval template, a successful CI run or an undocumented verbal assurance. Do not use risk acceptance to bypass legal prohibition, missing provider authorisation, unresolved critical/high defects or required permission controls. Keep staging, production, pilot and broader launch decisions separate.
+
+F-12 and F-20 remain open; this section does not close either finding or authorise implementation or deployment.

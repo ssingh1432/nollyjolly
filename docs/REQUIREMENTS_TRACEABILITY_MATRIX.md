@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #23 merge commit `cc01bbf58c4051d45ac09346010474e634d06084` (19 December 2026). Audit Areas 1–5 are completed focused documentary passes; Audit Area 6 is reconciling launch scope and the future marketplace-seller boundary. F-12 and F-20 remain deliberately open; no implementation or executed test evidence is implied. PR #13 remains the historical 39-row completeness-audit baseline.  
+**Current Stage 6 baseline:** PR #24 merge commit `0dbfda311b52bbfa24607c4d0df0d2720ab1a409` (19 December 2026). Audit Areas 1–6 are completed focused documentary passes; Audit Area 7 is reviewing release evidence, quality gates and final acceptance governance. F-12 and F-20 remain deliberately open; no implementation or executed test evidence is implied.
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -92,6 +92,12 @@ The focused cross-document comparison is recorded in [Stage 6 Final Audit](STAGE
 BIZ-FUTURE-SELLER is mapped as a future conditional requirement, not an implementation commitment. LTI-007 remains open and gated. All six commercial/legal decisions, written Nepal legal/tax/accounting and government-authority evidence, exact provider/bank approval, seller agreements/disclosures, detailed future design and explicit Business Owner activation approval remain outstanding. Future acceptance scenarios are planned specifications only; they are not executed test evidence.
 
 F-12 and F-20 remain deliberately open. This pass does not change the approved Phase 1–3 design or authorise seller onboarding, listing, checkout, payment collection or settlement.
+
+## 3D. Stage 6 Audit Area 7 — release evidence and acceptance governance
+
+The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5H. Release Readiness and Test Strategy correctly define future gates and explicitly state that no application or tests exist. Planned test IDs, a green CI run or a successful deployment are not substitutes for release-specific executed evidence, legal/provider approvals, security/recovery evidence, operational acceptance and the Business Owner's explicit GO/NO-GO.
+
+No release-specific evidence index, executed test results, signed operational acceptance or completed approval record exists at this planning stage. F-12 permission decisions and F-20 measurable quality/coverage/execution gaps remain open. External legal, accounting, provider, courier, product/import and government evidence remains conditional on the actual release scope. No staging or production deployment, pilot or launch is authorised.
 
 ## 3A. Stage 6 Audit Area 3 — requirement-to-test traceability
 

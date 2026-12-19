@@ -240,3 +240,10 @@ These scenarios are future test specifications, not current implementation tests
 - Provider sandbox, legal/accounting evidence, operational rehearsals, recovery, audit and Business Owner sign-off are retained for each release candidate.
 
 The six commercial/legal decisions remain open: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; payout schedule; refund, chargeback and reserve rules; and legal classification/required government authorisation. The test suite cannot be considered complete or passed until these decisions and external evidence are approved. No marketplace-seller implementation or activation is authorised by this section.
+
+
+## 13. Stage 6 release-evidence recording rule
+
+The test strategy and planned test IDs are specifications only until a release-specific execution record exists. For every executed test, retain the test ID, build/commit, environment, data profile, execution timestamp, actual result, evidence reference, defect link and reviewer. Record blocked, skipped and not-applicable outcomes distinctly; do not convert them to passes. Link the final test summary to the release approval record and the applicable provider, security, recovery and business evidence.
+
+No application or tests currently exist. F-20 remains deliberately open pending measurable non-functional criteria, coverage review, Business Owner acceptance and actual execution evidence. F-12 remains deliberately open; test execution cannot substitute for an approved permission catalogue.
