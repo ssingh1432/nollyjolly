@@ -210,3 +210,67 @@ The following two requirement rows were added after the historical 39-row review
 The F-01–F-21 consolidated findings remain open as recorded. The Stage 6 Audit Area 9 check compared the finding register with the current matrix and linked requirement-to-test register; it did not re-review every canonical subject document or establish closure evidence. F-12 and F-20 remain deliberately open. Later matrix additions BIZ-FUTURE-SELLER and LTI-007 are outside the original 39-row review baseline. The current matrix contains 41 rows; a fresh row-by-row review of all 41 remains outstanding.
 
 No finding is closed, downgraded or reclassified by this check. Proposed controls, partial documentation, planned tests and historical scans are not acceptance or execution evidence. LTI-001–LTI-007 and external evidence gates remain open/conditional. Stage 6 remains in progress.
+
+
+## 11. Stage 6 Audit Area 10 — 41-row traceability reconciliation (19 December 2026)
+
+This pass reconciles the current 41-row Project Requirements Traceability Matrix against the requirement-to-test index and planned test-case catalogue. It supplements, but does not rewrite or misrepresent, the historical 39-row content review in Sections 1–3.
+
+- 41 unique requirement rows are present in the matrix.
+- The test index contains the same 41 requirement IDs exactly once.
+- The test catalogue contains 77 unique planned test cases.
+- The BIZ-FUTURE-SELLER index entry previously used a range phrase. It is now expanded to NJ-SELLER-01, NJ-SELLER-02, NJ-SELLER-03, NJ-SELLER-04 and NJ-SELLER-05.
+- All 77 indexed test IDs match one catalogue entry; no missing or orphan cases remain.
+- A targeted check of the matrix found 268 internal Markdown file-target references and no missing target files. Heading anchors, external URL availability and repository-wide links were not checked.
+
+### 11.1 Current 41-row disposition register
+
+| Requirement ID | Current matrix disposition | Planned test IDs | Evidence status |
+|---|---|---|---|
+| BIZ-001 | **Mapped — design only.** Verify registered legal entity, address, listing and actual delivery coverage before launch. | NJ-BIZ-001-01, NJ-BIZ-001-02 | Planned specification only; no execution evidence. |
+| BIZ-002 | **Foundation mapped; detailed design required** for category-specific attributes, moderation, supplier feeds and each launch SKU. | NJ-BIZ-002-01, NJ-BIZ-002-02 | Planned specification only; no execution evidence. |
+| BIZ-003 | **Mapped — design only; commercial formulas remain open.** Product-level margin and discount caps must be approved from actual costs. | NJ-BIZ-003-01, NJ-BIZ-003-02 | Planned specification only; no execution evidence. |
+| BIZ-004 | **Conditional / external evidence open.** Supplier dispatch through a Nepal-authorized import freight company is the approved logistics direction; importer-of-record/title/invoice/customs model and category permits still require qualified Nepal review before stock purchase/listing. | NJ-BIZ-004-01, NJ-BIZ-004-02 | Planned specification only; no execution evidence. |
+| BIZ-005 | **Mapped — design only.** Acceptance tests are specified; none have been executed against a live database. | NJ-BIZ-005-01, NJ-BIZ-005-02, NJ-BIZ-005-03 | Planned specification only; no execution evidence. |
+| BIZ-006 | **Conditional.** Supabase Auth is the approved identity platform; phone OTP/email with optional Google is the current baseline. Passwordless-first is a proposal only pending LTI-002 advice and owner approval. | NJ-BIZ-006-01, NJ-BIZ-006-02 | Planned specification only; no execution evidence. |
+| BIZ-007 | **Foundation mapped; detailed design required.** Distinguish launch search/filter from later AI discovery features. | NJ-BIZ-007-01, NJ-BIZ-007-02 | Planned specification only; no execution evidence. |
+| BIZ-008 | **Mapped — design only.** Critical concurrency/idempotency tests are specified, not run. | NJ-BIZ-008-01, NJ-BIZ-008-02, NJ-BIZ-008-03 | Planned specification only; no execution evidence. |
+| BIZ-009 | **Known conflict — amendment blocked for COD.** Phase 3 payment projection waits for independent business receipt; LTI-001 proposes paid status on verified authorised courier collection. Do not implement this mapping until counsel/accountant evidence and owner-approved coordinated amendment. eSewa, Khalti, IME Pay, ConnectIPS and bank-transfer merchant/account eligibility, QR flows, fees, settlement and refund support remain unverified. | NJ-BIZ-009-01, NJ-BIZ-009-02, NJ-BIZ-009-03 | Planned specification only; no execution evidence. |
+| BIZ-010 | **Conditional.** Courier, coverage, rates, contracts, collection proof, remittance SLA and legal agency status are not selected/verified. | NJ-BIZ-010-01, NJ-BIZ-010-02 | Planned specification only; no execution evidence. |
+| BIZ-011 | **Conditional / external legal confirmation open.** Category policy and statutory counting/response details require qualified advice; separate business and Department grievance clocks must be represented. | NJ-BIZ-011-01, NJ-BIZ-011-02 | Planned specification only; no execution evidence. |
+| BIZ-012 | **Foundation mapped; detailed accounting design and accountant approval required.** Tax, invoice numbering, e-invoice authority and statutory ledger treatment are not closed. | NJ-BIZ-012-01, NJ-BIZ-012-02 | Planned specification only; no execution evidence. |
+| BIZ-013 | **Foundation mapped; detailed dashboard/HR module designs required** before those capabilities enter a release. | NJ-BIZ-013-01, NJ-BIZ-013-02 | Planned specification only; no execution evidence. |
+| BIZ-014 | **Foundation mapped; provider selection, templates, consent and detailed preferences require completion.** Saved language preference must override browser suggestion; avoid notification fatigue. | NJ-BIZ-014-01, NJ-BIZ-014-02 | Planned specification only; no execution evidence. |
+| BIZ-015 | **Foundation mapped; detailed workflows and moderation/appeal rules required** for each capability before implementation. | NJ-BIZ-015-01, NJ-BIZ-015-02 | Planned specification only; no execution evidence. |
+| BIZ-016 | **Foundation mapped; detailed SEO/feed/marketing consent and campaign specs required.** | NJ-BIZ-016-01, NJ-BIZ-016-02 | Planned specification only; no execution evidence. |
+| BIZ-017 | **Governance mapped; each agent/capability requires a separate permission, data, prompt-injection, evaluation, failure and approval specification.** No autonomous money/access/legal/production actions. | NJ-BIZ-017-01, NJ-BIZ-017-02 | Planned specification only; no execution evidence. |
+| BIZ-018 | **Foundation mapped; metric definitions, dashboard specifications and export catalogue required.** | NJ-BIZ-018-01, NJ-BIZ-018-02 | Planned specification only; no execution evidence. |
+| BIZ-019 | **Foundation mapped; detailed module specifications required.** These are not assumed launch scope. | NJ-BIZ-019-01 | Planned specification only; no execution evidence. |
+| BIZ-020 | **Conditional; design gaps recorded in Stage 6 Audit Area 4.** Retention and Nepal legal/provider evidence remain open; dedicated customer-rights API routes are not specified, and the current `data_subject_requests` record is only a minimal logical anchor. NJ-BIZ-020-01/02 and NJ-PRIV-001-01/02 remain blocked. | NJ-BIZ-020-01, NJ-BIZ-020-02 | Planned specification only; no execution evidence. |
+| BIZ-FUTURE-SELLER | **Future conditional — not implemented or authorised.** Complete legal classification, government registration/authorisation, provider approval, tax/accounting, contracts, workflow/data/API/security/privacy/test design and explicit owner activation approval before implementation or onboarding. | NJ-SELLER-01, NJ-SELLER-02, NJ-SELLER-03, NJ-SELLER-04, NJ-SELLER-05 | Planned specification only; no execution evidence. |
+| ARCH-001 | **Approved direction.** Provider plan/region/pricing and deployment details remain verification gates. | NJ-ARCH-001-01 | Planned specification only; no execution evidence. |
+| ARCH-002 | **Design mapped.** No environments or infrastructure have been provisioned. | NJ-ARCH-002-01, NJ-ARCH-002-02 | Planned specification only; no execution evidence. |
+| SEC-001 | **Design approved.** Implementation negative tests and current Supabase-version validation remain future gates. | NJ-SEC-001-01, NJ-SEC-001-02 | Planned specification only; no execution evidence. |
+| SEC-002 | **Governance mapped.** Red-team and implementation tests are not run. | NJ-SEC-002-01, NJ-SEC-002-02 | Planned specification only; no execution evidence. |
+| SEC-003 | **Design mapped.** Provider signatures, exact event schemas and merchant onboarding remain open. | NJ-SEC-003-01, NJ-SEC-003-02 | Planned specification only; no execution evidence. |
+| SEC-004 | **Design mapped; operational readiness conditional.** Two-person incident ownership and contact boundaries are clarified in Stage 6 Audit Area 5. Monitoring, alerting, rotation drills and incident exercises remain unconfigured/unexecuted; exact emergency access remains open under F-12. | NJ-SEC-004-01, NJ-SEC-004-02 | Planned specification only; no execution evidence. |
+| PRIV-001 | **Conditional.** Retention schedule and Nepal legal interpretation require adviser approval. | NJ-PRIV-001-01, NJ-PRIV-001-02 | Planned specification only; no execution evidence. |
+| OPS-001 | **Two-person model documented; launch coverage and rehearsal remain open.** Incident coordination and alternate contacts are clarified in Stage 6 Audit Area 5. Final role/grant approval remains subject to F-12; operating hours and external escalation contacts must be recorded and tested. | NJ-OPS-001-01 | Planned specification only; no execution evidence. |
+| OPS-002 | **Conditional.** Providers/plans are not all selected, contracted or verified; exact SLAs, incident notice, support, recovery, export and exit evidence remain outstanding. | NJ-OPS-002-01 | Planned specification only; no execution evidence. |
+| OPS-003 | **Design mapped; recovery capability unverified.** RPO/RTO are conditional targets only; no production backup job, independent recovery copy or measured restore exercise exists. Recovery grants remain subject to F-12. | NJ-OPS-003-01, NJ-OPS-003-02 | Planned specification only; no execution evidence. |
+| QA-001 | **Test design with stable IDs added.** No application exists; no implementation tests have run. F-20 remains open pending owner review, non-functional measurement decisions and later execution evidence. | NJ-QA-001-01, NJ-QA-001-02 | Planned specification only; no execution evidence. |
+| QA-002 | **Target mapped.** Accessibility and device tests await implementation. | NJ-QA-002-01, NJ-QA-002-02 | Planned specification only; no execution evidence. |
+| QA-003 | **Target mapped.** No load test or live monitoring evidence exists. | NJ-QA-003-01, NJ-QA-003-02 | Planned specification only; no execution evidence. |
+| LTI-001 | **Known conflict — amendment blocked.** Written counsel/accountant interpretation and owner-approved coordinated Phase 3 amendment required, including payment projection and order-completion semantics. | NJ-LTI-001-01 | Planned specification only; no execution evidence. |
+| LTI-002 | **Conditional / design choice not approved.** Passwordless-first remains proposal only; counsel/security/provider evidence and owner decision required. | NJ-LTI-002-01 | Planned specification only; no execution evidence. |
+| LTI-003 | **Conditional.** Counsel must confirm day-counting, holidays, start event and procedure; operational rehearsal required. | NJ-LTI-003-01 | Planned specification only; no execution evidence. |
+| LTI-004 | **Conditional.** Accountant confirms fiscal invoice type, numbering, tax, e-invoice authority, COD documents and refund trigger/calculation. | NJ-LTI-004-01 | Planned specification only; no execution evidence. |
+| LTI-005 | **Conditional.** Counsel validates importer model, title/customs evidence and contracts; customer statutory rights remain with seller. | NJ-LTI-005-01 | Planned specification only; no execution evidence. |
+| LTI-006 | **Conditional.** Counsel/Department confirms field scope, warehouse/outlet classification, portal process and downtime evidence. | NJ-LTI-006-01 | Planned specification only; no execution evidence. |
+| LTI-007 | **Open and gated.** Legal classification, government authorisation, tax/accounting treatment, marketplace-seller agreements, customer disclosures and written provider/bank approval for the exact collection/settlement flow remain unverified. Disabled at launch; no marketplace-seller implementation or activation until all evidence and explicit owner approval. | NJ-LTI-007-01 | Planned specification only; no execution evidence. |
+
+### 11.2 Protected status and review limits
+
+F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. The previously recorded F-22–F-26 corrections are unchanged. LTI-001–LTI-007 and all external evidence gates remain open/conditional. Planned test specifications are not execution evidence.
+
+This is a row-level traceability/index integrity reconciliation informed by the historical 39-row content review. It is not a fresh content-level re-reading of every canonical subject document, legal/accounting/provider validation, implementation review or test execution. It closes no finding and does not authorise coding, deployment, launch or final Stage 6 approval.
