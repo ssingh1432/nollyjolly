@@ -22,7 +22,8 @@
 
 - **Business Owner / data controller role:** The legally registered business is expected to determine customer-data purposes and means. Confirm the formal controller/organisation identity with Nepal counsel after registration.
 - **Developer / Technical Lead:** Implements approved data flows, access controls, retention jobs, logs and provider configurations.
-- **Staff:** Access only assigned customer/order data for legitimate operational tasks; no personal exports or side-channel storage.
+- **Initial team:** The only internal core-team roles are Business Owner and Developer / Technical Lead. The Business Owner handles business, finance, procurement, customer-support and marketing decisions. The Developer / Technical Lead handles technical controls and evidence, not business approvals.
+- **Future staff:** Any later support, fulfilment, marketing, finance, procurement or moderation access is conditional on an explicit appointment, named identity, scoped permission, documented purpose and review/expiry; these are not assumed staffed positions at launch.
 - **Service providers/processors:** Supabase, Cloudflare, VPS host, payment providers, couriers, messaging/email providers, analytics and AI providers may process data. Their roles, locations, subprocessors and contract terms must be reviewed.
 - **AI services:** Treat as a separate high-risk processing path. Do not send unnecessary customer identity, contact, address, payment or support data to AI services.
 
@@ -30,18 +31,18 @@
 
 | Data category | Examples | Permitted purpose | Default access |
 |---|---|---|---|
-| Account identity | Name, email, phone, authentication identifiers | Account creation, login, recovery and customer support | Customer; limited authorised support/admin |
-| Delivery details | Address, delivery instructions, recipient phone | Fulfil and track an order | Customer; fulfilment staff; relevant courier only |
-| Order records | Items, quantities, price snapshots, status, timestamps | Contract fulfilment, support, accounting and disputes | Customer own orders; scoped staff; Business Owner |
-| Payment records | Provider references, status, amount, receipts, refund evidence | Verify payment, reconcile and refund | Finance; limited support view |
-| COD records | Expected, courier-collected, remitted, business-received values and evidence | Delivery and cash reconciliation | Finance/operations by role |
-| Marketing preferences | Consent, channel, opt-out, frequency | Optional marketing communications | Marketing role; customer self-service |
-| Reviews and UGC | Rating, text, photo, moderation decision | Product feedback, fraud/spam moderation | Public approved content; restricted moderation records |
-| Support records | Complaint, conversation, attachments, resolution | Customer support and legal grievance handling | Assigned support; restricted escalation |
+| Account identity | Name, email, phone, authentication identifiers | Account creation, login, recovery and customer support | Customer; Business Owner for support; Developer / Technical Lead only masked technical metadata where necessary |
+| Delivery details | Address, delivery instructions, recipient phone | Fulfil and track an order | Customer; Business Owner; contracted courier receives only the fields necessary for the shipment |
+| Order records | Items, quantities, price snapshots, status, timestamps | Contract fulfilment, support, accounting and disputes | Customer own orders; Business Owner; Developer / Technical Lead only masked technical diagnostics where necessary |
+| Payment records | Provider references, status, amount, receipts, refund evidence | Verify payment, reconcile and refund | Business Owner full financial access; customer own safe payment status; Developer / Technical Lead only masked technical diagnostics |
+| COD records | Expected, courier-collected, remitted, business-received values and evidence | Delivery and cash reconciliation | Business Owner financial authority; Developer / Technical Lead maintains technical evidence and exception records but cannot approve reconciliation |
+| Marketing preferences | Consent, channel, opt-out, frequency | Optional marketing communications | Customer self-service; Business Owner; future delegated marketing access only after explicit appointment and scoped permission |
+| Reviews and UGC | Rating, text, photo, moderation decision | Product feedback, fraud/spam moderation | Public approved content; Business Owner moderation; any future delegated reviewer has scoped access only |
+| Support records | Complaint, conversation, attachments, resolution | Customer support and legal grievance handling | Customer/guest own case; Business Owner; future support staff only after explicit appointment and scoped permission |
 | Gift recipient data | Recipient name, delivery address, gift message | Fulfil gift order | Order fulfilment only; avoid marketing use |
-| Device/session/security | Session metadata, IP/security events, rate-limit signals | Protect accounts and investigate abuse | Security/technical roles |
+| Device/session/security | Session metadata, IP/security events, rate-limit signals | Protect accounts and investigate abuse | Developer / Technical Lead for technical response; Business Owner for business-risk oversight; restricted access and audit |
 | Supplier/import records | Supplier contact, invoices, customs and freight documents | Procurement, landed cost, tax/customs evidence | Business Owner |
-| Staff data | Work contact, role, access and employment records | Workforce administration and security | Restricted HR/owner |
+| Staff data | Work contact, role, access and employment records | Workforce administration and security | Business Owner; Developer / Technical Lead only for technical access-administration records needed for approved work |
 | AI interaction metadata | Task, model/provider, source references, approvals | Governance, quality and audit | Restricted technical/owner access |
 
 Do not collect sensitive personal information merely because a field is convenient. Avoid collecting identity documents, health data, biometric data or precise location unless a documented legal/business need is approved.
@@ -65,7 +66,7 @@ Do not collect sensitive personal information merely because a field is convenie
 - Courier providers receive only the recipient/delivery information needed to fulfil the shipment.
 - Payment providers receive only the data required to process or verify the payment.
 - Marketing providers receive only contacts with a valid recorded marketing permission where required.
-- Support staff must not view full payment credentials or unrestricted financial records.
+- No separate support or finance staff role is assumed at launch. If such staff are appointed later, they must not view full payment credentials or unrestricted financial records; access must be scoped, purpose-limited and audited.
 - Exports require role permission, purpose, scope, audit event and approval when sensitive or bulk.
 - Never share customer data through personal messaging accounts, personal spreadsheets or unapproved devices.
 - Provider contracts and subprocessors must be reviewed for confidentiality, security, deletion, breach assistance, data location, access and export.
