@@ -111,6 +111,7 @@ The following actions require a recorded approval workflow:
 - Supplier payment, payout destination or bank-detail change.
 - Material purchase-order commitment.
 - Published product price/promotion rule changes.
+- Material stock adjustments and write-offs where owner approval is required.
 - Privileged role or security configuration changes.
 - Bulk export of confidential/restricted customer or financial data.
 - Destructive restore, retention override or legal-hold release.
