@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #22 merge commit `0fc5913cabf459c39c8337a24f5790d87b872168` (19 December 2026). Audit Areas 1–4 are focused documentary passes; Audit Area 5 is reviewing operational resilience, incident response, backup/recovery and provider continuity. F-12 and F-20 remain deliberately open; no implementation or executed test evidence is implied. PR #13 remains the historical 39-row completeness-audit baseline.  
+**Current Stage 6 baseline:** PR #23 merge commit `cc01bbf58c4051d45ac09346010474e634d06084` (19 December 2026). Audit Areas 1–5 are completed focused documentary passes; Audit Area 6 is reconciling launch scope and the future marketplace-seller boundary. F-12 and F-20 remain deliberately open; no implementation or executed test evidence is implied. PR #13 remains the historical 39-row completeness-audit baseline.  
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -84,6 +84,14 @@ The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.
 **Current limits:** The Phase 3 `data_subject_requests` table is a minimal logical record, not a complete evidence model. API Contracts do not define dedicated customer-rights endpoints. Retention start events and category boundaries, legal exceptions, backup/provider deletion propagation, controller identity, cross-border safeguards and incident-notification details remain open. No Phase 3 schema or API amendment is approved by this audit.
 
 **Test disposition:** NJ-BIZ-020-01, NJ-BIZ-020-02, NJ-PRIV-001-01 and NJ-PRIV-001-02 remain blocked pending detailed design, legal review and provider evidence. F-20 and F-12 remain open.
+
+## 3C. Stage 6 Audit Area 6 — launch scope and future marketplace-seller boundary
+
+The focused cross-document comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5G. B-001 and the Phase 1 business baseline continue to define a single-vendor launch. The future verified-business marketplace-seller capability is a conditional roadmap direction only and remains disabled at launch. The Phase 3 schema and Domain Model remain single-vendor.
+
+BIZ-FUTURE-SELLER is mapped as a future conditional requirement, not an implementation commitment. LTI-007 remains open and gated. All six commercial/legal decisions, written Nepal legal/tax/accounting and government-authority evidence, exact provider/bank approval, seller agreements/disclosures, detailed future design and explicit Business Owner activation approval remain outstanding. Future acceptance scenarios are planned specifications only; they are not executed test evidence.
+
+F-12 and F-20 remain deliberately open. This pass does not change the approved Phase 1–3 design or authorise seller onboarding, listing, checkout, payment collection or settlement.
 
 ## 3A. Stage 6 Audit Area 3 — requirement-to-test traceability
 
