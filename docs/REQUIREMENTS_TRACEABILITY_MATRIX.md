@@ -113,7 +113,18 @@ Whenever an approved requirement changes or a new requirement is accepted:
 7. Obtain Business Owner approval for material business behaviour, architecture, legal policy, financial authority and implementation gates.
 8. Preserve the prior approved version and change history.
 
-## 7. Audit checklist and open gaps
+## 7. Focused Stage 6 workflow-state reconciliation
+
+The current Stage 6 workstream reconciles the order/payment/fulfilment/return/refund/COD state models across [Commerce Workflows](database/COMMERCE_WORKFLOWS.md), [Core Commerce Data Dictionary](database/CORE_COMMERCE_DATA_DICTIONARY.md), [API Contracts](api/API_CONTRACTS.md), [Integration Testing](database/INTEGRATIONS_STORAGE_TESTING.md) and [Test Strategy](testing/TEST_STRATEGY.md).
+
+- Payment projection allow-list is aligned across workflow, `orders.payment_status` CHECK and API response contract, including distinct `collected_pending_remittance` and `remitted_pending_receipt` values.
+- Return-request `cancelled` and shipment `dispatch_failed` / `under_review` states have explicit definitions and transition behaviour.
+- State parity and allowed/forbidden transition coverage are specified as future acceptance tests; no tests have been executed because no application/database implementation exists.
+- LTI-001 remains open. The existing approved COD projection and order-completion semantics are preserved as a provisional Phase 3 baseline and remain blocked from implementation until written professional advice and explicit Business Owner approval of any coordinated amendment.
+
+This focused reconciliation does not close F-01 through F-21, LTI-001 through LTI-007, or any external evidence requirement.
+
+## 8. Audit checklist and open gaps
 
 - [x] Master Prompt business modules and the Phase 1 business baseline have been mapped to project requirement families.
 - [x] DB-001 through DB-230 are cross-referenced to their detailed Phase 3 traceability matrix.
