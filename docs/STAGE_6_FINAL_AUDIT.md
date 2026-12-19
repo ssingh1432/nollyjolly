@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. Row-by-row requirement completeness review, remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. PR #13's initial row-by-row documentary review of all 39 requirement rows is also merged and recorded in [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md). Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Audit baseline:** `main` after PR #11 merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` (18 December 2026). PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Audit baseline:** `main` after PR #13 merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f` (19 December 2026). PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contains 40 Markdown documents at the post-PR #11 baseline. The initial content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. This scan is a completed initial validation, not a substitute for the remaining row-by-row requirements review. The system-wide review covers these document groups:
+The repository contains 41 Markdown documents at the post-PR #13 baseline. The earlier PR #11 content-level link and heading checks covered 39 of 40 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan. PR #13 added `docs/REQUIREMENTS_COMPLETENESS_AUDIT.md`, bringing the repository to 41 Markdown documents. PR #13's row-by-row documentary review is recorded, but the earlier link scan is not represented as a fresh scan of all 41 documents. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -69,8 +69,9 @@ The repository contains 40 Markdown documents at the post-PR #11 baseline. The i
 - [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
 - [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
 - [x] PR #10 was merged to `main`; its project-status corrections are included in the current history.
-- [x] PR #11 was merged to `main`; the current audit baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
-- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
+- [x] PR #11 was merged to `main`; its original navigation/traceability baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
+- [x] PR #13 was merged to `main`; the current Stage 6 audit baseline is `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`.
+- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files were content-checked at the PR #11 baseline (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references were checked; zero broken internal links. PR #13 subsequently added one Markdown document, bringing the current count to 41. A fresh full link/navigation scan remains required after the current documentation reconciliation. External links were not tested for live availability.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
 - [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
 - [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
@@ -86,7 +87,7 @@ The following remain explicitly open. They are not resolved by Stage 5 approval 
 | LTI-002 | Directive wording on password encryption versus one-way salted adaptive password hashing | Written legal/security interpretation; do not make passwords reversibly decryptable as a shortcut |
 | LTI-003 | Separate business-level and Department-level grievance 15-day clocks | Counsel confirms date-counting, holidays, escalation and procedure |
 | LTI-004 | Invoice/payment receipt timing for COD and cash | Accountant confirms invoice, receipt, tax and cash/COD mechanics |
-| LTI-005 | Seller responsibility where importer/supplier/courier is involved | Counsel review and contract allocation; customer statutory rights must not be reduced |
+| LTI-005 | Seller responsibility where suppliers dispatch Chinese/Indian goods through a Nepal-authorized import freight company | Counsel/customs/accountant must confirm freight-company authority, importer-of-record/customs declarant, title, invoice, tax, permits and contracts; customer statutory rights must not be reduced |
 | LTI-006 | E-commerce listing and business/platform information update deadlines | Counsel confirms exact portal, timing and update procedure |
 | EXT-001 | Business registration, tax/PAN/VAT and applicable statutory filings | Nepal lawyer/accountant and official registration evidence |
 | EXT-002 | Department e-commerce listing and required supporting documents | Current Department process and completed listing evidence |
