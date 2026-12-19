@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. The system-wide requirements traceability audit is now underway. External legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. Row-by-row requirement completeness review, remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Audit baseline:** `main` after PR #10 merge commit `8de36d445a5c61aa5171752937c7141497fef794` (18 December 2026). PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Audit baseline:** `main` after PR #11 merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` (18 December 2026). PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contains 40 Markdown documents at the post-PR #10 baseline. Content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. The system-wide review covers these document groups:
+The repository contains 40 Markdown documents at the post-PR #11 baseline. The initial content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. This scan is a completed initial validation, not a substitute for the remaining row-by-row requirements review. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -29,7 +29,8 @@ The repository contains 40 Markdown documents at the post-PR #10 baseline. Conte
 - [x] PR #7 is closed and merged; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
-- [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794` is the current `main` baseline.
+- [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
+- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the current `main` baseline.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -67,7 +68,8 @@ The repository contains 40 Markdown documents at the post-PR #10 baseline. Conte
 - [x] Final link and status scan for the Stage 6 PR #8 correction pack passed before merge.
 - [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
 - [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
-- [x] PR #10 was merged to `main`; the current audit baseline is `8de36d445a5c61aa5171752937c7141497fef794`.
+- [x] PR #10 was merged to `main`; its project-status corrections are included in the current history.
+- [x] PR #11 was merged to `main`; the current audit baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
 - [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
 - [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
@@ -119,7 +121,8 @@ The legal/accounting interpretation and controlled design amendment are still re
 - [ ] Obtain written Nepal legal/accounting/customs/provider responses.
 - [ ] Obtain Business Owner approval of selected design directions after reviewing the evidence.
 - [ ] Prepare and approve controlled Phase 3 amendments; do not silently change approved documents.
-- [ ] Complete a repository-wide consistency, link, decision-traceability and status scan against the post-PR #9 `main` baseline.
+- [x] Complete the initial repository-wide navigation, link, decision-traceability and project-status scan against the post-PR #11 `main` baseline; the initial scan is recorded in this audit and the central requirements matrix.
+- [ ] Complete the row-by-row requirements completeness review and resolve or assign every remaining cross-document gap; do not treat the initial scan as final approval.
 
 ## 6. Final approval criteria
 
@@ -142,11 +145,11 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 **Application coding remains blocked.** No code, SQL migrations, database objects, live integrations, provider accounts, infrastructure, DNS or deployments may be created or changed until the Business Owner explicitly approves the complete documentation programme and separately authorises implementation. LTI-001 through LTI-006 and the relevant external evidence gates remain blockers for affected modules even after documentation approval.
 
 
-## 8. Stage 6 follow-up after PR #10
+## 8. Stage 6 follow-up after PR #11
 
 - [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
-- [x] Verified `main` points to the PR #10 merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
+- [x] Verified `main` points to the PR #11 merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
 - [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for LTI-001 through LTI-006.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
