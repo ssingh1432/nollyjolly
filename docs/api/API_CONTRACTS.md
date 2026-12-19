@@ -128,7 +128,9 @@ Provider-specific callback schemas and signature algorithms are intentionally no
 
 ## 9. Admin endpoints
 
-Admin routes are protected by server-side permission checks and audit events.
+Admin routes are protected by server-side permission checks and immutable audit events. Permission keys identify capabilities; they do not by themselves grant a role or establish who may approve an action.
+
+**Launch authority overlay:** the only internal human roles at launch are the Business Owner and Developer / Technical Lead. The Business Owner is the human approver for reserved business, commercial, financial, supplier, customer-policy and privileged-access decisions. The Developer may prepare records, evidence and technical changes, provision access only after recorded owner approval, and execute approved technical/provider workflows; the Developer is not a business approver and cannot approve their own privileged access. No generic staff, manager or delegated security-administrator role is presumed to exist at launch. Any future delegation requires an explicitly appointed person, approved permission bundle and scope, expiry/review and audit. Until F-12 is closed, unassigned permission keys must be denied rather than inferred from a route name or UI role.
 
 | Method and route | Permission examples | Purpose |
 |---|---|---|
@@ -138,14 +140,17 @@ Admin routes are protected by server-side permission checks and audit events.
 | GET/POST /api/admin/categories | catalog.category.view/manage | Category management |
 | GET /api/admin/orders | orders.order.view | Order queue |
 | POST /api/admin/orders/{id}/actions | orders.order.process | Validated state transition |
-| GET/POST /api/admin/inventory/adjustments | inventory.stock.view/adjust.request | Stock adjustment request and approval |
+| GET /api/admin/inventory/adjustments | inventory.stock.view | Read adjustment queue |
+| POST /api/admin/inventory/adjustments | inventory.stock.adjust.request | Submit an adjustment request; no ledger posting |
+| POST /api/admin/inventory/adjustments/{id}/approve | inventory.stock.adjust.approve | Business Owner approval for adjustments requiring approval; no monetary/quantity threshold is implied here |
 | GET/POST /api/admin/purchase-orders | procurement.po.view/create | Purchase order preparation |
-| POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve | Supplier commitment approval |
+| POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve | Business Owner approval of supplier commitment; Developer may prepare the draft but cannot approve spend |
 | GET /api/admin/returns | returns.case.view | Return queue |
-| POST /api/admin/returns/{id}/decisions | returns.case.review | Policy-based case decision |
+| POST /api/admin/returns/{id}/decisions | returns.case.review | Business Owner decision on customer remedy/policy exception; Developer provides technical support only |
 | GET /api/admin/reconciliation | finance.reconciliation.view | Payment/COD reconciliation |
 | POST /api/admin/reconciliation/{id}/resolve | finance.reconciliation.resolve | Audited discrepancy resolution |
-| GET/POST /api/admin/staff/permissions | staff.permission.view/manage | Staff access governance |
+| GET /api/admin/staff/permissions | staff.permission.view | Read access assignments within approved owner/security scope |
+| POST /api/admin/staff/permissions | staff.permission.manage | Business Owner authorises person and scope; Developer provisions only the recorded approved assignment and cannot approve or grant their own access |
 | GET /api/admin/audit-events | security.audit.view | Restricted audit review |
 
 These route paths and the route-by-route permission matrix are the canonical design baseline. Framework-specific handler organisation may differ, but a path, permission, actor scope or side-effect change requires the contract and traceability documents to be updated before implementation.
@@ -419,27 +424,28 @@ The permission names below are the canonical permission keys. Public endpoints a
 | POST /api/payments/{provider}/initiate | customer.payment.initiate; own order or scoped guest capability | Server-derived amount; idempotency; provider call via outbox/controlled integration; audit |
 | POST /api/webhooks/payments/{provider} | integration.payment_webhook.receive; provider credential/signature identity | Durable inbox insert and dedupe before acknowledgement; async idempotent processing; audit invalid/duplicate events |
 | GET /api/orders/{orderNumber}/payment-status | customer.payment_status.read; own order or scoped guest capability | Read safe payment projection; never expose raw provider payload |
-| POST /api/admin/refunds/{id}/approve | orders.refund.approve; authorised human approver distinct from requester | Atomic approval decision; step-up auth; audit immutable decision; AI/worker forbidden |
+| POST /api/admin/refunds/{id}/approve | orders.refund.approve; Business Owner approval at launch; requester separation where applicable | Atomic owner decision; step-up auth; immutable audit; AI/worker and Developer as business approver forbidden; use the Responsibility Matrix compensating-review procedure if internal separation is unavailable |
 | POST /api/admin/refunds/{id}/execute | orders.refund.execute; authorised workflow after approval | Recheck approval and refundable balance; idempotency; provider reconciliation; audit |
 | GET /api/admin/products | catalog.product.view; staff permission and scope | Read scoped catalogue records |
 | POST /api/admin/products | catalog.product.create; staff permission and scope | Atomic draft creation; idempotency; audit |
 | PATCH /api/admin/products/{id} | catalog.product.edit; staff permission and scope | Optimistic concurrency; audit changed fields; price/publish actions remain separate |
-| POST /api/admin/products/{id}/publish | catalog.product.publish; authorised publisher | Validate content/media/translation; approval where required; idempotency and audit |
+| POST /api/admin/products/{id}/publish | catalog.product.publish; approved publisher scope | Validate content/media/translation; Business Owner approval for material claims or policy-sensitive publication; Developer may operate only the approved publication workflow; idempotency and audit |
 | GET /api/admin/categories | catalog.category.view; staff permission and scope | Read scoped category records |
 | POST /api/admin/categories | catalog.category.manage; staff permission and scope | Atomic category creation; idempotency and audit |
 | GET /api/admin/orders | orders.order.view; staff assignment/location scope | Bounded queue read; redact financial/customer fields by role |
-| POST /api/admin/orders/{id}/actions | orders.order.process; assigned order and action-specific permission | Atomic state transition; expected state/version; idempotency and audit |
+| POST /api/admin/orders/{id}/actions | orders.order.process; assigned order and action-specific permission | Atomic state transition; expected state/version; idempotency and audit; discretionary customer/business exceptions require Business Owner decision, not Developer discretion |
 | GET /api/admin/inventory/adjustments | inventory.stock.view; assigned warehouse scope | Read adjustment queue |
-| POST /api/admin/inventory/adjustments | inventory.stock.adjust.request; assigned warehouse scope | Create request only; idempotency; approval before ledger posting |
+| POST /api/admin/inventory/adjustments | inventory.stock.adjust.request; assigned warehouse scope | Create request only; idempotency; no ledger posting before required approval |
+| POST /api/admin/inventory/adjustments/{id}/approve | inventory.stock.adjust.approve; Business Owner at launch | Record owner decision, reason and evidence snapshot; step-up and immutable audit; apply only through a separately validated workflow |
 | GET /api/admin/purchase-orders | procurement.po.view; supplier/warehouse scope | Read procurement queue |
 | POST /api/admin/purchase-orders | procurement.po.create; procurement scope | Draft PO only; idempotency; no supplier commitment |
-| POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve; authorised human approver | Approval separation; step-up and immutable audit; send to supplier only after approval |
+| POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve; Business Owner at launch | Approval separation; step-up and immutable audit; send to supplier only after owner approval |
 | GET /api/admin/returns | returns.case.view; assigned case scope | Read returns queue with field filtering |
-| POST /api/admin/returns/{id}/decisions | returns.case.review; assigned reviewer and case scope | Atomic decision; policy/legal checks; audit; remedy execution is separate |
+| POST /api/admin/returns/{id}/decisions | returns.case.review; Business Owner at launch, case scope | Atomic owner decision; policy/legal checks; audit; remedy execution is separate |
 | GET /api/admin/reconciliation | finance.reconciliation.view; Business Owner full scope; Developer / Technical Lead only masked technical diagnostics if expressly granted | Read masked reconciliation evidence; full financial detail is Business Owner-only at launch |
 | POST /api/admin/reconciliation/{id}/resolve | finance.reconciliation.resolve; Business Owner approval only | Atomic evidence-backed resolution; idempotency and immutable audit; Developer / Technical Lead may prepare evidence but cannot approve the financial resolution |
-| GET /api/admin/staff/permissions | staff.permission.view; owner/delegated security admin | Read permission assignments; never expose secrets |
-| POST /api/admin/staff/permissions | staff.permission.manage; owner/delegated security admin | Approval/step-up where required; atomic grant/revoke with expiry; immutable audit |
+| GET /api/admin/staff/permissions | staff.permission.view; Business Owner; future delegate only if explicitly appointed | Read permission assignments; never expose secrets |
+| POST /api/admin/staff/permissions | staff.permission.manage; Business Owner approval and Developer provisioning at launch | Provision/revoke only an owner-approved assignment with scope/expiry; step-up and immutable audit; no self-grant or self-approval |
 | GET /api/admin/audit-events | security.audit.view; restricted security/owner scope | Bounded read; immutable records; redact sensitive snapshots by role |
 
 Any route not listed above is not implicitly authorised. A new route must be added to this matrix before implementation. Permission keys are checked against current server-side role/scope data, not user-editable metadata or stale UI state.
