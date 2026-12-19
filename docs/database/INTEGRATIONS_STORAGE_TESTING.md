@@ -205,14 +205,22 @@ The following tests are mandatory before any production migration/release. They 
 - COD expected, collected, remitted and received amounts remain separately evidenced; delivery alone never sets received/paid.
 - A COD variance cannot be reconciled without reason, independent evidence and Business Owner-authorised financial resolution.
 
-### 10.4 Procurement and fulfilment
+### 10.4 Workflow state and projection parity
+- A repository-level specification check compares every canonical state inventory with its data-dictionary CHECK definition and API projection allow-list.
+- The payment projection values match exactly across Commerce Workflows, orders.payment_status and API contracts; both COD intermediate states are present and separately defined.
+- Return-request state values match exactly across the workflow inventory, transition table and return_requests.status definition, including cancelled.
+- Shipment state values match exactly across the transition table and shipments.shipment_status definition, including dispatch_failed and under_review with defined exits.
+- For each state machine, tests cover all allowed transitions, all forbidden transitions, terminal-state immutability, duplicate/out-of-order events and concurrent transition attempts.
+- COD customer payment projection and courier settlement status are asserted as separate concepts; LTI-001 remains an explicit implementation gate until evidence and owner approval.
+
+### 10.5 Procurement and fulfilment
 - Goods-receipt line quantities never exceed received; final inspection requires accepted + damaged + rejected = received.
 - Only accepted quantities create sellable stock; damaged/rejected units never increase sellable on-hand.
 - Cumulative receipt quantities cannot exceed PO quantities without an approved exception.
 - Shipment quantities summed across shipments cannot exceed each order-item quantity.
 - Partial shipment, failed delivery, returned-to-sender and partial receipt transitions preserve order/stock/payment histories.
 
-### 10.5 Authorization and public projection
+### 10.6 Authorization and public projection
 - Direct anon/authenticated Data API requests to every route-only table fail.
 - Public projections expose only explicitly granted columns and published rows; tests attempt to read hidden supplier, internal cost, approval, exact stock, raw provider, private contact and risk fields.
 - security_invoker views work only with the required whitelisted underlying column privileges and retain base-table RLS.
@@ -220,7 +228,7 @@ The following tests are mandatory before any production migration/release. They 
 - Staff access is constrained by current permission and warehouse/case scope; revoked staff and expired overrides lose access promptly.
 - Worker/provider/AI service principals cannot query outside their approved scope, self-elevate or approve protected actions.
 
-### 10.6 Money, API and recovery
+### 10.7 Money, API and recovery
 - NPR/INR/USD currency precision, rounding and FX evidence tests reconcile line, order, refund and landed-cost totals exactly.
 - Customer-facing order endpoints accept orderNumber only; internal UUIDs are not treated as equivalent identifiers.
 - All customer change types use the single change-request endpoint and do not execute merely because a request was submitted.
