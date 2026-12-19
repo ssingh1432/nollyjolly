@@ -112,7 +112,7 @@ No release-specific evidence index, executed test results, signed operational ac
 
 ## 3F. Stage 6 Audit Area 8 — canonical status, source-of-truth and protected gate reconciliation
 
-The focused status and protected-gate reconciliation is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5I. README, Master Project Plan, Master Project Prompt and the Stage 6 audit now identify PR #25 (`aa081bc8abed3ad650080c4c9bde02186084a00f`) as the latest merged baseline and Audit Area 8 as the current focused pass. The PR #16 / 41-document baseline, PR #11 link scan and PR #13 initial 39-row review remain historical measurements, not fresh repository-wide results.
+The focused status and protected-gate reconciliation is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5I. README, Master Project Plan, Master Project Prompt and the Stage 6 audit identify PR #26 (`4667efbc38c23f0b8075520ec303d5cd6ca256ce`) as the latest merged baseline and Audit Area 9 as the current focused pass. The PR #16 / 41-document baseline, PR #11 link scan and PR #13 initial 39-row review remain historical measurements, not fresh repository-wide results.
 
 The supplemental Stage 6 sections are numbered uniquely and ordered by audit area. F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. The approved Phase 1–3 decisions and design are unchanged; planned tests remain unexecuted specifications. This reconciliation does not constitute final Stage 6 approval or implementation authority.
 
