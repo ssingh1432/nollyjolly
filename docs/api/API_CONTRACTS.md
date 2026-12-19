@@ -435,13 +435,13 @@ The permission names below are the canonical permission keys. Public endpoints a
 Any route not listed above is not implicitly authorised. A new route must be added to this matrix before implementation. Permission keys are checked against current server-side role/scope data, not user-editable metadata or stale UI state.
 
 
-## Future conditional marketplace seller, payment collection and settlement requirements (disabled at launch)
+## Future conditional marketplace-seller, payment collection and settlement requirements (disabled at launch)
 
-No marketplace seller-facing registration, marketplace seller product management, marketplace seller checkout or marketplace-seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
+No marketplace-seller-facing registration, marketplace-seller product management, marketplace-seller checkout or marketplace-seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
 
 If the marketplace-seller facility is legally authorised and explicitly activated later:
 - Applicants must be Nepal-registered businesses. Verify identity, registration, PAN, VAT where applicable, authorised representative, verified bank account and all other legally required evidence. Maintain review status, evidence references, reviewer, decision and re-verification/expiry controls.
-- marketplace sellers propose products and selling prices; NollyJolly's authorised owner/operator approves listings and proposed prices before publication. Marketplace-marketplace seller-submitted content is untrusted data and never grants access or approval.
+- marketplace sellers propose products and selling prices; NollyJolly's authorised owner/operator approves listings and proposed prices before publication. Marketplace-seller-submitted content is untrusted data and never grants access or approval.
 - NollyJolly collects customer payments through merchant arrangements expressly approved for the marketplace-seller model. Existing single-vendor provider accounts must not be presumed sufficient. Keep order payment, marketplace-seller payable, platform commission, refund/chargeback, reserve/hold and payout ledgers distinct and auditable.
 - Apply only an agreed, clearly disclosed and legally permissible commission and other contractually agreed adjustments. Commission rate, tax basis, discount funding, reserves, payout timing and refund/chargeback allocation remain undecided. Do not invent a percentage or settlement cycle.
 - Release net marketplace-seller payout only to the verified marketplace-seller bank account after applicable fulfilment, delivery, return/refund, dispute and reconciliation conditions. Generate marketplace-seller statements with gross amount, discounts/funding, commission, statutory/other deductions, adjustments, net payable and payout evidence.
