@@ -120,6 +120,19 @@ A green CI run is not legal approval, business acceptance or launch authorisatio
 - AI prompt injection cannot expand permissions, expose protected data, execute privileged actions or trigger external side effects.
 - Bulk export and sensitive admin actions are permissioned and audited.
 
+
+### Launch role and approval-authority negative tests (specification only)
+
+- A Developer / Technical Lead cannot approve a refund, supplier commitment, owner-required stock adjustment, customer remedy/policy exception or financial reconciliation resolution.
+- A Developer cannot grant, approve or extend their own privileged access; provisioning succeeds only against a recorded Business Owner approval with the approved identity, permission scope and expiry.
+- An unappointed staff/manager/delegated-administrator identity receives no implicit permission from a generic role label; unassigned permission keys and out-of-scope records/actions are denied.
+- Refund execution, supplier dispatch/commitment, stock-ledger posting and other side effects cannot occur before the required owner approval is recorded and revalidated at execution time.
+- Approval records preserve requester, approver, reason, immutable request snapshot, decision, timestamp, step-up result and outcome; duplicate/replayed approval or execution requests do not create duplicate side effects.
+- Where the two-person operating model requires a compensating review, verify that the specified independent evidence and review record are captured; otherwise the high-risk action remains held.
+- Revoked or expired grants and changed assignment/location scope take effect on the next privileged request; stale UI state or JWT claims cannot preserve access.
+
+These are future acceptance requirements, not evidence of implemented permissions or executed tests. Exact role bundles, thresholds and per-route grants remain subject to F-12 approval.
+
 ## 6. Accessibility, language and device coverage
 
 - Target WCAG 2.2 AA; verify keyboard navigation, focus visibility, labels, semantics, contrast, error messages, zoom/reflow and screen-reader behaviour.
