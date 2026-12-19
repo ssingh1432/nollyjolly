@@ -3,7 +3,7 @@
 **Status:** Design for legal and business review; not a legal opinion or evidence of implemented controls.  
 **Market:** Nepal.  
 **Source alignment:** Electronic Commerce Act, 2081; Electronic Commerce Directive, 2082; Privacy Act, 2075; tax, consumer and other applicable rules to be confirmed by Nepal counsel/accountant.  
-**Owner:** Business Owner is accountable for business purposes and policy; technical lead designs and verifies controls.
+**Owner:** Business Owner is accountable for business purposes and policy; Developer / Technical Lead designs and verifies controls.
 
 ## 1. Governance principles
 
@@ -21,7 +21,7 @@
 ## 2. Roles and accountability
 
 - **Business Owner / data controller role:** The legally registered business is expected to determine customer-data purposes and means. Confirm the formal controller/organisation identity with Nepal counsel after registration.
-- **Technical lead:** Implements approved data flows, access controls, retention jobs, logs and provider configurations.
+- **Developer / Technical Lead:** Implements approved data flows, access controls, retention jobs, logs and provider configurations.
 - **Staff:** Access only assigned customer/order data for legitimate operational tasks; no personal exports or side-channel storage.
 - **Service providers/processors:** Supabase, Cloudflare, VPS host, payment providers, couriers, messaging/email providers, analytics and AI providers may process data. Their roles, locations, subprocessors and contract terms must be reviewed.
 - **AI services:** Treat as a separate high-risk processing path. Do not send unnecessary customer identity, contact, address, payment or support data to AI services.
@@ -32,7 +32,7 @@
 |---|---|---|---|
 | Account identity | Name, email, phone, authentication identifiers | Account creation, login, recovery and customer support | Customer; limited authorised support/admin |
 | Delivery details | Address, delivery instructions, recipient phone | Fulfil and track an order | Customer; fulfilment staff; relevant courier only |
-| Order records | Items, quantities, price snapshots, status, timestamps | Contract fulfilment, support, accounting and disputes | Customer own orders; scoped staff; finance |
+| Order records | Items, quantities, price snapshots, status, timestamps | Contract fulfilment, support, accounting and disputes | Customer own orders; scoped staff; Business Owner |
 | Payment records | Provider references, status, amount, receipts, refund evidence | Verify payment, reconcile and refund | Finance; limited support view |
 | COD records | Expected, courier-collected, remitted, business-received values and evidence | Delivery and cash reconciliation | Finance/operations by role |
 | Marketing preferences | Consent, channel, opt-out, frequency | Optional marketing communications | Marketing role; customer self-service |
@@ -40,7 +40,7 @@
 | Support records | Complaint, conversation, attachments, resolution | Customer support and legal grievance handling | Assigned support; restricted escalation |
 | Gift recipient data | Recipient name, delivery address, gift message | Fulfil gift order | Order fulfilment only; avoid marketing use |
 | Device/session/security | Session metadata, IP/security events, rate-limit signals | Protect accounts and investigate abuse | Security/technical roles |
-| Supplier/import records | Supplier contact, invoices, customs and freight documents | Procurement, landed cost, tax/customs evidence | Procurement/finance |
+| Supplier/import records | Supplier contact, invoices, customs and freight documents | Procurement, landed cost, tax/customs evidence | Business Owner |
 | Staff data | Work contact, role, access and employment records | Workforce administration and security | Restricted HR/owner |
 | AI interaction metadata | Task, model/provider, source references, approvals | Governance, quality and audit | Restricted technical/owner access |
 
