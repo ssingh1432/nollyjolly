@@ -157,6 +157,7 @@ Alerts must be actionable, deduplicated and routed to a responsible human. Keep 
 
 ### 8.5 Release gates
 A feature is not complete until:
+- its requirement IDs map to stable planned test IDs in the [Requirement-to-Test Traceability Register](../testing/REQUIREMENT_TEST_TRACEABILITY.md), with preconditions, expected outcomes, accountable roles and evidence types;
 - requirements and acceptance criteria are linked;
 - migration and API contracts are reviewed;
 - positive and negative tests pass;
