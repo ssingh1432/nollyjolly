@@ -203,7 +203,7 @@ The following tests are mandatory before any production migration/release. They 
 - Signature-valid but wrong merchant/order/amount/currency/reference events are rejected or held for review.
 - Out-of-order/contradictory callbacks cannot reverse a terminal successful attempt or duplicate a payment transition.
 - COD expected, collected, remitted and received amounts remain separately evidenced; delivery alone never sets received/paid.
-- A COD variance cannot be reconciled without reason, independent evidence and authorised finance resolution.
+- A COD variance cannot be reconciled without reason, independent evidence and Business Owner-authorised financial resolution.
 
 ### 10.4 Procurement and fulfilment
 - Goods-receipt line quantities never exceed received; final inspection requires accepted + damaged + rejected = received.
@@ -226,3 +226,21 @@ The following tests are mandatory before any production migration/release. They 
 - All customer change types use the single change-request endpoint and do not execute merely because a request was submitted.
 - Fresh database creation, upgrade from previous schema, forward-fix, backup restore and post-restore order/payment/stock/object reconciliation all pass in isolated non-production.
 - Restored jobs and outbox events are reconciled with external providers before dispatch; recovery never blindly repeats a payment, refund, message or courier booking.
+
+
+## 11. Future marketplace-seller provider and settlement acceptance gates (LTI-007; disabled at launch)
+
+These are future acceptance requirements only. No marketplace-seller provider integration, endpoint, table, settlement job or live test is authorised at launch. The tests cannot be finalised or executed until the legal classification, provider/bank permissions, six commercial decisions and separate future-state design are approved.
+
+Before any future activation, the evidence and test pack must cover:
+- Written provider/bank approval for the exact merchant model, customer collection, custody, refunds, chargebacks, reserve/hold handling, reconciliation and marketplace-seller payout flow. Do not infer multi-seller permission from single-vendor merchant approval.
+- Seller identity/business/PAN/VAT and authorised-representative verification; expired, rejected, incomplete or mismatched evidence blocks onboarding and listing.
+- Marketplace-seller product and price proposals remain unpublished and unpurchasable until Business Owner approval; untrusted seller-submitted text/files cannot grant permissions or alter policy.
+- Customer checkout and collection occur through NollyJolly's expressly authorised checkout. Direct seller-to-customer payment is not the approved intended flow.
+- Separate, immutable accounting lineage for customer order payment, marketplace-seller payable, commission, discount funding, refunds, chargebacks, reserves/holds, adjustments and net payout. No amount or calculation is assumed until the Business Owner approves the six open decisions and the accountant/provider validates the model.
+- Payout can only target the verified marketplace-seller bank account and only after the approved fulfilment, delivery, return/refund, dispute and reconciliation conditions. Bank-detail changes require independent verification and explicit owner approval.
+- Duplicate, delayed, out-of-order, contradictory and replayed provider events remain idempotent and cannot duplicate charges, refunds or payouts. Exceptions remain visible and auditable.
+- Customer, marketplace seller, Business Owner, Developer / Technical Lead, worker and provider identities have isolated permissions; no seller can access another seller's data, private customer records, provider credentials or internal financial controls.
+- End-to-end evidence includes sandbox results, reconciliation reports, exception handling, immutable audit events, privacy/retention checks, recovery behaviour and Business Owner acceptance.
+
+No test may be marked passed based only on a design statement or provider marketing material. Retain exact provider documentation, written approval, sandbox evidence, test version, results and reviewer. LTI-007 remains open until every legal/provider/accounting gate and explicit activation approval is evidenced.

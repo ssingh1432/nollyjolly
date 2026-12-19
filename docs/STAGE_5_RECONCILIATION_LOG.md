@@ -15,7 +15,7 @@
 - GitHub verification confirmed `main` points to that merge commit.
 - The 93-table schema/data dictionary, RLS assignments, API/workflow contracts and traceability DB-001 through DB-230 are approved design specifications.
 - Negative security tests, API contract tests, provider onboarding and actual implementation remain future gates.
-- Historical PR #4 remains open and conflicted; it was not merged.
+- Historical PR #4 is closed and was not merged; PR #5 is the approved replacement.
 
 ## 2. Stage 5 scope
 

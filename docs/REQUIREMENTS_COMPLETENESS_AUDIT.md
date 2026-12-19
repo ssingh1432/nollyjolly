@@ -3,7 +3,7 @@
 **Status:** Initial row-by-row review completed; findings require reconciliation and approval.  
 **Review date:** 19 December 2026  
 **Repository baseline:** `main` at `ed4ca09fe2c60649718eda476706463c4b682a59`  
-**Scope:** All 39 requirement rows in `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`  
+**Scope:** Historical initial review of 39 requirement rows in `docs/REQUIREMENTS_TRACEABILITY_MATRIX.md`. Subsequent PR #16 documentation added the supplemental `BIZ-FUTURE-SELLER` and `LTI-007` rows; the current matrix therefore contains 41 rows. The original 39-row review count is preserved as a historical result.  
 **Authority:** Review record only. This document does not amend approved business decisions, Phase 3 specifications, legal interpretations or implementation authority.
 
 > **Important:** “Reviewed” does not mean “complete”, “legally approved”, “externally verified”, “implemented” or “tested”. No code, SQL, migration, integration, infrastructure or deployment work is authorised by this audit.
@@ -132,7 +132,7 @@ The following findings should be treated as the working reconciliation register.
 
 Do not edit approved Phase 3 specifications piecemeal. Use the following controlled order:
 
-1. **Professional/legal decisions:** close or formally disposition LTI-001 through LTI-006 with written evidence and Business Owner acceptance.
+1. **Professional/legal decisions:** close or formally disposition LTI-001 through LTI-007 with written evidence and Business Owner acceptance. The original PR #9 proposal pack covers LTI-001 through LTI-006; LTI-007 is the later future marketplace-seller gate.
 2. **Business rules:** settle pricing approvals, inventory policy, delivery/POD, notification policy, release scope and accounting scope.
 3. **Canonical model changes:** update domain model, schema catalogue, typed data dictionary, constraints, RLS, workflows and API as one coordinated design change set.
 4. **Operational/privacy alignment:** update provider contracts/evidence, responsibility, runbooks, privacy, retention, incident and release documents.
@@ -147,7 +147,7 @@ Do not edit approved Phase 3 specifications piecemeal. Use the following control
 
 Reasons:
 - Several material cross-document gaps and one known COD legal/technical conflict remain.
-- LTI-001 through LTI-006 are all still open; no item is legally closed.
+- LTI-001 through LTI-007 are all still open; no item is legally closed.
 - Provider and business evidence is outstanding.
 - Some future capabilities have only roadmap or placeholder-level design.
 - Acceptance tests have not been assigned comprehensive requirement-level IDs or executed.
@@ -180,3 +180,22 @@ After the initial PR #13 review baseline, the Business Owner clarified the inten
 ## Owner clarification — future seller facility (conditional, disabled at launch)
 
 The Business Owner clarified that the website may contain a future facility for Nepal-registered businesses (including retailers and local suppliers) to apply as sellers. This does not change the launch model: NollyJolly launches as a single-vendor store and seller registration/listing/checkout/settlement functions remain disabled. The future model is NollyJolly-managed checkout and collection, owner-approved seller listings and seller-proposed prices, a disclosed agreed commission, and net seller settlement to a verified bank account after applicable delivery/refund/dispute/reconciliation checks. Legal classification, required government registration/authorisation, payment-provider permissions, tax/accounting treatment, seller contracts, commission rate and payout schedule remain open gates. The owner has approved this direction for documentation only; it is not implementation or activation approval.
+
+
+## 9. Supplementary cross-document audit after PR #16
+
+The following two requirement rows were added after the historical 39-row review: **BIZ-FUTURE-SELLER** (owner-approved future marketplace-seller capability, disabled at launch) and **LTI-007** (the legal/provider/activation gate for that capability). They are now included in the 41-row Project Requirements Traceability Matrix. This supplement does not close the original F-01–F-21 findings or any LTI item.
+
+| Supplemental ID | Current status | Required closure |
+|---|---|---|
+| LTI-007 | **Open and gated — future marketplace-seller facility disabled at launch** | Written legal classification and exact government authorisation; tax/accounting treatment; provider/bank approval for the exact customer collection, custody and settlement flow; marketplace-seller agreements and customer disclosures; separate detailed workflow/data/API/security/privacy/test design; explicit Business Owner activation approval. All six commercial decisions remain open. |
+
+| Finding | Cross-document issue | Audit disposition |
+|---|---|---|
+| F-22 | The Master Prompt contained a second, obsolete responsibility model that described an “AI Engineer Assistant” as a project role and duplicated the Business Owner/GitHub authority sections. | Removed the obsolete duplicate block. The first, current two-person model remains authoritative: Business Owner and Developer / Technical Lead; AI and GitHub are tools, not team members or approvers. |
+| F-23 | The BIZ-FUTURE-SELLER row was outside the Markdown table in the Project Requirements Traceability Matrix; the initial completeness audit and release-readiness checklist did not include LTI-007. | Corrected the matrix placement; added LTI-007 to the supplemental completeness record and a separate future activation/release gate. The six marketplace commercial/legal decisions remain open. |
+| F-24 | Stage 4 and Stage 5 reconciliation logs incorrectly described historical PR #4 as still open/conflicted. | Corrected against GitHub: PR #4 is closed and was not merged; PR #5 is the approved replacement. |
+| F-25 | Privacy, API, workflow and access-control descriptions still implied separate finance, support, marketing or operations personnel despite the two-person core-team decision. | Clarified that Business Owner and Developer / Technical Lead are the only core-team roles. Permission domains remain functional scopes, not assumed staff positions; any future delegation requires explicit appointment and scoped permissions. |
+| F-26 | Future marketplace-seller provider and lifecycle tests were not separately called out in the integration and QA plans. | Added conditional pre-activation test requirements for seller verification, listing/price approval, customer collection, commission/discount accounting, refunds/chargebacks/reserves, verified-bank payout, reconciliation, access isolation and audit. These are specifications only and depend on the six open decisions and LTI-007 evidence. |
+
+**Supplementary review status:** These documentary corrections are included in the current Stage 6 follow-up PR for review. They do not change approved Phase 1–3 design decisions, resolve F-01–F-21, close LTI-001–LTI-007, establish external evidence or authorise implementation.

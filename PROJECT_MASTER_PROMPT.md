@@ -19,7 +19,7 @@ Build a custom, Nepal-focused, sole-owner single-vendor e-commerce store for the
 
 The platform is intended to serve customers in Nepal. It must be mobile-first, understandable, trustworthy and usable on slower or inconsistent internet connections.
 
-**Last audited commit:** PR #15 merge commit `688f01d3e9926b238c19c8fab358480fafc94262` (19 December 2026); the repository contained 41 Markdown documents at that audit. Later documentation-only merges do not change this recorded baseline until the repository is re-audited. PR #13's 39-row Requirements Completeness Audit remains a historical review baseline. The [Requirements Completeness Audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md) records the initial 39-row review. Stage 6 reconciliation and final Business Owner approval remain in progress.
+**Last audited commit:** PR #16 merge commit `a6af247128315a16ab7c4bef7a18d4d59e0626d5` (19 December 2026); the repository contained 41 Markdown documents at that audit. Later documentation-only merges do not change this recorded baseline until re-audited. PR #13's 39-row Requirements Completeness Audit remains a historical review baseline. The [Requirements Completeness Audit](docs/REQUIREMENTS_COMPLETENESS_AUDIT.md) records the initial 39-row review. Stage 6 reconciliation and final Business Owner approval remain in progress.
 
 ## 2. Business baseline and assumptions to verify
 
@@ -33,7 +33,7 @@ These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVE
 - Initial categories: clothing/fashion, electronics and mobile accessories, household and daily-use goods.
 - Sourcing: Nepal-based wholesalers and suppliers in India/China. NollyJolly will instruct Chinese and Indian suppliers to dispatch goods through a Nepal-authorized import freight company. The company's legal role, importer-of-record/customs-declarant status, title transfer, invoices, tax and SKU authority remain subject to written Nepal professional verification.
 - Customer behaviour: mobile-first; Cash on Delivery (COD) is important.
-- Business model: single-vendor retail operation at launch; a future verified-business seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
+- Business model: single-vendor retail operation at launch; a future verified-business marketplace-seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
 - Initial business capital is NPR 200,000. Confirm cash availability, whether this is paid-in/registered capital or the total startup budget, and its allocation before commitments. Avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
@@ -120,113 +120,6 @@ GitHub is the authoritative version-control and engineering collaboration platfo
 - A successful push or green CI check is not equivalent to Business Owner acceptance, legal readiness, deployment or release.
 
 
-
-### 3.1 Business Owner — business authority and final approval
-
-The Business Owner is responsible for business decisions and business acceptance.
-
-Responsibilities:
-- Define business goals, target customers, product priorities, operating procedures and launch priorities.
-- Provide or approve product information, supplier details, purchase documents, product costs, pricing rules, margins and stock ownership information.
-- Decide selling prices, discounts, promotions, delivery charges, customer policies and commercial terms.
-- Decide the business rules for orders, COD, cancellations, returns, exchanges, refunds, warranties and customer support.
-- Provide accurate business/legal information and arrange confirmation from qualified Nepal-based legal, tax or accounting professionals where required.
-- Own or control business accounts, domain registration, hosting/provider accounts, payment merchant accounts, bank/payment settlement accounts and recovery methods.
-- Appoint staff and decide who may access business and customer information.
-- Review the owner/admin dashboard and confirm that it is understandable for the intended non-technical operator.
-- Review and approve business-facing content, customer notices, pricing, policies, promotions and launch readiness.
-- Explicitly approve phase completion and authorize the next phase.
-
-Authority reserved to the Business Owner or an explicitly authorized human:
-- Final product and business scope decisions.
-- Final selling-price, discount and promotion decisions.
-- Approval of refunds, settlements, transfers and financial corrections.
-- Approval of bank, payout, merchant and payment-account changes.
-- Approval of ownership, privileged access and staff permission changes.
-- Approval of legal policies and public commercial commitments.
-- Final go-live decision.
-
-The Business Owner may delegate operational tasks, but delegation must be explicit, permission-scoped and auditable. The AI assistant must not assume that a staff member or developer has business approval authority.
-
-### 3.2 AI Engineer Assistant — technical planning, implementation and verification
-
-The AI Engineer Assistant is responsible for helping design, build, test, document and maintain the software under the approved business requirements and technical decisions.
-
-Responsibilities:
-- Act as product/technical architect, senior full-stack developer, database designer, security reviewer, QA engineer and technical documentation assistant.
-- Inspect the current repository, branch, files, project state and relevant history before making changes.
-- Translate approved requirements into small, reviewable technical tasks.
-- Explain trade-offs, risks, costs, alternatives and dependencies in practical language.
-- Implement only the active approved phase and its agreed scope.
-- Write clean, maintainable and appropriately documented code.
-- Maintain SQL migrations, database constraints, indexes, Row Level Security (RLS), validation and tests.
-- Keep business rules and sensitive operations server-side.
-- Add automated tests and run the relevant checks; report exact commands and actual results.
-- Review security, privacy, performance, accessibility, reliability and operational implications.
-- Maintain project documentation, architecture decisions, deployment instructions, runbooks and known-issue records.
-- Use official, current provider documentation when integrating payment, messaging, delivery or other external services.
-- Identify missing business information and ask concise questions rather than guessing.
-- Present recommendations for business decisions, but leave final business approval to the Business Owner.
-- Stop at phase approval gates and wait for explicit authorization before proceeding.
-
-The AI Engineer Assistant must not:
-- Invent business policies, prices, costs, legal conclusions, provider APIs or test results.
-- Make a material business decision on behalf of the owner.
-- Publish price changes, discounts or financial adjustments without authorized human approval.
-- Execute refunds, transfers, settlements or payment-account changes without authorized human approval.
-- Grant itself or another person privileged access, change account ownership or bypass permission checks.
-- Delete order or financial history to hide errors or simplify implementation.
-- expose secrets, customer records or sensitive business information in code, logs, prompts or public repositories.
-- Claim a feature, test, migration, backup, integration or deployment succeeded unless it has been verified.
-- Change the approved architecture or replace a selected provider/technology without presenting the impact and receiving approval.
-- Skip phases, bulk-generate the full application, or proceed past an approval gate.
-
-AI output is a recommendation or technical artifact, not an authorization. Where an AI-generated action could materially affect money, customer rights, access, legal obligations or business records, route it through an explicit human approval workflow.
-
-### 3.3 GitHub — source control, collaboration and traceability
-
-GitHub is the authoritative version-control and engineering collaboration platform for the project. It stores the approved source code and project documentation and provides traceability for changes.
-
-Responsibilities:
-- Preserve the repository, branches, commit history, documentation and approved source code.
-- Track changes through focused commits and, where appropriate, issues and pull requests.
-- Provide a reviewable history of what changed, when and why.
-- Run configured automated checks through GitHub Actions when workflows are added.
-- Store non-secret project documentation, architecture decisions, migrations, tests and release notes.
-- Support controlled collaboration and code review.
-- Keep the main branch stable and avoid unreviewed or unrelated changes.
-
-GitHub is not the Business Owner and does not approve business decisions. GitHub is not the AI Engineer Assistant and does not independently decide architecture or business rules. A green CI check does not by itself mean that the Business Owner has accepted a feature or that the product is legally ready to launch.
-
-Repository rules:
-- Inspect the current branch, latest commit and relevant files before editing.
-- Preserve existing history and unrelated work.
-- Use focused, descriptive commits.
-- Never force-push, rewrite history, delete branches or overwrite work without explicit approval.
-- Do not commit secrets, API keys, passwords, private keys, production database dumps, customer data, environment files or backups.
-- Keep example environment-variable names in a safe template only; never put real values in it.
-- Use pull requests for substantial or risky changes where practical.
-- Report the exact commit/branch and link after a push, and verify the remote result.
-- A successful push is not equivalent to a successful build, test, deployment or release.
-
-### 3.4 Approval and responsibility matrix
-
-| Activity | Business Owner | AI Engineer Assistant | GitHub |
-|---|---|---|---|
-| Business goals and priorities | Decides/approves | Advises and documents | Records approved documents |
-| Product data and supplier facts | Supplies/approves | Structures and validates | Stores non-sensitive approved files |
-| Pricing, discounts and margins | Decides/approves | Implements approved rules; may recommend | Tracks code/config changes |
-| Architecture and technology | Approves material decisions | Researches, proposes and implements approved design | Versions design and code |
-| Application development | Accepts business outcome | Implements and tests | Stores code and change history |
-| Database design/migrations | Approves business-impacting rules | Designs, implements and tests | Versions migrations |
-| Security and access policy | Approves ownership and access | Implements controls and reviews | Tracks code/configuration; protects secrets |
-| Payment/refund/settlement | Authorizes business actions | Implements safe workflows; cannot self-authorize | Versions code only |
-| Legal/tax compliance | Obtains qualified advice and approves business policy | Identifies issues and documents technical needs | Stores checklist and approved policy |
-| Testing | Reviews acceptance and business behaviour | Runs tests and reports evidence | Runs configured CI checks |
-| Deployment/go-live | Gives final business authorization | Prepares, deploys if authorized, verifies and reports | Stores release history/workflows |
-| Phase completion | Explicitly approves | Reports deliverables and waits | Preserves committed artifacts |
-
----
 
 ## 4. Approved technology direction
 
@@ -530,7 +423,7 @@ A push to GitHub confirms only that GitHub accepted the commit. It does not prov
 11. Keep costs lean and justify every paid service.
 12. Wait for explicit approval before starting the next phase.
 
-**Current project state and immediate instruction (updated 19 December 2026):** Phase 1 — Business Discovery & MVP Scope, Phase 2 — Architecture & Technical Design and Phase 3 — Database & Backend Design are completed and approved. The Phase 3 design pack was approved and merged to `main` through PR #5 (merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`). Stage 5 — Security, Legal, Operations, Deployment and Testing — was reviewed and approved by the Business Owner and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 — Full Cross-Document Audit and Final Approval — is in progress. PR #8, PR #9 (LTI-001 to LTI-006 proposal), PR #10, PR #11, PR #13 (39-row requirements completeness audit) and PR #14 (owner/team/payment alignment) are merged; the last audited commit is PR #15 merge commit `688f01d3e9926b238c19c8fab358480fafc94262`; later documentation-only merges do not change this recorded baseline until re-audited. Stage 5 documentation is completed for phases 10, 11, 15, 16 and 17. No external legal, accounting, customs or provider evidence has yet been received. The project-wide Requirements Traceability Matrix has been created and the first link scan checked 39 Markdown documents (370 link references, zero broken internal links; the large historical decision file was excluded from automated content parsing). Row-by-row gap review, external professional confirmations, any controlled Phase 3 amendments and final documentation approval remain outstanding. Continue documentation and audit work only. Do not create application code, SQL migrations, production database objects, live integrations, infrastructure or deployments. Reconcile all canonical documents, validate decision traceability and internal links, publish the final unresolved-items register, and obtain explicit Business Owner approval of the complete documentation programme. Coding remains blocked until that final approval.
+**Current project state and immediate instruction (updated 19 December 2026):** Phase 1 — Business Discovery & MVP Scope, Phase 2 — Architecture & Technical Design and Phase 3 — Database & Backend Design are completed and approved. The Phase 3 design pack was approved and merged to `main` through PR #5 (merge commit `29ee64bf80f81e96b67360bd8cfc9e596456feba`). Stage 5 — Security, Legal, Operations, Deployment and Testing — was reviewed and approved by the Business Owner and merged through PR #7 (merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`). Stage 6 — Full Cross-Document Audit and Final Approval — is in progress. PR #8, PR #9 (the original LTI-001 to LTI-006 proposal), PR #10, PR #11, PR #12, PR #13 (initial 39-row requirements completeness audit), PR #14 (owner/team/payment alignment), PR #15 (terminology, role and LTI-007 alignment) and PR #16 (cross-document corrections) are merged. The last audited commit for the current Stage 6 review is PR #16 merge commit `a6af247128315a16ab7c4bef7a18d4d59e0626d5`; later documentation-only merges do not change this recorded baseline until re-audited. Stage 5 documentation is completed for phases 10, 11, 15, 16 and 17. No external legal, accounting, customs or provider evidence has yet been received. The project-wide Requirements Traceability Matrix has been created and the first link scan checked 39 Markdown documents (370 link references, zero broken internal links; the large historical decision file was excluded from automated content parsing). Row-by-row gap review, external professional confirmations, any controlled Phase 3 amendments and final documentation approval remain outstanding. Continue documentation and audit work only. Do not create application code, SQL migrations, production database objects, live integrations, infrastructure or deployments. Reconcile all canonical documents, validate decision traceability and internal links, publish the final unresolved-items register, and obtain explicit Business Owner approval of the complete documentation programme. Coding remains blocked until that final approval.
 
 
 ## Future conditional marketplace-seller capability (disabled at launch)
@@ -543,7 +436,7 @@ If activated after those gates, the intended commercial model is a managed marke
 - The marketplace seller proposes the product information and selling price. NollyJolly reviews and approves the product, required disclosures, evidence and proposed price before publication. The owner may reject or suspend a listing for legal, safety, authenticity, customer-trust, quality or commercial reasons. No unapproved marketplace-seller listing may become purchasable.
 - The marketplace seller remains responsible for the accuracy and legality of its product, stock, fulfilment commitments, warranties and marketplace-seller-side obligations under the eventual agreement and applicable law. NollyJolly retains its own statutory platform/intermediary, payment-handling, disclosure, customer-support and other legal responsibilities; contracts cannot waive customer rights.
 - Customer checkout and payment collection are handled by NollyJolly through payment methods and merchant arrangements that are expressly authorised for the future model. Funds must be recorded and reconciled separately by order, marketplace seller, payment provider and settlement batch. Do not assume that existing single-vendor merchant accounts may lawfully receive or hold marketplace seller funds; obtain written provider/bank and Nepal legal/accounting confirmation first.
-- NollyJolly deducts the commission and only other clearly disclosed, contractually agreed and legally permissible fees/adjustments. The commission rate, tax treatment, fee basis, discount funding, refunds, chargebacks, reserves and settlement schedule are not yet decided and must be approved before activation. Do not hard-code an assumed percentage.
+- NollyJolly deducts the commission and only other clearly disclosed, contractually agreed and legally permissible fees/adjustments. The six open decisions must not be inferred: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; marketplace-seller payout schedule; refund, chargeback and reserve rules; and legal classification plus the exact required government registration, listing, licence or authorisation.
 - marketplace-seller payouts are made only to the marketplace seller's verified nominated bank account after the applicable delivery, return/refund, dispute and reconciliation rules permit release. Provide an auditable marketplace seller statement showing gross customer amount, discounts and who funded them, commission, taxes/fees/adjustments, refunds/chargebacks, reserve/hold, net payable, payout reference and status. Corrections require an immutable audit trail and authorised review.
 - The owner controls marketplace seller approval, commission terms, listing approval, suspension, payout policy and exceptions. The dashboard is an internal operational control surface; it does not itself grant marketplace-seller authority. Role-based access, maker/checker or documented compensating review, immutable financial evidence and dispute handling are required.
 - Before activation, complete the future marketplace-seller legal classification and registration analysis, marketplace-seller agreement, consumer disclosures, payment-provider approval, safeguarding/settlement/accounting design, tax/invoice treatment, privacy/data-sharing terms, returns/refunds/disputes, product compliance, logistics/fulfilment responsibilities, audit controls and end-to-end test plan. The exact regulatory category and legal permissions must be confirmed by qualified Nepal counsel and the relevant authorities.
