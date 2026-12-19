@@ -64,3 +64,8 @@ A detailed proposal is now recorded in [LTI Resolution Design](LTI_RESOLUTION_DE
 ## 6. Closure status
 
 No item is closed. A proposal is not a professional opinion or external approval. Close each item only after the written evidence, technical amendment (where required), verification and Business Owner acceptance are attached to the controlled records.
+
+
+## Future seller-facility legal gate (disabled at launch)
+
+The Business Owner has approved documenting a conditional future facility for verified Nepal-registered businesses to apply to sell through NollyJolly. At launch, NollyJolly remains single-vendor and the facility is disabled. If later activated, the intended flow is seller-proposed price/listing subject to NollyJolly approval, NollyJolly-collected customer payment under provider-approved multi-seller merchant arrangements, disclosed agreed commission/legally permissible adjustments, and net settlement to a verified seller bank account after delivery/refund/dispute/reconciliation controls. This future arrangement may be legally classified as a marketplace/intermediary. Nepal counsel, tax/accounting professionals and relevant authorities must determine legal classification, registration/listing/authorisation, consumer/platform duties, seller contracts, tax/invoice treatment, handling of seller funds, payment-provider permissions and payout obligations. Existing single-vendor merchant approval must not be assumed to cover seller funds. Commission rate and settlement schedule are undecided. No seller onboarding, listing, payment collection or payout may occur before written evidence and explicit owner activation approval.
