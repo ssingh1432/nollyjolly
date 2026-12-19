@@ -93,3 +93,8 @@ Until the full documentation programme is complete and explicitly approved:
 - Do not purchase or activate hosting, change DNS or deploy infrastructure.
 - Do not treat planning estimates, provider listings or legal checklists as verified facts.
 - Do not reopen approved discovery decisions without new evidence or a clearly identified gap.
+
+
+### Conditional future seller capability
+
+Document the future verified-business seller capability as a separate post-launch, legally gated workstream. It is not part of initial launch implementation. Its discovery and legal/provider requirements are documented, but detailed seller workflows, schema/API, security/privacy, accounting, commission and settlement specifications must be completed and approved before implementation is considered. No seller facility may be activated merely because it exists in the website roadmap.
