@@ -40,7 +40,7 @@ Supporting engineering standards:
 The design follows the approved architecture:
 - PostgreSQL through Supabase; Supabase Auth for identity.
 - Next.js server-side application layer and modular monolith.
-- Single-vendor business model; no marketplace seller/tenant architecture.
+- Launch business model: sole-owner, single-vendor retail. The owner-approved future marketplace-seller capability is disabled at launch and is not included in this approved Phase 3 schema/tenant design. Any future marketplace-seller tenancy, seller records, payment allocation or settlement model requires separate legal/provider clearance, a controlled design amendment and explicit owner approval before implementation.
 - NPR customer-facing currency; NPR/INR/USD supplier/import cost support.
 - Exact monetary arithmetic, immutable order snapshots, append-only stock movement history and idempotent payment processing.
 - Separate development/staging and production environments; no production customer data in non-production.
