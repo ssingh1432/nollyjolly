@@ -8,7 +8,7 @@
 - Brand: **NollyJolly**.
 - Domain: `nollyjolly.com`.
 - Market: Nepal.
-- Business model: single-vendor online retail store; not a multi-vendor marketplace.
+- Business model: sole-owner, single-vendor online retail store; not a multi-vendor marketplace and not a platform for third-party sellers.
 - Proposed legal owner: Punam Kumari Chaudhary, intended to hold 100% legal ownership.
 - Proposed registration route: sole proprietorship/private firm in Kathmandu Metropolitan City. Registration has not yet been completed.
 - The developer/technology lead supports technical implementation and operations coordination but is not the legal business owner.
@@ -90,7 +90,7 @@ The business intends to prioritize genuine suppliers, accurate product informati
 - No payment provider, bank-transfer process or courier has yet been onboarded or verified. Each provider/bank must pass official merchant/eligibility, QR capability, technical, fee, settlement, refund, security and reconciliation checks before activation.
 - Never treat a browser redirect as proof of payment; payment state must be verified server-side.
 
-### Startup budget and targets
+### Initial capital, marketing budget and targets
 - Initial business capital: **NPR 200,000**. The amount is the approved planning baseline; cash availability, whether it represents paid-in/registered capital or the total startup budget, and its allocation must be confirmed before commitments.
 - Marketing budget planning range: **NPR 3,000–5,000 per month**.
 - First-six-month monthly sales revenue target: **NPR 200,000**. This is revenue, not profit.
