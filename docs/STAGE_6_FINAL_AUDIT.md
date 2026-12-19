@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary). Stage 6 now continues with Audit Area 7: release evidence, quality gates and final acceptance governance. Audit Areas 1–7 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance). Audit Area 8 is the current focused reconciliation of canonical project status, source-of-truth references, supplemental matrix numbering and protected finding/evidence-gate records. Audit Areas 1–7 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #24 merge commit `0dbfda311b52bbfa24607c4d0df0d2720ab1a409` (19 December 2026). PRs #18–#24 completed or documented Audit Areas 1–6 and the brand identity guidelines. The current focused pass is Audit Area 7 (release evidence, quality gates and final acceptance governance). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #25 merge commit `aa081bc8abed3ad650080c4c9bde02186084a00f` (19 December 2026). PRs #18–#25 completed or documented Audit Areas 1–7 and the brand identity guidelines. The current focused pass is Audit Area 8 (canonical project status, source-of-truth alignment, supplemental matrix numbering and protected finding/evidence-gate reconciliation). F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -319,6 +319,36 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - No release, staging deployment, production deployment, pilot, public launch or implementation is authorised by this audit.
 
 **Disposition:** Audit Area 7's documentary comparison is complete. Release and acceptance controls are consistently framed as future evidence gates, not completed approvals. No test is claimed as executed and no finding is closed.
+
+## 5I. Canonical project status, source-of-truth and protected gate reconciliation (Stage 6 Audit Area 8)
+
+**Baseline:** `main` after PR #25 merge (`aa081bc8abed3ad650080c4c9bde02186084a00f`). This focused documentary pass reconciles the current project-state statements in README, Master Project Plan, Master Project Prompt and this Stage 6 audit with the latest merged audit baseline. It also checks supplemental matrix section numbering and verifies protected finding/evidence-gate dispositions against their detailed registers. It is not a fresh full-repository content or link scan and does not constitute final Stage 6 approval.
+
+### Reconciliation results
+
+- [x] Updated README, Master Project Plan, Master Project Prompt and this Stage 6 audit to identify PR #25 as the latest merged baseline and Audit Area 8 as the current focused pass.
+- [x] Preserved historical audit records accurately: the PR #16 / 41-Markdown-document baseline, PR #11 navigation/link scan and PR #13 initial 39-row completeness review remain historical measurements, not claims about the current repository.
+- [x] Corrected supplemental Stage 6 matrix headings to a unique, sequential Area 3–8 numbering sequence (3A–3F) and placed the sections in audit-area order.
+- [x] Read-only checked the approved decision register and the canonical Phase 1–3 authority references. This pass makes no change to approved business, architecture, logical schema, workflow, API or permission decisions.
+- [x] Rechecked F-12 in the Requirements Completeness Audit, Requirement-to-Test Traceability Register and Stage 6 finding records. F-12 remains open; role bundles, grants/scopes, thresholds, delegation and owner/admin workflow evidence remain unresolved.
+- [x] Rechecked F-20 in the Requirements Completeness Audit, Requirement-to-Test Traceability Register and Stage 6 finding records. F-20 remains open; measurable non-functional criteria, complete coverage review, owner acceptance and actual execution evidence remain outstanding.
+- [x] Rechecked LTI-001–LTI-007 against the Legal-to-Technical Impact Register, Requirements Traceability Matrix and release/test gate records. All seven remain open/conditional; no external disposition or approval is inferred.
+- [x] Confirmed that planned test cases remain specifications only; no application or executed test evidence exists.
+- [x] Confirmed that external legal, accounting, customs, government, product, courier, bank and provider evidence remains conditional/open wherever required by the affected scope.
+
+### Protected baseline and non-change record
+
+- The approved Phase 1 business baseline, Phase 2 architecture and Phase 3 database/backend design are not amended by this pass.
+- The Decision Register and canonical Phase 1–3 design documents are verification references, not targets for opportunistic edits.
+- F-12 and F-20 are not closed, downgraded, reclassified or marked complete.
+- LTI-001–LTI-007 and external evidence gates are not closed or represented as satisfied.
+- No planned test is represented as executed; no release, staging deployment, production deployment, pilot or public launch is authorised.
+
+### Remaining work
+
+This area corrects project-status drift and the supplemental matrix's duplicated/out-of-order section labels. It does not establish that every canonical subject document has been freshly content-reviewed or that all internal links have been rescanned. Continue the remaining cross-document audit by subject, one area at a time, then perform a fresh repository-wide content/link verification and final Business Owner review.
+
+**Disposition:** Audit Area 8's focused status, numbering and protected-gate reconciliation is complete in this proposed change set. Stage 6 remains in progress; final approval and implementation authority remain withheld.
 
 ## 6. Final approval criteria
 

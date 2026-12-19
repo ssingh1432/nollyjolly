@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #24 merge commit `0dbfda311b52bbfa24607c4d0df0d2720ab1a409` (19 December 2026). Audit Areas 1–6 are completed focused documentary passes; Audit Area 7 is reviewing release evidence, quality gates and final acceptance governance. F-12 and F-20 remain deliberately open; no implementation or executed test evidence is implied.
+**Current Stage 6 baseline:** PR #25 merge commit `aa081bc8abed3ad650080c4c9bde02186084a00f` (19 December 2026). Audit Areas 1–7 are completed focused documentary passes; Audit Area 8 is reconciling canonical status, source-of-truth references, supplemental section numbering and protected finding/evidence-gate dispositions. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -71,11 +71,12 @@ If two documents disagree, do not choose whichever is easiest to implement. Reco
 | QA-002 | WCAG 2.2 AA target, multilingual and mobile/slow-network usability | [Architecture Design](architecture/ARCHITECTURE_DESIGN.md); [Test Strategy](testing/TEST_STRATEGY.md) | **Target mapped.** Accessibility and device tests await implementation. |
 | QA-003 | Performance, capacity, monitoring, rate/cost controls and graceful degradation | [Architecture Design](architecture/ARCHITECTURE_DESIGN.md); [Threat Model](security/THREAT_MODEL.md); [Incident Response](operations/INCIDENT_RESPONSE.md) | **Target mapped.** No load test or live monitoring evidence exists. |
 
-## 3C. Stage 6 Audit Area 5 — operational resilience and provider continuity
+## 3A. Stage 6 Audit Area 3 — requirement-to-test traceability
 
-The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5F. The Incident Response Plan, Backup/Restore Design, Responsibility Matrix, Runbook, Provider Due Diligence, Threat Model and Release Readiness are aligned to the two-person operating model: Business Owner retains business/customer/legal authority; Developer / Technical Lead leads technical containment and recovery. Alternate contacts do not imply a third internal operator or delegated business authority.
+The [Requirement-to-Test Traceability Register](testing/REQUIREMENT_TEST_TRACEABILITY.md) assigns stable test IDs across the business, architecture, security, privacy, operations, quality and LTI requirement catalogue. It records preconditions, expected outcomes, responsible internal role, evidence type and blocked dependencies. The Test Strategy remains the behavioural test catalogue; the new register is the requirement-level index.
 
-**Current limits:** No production backup, monitoring, alerting, emergency-access or provider support configuration is evidenced. The 1-hour RPO and 8-hour RTO are planning targets only. Provider recovery/exit terms and measured recovery evidence remain outstanding. Exact emergency/recovery permissions remain open under F-12. SEC-004 and OPS-001/002/003 exercises remain unexecuted. F-12 and F-20 remain deliberately open.
+**Status:** Documentary traceability is materially improved, but F-20 remains open. No test has been executed. Exact route/permission cases depend on F-12; COD, grievance, invoice, import, privacy and future marketplace cases remain blocked by their named external decisions. QA-002/QA-003 measurement populations, device matrix, percentiles, traffic and rate/cost limits still require explicit approval.
+
 
 ## 3B. Stage 6 Audit Area 4 — privacy, retention and customer data rights
 
@@ -85,7 +86,15 @@ The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.
 
 **Test disposition:** NJ-BIZ-020-01, NJ-BIZ-020-02, NJ-PRIV-001-01 and NJ-PRIV-001-02 remain blocked pending detailed design, legal review and provider evidence. F-20 and F-12 remain open.
 
-## 3C. Stage 6 Audit Area 6 — launch scope and future marketplace-seller boundary
+
+## 3C. Stage 6 Audit Area 5 — operational resilience and provider continuity
+
+The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5F. The Incident Response Plan, Backup/Restore Design, Responsibility Matrix, Runbook, Provider Due Diligence, Threat Model and Release Readiness are aligned to the two-person operating model: Business Owner retains business/customer/legal authority; Developer / Technical Lead leads technical containment and recovery. Alternate contacts do not imply a third internal operator or delegated business authority.
+
+**Current limits:** No production backup, monitoring, alerting, emergency-access or provider support configuration is evidenced. The 1-hour RPO and 8-hour RTO are planning targets only. Provider recovery/exit terms and measured recovery evidence remain outstanding. Exact emergency/recovery permissions remain open under F-12. SEC-004 and OPS-001/002/003 exercises remain unexecuted. F-12 and F-20 remain deliberately open.
+
+
+## 3D. Stage 6 Audit Area 6 — launch scope and future marketplace-seller boundary
 
 The focused cross-document comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5G. B-001 and the Phase 1 business baseline continue to define a single-vendor launch. The future verified-business marketplace-seller capability is a conditional roadmap direction only and remains disabled at launch. The Phase 3 schema and Domain Model remain single-vendor.
 
@@ -93,17 +102,19 @@ BIZ-FUTURE-SELLER is mapped as a future conditional requirement, not an implemen
 
 F-12 and F-20 remain deliberately open. This pass does not change the approved Phase 1–3 design or authorise seller onboarding, listing, checkout, payment collection or settlement.
 
-## 3D. Stage 6 Audit Area 7 — release evidence and acceptance governance
+
+## 3E. Stage 6 Audit Area 7 — release evidence and acceptance governance
 
 The focused comparison is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5H. Release Readiness and Test Strategy correctly define future gates and explicitly state that no application or tests exist. Planned test IDs, a green CI run or a successful deployment are not substitutes for release-specific executed evidence, legal/provider approvals, security/recovery evidence, operational acceptance and the Business Owner's explicit GO/NO-GO.
 
 No release-specific evidence index, executed test results, signed operational acceptance or completed approval record exists at this planning stage. F-12 permission decisions and F-20 measurable quality/coverage/execution gaps remain open. External legal, accounting, provider, courier, product/import and government evidence remains conditional on the actual release scope. No staging or production deployment, pilot or launch is authorised.
 
-## 3A. Stage 6 Audit Area 3 — requirement-to-test traceability
 
-The [Requirement-to-Test Traceability Register](testing/REQUIREMENT_TEST_TRACEABILITY.md) assigns stable test IDs across the business, architecture, security, privacy, operations, quality and LTI requirement catalogue. It records preconditions, expected outcomes, responsible internal role, evidence type and blocked dependencies. The Test Strategy remains the behavioural test catalogue; the new register is the requirement-level index.
+## 3F. Stage 6 Audit Area 8 — canonical status, source-of-truth and protected gate reconciliation
 
-**Status:** Documentary traceability is materially improved, but F-20 remains open. No test has been executed. Exact route/permission cases depend on F-12; COD, grievance, invoice, import, privacy and future marketplace cases remain blocked by their named external decisions. QA-002/QA-003 measurement populations, device matrix, percentiles, traffic and rate/cost limits still require explicit approval.
+The focused status and protected-gate reconciliation is recorded in [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5I. README, Master Project Plan, Master Project Prompt and the Stage 6 audit now identify PR #25 (`aa081bc8abed3ad650080c4c9bde02186084a00f`) as the latest merged baseline and Audit Area 8 as the current focused pass. The PR #16 / 41-document baseline, PR #11 link scan and PR #13 initial 39-row review remain historical measurements, not fresh repository-wide results.
+
+The supplemental Stage 6 sections are numbered uniquely and ordered by audit area. F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. The approved Phase 1–3 decisions and design are unchanged; planned tests remain unexecuted specifications. This reconciliation does not constitute final Stage 6 approval or implementation authority.
 
 ## 4. Nepal legal-to-technical impact traceability
 

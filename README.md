@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design are approved. Stage 4 and Stage 5 documentation are merged. Stage 6 full cross-document audit and final approval remain in progress. PR #18–#24 cover Audit Areas 1–6 and the brand identity guidelines; PR #24 is the latest merged baseline (`0dbfda311b52bbfa24607c4d0df0d2720ab1a409`). Audit Area 7 is reviewing release evidence, quality gates and final acceptance governance. No application exists and no tests have been executed. F-12 and F-20 remain deliberately open. External professional/provider confirmations remain open. Application coding remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
+**Current status:** Planning and documentation only. Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain approved. Stage 4 and Stage 5 documentation are merged. Stage 6 full cross-document audit and final approval remain in progress. PRs #18–#24 completed or documented Audit Areas 1–6 and the brand identity guidelines; PR #25 completed Audit Area 7 and is the latest merged baseline (`aa081bc8abed3ad650080c4c9bde02186084a00f`). Audit Area 8 is reconciling canonical project status, audit numbering and protected finding/evidence-gate records. No application exists and no tests have been executed. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. Application coding remains blocked until the complete documentation programme is consolidated, reviewed and explicitly approved.
 
 ## Business baseline
 
