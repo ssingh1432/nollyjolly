@@ -32,12 +32,12 @@ The design is deliberately staged. The complete product vision includes advanced
 - Initial catalogue planning range: approximately 100–300 SKUs, working target around 200.
 - Inventory model: stock popular products and use clearly disclosed pre-orders for selected expensive or less predictable products.
 - Initial storage: a rented family-home location, only after written landlord permission and any applicable legal/municipal requirements are confirmed.
-- Import arrangement: a third-party importer/freight forwarder is expected to clear goods under its own name and invoice NollyJolly. The legal ownership, resale, invoice chain, tax treatment and customs documentation must be validated before this is used operationally.
+- Import dispatch direction: NollyJolly will instruct suppliers in China and India to send goods through a Nepal-authorized import freight company selected/approved by the business. This establishes the intended logistics route only; the company's legal role, importer-of-record/customs-declarant status, title transfer, invoice chain, tax treatment, product permissions and resale authority must be confirmed by qualified Nepal advisers before use.
 - Customer channels: website first; social channels and additional sales channels are phased.
 - Checkout: guest and registered customers.
 - Languages: Nepali, English and Hindi. A customer's explicit saved language preference takes priority. On a first visit with no saved preference, browser-language detection may suggest a default; use English if no supported language can be determined. Customers can change and retain their selection.
 - Customer support channels planned: WhatsApp, phone, web form/live chat, email, Facebook Messenger and Instagram, subject to channel/API availability.
-- Initial capital planning figure: NPR 200,000, expected before launch. It is not assumed to be currently available.
+- Initial business capital: NPR 200,000. Cash availability, paid-in/registered-capital versus startup-budget classification, and allocation remain to be confirmed before commitments.
 - Revenue target: NPR 200,000 per month during the first six months; this is a sales target, not a profit forecast.
 - Average order value planning range: NPR 500–1,000, working assumption NPR 750. Actual economics must be measured.
 - Marketing budget planning range: NPR 3,000–5,000 per month.
@@ -45,7 +45,7 @@ The design is deliberately staged. The complete product vision includes advanced
 
 ### 2.2 Business authority and responsibility
 
-The Business Owner retains final authority over commercial decisions, pricing, promotions, refunds, settlements, legal policies, privileged access, payment accounts and go-live approval. The technical implementer/AI assistant may design and implement approved requirements, but cannot assume business authority. Staff permissions must be explicit, limited and auditable.
+The two-person core team consists of Punam Kumari Chaudhary (Business Owner) and the developer. The Business Owner retains final authority over commercial decisions, pricing, promotions, refunds, settlements, legal policies, privileged access, payment accounts and go-live approval. The developer is responsible for approved technical work and operational support, but cannot assume business authority. External legal/accounting/customs advisers and service providers are consulted or contracted as needed; they are not core-team members. Permissions must be explicit, limited and auditable.
 
 The business must retain control of its domain, source repository, infrastructure accounts, merchant accounts, database, exports, recovery methods and credentials.
 
@@ -92,7 +92,8 @@ Linux VPS
         |                         - approved business documents/backups as designed
         |
         +---------------------> External providers
-                                  - eSewa / Khalti / bank transfer
+                                  - COD / eSewa / Khalti / IME Pay / ConnectIPS / bank transfer
+                                  - QR payment flows required for each method; provider capability unverified
                                   - courier and COD partners
                                   - SMS / email / WhatsApp
                                   - analytics / monitoring
@@ -187,7 +188,7 @@ Internal APIs are required for the web application and later platform applicatio
 
 ### 6.1 Integration requirements
 
-- Payment providers: eSewa and Khalti are intended options, plus COD and bank transfer. Merchant onboarding, official API availability, fees, settlement, refund and callback requirements must be verified before implementation. Bank transfer reconciliation may begin manually.
+- Payment methods: COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer. QR support is required for each method. Verify each provider/bank's official merchant eligibility, supported QR flow, API/version, fees, settlement, refunds, callback/signature requirements and reconciliation before implementation. Bank transfer may begin with a controlled manual verification process. Do not assume any provider is approved or integrated.
 - Delivery: support multiple courier partners where they provide viable coverage and integration access. Begin with manual fallback, shipment tracking and COD reconciliation. Do not invent live tracking or route data where a partner does not supply it.
 - Messaging: email, SMS and WhatsApp. WhatsApp order updates and support depend on approved business access/templates/provider rules. SMS OTP and urgent updates must have rate and cost controls. Email supports receipts and account messages.
 - Social channels: Facebook, Instagram and TikTok integrations depend on current API permissions, business account eligibility and regional availability.
@@ -533,11 +534,11 @@ The following are deliberately not invented by this document and must be resolve
 2. Supabase project region, plan, quotas, PITR availability and cost.
 3. Caddy versus Nginx.
 4. Final database schema and RLS policy matrix.
-5. eSewa/Khalti merchant onboarding, API versions, callbacks, refunds and settlement details.
+5. Merchant eligibility, official API/QR capabilities, fees, callbacks, refunds and settlement for eSewa, Khalti, IME Pay, ConnectIPS and the selected bank-transfer process.
 6. Bank transfer verification process and business bank account.
 7. Courier partners, coverage, rates, COD remittance, tracking and API access.
 8. SMS, email and WhatsApp provider and approved templates.
-9. Final legal treatment of importer/clearance arrangement and storage premises.
+9. Legal treatment of supplier-directed dispatch through a Nepal-authorized import freight company, including importer-of-record, customs declarant, title/invoice/tax chain and storage premises.
 10. Business registration, PAN/VAT, e-commerce compliance and category-specific product requirements.
 11. Final return, cancellation, exchange, refund, warranty and preorder terms.
 12. Exact launch language coverage and translation responsibility.
