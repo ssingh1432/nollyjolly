@@ -81,9 +81,9 @@
 
 ## 7. Go/no-go and controlled rollout
 
-1. Technical lead presents release candidate, test evidence, known limitations, rollback plan and operational readiness.
-2. Legal/accounting adviser sign-offs and provider approvals are recorded.
-3. Operations operator confirms staffing, stock, delivery and support readiness.
+1. Developer / Technical Lead presents the release candidate, test evidence, known limitations, rollback plan and technical/operational readiness.
+2. Required legal/accounting adviser sign-offs and provider approvals are recorded.
+3. Business Owner confirms staffing, stock, delivery, customer support and business readiness; external advisers/providers provide evidence within their engagements but are not internal operators.
 4. Business Owner reviews customer experience and commercial policy.
 5. Business Owner records explicit GO or NO-GO with date, release identifier and any conditions.
 6. If GO, release to a controlled pilot cohort or limited traffic first.
