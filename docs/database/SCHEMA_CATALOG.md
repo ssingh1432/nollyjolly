@@ -253,7 +253,7 @@ The core relational model and launch-support field catalogue are specified. The 
 
 1. **Nepal tax/invoice treatment:** final invoice, receipt, credit-note, tax and statutory numbering fields and rounding presentation require qualified Nepal accountant/legal review.
 2. **Staff role templates and approval thresholds:** the permission vocabulary and scope model are specified; final role bundles, monetary thresholds and approver delegation require Business Owner approval.
-3. **Provider-specific identifiers and callback mapping:** eSewa, Khalti, bank and courier identifiers, event schemas, signature rules and settlement evidence must be taken from current official provider documentation after onboarding.
+3. **Provider-specific identifiers and callback mapping:** eSewa, Khalti, IME Pay, ConnectIPS, selected-bank and courier identifiers, event schemas, signature rules, QR capabilities and settlement evidence must be taken from current official provider documentation after onboarding. The approved payment-method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer; QR support is required for each method, but the exact QR flow remains provider/bank-specific and unverified.
 4. **Supplier/importer evidence chain:** importer-of-record, title transfer, customs documents, supplier invoice chain and landed-cost evidence require legal/accounting validation for the selected sourcing route.
 5. **Retention and legal holds:** exact retention periods and deletion/anonymisation exceptions require a Nepal legal/accounting schedule.
 6. **Supabase region, plan and recovery features:** verify actual Mumbai-region availability, project plan, Data API exposure settings, backup/PITR capability and pricing at project creation.
@@ -262,3 +262,19 @@ The core relational model and launch-support field catalogue are specified. The 
 9. **Future-module states:** future capabilities in Section 14 require their own detailed state, schema, RLS, API, workflow and test design before release approval.
 
 No dependency above authorises application code, SQL migrations, project creation, provider configuration or deployment during the documentation phase.
+
+
+## Future conditional seller, payment collection and settlement requirements (disabled at launch)
+
+No seller-facing registration, seller product management, seller checkout or seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
+
+If the seller facility is legally authorised and explicitly activated later:
+- Applicants must be Nepal-registered businesses. Verify identity, registration, PAN, VAT where applicable, authorised representative, verified bank account and all other legally required evidence. Maintain review status, evidence references, reviewer, decision and re-verification/expiry controls.
+- Sellers propose products and selling prices; NollyJolly's authorised owner/operator approves listings and proposed prices before publication. Seller-submitted content is untrusted data and never grants access or approval.
+- NollyJolly collects customer payments through merchant arrangements expressly approved for the multi-seller model. Existing single-vendor provider accounts must not be presumed sufficient. Keep order payment, seller payable, platform commission, refund/chargeback, reserve/hold and payout ledgers distinct and auditable.
+- Apply only an agreed, clearly disclosed and legally permissible commission and other contractually agreed adjustments. Commission rate, tax basis, discount funding, reserves, payout timing and refund/chargeback allocation remain undecided. Do not invent a percentage or settlement cycle.
+- Release net seller payout only to the verified seller bank account after applicable fulfilment, delivery, return/refund, dispute and reconciliation conditions. Generate seller statements with gross amount, discounts/funding, commission, statutory/other deductions, adjustments, net payable and payout evidence.
+- Owner controls seller admission, listing/price approval, commission terms, suspension, settlement policy and exceptions. Use least privilege, immutable event/evidence history, maker-checker or compensating independent review, reconciliation and dispute workflows.
+- Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
+
+The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.

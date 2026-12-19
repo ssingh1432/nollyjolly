@@ -392,7 +392,7 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | order_id | uuid | NN | FK orders.id |
-| provider_key | text | NN | cod/esewa/khalti/bank/other approved key |
+| provider_key | text | NN | cod/esewa/khalti/ime_pay/connectips/bank_transfer/other approved key; actual provider identifiers follow verified onboarding |
 | payment_method | text | NN |  |
 | provider_reference | text | nullable | UQ within provider where present |
 | amount | numeric(18,4) | NN | > 0 |
@@ -1239,3 +1239,19 @@ These tables support the approved launch operating model. Where a provider/legal
 For event tables, `actor_profile_id` and `actor_service_principal_id` are explicit foreign keys. Exactly one is populated. `actor_type = human` requires `actor_profile_id`; `actor_type = worker/provider/ai` requires `actor_service_principal_id` with a matching registered `principal_type`. A CHECK constraint enforces the XOR/type rule. This avoids a polymorphic UUID reference with no enforceable FK.
 - `approval_requests.requested_by`, `approval_decisions.decided_by`, `refunds.requested_by` and all human approver/reviewer fields remain real `profiles.id` references. AI/worker can prepare recommendations and evidence but cannot impersonate a human requester or approver.
 - Service principal scopes are provisioned and revoked by owner/security-controlled operations. A principal cannot edit its own scope or status.
+
+
+## Future conditional seller, payment collection and settlement requirements (disabled at launch)
+
+No seller-facing registration, seller product management, seller checkout or seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
+
+If the seller facility is legally authorised and explicitly activated later:
+- Applicants must be Nepal-registered businesses. Verify identity, registration, PAN, VAT where applicable, authorised representative, verified bank account and all other legally required evidence. Maintain review status, evidence references, reviewer, decision and re-verification/expiry controls.
+- Sellers propose products and selling prices; NollyJolly's authorised owner/operator approves listings and proposed prices before publication. Seller-submitted content is untrusted data and never grants access or approval.
+- NollyJolly collects customer payments through merchant arrangements expressly approved for the multi-seller model. Existing single-vendor provider accounts must not be presumed sufficient. Keep order payment, seller payable, platform commission, refund/chargeback, reserve/hold and payout ledgers distinct and auditable.
+- Apply only an agreed, clearly disclosed and legally permissible commission and other contractually agreed adjustments. Commission rate, tax basis, discount funding, reserves, payout timing and refund/chargeback allocation remain undecided. Do not invent a percentage or settlement cycle.
+- Release net seller payout only to the verified seller bank account after applicable fulfilment, delivery, return/refund, dispute and reconciliation conditions. Generate seller statements with gross amount, discounts/funding, commission, statutory/other deductions, adjustments, net payable and payout evidence.
+- Owner controls seller admission, listing/price approval, commission terms, suspension, settlement policy and exceptions. Use least privilege, immutable event/evidence history, maker-checker or compensating independent review, reconciliation and dispute workflows.
+- Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
+
+The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.

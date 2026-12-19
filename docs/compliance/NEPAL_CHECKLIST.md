@@ -108,7 +108,7 @@ Do not publish a product if required origin, safety, warranty, authenticity or r
 
 ## 4. Importer and inventory ownership verification
 
-The current plan expects a third-party importer/freight forwarder to clear imported goods under its own name and invoice NollyJolly. Do not treat this arrangement as approved until a Nepal customs/tax adviser confirms:
+NollyJolly's current operating direction is to instruct suppliers in China and India to dispatch goods through a Nepal-authorized import freight company selected/approved by the business. This is a logistics instruction, not a determination that the freight company is importer of record, customs declarant, agent or reseller. Do not purchase/import/list stock until a Nepal customs/tax adviser confirms:
 
 1. Who is the importer of record and who is legally responsible for customs declarations and duties.
 2. Whether the importer can lawfully import the exact product categories and quantities.
@@ -118,6 +118,7 @@ The current plan expects a third-party importer/freight forwarder to clear impor
 6. How customs duty, VAT, freight, insurance, clearance and other landed costs are evidenced and allocated.
 7. Who is responsible for product certification, labels, safety, recalls, warranty and counterfeit claims.
 8. Whether the arrangement changes NollyJolly's status or disclosures under the E-Commerce Act.
+9. Evidence that the freight company is currently authorized for the intended import activity and product categories, and whether its authorization permits the exact proposed shipment/document flow.
 
 No product may be sold as NollyJolly-owned stock until the ownership and documentation chain is clear.
 
@@ -189,7 +190,7 @@ E-Commerce Act section 8(1) permits payment to the business or to a delivery ser
 - Section 18 places delivery liability on the business entity for the contracted delivery, even where a separate delivery service provider is engaged.
 - Section 20 says the business entity is not exempted from addressing a complaint/grievance merely because goods were not manufactured, imported or directly made available by it.
 
-Supplier, importer and courier contracts may allocate responsibilities and recourse between businesses, but they must not promise customers less than mandatory law provides. Review the planned third-party importer and courier contracts with Nepal counsel.
+Supplier, importer and courier contracts may allocate responsibilities and recourse between businesses, but they must not promise customers less than mandatory law provides. Review the planned supplier dispatch instructions and Nepal-authorized import freight-company contract with Nepal counsel.
 
 ### 8.3 Two separate grievance timelines
 
@@ -215,5 +216,10 @@ See the [LTI Resolution Design](LTI_RESOLUTION_DESIGN.md) for the full proposed 
 - Authentication: passwordless-first is proposed for v1. Do not store plaintext or reversibly encrypted passwords. Obtain written counsel/security confirmation of Directive section 5(1) and provider encryption controls before implementation.
 - Grievances: maintain separate business-level and Department-level 15-day case records. Use an internal target earlier than the statutory deadline; counsel must confirm date-counting and holidays.
 - Invoices: provide the required invoice and payment receipt immediately after payment; cash payments require an electronic invoice. Confirm fiscal format, numbering and COD courier receipt responsibilities with the accountant. Track the Directive's seven-day refund requirement for refunds under Act section 10(4).
-- Supplier/importer/courier: NollyJolly remains the customer-facing business. Verify importer-of-record, title, customs, product permits and contract chain before purchasing/listing stock.
+- Supplier/importer/courier: NollyJolly remains the customer-facing business. Suppliers in China/India are intended to dispatch through a Nepal-authorized import freight company; verify its authorization, importer-of-record/customs role, title, invoices, tax, product permits and contract chain before purchasing/listing stock.
 - Business changes: update public platform information within 48 hours where Act section 4(3) applies; update the Department portal within seven days for changes covered by Directive section 3(3)/Act section 5(4). Internal targets are 24 hours and three days respectively.
+
+
+## Future seller capability — separate activation checklist (disabled at launch)
+
+Before enabling any third-party seller facility, obtain written Nepal legal and tax/accounting advice on the legal classification of NollyJolly's proposed intermediary/marketplace activity and complete all required government registration, e-commerce listing, licences/authorisations and disclosures. Verify each seller's identity, Nepal business registration, PAN, VAT where applicable, authorised representative, bank account and product/category permissions. Obtain provider/bank written approval for NollyJolly to collect customer payments and settle seller proceeds under the proposed multi-seller model; do not assume single-vendor merchant onboarding permits this. Approve seller contracts, commission/fee disclosures, tax/invoice treatment, customer complaint/return/refund rules, privacy/data sharing, product safety/authenticity, fulfilment and delivery obligations, settlement reconciliation, reserves/chargebacks, audit evidence and dispute procedures. Commission rate and payout schedule remain undecided. Keep the feature disabled until every gate is evidenced and the Business Owner explicitly authorises activation.

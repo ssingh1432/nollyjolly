@@ -13,13 +13,17 @@
 | Supabase Auth | Customer/staff identity and sessions | Identity provider; validate tokens and current permissions | Controlled recovery; do not invent local password store |
 | Supabase PostgreSQL | Transactional database | Authoritative structured data | Verified backup/restore and documented degraded mode |
 | Cloudflare R2 | Product media and selected private documents | Object storage; signed/scoped access | Retry, queue and restore from independent backup |
-| eSewa/Khalti | Digital payments when merchant-approved | Verify official callback and provider status | COD/manual reconciliation where lawful and approved |
-| Bank transfer | Alternative settlement if business account and process approved | Manual/statement verification | Mark pending until independently verified |
+| eSewa | Digital payment and provider QR when merchant-approved | Verify official merchant, QR, callback and provider status | COD or another approved method; never infer payment from QR display alone |
+| Khalti | Digital payment and provider QR when merchant-approved | Verify official merchant, QR, callback and provider status | COD or another approved method; never infer payment from QR display alone |
+| IME Pay | Digital payment and provider QR when merchant-approved | Verify official merchant, QR, callback and provider status | COD or another approved method; never infer payment from QR display alone |
+| ConnectIPS | Digital payment and provider QR when merchant-approved | Verify official merchant, QR, callback and provider status | COD or another approved method; never infer payment from QR display alone |
+| Bank transfer / bank QR | Bank transfer and QR payment where the selected bank supports and approves it | Verify business account ownership, QR capability and independent bank/statement evidence | Keep pending until independently verified |
+| COD / courier | Cash on delivery; QR-at-delivery is not assumed and requires owner/courier confirmation | Verify authorised courier collection and preserve order-level evidence | Approved manual reconciliation; never treat delivery status alone as collection proof |
 | Courier provider(s) | Delivery, tracking and COD remittance | Provider events are external claims | Manual dispatch/tracking and reconciliation |
 | SMS/email/WhatsApp | OTP and customer/staff messages | Provider delivery is not guaranteed | Approved channel fallback; never spam |
 | Analytics/search/AI providers | Measurement, discovery and assistance | Data disclosure and provider output are untrusted | First-party/basic search and human operation |
 
-Before any provider integration, verify official API documentation, regional/merchant eligibility, supported event types, fees, data location, retention, security terms, limits, webhook signing, retry behaviour and exit/fallback plan. No provider-specific method or endpoint may be invented.
+Before any provider integration, verify official API documentation, regional/merchant eligibility, supported QR flow, event types, fees, data location, retention, security terms, limits, webhook signing, retry behaviour and exit/fallback plan. No provider-specific method or endpoint may be invented. QR support is an approved requirement for all six payment methods, but no provider/bank QR capability is considered verified until documented and tested in an authorised sandbox or equivalent controlled process.
 
 ## 2. Webhook intake and event processing
 

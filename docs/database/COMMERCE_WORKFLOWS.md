@@ -110,7 +110,7 @@ Use an independent order-level status, for example:
 - failed
 - under_review
 
-The exact set and mapping for each provider/method must be finalised after eSewa/Khalti/bank onboarding and COD courier verification.
+The exact set and mapping must be finalised after eSewa, Khalti, IME Pay, ConnectIPS and selected-bank onboarding and COD courier verification. The approved method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method. The QR flow for COD (if collection at delivery is intended) and the distinct QR flows offered by each digital provider/bank must be confirmed before the payment state/API contract is finalised.
 
 ### 3.4 COD lifecycle
 COD must distinguish:
@@ -466,3 +466,19 @@ A goods receipt may not be marked accepted while any received quantity remains u
 Fulfilment projection is derived from ordered quantities, shipment item quantities, verified tracking/delivery facts and exceptions. A shipment's delivered event cannot by itself set order payment to paid for COD.
 
 The projection writer is a trusted workflow operation. It records the source event/correlation ID and recalculates under transaction; staff cannot directly edit the projection field.
+
+
+## Future conditional seller, payment collection and settlement requirements (disabled at launch)
+
+No seller-facing registration, seller product management, seller checkout or seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
+
+If the seller facility is legally authorised and explicitly activated later:
+- Applicants must be Nepal-registered businesses. Verify identity, registration, PAN, VAT where applicable, authorised representative, verified bank account and all other legally required evidence. Maintain review status, evidence references, reviewer, decision and re-verification/expiry controls.
+- Sellers propose products and selling prices; NollyJolly's authorised owner/operator approves listings and proposed prices before publication. Seller-submitted content is untrusted data and never grants access or approval.
+- NollyJolly collects customer payments through merchant arrangements expressly approved for the multi-seller model. Existing single-vendor provider accounts must not be presumed sufficient. Keep order payment, seller payable, platform commission, refund/chargeback, reserve/hold and payout ledgers distinct and auditable.
+- Apply only an agreed, clearly disclosed and legally permissible commission and other contractually agreed adjustments. Commission rate, tax basis, discount funding, reserves, payout timing and refund/chargeback allocation remain undecided. Do not invent a percentage or settlement cycle.
+- Release net seller payout only to the verified seller bank account after applicable fulfilment, delivery, return/refund, dispute and reconciliation conditions. Generate seller statements with gross amount, discounts/funding, commission, statutory/other deductions, adjustments, net payable and payout evidence.
+- Owner controls seller admission, listing/price approval, commission terms, suspension, settlement policy and exceptions. Use least privilege, immutable event/evidence history, maker-checker or compensating independent review, reconciliation and dispute workflows.
+- Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
+
+The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.

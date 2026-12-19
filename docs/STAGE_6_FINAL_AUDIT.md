@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. Row-by-row requirement completeness review, remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. PR #13's initial row-by-row documentary review of all 39 requirement rows is also merged and recorded in [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md). Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Audit baseline:** `main` after PR #11 merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` (18 December 2026). PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Audit baseline:** `main` after PR #13 merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f` (19 December 2026). PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contains 40 Markdown documents at the post-PR #11 baseline. The initial content-level link and heading checks covered 39 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan, while its existence and links to it were verified. This scan is a completed initial validation, not a substitute for the remaining row-by-row requirements review. The system-wide review covers these document groups:
+The repository contains 41 Markdown documents at the post-PR #13 baseline. The earlier PR #11 content-level link and heading checks covered 39 of 40 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan. PR #13 added `docs/REQUIREMENTS_COMPLETENESS_AUDIT.md`, bringing the repository to 41 Markdown documents. PR #13's row-by-row documentary review is recorded, but the earlier link scan is not represented as a fresh scan of all 41 documents. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -30,7 +30,7 @@ The repository contains 40 Markdown documents at the post-PR #11 baseline. The i
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
 - [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
-- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the current `main` baseline.
+- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #13 is the current `main` audit baseline.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -39,10 +39,14 @@ The repository contains 40 Markdown documents at the post-PR #11 baseline. The i
 
 ### 3.2 Architecture and business baseline
 
-- [x] Nepal-focused, single-vendor retail scope is retained.
-- [x] Kathmandu Valley initial delivery coverage, NPR currency and Nepali/English/Hindi language direction are retained.
+- [x] Nepal-focused, sole-owner single-vendor retail scope is retained; no marketplace or third-party seller model is intended.
+- [x] Kathmandu Valley initial delivery coverage, NPR currency and English/Nepali/Hindi language direction are retained.
 - [x] Saved customer language preference takes priority over browser-language suggestion.
 - [x] Initial catalogue planning range remains approximately 100–300 SKUs, with approximately 200 as a working estimate.
+- [x] Initial business capital is recorded consistently as NPR 200,000; cash availability, classification and allocation remain to be confirmed.
+- [x] The two-person core team is Punam Kumari Chaudhary (Business Owner) and the developer; external advisers/providers are not core-team members.
+- [x] Payment-method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each; provider/bank QR capabilities and terms remain unverified.
+- [x] Chinese and Indian suppliers are to be instructed to dispatch through a Nepal-authorized import freight company; the legal importer-of-record, customs and title chain remains open.
 - [x] Approved technology direction remains Next.js/React/TypeScript, modular monolith, Supabase PostgreSQL/Auth, Cloudflare R2 and Cloudflare DNS/CDN/security.
 - [x] Hostinger KVM 2 remains a planning selection only, not purchased or activated; VPS region, price/renewal, backup terms and specifications require fresh verification before purchase.
 - [x] Caddy/Nginx remains an open deployment decision; no proxy has been selected or provisioned.
@@ -69,8 +73,9 @@ The repository contains 40 Markdown documents at the post-PR #11 baseline. The i
 - [x] The LTI resolution proposal's eight changed documents had 62 internal Markdown links checked before merge; no broken relative links were found.
 - [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
 - [x] PR #10 was merged to `main`; its project-status corrections are included in the current history.
-- [x] PR #11 was merged to `main`; the current audit baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
-- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files content-checked (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references checked; zero broken internal links. External links were not tested for live availability.
+- [x] PR #11 was merged to `main`; its original navigation/traceability baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
+- [x] PR #13 was merged to `main`; the current Stage 6 audit baseline is `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`.
+- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files were content-checked at the PR #11 baseline (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references were checked; zero broken internal links. PR #13 subsequently added one Markdown document, bringing the current count to 41. A fresh full link/navigation scan remains required after the current documentation reconciliation. External links were not tested for live availability.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
 - [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
 - [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
@@ -86,7 +91,7 @@ The following remain explicitly open. They are not resolved by Stage 5 approval 
 | LTI-002 | Directive wording on password encryption versus one-way salted adaptive password hashing | Written legal/security interpretation; do not make passwords reversibly decryptable as a shortcut |
 | LTI-003 | Separate business-level and Department-level grievance 15-day clocks | Counsel confirms date-counting, holidays, escalation and procedure |
 | LTI-004 | Invoice/payment receipt timing for COD and cash | Accountant confirms invoice, receipt, tax and cash/COD mechanics |
-| LTI-005 | Seller responsibility where importer/supplier/courier is involved | Counsel review and contract allocation; customer statutory rights must not be reduced |
+| LTI-005 | Seller responsibility where suppliers dispatch Chinese/Indian goods through a Nepal-authorized import freight company | Counsel/customs/accountant must confirm freight-company authority, importer-of-record/customs declarant, title, invoice, tax, permits and contracts; customer statutory rights must not be reduced |
 | LTI-006 | E-commerce listing and business/platform information update deadlines | Counsel confirms exact portal, timing and update procedure |
 | EXT-001 | Business registration, tax/PAN/VAT and applicable statutory filings | Nepal lawyer/accountant and official registration evidence |
 | EXT-002 | Department e-commerce listing and required supporting documents | Current Department process and completed listing evidence |
@@ -149,7 +154,7 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 
 - [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
-- [x] Verified `main` points to the PR #11 merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
+- [x] Verified PR #11's historical merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`; the current audit baseline is PR #13 merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`.
 - [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for LTI-001 through LTI-006.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
@@ -162,3 +167,8 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
 - [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
 - [ ] Obtain explicit approval of the complete documentation programme.
+
+
+## Owner clarification — future seller capability
+
+The future verified-business seller capability is a conditional roadmap requirement, disabled at launch. NollyJolly remains single-vendor at launch. If later authorised, sellers apply with verified Nepal business/identity/PAN/VAT evidence as applicable; seller-proposed prices and listings require NollyJolly approval; customer funds are collected by NollyJolly under provider-approved arrangements; NollyJolly deducts a disclosed, agreed commission and permitted adjustments and settles the net amount to verified seller bank accounts. This creates a future multi-seller/intermediary operating model whose legal classification and permissions must be confirmed by Nepal counsel and relevant authorities. No commission rate, settlement schedule, legal status or activation is approved. Update the requirements matrix and affected canonical documents before considering final documentation approval.

@@ -170,3 +170,13 @@ Primary sources included:
 - `docs/operations/RESPONSIBILITY_MATRIX.md`, `RUNBOOK.md`, `PROVIDER_DUE_DILIGENCE.md`, `BACKUP_RESTORE.md`, `INCIDENT_RESPONSE.md`, `RELEASE_READINESS.md`
 - `docs/testing/TEST_STRATEGY.md`
 
+
+
+## 8. Subsequent Business Owner instruction — import dispatch route
+
+After the initial PR #13 review baseline, the Business Owner clarified the intended operating route: NollyJolly will instruct suppliers in China and India to dispatch goods through a Nepal-authorized import freight company. This clarifies the intended shipping route but does **not** close the BIZ-004 or LTI-005 finding. The freight company's current authorization, legal role, importer-of-record/customs-declarant status, title-transfer point, invoice/tax chain, product-category authority and contracts still require qualified Nepal review. The earlier Model A/Model B alternatives remain legal structures for professional assessment, not a selected legal conclusion.
+
+
+## Owner clarification — future seller facility (conditional, disabled at launch)
+
+The Business Owner clarified that the website may contain a future facility for Nepal-registered businesses (including retailers and local suppliers) to apply as sellers. This does not change the launch model: NollyJolly launches as a single-vendor store and seller registration/listing/checkout/settlement functions remain disabled. The future model is NollyJolly-managed checkout and collection, owner-approved seller listings and seller-proposed prices, a disclosed agreed commission, and net seller settlement to a verified bank account after applicable delivery/refund/dispute/reconciliation checks. Legal classification, required government registration/authorisation, payment-provider permissions, tax/accounting treatment, seller contracts, commission rate and payout schedule remain open gates. The owner has approved this direction for documentation only; it is not implementation or activation approval.

@@ -15,7 +15,7 @@ The six issues are not all the same kind of problem. Some can be addressed with 
 | LTI-002 password encryption wording | Passwordless-first authentication for v1; do not collect or store customer passwords. If passwords are later approved, use only managed Auth with salted adaptive one-way hashing, never reversible encryption. Encrypt sensitive contact/profile data at rest and in transit. | Counsel confirms passwordless approach and provider-level encryption for authentication identifiers satisfies Directive 2082 section 5(1); provider/security evidence for exact data handling. | Do not implement a password field or custom password storage. Authentication design needs owner/legal/security approval. |
 | LTI-003 two grievance clocks | Maintain separate business and Department case clocks, separate receipt timestamps, due dates, status and written evidence. Use conservative internal target dates. | Counsel confirms statutory day-counting, holidays, procedure and escalation details. | Grievance workflow and staff rehearsal required before launch. |
 | LTI-004 invoice and payment receipt | Issue NollyJolly's invoice and payment receipt immediately on verified payment; for COD, contractually require the courier to issue a customer receipt at collection and provide immediate machine-readable evidence so NollyJolly can issue its own records. Cash payments require electronic invoice. | Accountant confirms fiscal invoice type, numbering, tax/VAT treatment, e-invoice authority, COD document roles and refund process. | No COD launch with a courier unable to evidence collection and immediate receipt; no payment launch without approved invoicing workflow. |
-| LTI-005 supplier/importer/courier responsibility | NollyJolly remains the customer-facing seller/business and complaint owner. Supplier/importer/courier contracts allocate evidence, performance, indemnity and recovery between businesses without reducing customer rights. | Counsel/customs/accountant validates importer-of-record and title-transfer model, category permits and contract terms. | No purchase/import/listing until the exact chain and SKU evidence are verified. |
+| LTI-005 supplier/importer/courier responsibility | NollyJolly remains the customer-facing seller/business and complaint owner. NollyJolly will instruct Chinese and Indian suppliers to dispatch goods through a Nepal-authorized import freight company. This is the approved logistics direction only; the company's legal role, importer-of-record/customs-declarant status and title chain remain unresolved. Contracts allocate evidence, performance, indemnity and recovery without reducing customer rights. | Counsel/customs/accountant validates the freight company's authorization and legal role, importer-of-record/title-transfer model, category permits and contract terms. | No purchase/import/listing until the exact chain and SKU evidence are verified. |
 | LTI-006 platform vs Department updates | Operate two separate change-control deadlines: public platform details updated within 48 hours; Department portal updates within 7 days for outlet and material firm-detail changes under the Directive. Internal targets are faster. | Counsel/Department confirms scope of portal updates and treatment of unusual changes. | Register/update process and named owner required before registration/launch. |
 
 **No LTI is represented as legally closed by this design pack.** The purpose is to remove avoidable design ambiguity, define safe controls, and make the remaining professional questions precise.
@@ -171,7 +171,11 @@ A supplier, importer or courier agreement can allocate commercial recourse betwe
 - Do not direct customers to resolve statutory claims only with a supplier, importer or courier.
 - Supplier/importer/courier recourse is handled internally under separate contracts and evidence.
 
-### Importer model — choose one lawful documented chain
+### Approved dispatch direction and unresolved legal import chain
+
+**Business Owner's current operating direction:** NollyJolly will instruct suppliers in China and India to dispatch goods through a Nepal-authorized import freight company selected/approved by the business. This specifies the intended route for shipping goods into Nepal; it does not establish who is legally the importer of record, who makes the customs declaration, whether the freight company acts as agent or principal, when title transfers, or which entity issues the sale/invoice documents. The freight company's authorization and product/category scope must be checked directly with the relevant Nepal authority/adviser.
+
+**The following legal structures remain alternatives for professional review, not decisions already made:**
 
 **Model A: Third party is importer-of-record and sells to NollyJolly**
 - The importer is named in the legally required customs/import documents.
@@ -185,7 +189,7 @@ A supplier, importer or courier agreement can allocate commercial recourse betwe
 - Customs declaration, duties/taxes and import evidence identify the correct principal and are supplied to NollyJolly.
 - Fees and disbursements are invoiced separately and reconciled.
 
-Do not accept an informal hybrid described only as “the forwarder clears under its own name and invoices NollyJolly” until Nepal customs counsel/accountant confirms whether it is a genuine resale/title-transfer chain and whether the product category permits it.
+Do not assume that routing supplier shipments through the selected freight company means it may clear goods under its own name and invoice NollyJolly. Counsel/customs/accountant must determine whether the actual documents establish a lawful agency, freight-forwarding, importer-of-record or resale/title-transfer arrangement for each sourcing route and product category.
 
 ### Contract minimums
 
@@ -193,7 +197,7 @@ Supplier/importer agreements should cover product identity/origin, authenticity,
 
 Courier agreements should cover custody, proof of delivery, COD collection authority, customer receipt, remittance timetable, statements, lost/damaged goods, failed delivery, complaints, evidence access, insurance, liability, data confidentiality, incident notification and termination/transition.
 
-**Professional question:** Which importer model is lawful for the intended supplier/forwarder arrangement and each product category, what documents establish title and customs compliance, and which contract clauses are needed without limiting consumer rights?
+**Professional question:** For supplier-directed shipments from China and India through a Nepal-authorized import freight company, what exact authorization, importer-of-record/customs-declarant structure, title-transfer point, supplier/freight-company invoice chain, tax/customs documents and contracts are lawful for each product category, and how are NollyJolly's customer-facing seller obligations preserved?
 
 ## 7. LTI-006 — Separate website and Department portal update deadlines
 
@@ -226,7 +230,7 @@ Before any affected module is implemented, obtain and file:
 
 1. **Nepal lawyer:** written answers for LTI-001, LTI-002, LTI-003, LTI-005 and LTI-006, identifying assumptions, statutes/directive versions, limits and recommended contract/policy language.
 2. **Nepal accountant/tax adviser:** written answers for LTI-001 and LTI-004, including COD accounting entries, invoice types, tax/VAT treatment, e-invoice authority, credit-note/refund mechanics and record retention.
-3. **Customs adviser/importer:** written confirmation of Model A or Model B for each planned sourcing route and product category, plus sample document set.
+3. **Customs adviser/importer:** written confirmation of the lawful role of the Nepal-authorized import freight company for each planned sourcing route and product category, plus sample supplier, freight, customs, tax and title documents.
 4. **Courier candidate:** written COD authority, collection receipt example, API/statement sample, remittance SLA, variance process, liability and data handling.
 5. **Auth/cloud provider:** current written technical evidence for passwordless/OTP handling, authentication identifiers, encryption at rest, backups, region, subprocessors and support access.
 6. **Business Owner:** approve the selected options and any controlled amendments to Phase 3 documents.
@@ -252,3 +256,8 @@ For every professional response, record the adviser's name/capacity, date, quest
 - [Supabase Auth password-based authentication — current official documentation](https://supabase.com/docs/guides/auth/passwords)
 
 **Final status:** The technical ambiguity is narrowed into concrete proposals and controls. LTI-001, LTI-002, LTI-004 and LTI-005 still require written legal/accounting/customs/provider confirmation before affected implementation. LTI-003 and LTI-006 have conservative proposed operational controls, but their statutory counting/scope still require Nepal counsel or Department confirmation. No legal or external issue is claimed closed.
+
+
+## Future conditional seller-facility legal and settlement gate
+
+The current approved launch scope remains a single-vendor store. The Business Owner has clarified a future facility for Nepal-registered retail businesses and local suppliers to apply as sellers, subject to verification of identity, business registration, PAN, VAT where applicable and other required documents. This facility remains disabled at launch. If legally authorised and explicitly activated, sellers propose products and prices for NollyJolly approval; customers pay through NollyJolly's authorised checkout; NollyJolly deducts a disclosed, agreed commission and legally permissible adjustments; and net seller amounts are paid to verified seller bank accounts after fulfilment, delivery, returns/refunds, disputes and reconciliation controls. This may constitute a regulated marketplace/intermediary model. Before activation, obtain written Nepal legal/tax/accounting advice and provider/bank approval covering legal classification, government registration/listing/permissions, seller contracts, customer disclosures, custody/settlement of seller funds, tax/invoices, refunds/chargebacks, privacy, consumer protection, product responsibility and logistics. No commission rate, fee basis or payout schedule is approved. Existing single-vendor merchant accounts are not presumed sufficient. This future plan does not alter current LTI-005 importer/title questions or close any existing LTI item.
