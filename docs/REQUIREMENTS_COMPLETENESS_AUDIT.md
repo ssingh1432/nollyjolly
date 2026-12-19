@@ -170,3 +170,8 @@ Primary sources included:
 - `docs/operations/RESPONSIBILITY_MATRIX.md`, `RUNBOOK.md`, `PROVIDER_DUE_DILIGENCE.md`, `BACKUP_RESTORE.md`, `INCIDENT_RESPONSE.md`, `RELEASE_READINESS.md`
 - `docs/testing/TEST_STRATEGY.md`
 
+
+
+## 8. Subsequent Business Owner instruction — import dispatch route
+
+After the initial PR #13 review baseline, the Business Owner clarified the intended operating route: NollyJolly will instruct suppliers in China and India to dispatch goods through a Nepal-authorized import freight company. This clarifies the intended shipping route but does **not** close the BIZ-004 or LTI-005 finding. The freight company's current authorization, legal role, importer-of-record/customs-declarant status, title-transfer point, invoice/tax chain, product-category authority and contracts still require qualified Nepal review. The earlier Model A/Model B alternatives remain legal structures for professional assessment, not a selected legal conclusion.
