@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. Stage 5 was reviewed and approved by the Business Owner and merged through PR #7. Stage 6's LTI-001 to LTI-006 technical resolution proposal was reviewed and merged through PR #9. The post-PR #9 project-status correction was reviewed and merged through PR #10. PR #11's initial system-wide requirements traceability and repository-navigation pass is merged. PR #13's initial row-by-row documentary review of all 39 requirement rows is merged, and PR #14's owner/team/payment alignment, PR #15's terminology/role/LTI-007 alignment and PR #16's cross-document corrections are merged and recorded in [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md). The wider audit after PR #16 is now underway. Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
+**Status:** In progress. The wider Stage 6 cross-document audit is continuing after PR #17 was merged. The current controlled workstream reconciles workflow state inventories, transition tables, data-dictionary constraints, API projections and acceptance tests. This is a documentation-only consistency correction; it does not amend approved business/legal decisions or close external evidence gates. Remaining cross-document reconciliation, external legal/accounting/customs/provider confirmations and any controlled Phase 3 design amendments remain pending. Final approval of the complete documentation programme has not yet been given.
 
-**Last audited commit:** PR #16 merge commit `a6af247128315a16ab7c4bef7a18d4d59e0626d5` (19 December 2026); the repository contained 41 Markdown documents at that audit. Later documentation-only merges do not change this recorded baseline until re-audited. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Last audited commit:** PR #17 merge commit `0a21c3a2994ac7c44520d5816e0912d637f0399d` (19 December 2026). This Stage 6 follow-up records the specific workflow/API/data-dictionary/test reconciliation in this PR; it is not a claim that the entire repository has received a fresh final audit. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -14,7 +14,7 @@ The documentation-first restriction remains in force. No application code, SQL m
 
 The audit covers the canonical business, architecture, database/backend, API, security, privacy, compliance, operations, deployment, testing and release documents, together with the root navigation and controlling project instructions.
 
-The repository contained 41 Markdown documents at the last audited PR #15 commit; PR #14 and PR #15 changed existing documents and did not add Markdown files. The earlier PR #11 content-level link and heading checks covered 39 of 40 documents; the very large preserved historical source `docs/database/PHASE_3_DECISION_HISTORY.md` was excluded from that automated content scan. PR #13 added `docs/REQUIREMENTS_COMPLETENESS_AUDIT.md`, bringing the repository to 41 Markdown documents. PR #13's row-by-row documentary review is recorded, but the earlier link scan is not represented as a fresh scan of all 41 documents. The system-wide review covers these document groups:
+The repository contained 41 Markdown documents at the PR #17 merge baseline. Historical navigation and content-scan limitations remain as recorded below; this focused PR does not claim a fresh repository-wide link scan. The system-wide review covers these document groups:
 
 - Root project controls: README, master prompt, master plan, decision register, architecture summary, deployment and security.
 - Phase 1 and 2: business discovery and approved architecture.
@@ -74,7 +74,7 @@ The repository contained 41 Markdown documents at the last audited PR #15 commit
 - [x] PR #9 merge status and LTI proposal checklist were reconciled; PR #10 removed the duplicate LTI checklist from the Stage 6 audit and aligned project-control documents.
 - [x] PR #10 was merged to `main`; its project-status corrections are included in the current history.
 - [x] PR #11 was merged to `main`; its original navigation/traceability baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
-- [x] PR #13 was merged to `main` (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`); PR #14 was merged at `3b65c7358bb2efb6996c2077ab44d2278f9fd710`; PR #16 is the last audited commit (`a6af247128315a16ab7c4bef7a18d4d59e0626d5`).
+- [x] PR #13 was merged to `main` (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`); PR #14 was merged at `3b65c7358bb2efb6996c2077ab44d2278f9fd710`; PR #17 was merged at `0a21c3a2994ac7c44520d5816e0912d637f0399d`.
 - [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files were content-checked at the PR #11 baseline (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references were checked; zero broken internal links. PR #13 subsequently added one Markdown document, bringing the current count to 41. A fresh full link/navigation scan remains required after the current documentation reconciliation. External links were not tested for live availability.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
 - [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
@@ -117,6 +117,22 @@ The intended distinction is between:
 5. reconciliation variance.
 
 The legal/accounting interpretation and controlled design amendment are still required. Do not silently edit the approved data dictionary, workflow or API contract and do not implement the affected COD state mapping until the amendment is approved.
+
+## 5B. Workflow state, database and API reconciliation (current Stage 6 workstream)
+
+The focused audit identified and corrected the following documentary inconsistencies without changing the approved Phase 3 business baseline:
+
+- [x] Added the missing `remitted_pending_receipt` payment projection to the workflow's canonical list; distinguished it from `collected_pending_remittance`.
+- [x] Made the workflow payment allow-list, `orders.payment_status` data-dictionary CHECK and API response contract use the same values.
+- [x] Added the return-request `cancelled` state to the state inventory and defined its limited pre-collection use and terminal behaviour.
+- [x] Added explicit shipment transitions for `dispatch_failed` and `under_review`, including evidence-backed exits and terminal-state definitions.
+- [x] Reconciled the return and shipment state definitions with their data-dictionary constraints.
+- [x] Added acceptance scenarios for state-inventory parity, every allowed/forbidden transition, terminal immutability, duplicate/out-of-order events and concurrency.
+- [x] Preserved LTI-001 as open. The approved Phase 3 COD projection and completion baseline remains unchanged and implementation-blocked pending written legal/accounting advice and explicit Business Owner approval of a coordinated amendment.
+- [ ] Re-run full-repository state/enum/API/permission/test parity after subsequent audit areas and changes.
+- [ ] Complete a fresh repository-wide internal-link and stale-status scan before Stage 6 final approval.
+
+This work resolves the identified documentation mismatches; it does not resolve LTI-001's external legal/accounting question, authorise COD implementation, or close broader Stage 6 findings.
 
 ## 5A. LTI resolution proposal prepared and merged
 
