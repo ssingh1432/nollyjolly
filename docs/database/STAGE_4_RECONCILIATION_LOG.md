@@ -11,7 +11,7 @@
 - The old branch was previously verified as 247 commits ahead and 44 behind the main baseline.
 - Main already contained later and more complete versions of several documents in the old PR change set, including API contract sections 13–14, the core domain ERD and the table-by-table RLS appendix.
 - The clean working branch `docs/phase-3-database-backend-reconciled` was created from current main and is the only branch used for this reconciliation.
-- PR #4 must not be merged to clear the conflict warning. It is historical input only. No merge to main has been performed.
+- PR #4 is closed and superseded by PR #5. Do not reopen the old branch; it remains historical input only and was not merged to `main`.
 
 ## 2. Canonical documents reconciled
 
