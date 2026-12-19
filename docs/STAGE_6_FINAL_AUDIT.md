@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. The wider Stage 6 cross-document audit continues after PR #19 was merged. Audit Area 1 reconciled workflow states/data/API projections; Audit Area 2 reconciled API permissions with human approval authority; Audit Area 3 is adding requirement-to-test traceability (F-20). These are focused documentation-only passes, not implementation verification or final programme approval. External evidence gates and remaining cross-document reconciliation remain open.
+**Status:** In progress. PR #20 completed the focused requirement-to-test traceability pass (Audit Area 3); PR #21 added the separate brand identity guidelines. Stage 6 now continues with Audit Area 4: privacy, data governance, retention and customer data rights. Audit Areas 1–3 are focused documentary passes, not implementation verification or final programme approval. Area 4 records remaining API/data-model detail and external evidence gaps without changing approved Phase 3 design. External evidence gates and the final repository-wide reconciliation remain open.
 
-**Latest merged baseline:** PR #19 merge commit `cf59b1cd0839a763e18457f72afff60dfdcfdc7f` (19 December 2026). PR #18 completed the focused workflow-state/API/data-dictionary/test reconciliation; PR #19 completed the focused API-permission/human-authority reconciliation. The current follow-up records Audit Area 3 (requirement-to-test traceability). None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Latest merged baseline:** PR #21 merge commit `c616aea1e88ee83d19c9aec91e11aa1547cc4d14` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability, with F-20 still open); PR #21 added the separate brand identity guidelines. The current focused pass is Audit Area 4 (privacy, retention and customer data rights). None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -30,7 +30,7 @@ The repository contained 41 Markdown documents at the PR #17 merge baseline. His
 - [x] PR #8 is closed and merged; Stage 6 audit correction merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] PR #9 is closed and merged; LTI-001 to LTI-006 proposed resolution pack merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
 - [x] PR #10 is closed and merged; project-status and Stage 6 correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`.
-- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #19 is the latest merged audit correction baseline (`cf59b1cd0839a763e18457f72afff60dfdcfdc7f`); focused follow-ups do not claim a fresh full-repository audit.
+- [x] PR #11 is closed and merged; initial system-wide traceability audit and central requirements matrix merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a` is the historical navigation baseline. PR #20 completed Audit Area 3 (`e1282bece2cca97c18f62dc934a26f8bf4abe5a7`); PR #21 is the latest merged repository baseline (`c616aea1e88ee83d19c9aec91e11aa1547cc4d14`). Focused follow-ups do not claim a fresh full-repository audit.
 - [x] Stage 5 is recorded as reviewed, approved and merged as a documentation milestone.
 - [x] Phase 1 business discovery, Phase 2 architecture and Phase 3 database/backend design remain recorded as approved.
 - [x] DB-007 (RLS design) and DB-008 (API/workflow design) are recorded as approved design specifications; implementation tests remain future work.
@@ -181,6 +181,40 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - [ ] Execute the test cases against implementation and retain release-specific actual results/evidence; no test has been run by this documentation pass.
 
 **Disposition:** F-20 remains open. This area establishes a stable planned test-ID foundation but does not claim complete release-level coverage, measurable non-functional criteria, implementation verification or Business Owner acceptance. F-12 remains open and is not being closed in this workstream.
+
+## 5E. Privacy, retention and customer data rights (Stage 6 Audit Area 4)
+
+**Baseline:** `main` after PR #21 merge (`c616aea1e88ee83d19c9aec91e11aa1547cc4d14`). This is a focused documentation-only reconciliation of Data Governance, Retention, the Phase 3 data dictionary, API Contracts, the Requirements Traceability Matrix, the Requirement-to-Test Register, provider due diligence, incident response and backup/restore. It is not a legal opinion, implementation test or approval of a new Phase 3 design.
+
+### Reconciliation results
+
+- [x] Confirmed that the Data Governance design and Retention Schedule consistently distinguish optional profile/marketing data from transaction, invoice, grievance, payment, audit and other records that may need longer statutory or legal retention.
+- [x] Confirmed that the proposed five-year minimum is limited to the Directive-covered transaction, invoice, consumer grievance/resolution and Department inspection/supervision categories; exact start events, scope and any longer tax/accounting/customs periods remain for qualified confirmation.
+- [x] Confirmed that the 30-day daily-backup target is a recovery-copy target, not a substitute for longer statutory record archives. The retention and backup documents require restore-time reapplication of deletion and legal-hold state.
+- [x] Confirmed that formal legal holds require an authorised human and cannot be silently overridden by automated deletion.
+- [x] Confirmed that the two-person launch authority model remains Business Owner for business/privacy decisions and Developer / Technical Lead for approved technical execution and evidence. No separate support, privacy or data-protection staff role is assumed.
+- [x] Clarified the Data Governance request catalogue to include export/copy and objection/other requests where applicable, matching the request types already named in the data dictionary without asserting an unconfirmed statutory entitlement.
+- [x] Confirmed that provider due diligence and Data Governance both require evidence of processing locations, subprocessors, contractual safeguards, retention, deletion and breach assistance before production data is shared.
+- [x] Confirmed that the Incident Response Plan records the Directive's transaction-stop/public-information issue but correctly leaves triggering scope, channel, content, timing and recovery/resumption criteria for written legal confirmation.
+
+### Remaining design and evidence gaps
+
+1. **Customer-rights API gap:** API Contracts do not define dedicated access, correction, export, objection, deactivation or deletion request endpoints. The existing support-case endpoint is not a substitute for a controlled data-rights workflow.
+2. **Data-subject request record is only a logical anchor:** the current `data_subject_requests` dictionary entry identifies the customer/guest reference, request type, status and basic timestamps/decision reason. It does not yet specify the full request scope, identity-verification evidence reference, authorised decision actor, response/communication evidence, affected systems/providers or processor-propagation outcome. Do not invent these fields or silently amend the approved Phase 3 design; define and approve any required expansion through controlled change control before implementation.
+3. **Retention policy is not approved:** the five-year category scope/start event, support-ticket versus formal-grievance boundary, account/profile deletion exceptions, log/consent/telemetry periods and backup/provider deletion propagation remain open.
+4. **External privacy and provider evidence is absent:** registered controller identity, Nepal legal interpretation, cross-border safeguards, actual provider regions/subprocessors/contracts and provider deletion/breach commitments remain unverified.
+5. **Incident notification and suspension procedure is conditional:** counsel must confirm the legal trigger, affected transaction scope, customer/public notice channel and content, timing, authority contact and safe-resumption criteria before launch.
+
+### Test and finding disposition
+
+- `NJ-BIZ-020-01` remains blocked pending PRIV-001 review and a detailed customer-rights API/design decision.
+- `NJ-BIZ-020-02` remains blocked pending approved retention/legal-hold rules and provider/backup propagation evidence.
+- `NJ-PRIV-001-01` and `NJ-PRIV-001-02` remain blocked pending legal and provider evidence.
+- F-20 remains open; this pass does not convert planned tests into executed evidence.
+- F-12 remains open and deliberately outside this area.
+- LTI-002 and other legal/provider issues remain open. No existing finding or external evidence gate is closed by this pass.
+
+**Disposition:** Audit Area 4's documentary comparison is complete. The identified gaps are recorded, not silently resolved. No approved Phase 3 schema/API design is amended, no legal interpretation is asserted, and no implementation or test execution is authorised.
 
 ## 6. Final approval criteria
 

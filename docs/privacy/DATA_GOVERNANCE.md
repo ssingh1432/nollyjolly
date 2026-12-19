@@ -102,24 +102,27 @@ Account closure must not silently delete order, invoice, payment, refund, compla
 
 ## 8. Customer data request workflow
 
-Support must be able to register, authenticate and track requests to:
-- Access account/profile information.
-- Correct contact or address details.
+The launch request-handling function is accountable to the Business Owner; this does not assume a separate support or privacy staff role. The process must be able to register, authenticate and track requests to:
+- Access or obtain a copy/export of account and personal information where applicable.
+- Correct personal information, including contact or address details.
 - Change language and communication preferences.
 - Withdraw optional marketing consent.
 - Deactivate an account or identity source.
 - Request deletion where legally available.
 - Raise a privacy complaint.
+- Submit an objection or another data-handling request where applicable under confirmed law.
 
 Workflow:
-1. Register request with a reference and timestamp.
+1. Register the request with a reference, received timestamp and request type.
 2. Verify requester identity proportionately; do not ask for excessive identity documents.
-3. Identify systems, providers and record categories involved.
+3. Record the requested scope and identify relevant systems, providers and record categories.
 4. Check legal retention, accounting, dispute and legal-hold exceptions.
-5. Approve the response through an authorised human.
-6. Complete access/correction/deactivation/deletion or explain the lawful limitation.
-7. Record what changed, what was retained, why and when.
-8. Close the request and communicate the outcome.
+5. Obtain the authorised human decision and record its reason; the Developer / Technical Lead may prepare technical evidence but does not approve the business/legal outcome.
+6. Complete only the approved access/correction/export/deactivation/deletion action, or explain the lawful limitation. Do not expose records belonging to another person.
+7. Record what changed, what was retained, why, who approved it, when it was completed and any required provider/processor follow-up.
+8. Close the request and communicate the outcome through an appropriate channel.
+
+The existing `data_subject_requests` dictionary entry is a minimal logical record, not a complete request-evidence model or API contract. Dedicated customer-rights API routes and any additional evidence fields remain to be specified and approved through controlled change control before implementation.
 
 Response deadlines and exact rights must be confirmed by Nepal counsel; do not invent a statutory deadline.
 
