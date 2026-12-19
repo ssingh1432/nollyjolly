@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). Stage 6 now continues with Audit Area 6: launch-scope and future marketplace-seller boundary reconciliation. Audit Areas 1–6 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary). Stage 6 now continues with Audit Area 7: release evidence, quality gates and final acceptance governance. Audit Areas 1–7 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
 
-**Latest merged baseline:** PR #23 merge commit `cc01bbf58c4051d45ac09346010474e634d06084` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the separate brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). The current focused pass is Audit Area 6 (launch-scope and future marketplace-seller boundary reconciliation). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Latest merged baseline:** PR #24 merge commit `0dbfda311b52bbfa24607c4d0df0d2720ab1a409` (19 December 2026). PRs #18–#24 completed or documented Audit Areas 1–6 and the brand identity guidelines. The current focused pass is Audit Area 7 (release evidence, quality gates and final acceptance governance). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -280,6 +280,45 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - No implementation, onboarding, transaction, settlement or activation is authorised.
 
 **Disposition:** Audit Area 6's documentary comparison is complete. The launch/future boundary is consistent in the reviewed canonical documents. Remaining marketplace decisions and evidence gates are explicitly preserved. A minor architecture wording typo is corrected in this PR. No approved Phase 1–3 decision or schema/API design is changed.
+
+## 5H. Release evidence, quality gates and final acceptance governance (Stage 6 Audit Area 7)
+
+**Baseline:** `main` after PR #24 merge (`0dbfda311b52bbfa24607c4d0df0d2720ab1a409`). This focused comparison covers Release Readiness, Test Strategy, Requirement-to-Test Traceability, Requirements Traceability Matrix, Requirements Completeness Audit, incident/recovery controls and this Stage 6 record. It reviews documentary readiness only; there is no application, release candidate, configured production environment or executed test evidence.
+
+### Reconciliation results
+
+- [x] Confirmed that Release Readiness separates legal/business readiness, product/customer readiness, security/privacy, technical operations, quality evidence, formal approval and rollback.
+- [x] Confirmed that Test Strategy explicitly states no application exists and no tests have been executed; planned test IDs and scenarios are not execution evidence.
+- [x] Confirmed that release approval requires a specific release/commit, environment, retained test evidence, legal/accounting and provider approvals where applicable, security review, operational acceptance, rollback ownership and explicit Business Owner GO/NO-GO.
+- [x] Confirmed that a green CI result or successful deployment cannot independently establish legal readiness, business acceptance or public-launch authority.
+- [x] Confirmed that unresolved critical/high defects, provider limitations, external legal evidence, F-12 permission decisions and F-20 quality/coverage gaps must not be silently treated as accepted.
+- [x] Confirmed that marketplace-seller future scenarios remain disabled at launch and cannot be used as evidence of launch capability or approval.
+
+### Remaining acceptance and evidence gaps
+
+1. **No release-specific evidence record exists:** no candidate identifier, environment, executed test results, defect disposition, provider sandbox evidence, security report, recovery exercise or signed operational acceptance is available.
+2. **No operational sign-off can yet be recorded:** the two-person operating model and exact role/availability/deputy arrangements still need owner confirmation; no additional internal operator is assumed.
+3. **F-20 remains open:** measurable non-functional criteria, complete release-level coverage, Business Owner review and actual execution evidence remain outstanding.
+4. **F-12 remains open:** exact permission bundles, grants, scopes, thresholds, delegation and emergency access are not finalised; release approval cannot bypass these controls.
+5. **External gates remain open:** legal/accounting, merchant/provider, courier, product/import, privacy and government evidence must be recorded against the actual release scope.
+6. **Approval-record completeness is a template, not a completed approval:** blank fields and unchecked checklist items must remain blank until supported by dated, attributable evidence.
+
+### Required release evidence discipline
+
+- Maintain a release-specific evidence index linking commit/build, environment, test IDs and results, defects/waivers, provider evidence, security and recovery results, approvals and rollback plan.
+- Record each exception with severity, impact, accountable owner, mitigation, expiry/review date and explicit Business Owner acceptance where acceptance is permitted.
+- Do not waive a legal prohibition, missing provider authorisation, unresolved critical/high defect or required permission control through a generic risk-acceptance entry.
+- Keep staging approval, production authorisation, pilot entry and broader launch expansion as distinct decisions.
+- Preserve evidence without exposing secrets or unnecessary customer personal data.
+
+### Finding disposition
+
+- F-12 remains deliberately open.
+- F-20 remains deliberately open.
+- LTI-001–LTI-007 and external evidence gates remain subject to their own evidence and approval requirements.
+- No release, staging deployment, production deployment, pilot, public launch or implementation is authorised by this audit.
+
+**Disposition:** Audit Area 7's documentary comparison is complete. Release and acceptance controls are consistently framed as future evidence gates, not completed approvals. No test is claimed as executed and no finding is closed.
 
 ## 6. Final approval criteria
 
