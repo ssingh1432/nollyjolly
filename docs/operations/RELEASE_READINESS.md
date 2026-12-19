@@ -145,3 +145,17 @@ These items are release gates. Stage 5 documentation approval does not waive the
 - [ ] Public platform 48-hour and Department portal seven-day change procedures assigned, tested and evidenced.
 
 See [LTI Resolution Design](../compliance/LTI_RESOLUTION_DESIGN.md). None of these items may be marked complete without written evidence and the required Business Owner approval.
+
+
+## 12. Future marketplace-seller activation gate — LTI-007 (disabled at launch)
+
+- [ ] Written Nepal legal advice identifies the activity's legal classification and every required government registration, e-commerce listing, licence, permit or authorisation; retain authority evidence.
+- [ ] Written tax/accounting advice confirms marketplace-seller invoicing, tax treatment, fund custody, reconciliation and financial reporting.
+- [ ] Payment provider and bank have approved in writing the exact customer collection, custody, refunds/chargebacks, reserves/holds and net marketplace-seller payout flow; single-vendor merchant approval is not sufficient evidence.
+- [ ] Marketplace-seller eligibility, identity/business/PAN/VAT verification, authorised representative, verified bank account, seller agreement, customer disclosures, privacy/data sharing, product compliance and fulfilment obligations are approved.
+- [ ] Business Owner has explicitly decided and documented all six open commercial/legal items: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; marketplace-seller payout schedule; refund, chargeback and reserve rules; and legal classification/required government authorisation.
+- [ ] A separate marketplace-seller workflow, data/schema, API, permission/RLS, privacy/retention, accounting, operations and acceptance-test design has been completed and approved; no Phase 3 single-vendor table is extended by assumption.
+- [ ] End-to-end sandbox and operational tests cover seller verification, listing/price approval, customer payment, commission/discount accounting, refunds/chargebacks/reserves, reconciliation, verified-bank payout, disputes, access isolation and immutable audit evidence.
+- [ ] Business Owner has separately authorised activation after every external evidence and design gate is closed.
+
+The future facility remains disabled at launch. These are future activation conditions, not evidence that legal authorisation, provider permission, implementation or testing exists. No marketplace-seller implementation or activation is authorised by this checklist.
