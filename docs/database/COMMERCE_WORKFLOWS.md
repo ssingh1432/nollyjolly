@@ -302,6 +302,8 @@ A delayed provider success after local expiry enters reconciliation/under_review
 | submitted_to_provider | succeeded, failed, under_review | Verified provider result |
 | under_review | succeeded, failed, cancelled | Reconciliation with provider evidence |
 | failed | none | Reconcile first; create a new controlled attempt if still eligible |
+| rejected | none | Terminal decision; appeal/reopen only through a separately authorised review event |
+| cancelled | none | Terminal cancellation; preserve approval and cancellation evidence |
 | succeeded | none | Immutable successful refund fact |
 
 ### 12.4 Return request state
