@@ -35,7 +35,7 @@ Do not put live secrets, private keys or production credentials into Git or ordi
 - Verify the actual Supabase plan's backup frequency, retention, PITR availability, restore method, region and pricing before selecting a production plan.
 - Use provider-managed backups plus an independent export/backup where technically and legally appropriate.
 - Backups must be encrypted in transit and at rest.
-- Restrict backup creation, read and deletion to named recovery roles.
+- Restrict backup creation, read and deletion to explicitly approved, named people and least-privilege scopes. At launch, these responsibilities must map to the Business Owner and Developer / Technical Lead in the Responsibility Matrix; do not infer a separate recovery team or grant blanket administrator access. Exact grants, emergency scope and approval/review workflow remain subject to F-12 and must be approved before implementation.
 - Keep at least one recovery copy outside the normal production account/credential blast radius where practical.
 - Preserve schema/migration version and timestamp with every backup.
 - Never assume a dashboard success badge proves recoverability.
@@ -114,7 +114,7 @@ At least annually and after major architecture changes:
 - Supabase plan and exact PITR/backup features, limits, retention and pricing.
 - Independent backup destination, encryption key ownership and immutable/versioned copy method.
 - R2 versioning/backup/export design and cost.
-- Backup operator and emergency recovery approvers.
+- Named backup operator and emergency recovery approval assignments within the two-person model; exact access grants, emergency scope and compensating review remain subject to F-12 and owner approval.
 - Actual RPO/RTO achievable after a timed end-to-end exercise.
 - Longer retention periods required by tax, customs, employment, warranty or litigation rules.
 
