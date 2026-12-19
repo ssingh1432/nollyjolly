@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation). Audit Area 11 is the current Phase 1 business-baseline consistency and evidence-gap review. Audit Areas 1–8 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation); PR #29 completed Audit Area 11 (Phase 1 business-baseline consistency and evidence-gap review). Audit Area 12 is the current proposed repository-wide Markdown file-target navigation and controlling-status reconciliation. F-12 and F-20 remain deliberately open; LTI-001–LTI–007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #28 merge commit `36aad062a008a9d8fc17f991aa29f264b97f150d` (19 December 2026). PRs #18–#28 completed or documented Stage 6 Audit Areas 1–10 and the brand identity guidelines. The current focused pass is Audit Area 11 (Phase 1 business-baseline consistency and remaining business, UX and ownership evidence gaps). F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #29 merge commit `95896041bd46d95e630527b19a36feb0591cbbfd` (19 December 2026). Audit Areas 1–11 are completed focused documentary passes, not final programme approval. The current Area 12 change set records a fresh scan of 43 Markdown files and 403 relative Markdown file-target links, with zero missing targets; heading-anchor and external-URL availability checks are outside this pass. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -75,7 +75,7 @@ The repository contained 41 Markdown documents at the PR #17 merge baseline. His
 - [x] PR #10 was merged to `main`; its project-status corrections are included in the current history.
 - [x] PR #11 was merged to `main`; its original navigation/traceability baseline is `ee30c431b4e54b7a24616354f2e54e5048ad686a`.
 - [x] PR #13 was merged to `main` (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`); PR #14 was merged at `3b65c7358bb2efb6996c2077ab44d2278f9fd710`; PR #17 was merged at `0a21c3a2994ac7c44520d5816e0912d637f0399d`.
-- [x] Repository-wide Markdown navigation scan: 39 of 40 Markdown files were content-checked at the PR #11 baseline (historical `PHASE_3_DECISION_HISTORY.md` excluded from automated content scan); 370 Markdown link references were checked; zero broken internal links. PR #13 subsequently added one Markdown document, bringing the current count to 41. A fresh full link/navigation scan remains required after the current documentation reconciliation. External links were not tested for live availability.
+- [x] Historical PR #11 navigation scan: 39 of 40 Markdown files were content-checked; 370 Markdown link references were checked; zero broken internal links. This remains a historical baseline only. The fresh 43-document file-target scan is recorded in Audit Area 12 (§5M); neither scan verifies external URL availability or all heading anchors.
 - [x] Duplicate LTI operational sections removed from `NEPAL_CHECKLIST.md`, `RUNBOOK.md` and `RELEASE_READINESS.md`; duplicate Stage 5 reconciliation section numbering corrected.
 - [x] Rechecked Phase 3 structural parity: 93/93 data-dictionary table names match the schema catalogue and 93/93 have RLS assignments; DB-001 through DB-230 all exist in the historical decision record.
 - [x] Added the central [Project Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) and linked it from README, master prompt, decision register and Phase 3 design index.
@@ -434,6 +434,35 @@ This pass verifies register-level consistency and historical row-count provenanc
 5. No tests were executed. No code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were changed.
 
 **Disposition:** Audit Area 11's business-baseline consistency review is complete. The listed evidence gaps remain open and must be handled through controlled follow-up, owner decisions and evidence-backed updates. Stage 6 remains in progress; final approval and implementation authority remain withheld.
+
+## 5M. Repository-wide Markdown navigation and controlling-status reconciliation — Stage 6 Audit Area 12
+
+**Baseline:** PR #29 merge commit `95896041bd46d95e630527b19a36feb0591cbbfd` (19 December 2026). This focused pass establishes a fresh repository file-target navigation baseline and reconciles the current status in the controlling project documents. It is not final Stage 6 approval or a full content re-review of every requirement.
+
+### Repository inventory and link-target results
+
+- Enumerated the recursive `main` Git tree and identified **43 Markdown files** across the root and `docs/` hierarchy.
+- Retrieved and inspected all 43 Markdown files from `main` for inline Markdown links with relative file targets.
+- Checked **403 relative Markdown file-target links** against the repository tree, normalising relative `.` and `..` path segments.
+- **Result: zero missing internal file targets** across the checked links.
+- The historical PR #11 result (39 of 40 files content-checked and 370 links) remains a historical measurement and is not substituted for this current scan.
+
+### Controlling-status reconciliation
+
+- Updated README, Master Delivery and Documentation Plan, Master Project Prompt and this Stage 6 audit to identify PR #29 as the latest merged baseline and Audit Area 12 as the current proposed pass.
+- Recorded Audit Areas 1–11 as completed focused documentary passes only; Stage 6 and final Business Owner approval remain in progress.
+- Preserved the distinction between the PR #16 / 41-document baseline and the fresh 43-document scan. Historical measurements are not represented as current.
+- Preserved the approved Phase 1–3 decisions and all recorded open finding/evidence statuses.
+
+### Scope limits and protected status
+
+1. This scan checks inline Markdown relative file targets against the current Git tree. It does not validate heading-anchor fragments, external URL availability, rendered navigation, HTML links, or the semantic correctness/completeness of linked document content.
+2. A valid file target does not prove that the linked content is current, approved or complete. No requirement finding is closed by link validation.
+3. F-01–F-21 remain open as recorded. F-12 and F-20 remain deliberately open; no finding is closed, downgraded or reclassified.
+4. LTI-001–LTI-007 and external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional.
+5. No tests were executed. No code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were changed.
+
+**Disposition:** Audit Area 12's fresh file-target navigation scan and controlling-status reconciliation are complete in this proposed documentation change set. The 43-file / 403-link scan found zero missing internal file targets within its stated scope. Heading-anchor validation, external URL checks, full content review and final Stage 6 approval remain outstanding. F-12 and F-20 remain deliberately open; implementation authority remains withheld.
 
 ## 6. Final approval criteria
 
