@@ -2,7 +2,7 @@
 
 **Status:** Stage 6 working specification; test design only. No application, database implementation, test environment or executed test evidence exists.
 **Audit scope:** Stage 6 Audit Area 3 — requirement-to-test traceability (F-20; QA-001, QA-002 and QA-003).
-**Baseline:** `main` after PR #19 merge, commit `cf59b1cd0839a763e18457f72afff60dfdcfdc7f`.
+**Current Stage 6 review baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026). The original PR #19 test-register creation baseline is historical.
 **Authority:** This register assigns stable test identifiers and defines expected evidence. It does not approve unresolved business rules, set unapproved thresholds, close legal/provider gates, or authorise implementation.
 
 ## 1. How to use this register
@@ -39,7 +39,7 @@
 | BIZ-018 | NJ-BIZ-018-01, NJ-BIZ-018-02 | Metric lineage, export permission and privacy filtering; metric definitions/catalogue required. |
 | BIZ-019 | NJ-BIZ-019-01 | Future enterprise module isolation and release gating; not initial release scope absent approval. |
 | BIZ-020 | NJ-BIZ-020-01, NJ-BIZ-020-02 | Data-subject request workflow, identity verification, retention/legal hold; PRIV-001 external review and detailed API remain open. |
-| BIZ-FUTURE-SELLER | NJ-SELLER-01 through NJ-SELLER-05 | Disabled-at-launch negative checks; all activation tests blocked by LTI-007 and separate future design. |
+| BIZ-FUTURE-SELLER | NJ-SELLER-01, NJ-SELLER-02, NJ-SELLER-03, NJ-SELLER-04, NJ-SELLER-05 | Disabled-at-launch negative checks; all activation tests blocked by LTI-007 and separate future design. |
 | ARCH-001 | NJ-ARCH-001-01 | Architecture/provider compatibility and documented configuration evidence; provider selection/region/cost remain gates. |
 | ARCH-002 | NJ-ARCH-002-01, NJ-ARCH-002-02 | Environment isolation, secrets and controlled migration/release gates. |
 | SEC-001 | NJ-SEC-001-01, NJ-SEC-001-02 | RLS/grants/column allow-lists and direct-client negative tests. |
