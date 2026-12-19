@@ -39,10 +39,14 @@ The repository contains 41 Markdown documents at the post-PR #13 baseline. The e
 
 ### 3.2 Architecture and business baseline
 
-- [x] Nepal-focused, single-vendor retail scope is retained.
-- [x] Kathmandu Valley initial delivery coverage, NPR currency and Nepali/English/Hindi language direction are retained.
+- [x] Nepal-focused, sole-owner single-vendor retail scope is retained; no marketplace or third-party seller model is intended.
+- [x] Kathmandu Valley initial delivery coverage, NPR currency and English/Nepali/Hindi language direction are retained.
 - [x] Saved customer language preference takes priority over browser-language suggestion.
 - [x] Initial catalogue planning range remains approximately 100–300 SKUs, with approximately 200 as a working estimate.
+- [x] Initial business capital is recorded consistently as NPR 200,000; cash availability, classification and allocation remain to be confirmed.
+- [x] The two-person core team is Punam Kumari Chaudhary (Business Owner) and the developer; external advisers/providers are not core-team members.
+- [x] Payment-method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each; provider/bank QR capabilities and terms remain unverified.
+- [x] Chinese and Indian suppliers are to be instructed to dispatch through a Nepal-authorized import freight company; the legal importer-of-record, customs and title chain remains open.
 - [x] Approved technology direction remains Next.js/React/TypeScript, modular monolith, Supabase PostgreSQL/Auth, Cloudflare R2 and Cloudflare DNS/CDN/security.
 - [x] Hostinger KVM 2 remains a planning selection only, not purchased or activated; VPS region, price/renewal, backup terms and specifications require fresh verification before purchase.
 - [x] Caddy/Nginx remains an open deployment decision; no proxy has been selected or provisioned.
