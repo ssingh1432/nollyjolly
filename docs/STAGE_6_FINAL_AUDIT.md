@@ -93,7 +93,7 @@ The following remain explicitly open. They are not resolved by Stage 5 approval 
 | LTI-004 | Invoice/payment receipt timing for COD and cash | Accountant confirms invoice, receipt, tax and cash/COD mechanics |
 | LTI-005 | Seller responsibility where suppliers dispatch Chinese/Indian goods through a Nepal-authorized import freight company | Counsel/customs/accountant must confirm freight-company authority, importer-of-record/customs declarant, title, invoice, tax, permits and contracts; customer statutory rights must not be reduced |
 | LTI-006 | E-commerce listing and business/platform information update deadlines | Counsel confirms exact portal, timing and update procedure |
-| LTI-007 | Future owner-approved marketplace-seller facility, disabled at launch | Written legal classification and required government authorisation; legal/tax/accounting and provider/bank approval for the exact customer-collection and seller-settlement model; seller contracts and customer disclosures |
+| LTI-007 | Future owner-approved marketplace-seller facility, disabled at launch | Written legal classification and required government authorisation; legal/tax/accounting and provider/bank approval for the exact customer-collection and marketplace-seller settlement model; marketplace-seller agreements and customer disclosures |
 | EXT-001 | Business registration, tax/PAN/VAT and applicable statutory filings | Nepal lawyer/accountant and official registration evidence |
 | EXT-002 | Department e-commerce listing and required supporting documents | Current Department process and completed listing evidence |
 | EXT-003 | Importer-of-record, title transfer, customs, invoices and product-specific permits | Written legal/customs/accounting review and SKU-level evidence |
