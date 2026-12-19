@@ -6,7 +6,7 @@ This is the concise index of material business and architecture decisions. Canon
 
 | ID | Decision | Status / source |
 |---|---|---|
-| B-001 | NollyJolly launches as a Nepal-focused, sole-owner single-vendor retail store. A future verified-business seller facility is a conditional roadmap capability, disabled at launch and not activatable until legal authorisation, compliance readiness and explicit owner approval. | Approved launch scope and conditional future direction — [Business Discovery](docs/business/DISCOVERY.md) |
+| B-001 | NollyJolly launches as a Nepal-focused, sole-owner single-vendor retail store. The Business Owner has approved a future verified-business marketplace-seller facility as a conditional roadmap capability, disabled at launch and not activatable until legal authorisation, compliance readiness and explicit activation approval. | Approved launch scope and conditional future direction — [Business Discovery](docs/business/DISCOVERY.md) |
 | B-002 | Proposed legal owner is Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration in Kathmandu Metropolitan City is not yet completed | Approved planning baseline; registration and legal status must be verified |
 | B-003 | Initial delivery area is Kathmandu Valley: Kathmandu, Lalitpur and Bhaktapur | Approved planning baseline; courier coverage/rates remain unverified |
 | B-004 | Customer-facing languages are Nepali, English and Hindi; saved preference takes priority over browser detection | Approved |
