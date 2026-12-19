@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Last audited commit:** PR #16 merge commit `a6af247128315a16ab7c4bef7a18d4d59e0626d5` (19 December 2026; 41 Markdown documents). Later documentation-only merges do not change this recorded baseline until re-audited. PR #13 remains the historical 39-row completeness-audit baseline.  
+**Current Stage 6 baseline:** PR #19 merge commit `cf59b1cd0839a763e18457f72afff60dfdcfdc7f` (19 December 2026). The current focused pass adds requirement-to-test IDs and acceptance specifications; it does not represent implementation or executed test evidence. PR #13 remains the historical 39-row completeness-audit baseline.  
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -67,9 +67,15 @@ If two documents disagree, do not choose whichever is easiest to implement. Reco
 | OPS-001 | Named responsibility, dual control, escalation, daily/weekly/monthly operations and case evidence | [Responsibility Matrix](operations/RESPONSIBILITY_MATRIX.md); [Runbook](operations/RUNBOOK.md) | **Proposed operating model.** Owner must approve final role assignments and staffing. |
 | OPS-002 | Provider selection, due diligence, service failure, portability, exit and cost controls | [Provider Due Diligence](operations/PROVIDER_DUE_DILIGENCE.md); [Deployment](../DEPLOYMENT.md); [Architecture Design](architecture/ARCHITECTURE_DESIGN.md) | **Conditional.** Providers/plans are not all selected, contracted or verified. |
 | OPS-003 | Backup, restore, RPO/RTO, recovery exercises and data integrity | [Backup/Restore](operations/BACKUP_RESTORE.md); [Integration Design](database/INTEGRATIONS_STORAGE_TESTING.md); [Architecture Design](architecture/ARCHITECTURE_DESIGN.md) | **Design mapped.** Provider capabilities and restore drills remain unverified. |
-| QA-001 | Unit, integration, API, RLS, concurrency, webhook, end-to-end, accessibility, performance and recovery tests | [Test Strategy](testing/TEST_STRATEGY.md); [Integration Design](database/INTEGRATIONS_STORAGE_TESTING.md); [Release Readiness](operations/RELEASE_READINESS.md) | **Test plan only.** No application exists; no implementation tests have run. |
+| QA-001 | Unit, integration, API, RLS, concurrency, webhook, end-to-end, accessibility, performance and recovery tests | [Test Strategy](testing/TEST_STRATEGY.md); [Requirement-to-Test Traceability Register](testing/REQUIREMENT_TEST_TRACEABILITY.md); [Integration Design](database/INTEGRATIONS_STORAGE_TESTING.md); [Release Readiness](operations/RELEASE_READINESS.md) | **Test design with stable IDs added.** No application exists; no implementation tests have run. F-20 remains open pending owner review, non-functional measurement decisions and later execution evidence. |
 | QA-002 | WCAG 2.2 AA target, multilingual and mobile/slow-network usability | [Architecture Design](architecture/ARCHITECTURE_DESIGN.md); [Test Strategy](testing/TEST_STRATEGY.md) | **Target mapped.** Accessibility and device tests await implementation. |
 | QA-003 | Performance, capacity, monitoring, rate/cost controls and graceful degradation | [Architecture Design](architecture/ARCHITECTURE_DESIGN.md); [Threat Model](security/THREAT_MODEL.md); [Incident Response](operations/INCIDENT_RESPONSE.md) | **Target mapped.** No load test or live monitoring evidence exists. |
+
+## 3A. Stage 6 Audit Area 3 — requirement-to-test traceability
+
+The [Requirement-to-Test Traceability Register](testing/REQUIREMENT_TEST_TRACEABILITY.md) assigns stable test IDs across the business, architecture, security, privacy, operations, quality and LTI requirement catalogue. It records preconditions, expected outcomes, responsible internal role, evidence type and blocked dependencies. The Test Strategy remains the behavioural test catalogue; the new register is the requirement-level index.
+
+**Status:** Documentary traceability is materially improved, but F-20 remains open. No test has been executed. Exact route/permission cases depend on F-12; COD, grievance, invoice, import, privacy and future marketplace cases remain blocked by their named external decisions. QA-002/QA-003 measurement populations, device matrix, percentiles, traffic and rate/cost limits still require explicit approval.
 
 ## 4. Nepal legal-to-technical impact traceability
 
