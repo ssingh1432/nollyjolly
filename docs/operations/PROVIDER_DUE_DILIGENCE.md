@@ -72,7 +72,7 @@ Before purchase or connection:
 | Security / recovery evidence | Documents and test results |
 | Pricing | Setup, recurring, transaction, overage, renewal and exit |
 | Contract owner | Business Owner |
-| Technical owner | Developer / Developer / Technical Lead |
+| Technical owner | Developer / Technical Lead |
 | Decision | Approved / conditional / rejected |
 | Conditions and risk owner | Explicit list |
 | Review date | Scheduled date |
