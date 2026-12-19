@@ -110,7 +110,7 @@ Use an independent order-level status, for example:
 - failed
 - under_review
 
-The exact set and mapping for each provider/method must be finalised after eSewa/Khalti/bank onboarding and COD courier verification.
+The exact set and mapping must be finalised after eSewa, Khalti, IME Pay, ConnectIPS and selected-bank onboarding and COD courier verification. The approved method scope is COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method. The QR flow for COD (if collection at delivery is intended) and the distinct QR flows offered by each digital provider/bank must be confirmed before the payment state/API contract is finalised.
 
 ### 3.4 COD lifecycle
 COD must distinguish:
