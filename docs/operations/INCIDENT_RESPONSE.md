@@ -73,7 +73,7 @@ Until that legal interpretation is recorded:
 - Preserve webhook inbox records and provider references.
 - Reconcile provider-side transaction status independently.
 - Prevent duplicate processing with idempotency controls.
-- Require finance/owner approval before manual corrections.
+- Require Business Owner approval before manual corrections.
 - Resume only after signature verification, event ordering, reconciliation and negative tests pass.
 
 ### 6.3 COD or financial discrepancy

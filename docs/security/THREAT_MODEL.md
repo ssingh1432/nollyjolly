@@ -3,7 +3,7 @@
 **Status:** Design document for review; not a security certification or evidence of implemented controls.  
 **Scope:** Planned NollyJolly web/PWA commerce platform, staff operations, integrations and supporting services.  
 **Version:** 0.1 — Stage 5 documentation.  
-**Owner:** Business Owner for risk acceptance; technical lead for control design and evidence.
+**Owner:** Business Owner for risk acceptance; Developer / Technical Lead for control design and evidence.
 
 ## 1. Security objectives
 
@@ -127,7 +127,7 @@ Assume:
 ## 7. Risk acceptance and ownership
 
 - Business Owner accepts residual business risk and approves any exception affecting customers, money, legal duties or privileged access.
-- Technical lead records threat, likelihood, impact, controls, evidence, owner and review date.
+- Developer / Technical Lead records threat, likelihood, impact, controls, evidence, owner and review date.
 - Critical/high risks affecting confidentiality, payment integrity, privileged access or data recovery block launch until fixed or explicitly accepted with qualified advice where relevant.
 - Risk acceptance must be written, scoped, time-limited and auditable. Silence is not approval.
 
