@@ -7,7 +7,7 @@ Custom-built, Nepal-focused, single-vendor e-commerce platform.
 ## Business baseline
 
 - Market: Nepal; initial delivery area Kathmandu Valley (Kathmandu, Lalitpur and Bhaktapur).
-- Business model: sole-owner, single-vendor retail store, not a marketplace and not a platform for third-party sellers.
+- Business model: single-vendor retail operation at launch; a future verified-business seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
 - Brand/domain: NollyJolly — `nollyjolly.com`.
 - Proposed legal owner: Punam Kumari Chaudhary; proposed sole-proprietorship/private-firm registration is not yet completed. The two-person core team is the Business Owner and the developer; external advisers/providers are not internal team members.
 - Import dispatch direction: Chinese and Indian suppliers will be instructed to dispatch goods through a Nepal-authorized import freight company; its legal role and the importer/title/customs chain remain subject to professional verification.
@@ -70,3 +70,8 @@ The detailed subject document is the source of truth. Short summaries elsewhere 
 - Do not invent legal requirements, provider features, costs, test results or implementation status.
 - No production database, live integration, infrastructure purchase, DNS change or deployment without explicit authorization.
 - No open-source license is granted unless the owner explicitly adds one.
+
+
+## Future seller capability (disabled at launch)
+
+NollyJolly launches as a single-vendor store. A future facility for verified Nepal-registered businesses is planned conditionally and remains disabled until required government registration/authorisation, legal and tax review, payment-provider approval, seller agreements and explicit Business Owner activation approval. If activated, sellers will propose products and prices for NollyJolly approval; customers will pay through NollyJolly's authorised checkout; NollyJolly will deduct an agreed, disclosed commission and permitted adjustments and settle the net amount to the seller's verified bank account under documented delivery, refund, dispute and reconciliation rules. No commission rate or payout schedule is approved yet. See the canonical future-state requirements in [Business Discovery](docs/business/DISCOVERY.md), [Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) and [LTI Resolution Design](docs/compliance/LTI_RESOLUTION_DESIGN.md).
