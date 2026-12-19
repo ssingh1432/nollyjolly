@@ -426,8 +426,8 @@ The permission names below are the canonical permission keys. Public endpoints a
 | POST /api/admin/purchase-orders/{id}/approve | procurement.po.approve; authorised human approver | Approval separation; step-up and immutable audit; send to supplier only after approval |
 | GET /api/admin/returns | returns.case.view; assigned case scope | Read returns queue with field filtering |
 | POST /api/admin/returns/{id}/decisions | returns.case.review; assigned reviewer and case scope | Atomic decision; policy/legal checks; audit; remedy execution is separate |
-| GET /api/admin/reconciliation | finance.reconciliation.view; finance scope | Read masked reconciliation evidence |
-| POST /api/admin/reconciliation/{id}/resolve | finance.reconciliation.resolve; authorised finance human | Atomic evidence-backed resolution; idempotency and immutable audit |
+| GET /api/admin/reconciliation | finance.reconciliation.view; Business Owner full scope; Developer / Technical Lead only masked technical diagnostics if expressly granted | Read masked reconciliation evidence; full financial detail is Business Owner-only at launch |
+| POST /api/admin/reconciliation/{id}/resolve | finance.reconciliation.resolve; Business Owner approval only | Atomic evidence-backed resolution; idempotency and immutable audit; Developer / Technical Lead may prepare evidence but cannot approve the financial resolution |
 | GET /api/admin/staff/permissions | staff.permission.view; owner/delegated security admin | Read permission assignments; never expose secrets |
 | POST /api/admin/staff/permissions | staff.permission.manage; owner/delegated security admin | Approval/step-up where required; atomic grant/revoke with expiry; immutable audit |
 | GET /api/admin/audit-events | security.audit.view; restricted security/owner scope | Bounded read; immutable records; redact sensitive snapshots by role |
