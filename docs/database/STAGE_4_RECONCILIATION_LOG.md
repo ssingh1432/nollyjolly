@@ -7,7 +7,7 @@
 
 ## 1. Branch and historical PR reconciliation
 
-- Historical PR #4 (`docs/phase-3-database-backend-design` → `main`) remains open and reports merge conflicts.
+- Historical PR #4 (`docs/phase-3-database-backend-design` → `main`) is closed and was not merged; PR #5 is the approved replacement.
 - The old branch was previously verified as 247 commits ahead and 44 behind the main baseline.
 - Main already contained later and more complete versions of several documents in the old PR change set, including API contract sections 13–14, the core domain ERD and the table-by-table RLS appendix.
 - The clean working branch `docs/phase-3-database-backend-reconciled` was created from current main and is the only branch used for this reconciliation.
@@ -158,4 +158,4 @@ No coding, application development, SQL, migration generation/application, Supab
 - Approved replacement PR: [#5 — Stage 4: Reconciled database and backend design](https://github.com/ssingh1432/nollyjolly/pull/5).
 - PR #5 was closed as merged on 18 December 2026. Merge commit: `29ee64bf80f81e96b67360bd8cfc9e596456feba`.
 - GitHub verification confirmed `main` points to the same merge commit.
-- Historical PR #4 remains open and conflicted. It was not merged and remains a separate historical branch; do not merge it.
+- Historical PR #4 is closed and was not merged. PR #5 is the approved replacement; do not reopen or merge the superseded PR #4 branch.
