@@ -156,14 +156,14 @@ Final documentation approval does not itself provide legal advice, satisfy regul
 - [x] Business Owner reviewed and merged PR #8 on 18 December 2026; merge commit `065da4cb4c4faf99689313282bacf856b23dac18`.
 - [x] Business Owner reviewed and merged PR #9 on 18 December 2026; merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`.
 - [x] Verified PR #11's historical merge commit `ee30c431b4e54b7a24616354f2e54e5048ad686a`, PR #13's requirements-audit merge commit `fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`, and PR #15's last-audited commit `688f01d3e9926b238c19c8fab358480fafc94262`.
-- [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for LTI-001 through LTI-007.
+- [x] Prepared `docs/compliance/LTI_RESOLUTION_DESIGN.md` with proposed technical/business dispositions and precise professional questions for the original LTI-001 through LTI-006 proposal; LTI-007 was added as a separate future marketplace-seller gate.
 - [x] Updated the legal impact register, Nepal checklist, runbook, release-readiness checklist and privacy design to point to the proposed controls.
 - [x] Preserved the approved Phase 3 data dictionary, workflow and API contracts unchanged pending written external advice and explicit Business Owner approval of any amendment.
 - [x] All six LTI issues are addressed by a proposed disposition; none is falsely marked legally closed.
 - [ ] Obtain written legal/accounting/customs/provider evidence and record the evidence sources, dates, scope and professional conclusions.
 - [ ] Obtain explicit Business Owner decisions on each affected design direction.
 - [ ] Submit and approve controlled Phase 3 amendments for affected design elements.
-- [x] Create the project-wide requirements-to-document traceability matrix, covering business requirements, architecture, functional modules, security/privacy, operations, testing and LTI-001 through LTI-006.
+- [x] Create the initial project-wide requirements-to-document traceability matrix, covering business requirements, architecture, functional modules, security/privacy, operations, testing and the original LTI-001 through LTI-006. The later LTI-007 requirement is now separately mapped in the current matrix.
 - [ ] Review each matrix row for release-level completeness and reconcile any remaining gaps across workflow, data, API, authorization, privacy, operations and tests.
 - [x] Complete the 39-document content-level link scan: 370 Markdown link references; zero broken internal links. Historical Phase 3 decision history was excluded from automated content parsing.
 - [x] Add the project-wide requirements traceability matrix and cross-link it from project-control documents.
