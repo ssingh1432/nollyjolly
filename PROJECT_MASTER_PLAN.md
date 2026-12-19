@@ -19,7 +19,7 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 
 | Phase | Subject | Documentation status | Implementation status |
 |---|---|---|---|
-| 1 | Business discovery and MVP scope | **Completed and approved** — canonical Phase 1 baseline exists | No application implementation authorised |
+| 1 | Business discovery and MVP scope | **Completed and approved** — canonical Phase 1 baseline exists; supplementary Phase 1 detail gaps remain explicitly tracked in Stage 6 and do not silently reopen the approved baseline | No application implementation authorised |
 | 2 | Architecture and technical design | **Completed and approved** — canonical architecture exists | No application implementation authorised |
 | 3 | Database and backend design | **Completed and approved as logical design only** — 93-table design, RLS, API and workflows documented | No SQL/database implementation authorised |
 | 4 | Authentication and accounts | **Documented foundation** — Master Prompt, architecture, Auth/RLS/API/privacy/security docs; LTI-002 and provider evidence remain open | Deferred — implementation gate remains closed pending final documentation approval |
