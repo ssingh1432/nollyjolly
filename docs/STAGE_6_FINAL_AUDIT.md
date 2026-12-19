@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed the documentary comparison for Audit Area 4 (privacy, retention and customer data rights). Stage 6 now continues with Audit Area 5: operational resilience, incident response, backup/recovery and provider continuity. Audit Areas 1–5 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). Stage 6 now continues with Audit Area 6: launch-scope and future marketplace-seller boundary reconciliation. Audit Areas 1–6 are focused documentary passes, not implementation verification or final programme approval. F-12 and F-20 remain deliberately open; external evidence gates and the final repository-wide reconciliation remain open.
 
-**Latest merged baseline:** PR #22 merge commit `0fc5913cabf459c39c8337a24f5790d87b872168` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the separate brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights). The current focused pass is Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
+**Latest merged baseline:** PR #23 merge commit `cc01bbf58c4051d45ac09346010474e634d06084` (19 December 2026). PR #18 completed Audit Area 1 (workflow-state/API/data reconciliation); PR #19 completed Audit Area 2 (API permissions and human authority); PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the separate brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience, incident response, backup/recovery and provider continuity). The current focused pass is Audit Area 6 (launch-scope and future marketplace-seller boundary reconciliation). F-12 and F-20 remain deliberately open. None of these focused passes claims that the entire repository has received final audit or approval. PR #13 (`fb47dc2d1e3bb2c9a32856e2e79dee841ef56c2f`) remains the historical requirements-completeness-audit baseline. PR #11's earlier navigation-scan baseline was `ee30c431b4e54b7a24616354f2e54e5048ad686a`. PR #10 project-status correction merge commit `8de36d445a5c61aa5171752937c7141497fef794`; PR #9 LTI proposal merge commit `3aa43a92cae8a5cd8458cf78c2f3c73ce7b3635e`; PR #8 merge commit `065da4cb4c4faf99689313282bacf856b23dac18`; Stage 5 merge commit `c09c7e5d1505c3926002b960ca4232177f622d15`.
 
 ## 1. Purpose and boundary
 
@@ -249,6 +249,37 @@ This work resolves the identified documentation mismatches; it does not resolve 
 - LTI-002 and relevant provider/legal evidence gates remain open. No legal, provider, operational or recovery gate is closed by this pass.
 
 **Disposition:** Audit Area 5's documentary comparison and wording corrections are complete. Production readiness, provider approval, operational sign-off, measured recovery objectives and test execution remain open. No code, SQL, infrastructure, account, integration, monitoring, backup job or deployment is created or changed.
+
+## 5G. Launch scope and future marketplace-seller boundary (Stage 6 Audit Area 6)
+
+**Baseline:** `main` after PR #23 merge (`cc01bbf58c4051d45ac09346010474e634d06084`). This focused documentary comparison covers the approved Phase 1 business baseline and Decision Register B-001, README, Architecture Design, Domain Model, Project Requirements Traceability Matrix, Requirements Completeness Audit, LTI-007 resolution, Nepal compliance checklist, Test Strategy and Release Readiness. It does not approve marketplace activation or amend the approved Phase 3 single-vendor design.
+
+### Reconciliation results
+
+- [x] Confirmed that the launch model remains a sole-owner, single-vendor retail operation across Business Discovery, Decision Register B-001, README and Architecture Design.
+- [x] Confirmed that the future verified-business marketplace-seller facility is an approved conditional roadmap direction only, disabled at launch and subject to separate legal/provider/accounting evidence and explicit Business Owner activation approval.
+- [x] Confirmed that seller applications, seller product publication, seller checkout and seller settlement are not permitted at launch; the current Phase 3 schema and Domain Model remain single-vendor.
+- [x] Confirmed that the intended future flow consistently requires seller verification, owner approval of listing and proposed price, NollyJolly-managed customer collection under specifically approved provider arrangements, disclosed commission and auditable net settlement to a verified seller bank account.
+- [x] Confirmed that BIZ-FUTURE-SELLER and LTI-007 are separately mapped in the project-wide traceability matrix; future seller test scenarios are specifications only and are not executed or passed tests.
+- [x] Confirmed that the future activation gate is represented in the Nepal Checklist and Release Readiness document, including legal classification/authorisation, tax/accounting, provider/bank approval, contracts/disclosures, separate design and end-to-end evidence.
+
+### Remaining owner decisions and evidence gates
+
+1. All six marketplace commercial/legal decisions remain open: commission percentage; commission calculation before/after discounts; promotional discount funding; payout schedule; refund/chargeback/reserve rules; and legal classification plus exact government registration/listing/licence/authorisation.
+2. Written Nepal legal, tax/accounting and government-authority evidence remains absent. No marketplace legal classification or licence is asserted.
+3. Payment provider and bank approval for the exact collection, custody, refund/chargeback/reserve and seller-settlement flow remains absent. Existing single-vendor merchant approval must not be treated as sufficient.
+4. Seller agreement, consumer disclosures, privacy/data-sharing, seller/product compliance, fulfilment/logistics, financial reconciliation and dispute controls require approved detailed design before any activation.
+5. The approved Phase 3 single-vendor schema, APIs, RLS and workflows must not be extended by assumption. Any future seller model requires a separately reviewed and approved design and coordinated amendments.
+
+### Test and finding disposition
+
+- BIZ-FUTURE-SELLER remains future conditional and not implemented or authorised.
+- LTI-007 remains open and gated; all six owner decisions and external evidence requirements remain outstanding.
+- Future marketplace-seller acceptance scenarios in Test Strategy are planned specifications, not execution evidence.
+- F-12 and F-20 remain deliberately open; this area does not close, reclassify or downgrade either finding.
+- No implementation, onboarding, transaction, settlement or activation is authorised.
+
+**Disposition:** Audit Area 6's documentary comparison is complete. The launch/future boundary is consistent in the reviewed canonical documents. Remaining marketplace decisions and evidence gates are explicitly preserved. A minor architecture wording typo is corrected in this PR. No approved Phase 1–3 decision or schema/API design is changed.
 
 ## 6. Final approval criteria
 
