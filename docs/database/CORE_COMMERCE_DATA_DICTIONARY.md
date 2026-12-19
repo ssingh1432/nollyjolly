@@ -392,7 +392,7 @@
 |---|---|---|---|
 | id | uuid | NN | PK |
 | order_id | uuid | NN | FK orders.id |
-| provider_key | text | NN | cod/esewa/khalti/bank/other approved key |
+| provider_key | text | NN | cod/esewa/khalti/ime_pay/connectips/bank_transfer/other approved key; actual provider identifiers follow verified onboarding |
 | payment_method | text | NN |  |
 | provider_reference | text | nullable | UQ within provider where present |
 | amount | numeric(18,4) | NN | > 0 |
