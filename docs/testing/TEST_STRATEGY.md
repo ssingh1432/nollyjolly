@@ -87,6 +87,15 @@ A green CI run is not legal approval, business acceptance or launch authorisatio
 - Reconciliation corrections preserve original values and audit history.
 - Invoice/receipt is issued according to the approved Nepal tax/legal design.
 
+### State vocabulary, projections and transitions
+- Assert the order-level payment allow-list is identical in Commerce Workflows, the orders.payment_status CHECK definition and API response contract, including both `collected_pending_remittance` and `remitted_pending_receipt`.
+- Assert the return-request state inventory and transition table match exactly, including the terminal `cancelled` state and its pre-collection restriction.
+- Assert the shipment state inventory and transition table match exactly, including `dispatch_failed` and `under_review`, their allowed exits and terminal states.
+- Exercise every allowed and forbidden edge for order, payment attempt, refund, return, purchase order, shipment, stock reservation, COD settlement and goods receipt state machines.
+- Verify every transition is atomic, concurrency-safe, idempotent where retried and creates the required immutable event/audit evidence.
+- Verify server projections cannot be directly written by customers or ordinary staff and raw provider statuses never leak into internal/public enums.
+- Verify delayed, duplicate and out-of-order provider/courier events cannot regress a later verified projection.
+
 ### Customer rights and support
 - Complaint can be submitted online, acknowledged, assigned, investigated and answered.
 - 15-day grievance decision/response requirement is tracked according to E-Commerce Act section 33.
@@ -185,7 +194,7 @@ Every release candidate must retain:
 - A courier tracking event marked delivered without collection evidence does not mark COD paid.
 - Short collection, short remittance, delayed remittance, duplicate statement rows and missing evidence create auditable exceptions.
 - Customer invoice/payment receipt is generated and retained at the approved statutory point; cash/COD invoice behaviour is confirmed with the accountant.
-- The test suite explicitly prevents the old interpretation that the customer remains unpaid solely because the courier has not yet remitted funds.
+- The test suite must verify the customer-payment/COD-settlement distinction only after LTI-001 is externally confirmed and the coordinated Phase 3 amendment is owner-approved. Until then, tests preserve the currently approved COD projection as a provisional baseline and do not treat the LTI proposal as an approved implementation rule.
 
 ### Grievances
 - Business-level complaint registration and immediate acknowledgement.
