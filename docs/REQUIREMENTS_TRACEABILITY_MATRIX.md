@@ -124,6 +124,15 @@ The current Stage 6 workstream reconciles the order/payment/fulfilment/return/re
 
 This focused reconciliation does not close F-01 through F-21, LTI-001 through LTI-007, or any external evidence requirement.
 
+
+## 7A. Stage 6 Audit Area 2 — API permissions and human authority
+
+The API permission vocabulary is a capability model, not a role grant. The launch team remains the Business Owner and Developer / Technical Lead only. The Business Owner approves reserved business, commercial, financial, customer-policy and privileged-access decisions; the Developer prepares evidence, provisions only owner-approved access and executes approved technical/provider workflows. No generic staff, manager or delegated security-administrator role is presumed at launch.
+
+The API contract now names the Business Owner as launch approver for refund approval, supplier commitment, required stock-adjustment approval, customer remedy/policy decisions, financial reconciliation resolution and staff/privileged access. Inventory adjustment request and approval are separate operations. The Developer cannot approve their own privileged access or substitute technical permission for owner authority.
+
+**Status:** Documentary authority boundaries reconciled. F-12 remains open for final role bundles, exact grants/scopes, routine/material thresholds, delegation, complete owner/admin workflows and route-by-route permission/RLS/test evidence. No actual permissions, RLS policies or API routes have been implemented.
+
 ## 8. Audit checklist and open gaps
 
 - [x] Master Prompt business modules and the Phase 1 business baseline have been mapped to project requirement families.
