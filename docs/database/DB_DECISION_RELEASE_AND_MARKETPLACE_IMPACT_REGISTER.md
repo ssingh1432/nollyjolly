@@ -29,7 +29,7 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 ## 2. Batch 1 — DB-001 to DB-025
 
 | Decision | Original decision area / concise source description | Proposed release class | Gate flags | Marketplace impact | Rationale, dependency and confidence |
-|---|---|---:|---:|---|
+|---|---|---:|---|---:|---|
 | DB-001 | PostgreSQL is the approved database engine; Supabase is the selected managed platform | L1 | not reviewed under PR #61 rules | M1 | Approved platform foundation for the initial store and future shared services. Actual project/plan capabilities, region availability, costs and provider terms still require verification before provisioning. **High confidence:** exact decision-log entry in `PHASE_3_DECISION_HISTORY.md`, §9. |
 | DB-002 | Supabase Auth is the selected identity provider | L1 | not reviewed under PR #61 rules | M1 | Records the provider direction only. It does not start Phase 4 or approve detailed account, role, session, recovery or authentication design. **High confidence:** exact decision-log entry in `PHASE_3_DECISION_HISTORY.md`, §9. |
 | DB-003 | Mumbai, India region target, subject to selected-plan availability confirmation | G | not reviewed under PR #61 rules | M1 | The Mumbai region is a target only; actual availability, plan constraints, data-location implications and provider terms must be confirmed before project creation. **High confidence:** exact decision-log entry in `PHASE_3_DECISION_HISTORY.md`, §9; availability remains pending. |
@@ -77,7 +77,7 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 ## 3. Batch 2 — DB-026 to DB-050
 
 | Decision | Original decision area / concise source description | Proposed release class | Gate flags | Marketplace impact | Rationale, dependency and confidence |
-|---|---|---:|---:|---|
+|---|---|---:|---|---:|---|
 | DB-026 | Customer complaints and disputes | L1 | legal, owner decision | M1 | Initial customer complaint/dispute intake and auditable case ownership. M1: a shared complaint case linked to orders and service records is sufficient at this decision level; seller-specific case ownership is not explicit and is not inferred. Nepal grievance clocks, case response targets, escalation and retention require counsel confirmation and owner-configured service targets. Sources: history §7.26/§9; Dictionary §17 (complaint_cases); API §7 and support-case route; RLS table mapping; BIZ-011; LTI-003. **Evidence:** source verified; approval evidence missing. |
 | DB-027 | Customer account security and session management | L1 | legal, security, provider/bank | M1 | Initial customer-account security candidate; the release class does not start Phase 4. M1: shared identity/session controls do not require seller tenancy in this customer-account decision. Detailed authentication/session design remains in not-yet-started Phase 4; LTI-002 interpretation, Supabase Auth capability and security verification remain open. Sources: history §7.27/§9; Dictionary §2; API §4; RLS §§2–5,7–9; BIZ-006; LTI-002. **Evidence:** source unclear; approval evidence missing. |
 | DB-028 | Customer sign-in methods and identity-provider choices | L1 | legal, security, provider/bank | M1 | Initial sign-in-method requirement, but individual providers are not thereby approved or enabled. M1: common customer identity and account linking are shared foundations. The exact initial provider set, password/passwordless approach, Google/OTP availability, Nepal delivery, cost and LTI-002 password interpretation remain unresolved; do not treat passwordless-first as approved. Sources: history §7.28/§9; API §4; RLS identity permissions; BIZ-006; LTI-002. **Evidence:** source unclear; approval evidence missing. |
@@ -106,9 +106,9 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 
 ## 4. Batch status
 
-- Original source batch coverage: **25 / 230** (DB-026–DB-050). The DB-019–DB-043 PR #61 reconciliation is separately reported below and overlaps DB-026–DB-043; do not add these coverage counts.
-- Cumulative decisions individually assessed: **50 / 230**.
-- Decisions remaining: **180**.
+- Original source batch coverage: **25 / 230** (DB-026–DB-050), as recorded in the historical PR #50 batch. This is source-register coverage, not a PR #61 rules reconciliation count.
+- At the time PR #50 was completed, cumulative source-register coverage was **50 / 230**. Do not add that historical figure to the overlapping PR #61 reconciliation below.
+- Under PR #61 rules, individually reconciled decisions now total **25 / 230** (DB-019–DB-043); **205 / 230** remain to be reconciled under those rules.
 - Proposed classifications remain planning labels, not implementation, legal clearance, test evidence or launch approval.
 - No original decision wording or historical approval status has been changed.
 - No Phase 3 amendment is made by this register.
