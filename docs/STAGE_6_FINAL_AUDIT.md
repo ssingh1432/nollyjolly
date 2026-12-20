@@ -2,7 +2,7 @@
 
 **Status:** In progress. Audit Areas 1–18 are completed focused documentary passes only. PR #42 completed Area 18; Stage 6 final audit and Business Owner approval remain pending. See [canonical project status](../PROJECT_STATUS.md) for current phase and protected-control status.
 
-**Latest merged project-control baseline:** PR #42 merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c` (20 December 2026). PR #42 completed Audit Area 18 as a focused requirements/test parity and selected cross-document consistency pass. Areas 1–18 are complete focused documentary passes, not final programme approval. The 43-document and navigation-scan results remain tied to their stated historical baselines; external URL availability, generated heading IDs and rendered navigation remain unchecked. Phase 3 follow-up continues, Phase 4 has not started, and all findings and external gates retain their recorded status. See [canonical project status](../PROJECT_STATUS.md).
+**Latest merged project-control baseline:** PR #43 merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812` (20 December 2026). PR #42 completed Audit Area 18 as a focused requirements/test parity and selected cross-document consistency pass. Areas 1–18 are complete focused documentary passes, not final programme approval. The current recursive `main` tree contains 45 Markdown files after PR #43. The 43-document and navigation-scan results remain tied to their stated historical review baselines; external URL availability, generated heading IDs and rendered navigation remain unchecked. Phase 3 follow-up continues, Phase 4 has not started, and all findings and external gates retain their recorded status. See [canonical project status](../PROJECT_STATUS.md).
 
 ## 1. Purpose and boundary
 
@@ -684,7 +684,7 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 
 ### 5S.1 Verified inventory and test traceability
 
-- [x] The current repository tree contains 43 Markdown documents. The 40-document and 41-document figures retained in earlier audit records are historical counts tied to their stated PR baselines; they are not current repository totals.
+- [x] At the PR #41 / Audit Area 18 review baseline, the repository tree contained 43 Markdown documents. This is a historical inventory snapshot, not the current repository total; the post-PR #43 `main` tree contains 45 Markdown documents. The 40-document and 41-document figures retained in earlier audit records are likewise historical counts tied to their stated PR baselines.
 - [x] The current Project Requirements Traceability Matrix contains 41 requirement rows: 20 BIZ rows including BIZ-FUTURE-SELLER, two ARCH, four SEC, one PRIV, three OPS, three QA and seven LTI rows.
 - [x] The Requirement-to-Test Traceability Register contains the same 41 requirement mapping rows.
 - [x] All 41 requirement IDs have planned test mappings. The mappings reference 77 unique test IDs; all 77 IDs are present in the test-case catalogue. No mapped test ID is missing from the catalogue, and no catalogue test ID is orphaned from the requirement index.
@@ -710,4 +710,4 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 
 F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and all external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. No test has been executed or passed. No approved Phase 1–3 decision is reopened. Phase 4 remains not started. No application code, SQL, migrations, integrations, infrastructure, DNS, provider configuration, deployment or launch work is authorised. This is a focused documentary pass only and does not constitute final Stage 6 or Business Owner approval.
 
-**Disposition:** Audit Area 18 was merged in PR #42 (merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c`) and is a completed focused documentary pass. It does not close F-12, F-20, F-01 or any LTI item and does not grant implementation authority.
+**Disposition:** Audit Area 18 was merged in PR #42 (merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812`) and is a completed focused documentary pass. It does not close F-12, F-20, F-01 or any LTI item and does not grant implementation authority.

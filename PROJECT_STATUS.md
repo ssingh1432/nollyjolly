@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Repository baseline:** `main` after PR #42, merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c`.
+**Repository baseline:** `main` after PR #43, merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812`.
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -31,9 +31,10 @@ This file is the single current status summary. Detailed requirements, approved 
 
 ## Current planning work
 
-1. Review the proposed domain-level [Release Priority Matrix](docs/RELEASE_PRIORITY_MATRIX.md). It is a proposal only and requires Business Owner approval. No requirement is dropped or downgraded by inference.
-2. Complete the targeted two-row supplement for BIZ-FUTURE-SELLER and LTI-007, while preserving the 39-row 19 December completeness review as historical. The supplement also records material post-19-December documentary deltas.
-3. Pursue written professional advice for LTI-001 in parallel with planning; this is an owner action, not a documentation-only closure task.
+1. Present the proposed domain-level [Release Priority Matrix](docs/RELEASE_PRIORITY_MATRIX.md) to the Business Owner for review and explicit prioritisation. It remains a proposal; no requirement is dropped or downgraded by inference.
+2. Use a concise minimum-launch feature summary to support the owner discussion. Any L1/L2 boundary or scope decision remains subject to explicit Business Owner approval.
+3. Plan a separate evidence-led classification of DB-001–DB-230 as launch, later or future. The 230 decisions must be reviewed individually; a schema-table keyword scan is not a substitute and no decision is reclassified by inference.
+4. Pursue written professional advice for LTI-001 in parallel with planning; this is an owner action, not a documentation-only closure task.
 
 No Audit Area 19 is created by the release-priority planning deliverable. A new audit area should be defined only if a distinct substantive audit gap is identified.
 
