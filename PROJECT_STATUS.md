@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Status last reconciled:** after PR #61 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
+**Status last reconciled:** after PR #63 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -29,6 +29,10 @@ This file is the single current status summary. Detailed requirements, approved 
 - LTI-001–LTI-007 remain open/conditional. External legal, accounting, customs, government, product, courier, bank and provider evidence remains outstanding as recorded.
 - LTI-001 COD customer-payment versus courier-remittance conflict and LTI-004 invoice/receipt/tax timing remain open and blocked. The owners deferred external professional engagement on 20 December 2026; this is carried forward, not resolved. Written Nepal lawyer/accountant advice is mandatory before the earliest of Phase 4 start, any payment-provider application, or COD implementation. No COD state/API/workflow amendment is to be drafted before advice; the approved Phase 3 mapping remains unchanged. Documentation or AI-generated content cannot resolve these gates.
 - BIZ-FUTURE-SELLER / LTI-007 remains a planned marketplace capability, default OFF and unavailable at initial single-vendor launch. A controlled Phase 3 schema-readiness impact assessment/amendment is required; complete seller workflows are a later implementation milestone. All legal, government, provider/bank, tax/accounting, commercial, contractual, design, test and activation gates remain mandatory.
+
+## Owner confirmation requested — COD advice trigger (not yet adopted)
+
+The current recorded COD advice trigger still includes Phase 4 start. A proposed owner clarification is to remove Phase 4 as a COD-specific trigger because Authentication/Phase 4 does not depend on COD, and instead require written Nepal lawyer/accountant advice before the earlier of **(a) any payment-provider application** or **(b) any COD implementation**. This is a proposal only and does not amend the current trigger until the Business Owners explicitly confirm it. COD remains launch-intended but blocked; LTI-001/LTI-004 remain open; the approved Phase 3 COD mapping remains unchanged. No COD amendment, state change or API/workflow change may be drafted before written advice.
 
 ## Current planning work
 
