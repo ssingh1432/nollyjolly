@@ -1,8 +1,8 @@
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
-**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation); PR #29 completed Audit Area 11 (Phase 1 business-baseline consistency and evidence-gap review); PR #30 (merge commit `f30cbe26a03351645c05b09e5d4332c44ae0d7cb`) completed Audit Area 12 (repository-wide Markdown file-target navigation and controlling-status reconciliation); PR #31 (merge commit `22d28bc22f2c07eff205320b0b49628c1c724f7d`) synchronized the merged baseline. Audit Areas 1–14 are completed focused documentary passes; PR #32 merged Audit Area 13, PR #33 synchronized that baseline, and PR #34 merged Audit Area 14. Stage 6 and final Business Owner approval remain in progress. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
+**Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation); PR #29 completed Audit Area 11 (Phase 1 business-baseline consistency and evidence-gap review); PR #30 (merge commit `f30cbe26a03351645c05b09e5d4332c44ae0d7cb`) completed Audit Area 12 (repository-wide Markdown file-target navigation and controlling-status reconciliation); PR #31 (merge commit `22d28bc22f2c07eff205320b0b49628c1c724f7d`) synchronized the merged baseline. Audit Areas 1–14 are completed focused documentary passes; PR #32 merged Audit Area 13, PR #33 synchronized that baseline, and PR #34 merged Audit Area 14. Audit Area 15's residual Markdown navigation-syntax inventory is recorded in the current review change. Stage 6 and final Business Owner approval remain in progress. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #34 merge commit `640b6e508f50b992bb928a551e5b23440f3f7224` (20 December 2026), completing Audit Area 14. Audit Areas 1–14 are completed focused documentary passes, not final programme approval. Area 12's merged scan checked 43 Markdown files and 403 relative Markdown file-target links, with zero missing targets. Area 13's merged inline Markdown fragment-reference inventory checked 43 Markdown files and found zero inline fragment references; anchor-target validation was not applicable for that syntax. External URL availability, reference-style definitions, raw HTML links, generated heading IDs and rendered navigation remain unchecked. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #34 merge commit `640b6e508f50b992bb928a551e5b23440f3f7224` (20 December 2026), completing Audit Area 14. Audit Areas 1–14 are completed focused documentary passes, not final programme approval. Area 12's merged scan checked 43 Markdown files and 403 relative Markdown file-target links, with zero missing targets. Area 13's merged inline Markdown fragment-reference inventory checked 43 Markdown files and found zero inline fragment references; anchor-target validation was not applicable for that syntax. External URL availability, generated heading IDs and rendered navigation remain unchecked. Audit Area 15's source inventory found no reference-style Markdown link definitions, raw HTML anchor tags or href/src attributes in the 43 Markdown files; generated heading IDs and rendered navigation remain outside this source-only check. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -511,6 +511,29 @@ This pass verifies register-level consistency and historical row-count provenanc
 - No application code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were created or changed.
 
 **Disposition:** Audit Area 14's focused documentary parity recheck was merged through PR #34 (`640b6e508f50b992bb928a551e5b23440f3f7224`). The two identified state/constraint gaps and the F-12 authorization evidence gap remain open for controlled follow-up. Stage 6 remains in progress; final Business Owner approval and implementation authority remain withheld.
+
+## 5P. Residual Markdown navigation syntax inventory — Stage 6 Audit Area 15
+
+**Review baseline:** main at PR #35 merge commit `3e1f8a8e4d75834cd37c617e5e659e5888ae1ce6`. This focused source-level inventory follows Areas 12–13 and checks whether Markdown navigation constructs outside ordinary inline Markdown links are present in the current repository.
+
+### Scope and results
+
+- Enumerated the recursive repository tree at the review baseline: 43 Markdown files.
+- Inspected all 43 Markdown files for reference-style Markdown link definitions (`[label]: destination`): none found.
+- Inspected all 43 Markdown files for raw HTML anchor tags (`<a ...>`): none found.
+- Inspected all 43 Markdown files for HTML `href=` or `src=` attributes: none found.
+- Area 12's separate scan remains the evidence for 403 relative inline Markdown file-target links and zero missing internal targets.
+- Area 13's separate inventory remains the evidence that zero inline Markdown links contained fragment identifiers; inline heading-anchor target validation was therefore not applicable for that syntax.
+
+### Limits and disposition
+
+- This is a repository-source inventory, not a rendered-site/browser test. It does not establish generated heading IDs, rendered navigation behaviour, external URL availability, redirects, or link behaviour in a publishing platform.
+- It does not validate external destinations or claim that every URL is current, safe, reachable or authoritative.
+- No files, links, heading IDs or navigation behaviour were changed by this review. No tests were executed.
+- No application code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were created or changed.
+- F-01–F-21 remain open; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional.
+
+**Disposition:** The residual source-syntax categories checked in Audit Area 15 are not present in the 43 Markdown files. This narrows the remaining navigation verification to generated/rendered heading behaviour and external URL availability, which require separate evidence. Stage 6 remains in progress; final Business Owner approval and implementation authority remain withheld.
 
 ## 6. Final approval criteria
 
