@@ -12,19 +12,28 @@ The 90-day launch target remains conditional on legal, supplier, provider, budge
 
 ## 2. Stage 6 documentation exit criteria
 
-Stage 6 documentation may be declared complete only when all of the following are evidenced:
+Stage 6 documentation may be declared complete when criteria 1–4 and 6–11 are evidenced. The former COD amendment criterion 5 has been removed from the exit criteria and is carried forward as an unsatisfied external gate under criteria 9 and 11. The deferral does not satisfy or close that gate.
 
 1. **Owner scope baseline:** The seven owner scope decisions and the advanced BIZ-007 search clarification are reflected consistently in the canonical scope, requirement, architecture, release-priority and status documents. The owner authority record identifies Markush and Punam as the Business Owners. No additional owner approval round is required for the already-issued directions.
 2. **Release plan:** The Release Priority Matrix is reconciled to the owner directions and explicitly separates initial-release capability, later capability, future marketplace scope and external preconditions. It is reviewed and accepted by the Business Owners.
 3. **BIZ-007 search:** The conventional multilingual search specification is complete, traceable to data/API/security/operations and test design, and distinguished from AI/semantic/image/voice search.
 4. **Marketplace Phase 3 amendment:** A complete impact assessment identifies all affected DB decisions and canonical documents. The coordinated logical design amendment covers seller identity/verification, seller ownership/attribution, tenant-safe access/RLS, seller-linked product/order records, settlement/reconciliation, audit, privacy, APIs, workflows and tests. No exact schema change is approved by inference.
-5. **COD Phase 3 amendment:** Written Nepal legal/accounting advice resolves the customer-payment/courier-collection/business-receipt question and invoice/receipt/tax timing. A coordinated amendment aligns the affected Phase 3 decision, data dictionary/schema constraints, API, workflows, reconciliation and tests. The Business Owners explicitly approve that amendment. Until then COD remains launch-intended but blocked; LTI-001 and LTI-004 remain open.
+
 6. **DB decision classification:** Every DB-001 through DB-230 is individually reviewed once and recorded in a single combined register with proposed release class, marketplace impact, rationale, confidence and source references. Preserve the original decision wording, historical approval status and existing traceability. Do not classify from range summaries or keyword scans.
 7. **Requirement and test traceability:** All current business, system, legal, security, operational and quality requirements have current document mappings and planned test mappings. Planned tests remain clearly distinguished from executed evidence.
 8. **Audit disposition:** Audit Areas 1–18 have their evidence and dispositions recorded. Every open finding and LTI has an accountable owner, evidence needed, dependency, next action and status. F-12 and F-20 remain deliberately open unless the owners separately direct closure with supporting evidence.
 9. **External gate register:** Legal, tax/accounting, customs, government, product, privacy, bank, payment-provider, courier, hosting and other external gates remain visible and are not represented as closed without authoritative evidence.
 10. **Canonical consistency:** README, project status, master plan/prompt, decision register, requirements matrix, Phase 3 design index, architecture, API, workflows, privacy/security, compliance, operations, test and release documents do not contain contradictory current-state claims.
 11. **Owner close-out:** The Business Owners review the final Stage 6 evidence summary and record an explicit Stage 6 documentation disposition, including any intentionally open findings and external gates carried forward.
+
+### Carried-forward external gate — former criterion 5 (not a Stage 6 exit criterion)
+
+The owners deferred the Nepal professional-advice engagement by joint owner decision on 20 December 2026. The former COD amendment criterion remains **unsatisfied and open**; it is not part of the Stage 6 documentation exit criteria while deferred. The deferral is not evidence, advice, legal clearance or completion of the COD amendment.
+
+LTI-001 and LTI-004 remain open, COD remains launch-intended but blocked, and the approved Phase 3 COD mapping is unchanged. Written advice from a Nepal-qualified lawyer and accountant is mandatory before the earliest of Phase 4 start, any payment-provider application, or COD implementation. No COD amendment, state change, or API/workflow change is to be drafted before that advice is received. Track this gate under criterion 9 (External gate register) and explicitly carry it forward in criterion 11 (Owner close-out).
+
+A possible launch without COD using online payments only is an owner option, not a decision, and does not narrow B-009; online payment methods require their own provider/bank approvals.
+
 
 ## 3. What Stage 6 completion does not mean
 
@@ -69,7 +78,7 @@ This reconciles the no-code activation requirement with the need to avoid buildi
 1. Complete BIZ-007 multilingual catalogue-search specification and reconcile the release matrix.
 2. Complete the single-pass DB-001–DB-230 combined release/marketplace-impact register in batches, preserving original decisions.
 3. Use that register to prepare the marketplace Phase 3 impact map and identify the precise design amendment required.
-4. Obtain written Nepal legal/accounting advice for LTI-001/LTI-004; only then prepare the coordinated COD amendment.
+4. COD advice is currently parked by the 20 December 2026 joint owner decision and carried forward under criteria 9 and 11. Do not draft a COD amendment or state/API/workflow change before written advice. When the owners are ready, send Sections 2–3 of the question pack to one Nepal lawyer and one accountant; hold customs Section 5 until the supplier chain is chosen and grievance Section 4 until the first two questions are answered. Advice remains mandatory before the earliest of Phase 4 start, any payment-provider application, or COD implementation.
 5. Reconcile all 41 requirement rows and 81 planned test IDs against owner scope and the combined decision register.
 6. Reconcile the remaining canonical documents and external-gate register; retain F-12/F-20 as open.
 7. Produce one Stage 6 close-out evidence summary and obtain the Business Owners' final disposition.

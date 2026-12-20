@@ -146,3 +146,18 @@ Customer support, administration/reporting and basic marketing require more prec
 - LTI-001–LTI-007 remain open/conditional until their required evidence and approvals are recorded.
 - Marketplace functionality remains disabled and unavailable until every applicable gate and explicit activation approval is evidenced.
 - No planned test is represented as executed or passed.
+
+
+## 6. Subsequent owner decision — COD external-advice deferral (20 December 2026)
+
+**Joint owner decision:** Markush and Punam defer engaging Nepal counsel and an accountant for the COD/invoice advice at this time because the owners cannot undertake that external engagement now. This is a deferral of the external advice work only. It is not a legal conclusion, a waiver of the requirement, a change to the intended launch scope, or approval to proceed without advice.
+
+- COD remains **launch-intended but blocked**. LTI-001 and LTI-004 remain open.
+- The approved Phase 3 COD mapping, payment projection, order-completion semantics, workflow and API contract remain unchanged.
+- No COD amendment, state change, or API/workflow change is to be drafted until the required written professional advice has been received and reviewed.
+- Written advice from a Nepal-qualified lawyer and accountant is mandatory before the earliest of: (a) the start of Phase 4; (b) any payment-provider application; or (c) any COD implementation. No trigger is treated as permission to bypass the other applicable legal, provider or owner gates.
+- When the owners are ready, the initial advice request is limited to Sections 2–3 of the [Nepal Professional Advice Question Pack](../compliance/NEPAL_PROFESSIONAL_ADVICE_QUESTION_PACK.md), sent to one lawyer and one accountant. Section 5 (customs/importer-of-record chain) is held until the supplier chain is chosen. Section 4 (grievance clocks) is held until the COD and invoice/receipt questions have been answered.
+- AI-generated content is not professional advice and must not be entered in the external evidence register. Any later general research must be labelled **“unverified research, not advice”** and kept outside that evidence register.
+- **Possible fallback only — not a decision:** launch without COD using online payment methods only. This option does not narrow, amend or reinterpret B-009 or remove any payment method from its approved scope. Online payment methods require their own provider/bank approvals and operational evidence.
+
+This later owner decision supersedes only the timing and sequencing in §2.3 that assumed the professional advice work would proceed immediately. It does not reverse the COD launch intention, close either LTI, change B-009, or amend the approved Phase 3 baseline. The gate is carried forward for explicit treatment in Stage 6 close-out under the owner close-out provision.
