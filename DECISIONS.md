@@ -22,6 +22,32 @@ This is the concise index of material business and architecture decisions. Canon
 | B-014 | Owner approval is required for sensitive pricing, promotions, refunds, financial actions, privileged access and binding customer policies | Approved governance principle |
 | B-015 | The two-person core team is Punam Kumari Chaudhary (Business Owner) and the developer. External advisers and service providers are not core-team members | Approved operating-team baseline; developer identity and external contacts to be recorded before launch |
 
+## Future conditional marketplace-seller capability (supplemental business decision context; disabled at launch)
+
+The launch operating model remains NollyJolly's own single-vendor retail operation. A future marketplace-seller facility may be present in the product roadmap/design, but it must remain disabled and inaccessible to applicants, customers and marketplace sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorization and tax/compliance steps, approved the marketplace-seller agreement and operating policies, and explicitly authorised activation. No marketplace-seller onboarding, marketplace-seller product publication, marketplace-seller checkout or marketplace-seller settlement is permitted before that gate.
+
+If activated after those gates, the intended commercial model is a managed marketplace/intermediary arrangement inspired by common marketplace settlement practice:
+
+- Only Nepal-registered businesses that pass documented verification may apply. Verify the applicant's legal identity, business registration, PAN, VAT registration where applicable, authorised representative, verified bank account and other documents required by current Nepal law and NollyJolly policy. Record verification status, reviewer, evidence reference, decision and expiry/reverification requirements. An application is not approval.
+- The marketplace seller proposes the product information and selling price. NollyJolly reviews and approves the product, required disclosures, evidence and proposed price before publication. The owner may reject or suspend a listing for legal, safety, authenticity, customer-trust, quality or commercial reasons. No unapproved marketplace-seller listing may become purchasable.
+- The marketplace seller remains responsible for the accuracy and legality of its product, stock, fulfilment commitments, warranties and marketplace-seller-side obligations under the eventual agreement and applicable law. NollyJolly retains its own statutory platform/intermediary, payment-handling, disclosure, customer-support and other legal responsibilities; contracts cannot waive customer rights.
+- Customer checkout and payment collection are handled by NollyJolly through payment methods and merchant arrangements that are expressly authorised for the future model. Funds must be recorded and reconciled separately by order, marketplace seller, payment provider and settlement batch. Do not assume that existing single-vendor merchant accounts may lawfully receive or hold marketplace seller funds; obtain written provider/bank and Nepal legal/accounting confirmation first.
+- NollyJolly deducts the commission and only other clearly disclosed, contractually agreed and legally permissible fees/adjustments. The six open decisions must not be inferred: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; marketplace-seller payout schedule; refund, chargeback and reserve rules; and legal classification plus the exact required government registration, listing, licence or authorisation.
+- marketplace-seller payouts are made only to the marketplace seller's verified nominated bank account after the applicable delivery, return/refund, dispute and reconciliation rules permit release. Provide an auditable marketplace seller statement showing gross customer amount, discounts and who funded them, commission, taxes/fees/adjustments, refunds/chargebacks, reserve/hold, net payable, payout reference and status. Corrections require an immutable audit trail and authorised review.
+- The owner controls marketplace seller approval, commission terms, listing approval, suspension, payout policy and exceptions. The dashboard is an internal operational control surface; it does not itself grant marketplace-seller authority. Role-based access, maker/checker or documented compensating review, immutable financial evidence and dispute handling are required.
+- Before activation, complete the future marketplace-seller legal classification and registration analysis, marketplace-seller agreement, consumer disclosures, payment-provider approval, safeguarding/settlement/accounting design, tax/invoice treatment, privacy/data-sharing terms, returns/refunds/disputes, product compliance, logistics/fulfilment responsibilities, audit controls and end-to-end test plan. The exact regulatory category and legal permissions must be confirmed by qualified Nepal counsel and the relevant authorities.
+
+**Open owner decisions — not yet approved:**
+
+- Commission percentage.
+- Whether commission is calculated before or after customer discounts.
+- Which party funds promotional discounts and how funding is recorded.
+- Marketplace-seller payout schedule and release conditions.
+- Refund, chargeback, reserve/hold and loss-allocation rules.
+- Legal classification of the activity and the exact government registration, listing, licence or authorisation required before activation.
+
+This future-state description is a planning requirement, not a statement that NollyJolly is currently registered, authorised, licensed or operating a marketplace. It does not authorise implementation or activation. The single-vendor launch scope and all existing approval gates remain unchanged.
+
 ## Architecture and engineering decisions
 
 | ID | Decision | Status |
@@ -36,7 +62,7 @@ This is the concise index of material business and architecture decisions. Canon
 | D-008 | Hostinger KVM 2 planning selection: 2 vCPU, 8 GB RAM, 100 GB NVMe, 8 TB bandwidth | Planning selection only; not purchased/activated; recheck current checkout/renewal/region/backup/specifications |
 | D-009 | Caddy or Nginx reverse proxy | Open; final choice belongs to deployment design |
 | D-010 | Vitest, Playwright, strict TypeScript and ESLint | Approved baseline |
-| D-011 | Support COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, with QR support required for each method; verify each provider/bank's official merchant eligibility, QR flow, fees, settlement, refund and technical requirements before activation | Approved payment-method scope; provider-specific verification and onboarding remain open |
+| D-011 | Payment integration and provider-verification implementation reference for business decision B-009. Apply B-009's approved COD, eSewa, Khalti, IME Pay, ConnectIPS and bank-transfer scope, including the QR requirement; verify each provider/bank's merchant eligibility, QR flow, fees, settlement, refunds and technical requirements before activation. D-011 does not create a second independent payment-method decision. | Implements B-009; provider-specific verification and onboarding remain open |
 | D-012 | Human approval for sensitive business, financial, access and security actions | Approved |
 | D-013 | Separate non-production and production Supabase projects; no production customer data in development/test | Approved architecture decision |
 | D-014 | Mumbai, India region planning selection, subject to actual plan availability at project creation | Planning choice; verify before project creation |
@@ -65,30 +91,3 @@ For any proposed change to an approved decision:
 5. Update this register and every affected canonical document in the same reviewable change.
 
 A planning assumption or item requiring verification must not be represented as a completed purchase, legal conclusion, provider commitment or tested capability.
-
-
-## Future conditional marketplace-seller capability (disabled at launch)
-
-The launch operating model remains NollyJolly's own single-vendor retail operation. A future marketplace-seller facility may be present in the product roadmap/design, but it must remain disabled and inaccessible to applicants, customers and marketplace sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorization and tax/compliance steps, approved the marketplace-seller agreement and operating policies, and explicitly authorised activation. No marketplace-seller onboarding, marketplace-seller product publication, marketplace-seller checkout or marketplace-seller settlement is permitted before that gate.
-
-If activated after those gates, the intended commercial model is a managed marketplace/intermediary arrangement inspired by common marketplace settlement practice:
-
-- Only Nepal-registered businesses that pass documented verification may apply. Verify the applicant's legal identity, business registration, PAN, VAT registration where applicable, authorised representative, verified bank account and other documents required by current Nepal law and NollyJolly policy. Record verification status, reviewer, evidence reference, decision and expiry/reverification requirements. An application is not approval.
-- The marketplace seller proposes the product information and selling price. NollyJolly reviews and approves the product, required disclosures, evidence and proposed price before publication. The owner may reject or suspend a listing for legal, safety, authenticity, customer-trust, quality or commercial reasons. No unapproved marketplace-seller listing may become purchasable.
-- The marketplace seller remains responsible for the accuracy and legality of its product, stock, fulfilment commitments, warranties and marketplace-seller-side obligations under the eventual agreement and applicable law. NollyJolly retains its own statutory platform/intermediary, payment-handling, disclosure, customer-support and other legal responsibilities; contracts cannot waive customer rights.
-- Customer checkout and payment collection are handled by NollyJolly through payment methods and merchant arrangements that are expressly authorised for the future model. Funds must be recorded and reconciled separately by order, marketplace seller, payment provider and settlement batch. Do not assume that existing single-vendor merchant accounts may lawfully receive or hold marketplace seller funds; obtain written provider/bank and Nepal legal/accounting confirmation first.
-- NollyJolly deducts the commission and only other clearly disclosed, contractually agreed and legally permissible fees/adjustments. The six open decisions must not be inferred: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; marketplace-seller payout schedule; refund, chargeback and reserve rules; and legal classification plus the exact required government registration, listing, licence or authorisation.
-- marketplace-seller payouts are made only to the marketplace seller's verified nominated bank account after the applicable delivery, return/refund, dispute and reconciliation rules permit release. Provide an auditable marketplace seller statement showing gross customer amount, discounts and who funded them, commission, taxes/fees/adjustments, refunds/chargebacks, reserve/hold, net payable, payout reference and status. Corrections require an immutable audit trail and authorised review.
-- The owner controls marketplace seller approval, commission terms, listing approval, suspension, payout policy and exceptions. The dashboard is an internal operational control surface; it does not itself grant marketplace-seller authority. Role-based access, maker/checker or documented compensating review, immutable financial evidence and dispute handling are required.
-- Before activation, complete the future marketplace-seller legal classification and registration analysis, marketplace-seller agreement, consumer disclosures, payment-provider approval, safeguarding/settlement/accounting design, tax/invoice treatment, privacy/data-sharing terms, returns/refunds/disputes, product compliance, logistics/fulfilment responsibilities, audit controls and end-to-end test plan. The exact regulatory category and legal permissions must be confirmed by qualified Nepal counsel and the relevant authorities.
-
-**Open owner decisions — not yet approved:**
-
-- Commission percentage.
-- Whether commission is calculated before or after customer discounts.
-- Which party funds promotional discounts and how funding is recorded.
-- Marketplace-seller payout schedule and release conditions.
-- Refund, chargeback, reserve/hold and loss-allocation rules.
-- Legal classification of the activity and the exact government registration, listing, licence or authorisation required before activation.
-
-This future-state description is a planning requirement, not a statement that NollyJolly is currently registered, authorised, licensed or operating a marketplace. It does not authorise implementation or activation. The single-vendor launch scope and all existing approval gates remain unchanged.
