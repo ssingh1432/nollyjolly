@@ -1,6 +1,6 @@
 # DB Decision Release and Marketplace Impact Register
 
-**Status:** Working classification register — Batches 1–2 of 10 (DB-001–DB-050)  
+**Status:** Working classification register — Batches 1–3 of 10 (DB-001–DB-075)  
 **Baseline:** Phase 3 Decision History and Phase 3 Decision Traceability Matrix on `main` after PR #48 (20 December 2026)  
 **Purpose:** Record one proposed release classification and one marketplace-impact assessment for each original DB decision.  
 **Boundary:** This is a planning classification only. It does not amend approved Phase 3 decisions, authorise implementation, close external gates or change the historical approval status.
@@ -111,3 +111,46 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 - No Phase 3 amendment is made by this register.
 - No application code, SQL, migration, database object, integration or deployment work is included.
 - Legal, provider, accounting and operational dependencies are retained in the row rationales; confidence is high for the individually headed DB-026–DB-048 source titles and based on the traceability/source index for DB-049–DB-050.
+
+
+## 7. Batch 3 — DB-051 to DB-075
+
+| Decision | Original decision area / concise source description | Proposed release class | Marketplace impact | Rationale, dependency and confidence |
+|---|---|---:|---:|---|
+| DB-051 | Post-sale product recall management | G | M2 | Recall traceability, stop-sale/dispatch controls, customer notification and authorised remedies are safety prerequisites. Marketplace readiness must preserve seller/product/batch attribution while allowing urgent platform-wide protective action. Nepal recall duties and authority procedures require verification. |
+| DB-052 | Customer product-safety incident management | G | M2 | Dedicated incident intake, conservative triage and proportionate authorised holds are pre-launch safety controls. Seller/product/batch responsibility and cross-seller incident visibility need marketplace design; qualified safety/legal protocols remain required. |
+| DB-053 | Missing accessories or product components | L1 | M1 | Customer reporting, purchase-time package-content comparison and authorised remedy support basic post-purchase service. Supplier specifications and Nepal consumer-law treatment require verification. |
+| DB-054 | Missing or incorrect product documentation | L1 | M1 | Correct manuals, warranty and safety documents are part of accurate product fulfilment. Verify authoritative sources, category-specific legal duties, secure delivery and safety escalation before launch. |
+| DB-055 | Expired, invalid or unfulfilled warranty promises | L1 | M1 | Warranty claim handling is needed where products carry warranty promises. Preserve purchase-time terms and distinguish commercial warranty from statutory rights; supplier/manufacturer service capability and Nepal legal treatment require verification. |
+| DB-056 | Products not matching advertised specifications | L1 | M2 | Purchase-time listing snapshots, conformity checks and authorised remedies are essential consumer protections. Marketplace readiness must attribute listing claims and seller responsibility; Nepal legal conformity standards require review. |
+| DB-057 | Missing or incorrect product safety information | G | M2 | Verified safety information and rapid, proportionate stop-sale/dispatch controls are pre-launch safeguards. Marketplace design must support seller/listing accountability without weakening central safety intervention. Product-category standards and regulator duties require specialist verification. |
+| DB-058 | Manufacturer or regulatory product recall management | G | M2 | Verified recall notices, affected-unit/customer traceability, protective holds and controlled remedies are mandatory safety capabilities. Seller attribution and cross-seller recall coverage require marketplace design; Nepal regulator deadlines and release rules remain unverified. |
+| DB-059 | Suspected counterfeit product risk management | G | M2 | Supplier/authenticity evidence, customer reporting, precautionary controls and lawful remedies are pre-launch trust safeguards. Seller responsibility and platform-level investigation/hold powers need marketplace design; authenticity standards and legal procedures require advice. |
+| DB-060 | Country-of-origin declarations and discrepancy management | G | M2 | Origin claims, supporting evidence and discrepancy handling are tied to customs, labelling and consumer disclosures. Marketplace readiness must retain seller/product/batch origin responsibility; Nepal customs and product-specific rules require specialist verification. |
+| DB-061 | Supplier compliance document management | G | M1 | Supplier identity, required-document verification, expiry monitoring and proportionate purchasing holds are foundational sourcing controls. Supplier records must remain distinct from marketplace seller accounts; exact document requirements depend on supplier activity and Nepal law. |
+| DB-062 | Supplier performance management | L2 | M1 | Reliable supplier metrics and corrective-action tracking are useful after core purchasing/receiving data exists. Scores must remain explainable and advisory; supplier suspension or major commercial decisions require human approval. |
+| DB-063 | Supplier invoices, accounts payable and payment reconciliation | L1 | M1 | Invoice capture, PO/receipt matching and supplier payment reconciliation support initial retail operations. Supplier AP must not be repurposed as seller payout accounting; Nepal invoice/tax and payment evidence require professional verification. |
+| DB-064 | Financial records and accounting management | G | M2 | A reliable accounting foundation and controlled postings/reconciliation are prerequisites for lawful commerce. Marketplace readiness requires distinct seller/platform balances, attribution and settlement accounting in a controlled Phase 3 amendment; Nepal accounting design needs qualified review. |
+| DB-065 | Tax management and compliance records | G | M2 | Tax classification, invoice treatment, adjustments and reporting require Nepal-qualified accountant/legal confirmation before relevant transactions are enabled. Marketplace seller/platform tax treatment and responsibility must be assessed separately. |
+| DB-066 | Business expense management | L2 | M1 | Expense capture, approvals and accounting integration are useful operational capabilities but can follow the initial sales/accounting baseline. Reimbursement and tax treatment require accountant validation; no seller settlement authority is implied. |
+| DB-067 | Cash-flow management and forecasting | L2 | M2 | Forecasting and obligation visibility can be staged after reconciled financial data exists. Marketplace readiness must distinguish platform cash from seller funds and settlement obligations; forecasts remain advisory and transfers require human approval. |
+| DB-068 | Profitability management | L2 | M2 | Product/category profitability and advisory analysis depend on verified cost, tax, discount and allocation rules. Marketplace commission, seller net payable and promotion funding require separate approved accounting definitions. |
+| DB-069 | Financial year-end and accounting period management | G | M2 | Period close, reconciliation, locking and controlled reopening protect financial records. Marketplace seller/platform sub-ledgers and settlement periods must be accounted for in the future design; Nepal financial-year and close requirements need accountant validation. |
+| DB-070 | Financial fraud and suspicious-transaction management | G | M2 | Suspicious payment/refund monitoring, evidence and human-reviewed restrictions are core financial safeguards. Marketplace fraud signals and seller/customer/platform exposure need separate attribution; provider capability, privacy basis and procedures remain to be verified. |
+| DB-071 | Financial dashboards and reporting | L1 | M2 | Owner visibility into sales, profit, expenses, inventory, supplier balances and tax indicators supports initial operations, subject to verified KPI definitions and access controls. Marketplace reporting must separate seller and platform financial views. AI explanations remain advisory, not a release dependency. |
+| DB-072 | Business budget management | L2 | M2 | Budgets, variance alerts and approval workflows can follow reliable accounting and cash-flow data. Marketplace budgets may need seller/platform separation; automated recommendations remain advisory and changes require human approval. |
+| DB-073 | Business asset and equipment lifecycle management | L2 | M1 | Asset custody, maintenance, depreciation and disposal are useful back-office capabilities but are not essential to initial customer commerce. Capitalisation, depreciation and tax treatment require accountant validation. |
+| DB-074 | Employee and staff lifecycle management | L2 | M1 | Recruitment, employment records, role history, training and exit controls can be staged after essential owner/staff access controls. Nepal labour, payroll, privacy and retention obligations require professional review; restricted HR data needs strict access. |
+| DB-075 | Staff attendance and working-hours management | L2 | M1 | Attendance, shifts, leave and payroll inputs are later operational capabilities. Nepal labour calculations, overtime/holiday rules, location privacy and retention require professional validation before use. |
+
+## 8. Batch 3 status
+
+- Decisions individually assessed in this batch: **25 / 230** (DB-051–DB-075).
+- Cumulative decisions individually assessed: **75 / 230**.
+- Decisions remaining: **155**.
+- Release classes are proposed planning labels, not proof of implementation, legal clearance, test execution or launch readiness.
+- Marketplace M2 flags identify areas requiring seller/platform attribution or financial separation analysis; they approve no schema, API, RLS or workflow changes.
+- No original decision wording or historical approval status has been changed.
+- No Phase 3 amendment is made by this register.
+- No application code, SQL, migration, database object, integration or deployment work is included.
+- DB-051–DB-075 are individually headed in the historical decision source; classifications remain subject to later cross-document reconciliation and professional verification where stated.
