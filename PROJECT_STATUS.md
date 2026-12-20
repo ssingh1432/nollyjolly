@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Repository baseline:** `main` after PR #42, merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812`.
+**Repository baseline:** `main` after PR #43, merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812`.
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
