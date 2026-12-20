@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** Documentation and audit only. Phase 1 Business Discovery and Phase 2 Architecture remain approved. The Phase 3 logical database/backend design baseline was approved on 18 December 2026; Phase 3 design follow-up and cross-document reconciliation remain in progress, including the controlled Area 14 payment-attempt/reconciliation and goods-receipt clarifications. Phase 4 Authentication & Accounts has **not started**; D-005 records the approved Supabase Auth provider direction, not completion or commencement of Phase 4's detailed account, role and session design. Stage 6 remains in progress. Audit Areas 1–17 are completed focused documentary passes only; PR #39 completed Area 17, PR #40 synchronized its baseline, and PR #41 synchronized the project-control baseline without claiming a new audit area. PR #41 merge commit: `6eef5a675901bbe73a9a3f45773d795bef160a0f`. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. No application exists and no tests have been executed. No coding, SQL/database implementation, provider configuration, infrastructure or deployment is authorised.
+**Current status:** See the [canonical project status](PROJECT_STATUS.md). Documentation and audit only; Phase 1–2 remain approved, Phase 3 follow-up remains controlled, Phase 4 has not started, Stage 6 remains pending final Business Owner approval, and no implementation or test execution is authorised or claimed.
 
 ## Business baseline
 

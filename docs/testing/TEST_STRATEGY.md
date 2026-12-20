@@ -225,7 +225,7 @@ These tests are specifications only. They cannot be marked passed until the lega
 
 ## 12. Future marketplace-seller acceptance scenarios (LTI-007; disabled at launch)
 
-These scenarios are future test specifications, not current implementation tests or launch scope. They must be expanded into uniquely identified cases and linked to BIZ-FUTURE-SELLER, LTI-007 and the approved future seller workflow/data/API/security design before any implementation or activation.
+These scenarios are future test specifications, not current implementation tests or launch scope. Five initial case IDs (NJ-SELLER-01 through NJ-SELLER-05) are assigned in the Requirement-to-Test Traceability Register and linked to BIZ-FUTURE-SELLER. Their detailed acceptance coverage must still be expanded and reconciled against the separately approved future seller workflow/data/API/security design before any implementation or activation. The LTI-007 gate case is NJ-LTI-007-01. All remain planned, blocked or conditional; none has been executed.
 
 - Feature is disabled at launch: applicants cannot register, sellers cannot manage products, seller-specific checkout is unavailable and no marketplace-seller payout can be initiated.
 - Seller onboarding blocks unregistered, unverified, expired, mismatched or prohibited applicants; an application never grants listing or transaction rights.

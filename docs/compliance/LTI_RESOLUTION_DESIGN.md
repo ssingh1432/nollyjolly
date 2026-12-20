@@ -1,4 +1,4 @@
-# LTI-001 to LTI-006 — Proposed Resolution and Controlled Design Amendment Pack
+# LTI-001 to LTI-007 — Proposed Legal-to-Technical Resolution and Controlled Design Pack
 
 **Status:** Technical resolutions proposed; external legal/accounting confirmation and Business Owner approval remain pending where identified.  
 **Prepared:** 18 December 2026  

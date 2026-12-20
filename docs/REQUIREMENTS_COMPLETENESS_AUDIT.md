@@ -274,3 +274,44 @@ This pass reconciles the current 41-row Project Requirements Traceability Matrix
 F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. The previously recorded F-22–F-26 corrections are unchanged. LTI-001–LTI-007 and all external evidence gates remain open/conditional. Planned test specifications are not execution evidence.
 
 This is a row-level traceability/index integrity reconciliation informed by the historical 39-row content review. It is not a fresh content-level re-reading of every canonical subject document, legal/accounting/provider validation, implementation review or test execution. It closes no finding and does not authorise coding, deployment, launch or final Stage 6 approval.
+
+
+## 12. Targeted supplementary content review — BIZ-FUTURE-SELLER and LTI-007 (20 December 2026)
+
+**Review baseline:** `main` after PR #42 merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c`.
+
+**Scope:** Targeted content-level review of the two requirements added after the original 39-row review, plus material requirement/control changes recorded in PRs #30–#42 after 19 December. This supplements the historical 39-row review; it does not claim a new source-by-source review of all 41 rows.
+
+### 12.1 BIZ-FUTURE-SELLER
+
+The future marketplace-seller boundary is materially consistent across Business Discovery, Decision B-001, Architecture Design, Domain Model, Schema Catalogue, the LTI register/resolution design, Provider Due Diligence, Release Readiness, Test Strategy, Integration/Storage Testing and the Requirements Traceability Matrix:
+
+- The approved launch remains single-vendor. The future facility is disabled and inaccessible at launch; the approved Phase 3 schema remains single-vendor.
+- Future sellers must be eligible Nepal-registered businesses, verified before any application progresses to seller rights. Seller-submitted products/prices remain untrusted until Business Owner approval.
+- Customer funds may be collected only through expressly authorised future marketplace arrangements. Existing single-vendor merchant/provider approval is not evidence of marketplace-fund custody or settlement permission.
+- Seller payout, commission, discounts, refunds, chargebacks, reserves, reconciliation, privacy, consumer rights, fulfilment, audit and access isolation require separate approved controls and design.
+- Six commercial/legal decisions remain open: commission percentage; commission calculation before/after discounts; promotional discount funding; payout schedule; refund/chargeback/reserve rules; and legal classification plus exact government authorisation.
+- Release Readiness §12 contains a distinct future activation gate. No seller onboarding, listing, checkout, payment collection, payout, tables, APIs or workflows are authorised by the existing Phase 3 baseline.
+
+**Disposition:** No material conflict found in the reviewed source documents. BIZ-FUTURE-SELLER remains a future, separately gated requirement, not initial single-vendor launch scope. This is a content-consistency finding, not legal or provider clearance.
+
+### 12.2 LTI-007
+
+The LTI register, LTI resolution design §LTI-007, Business Discovery, Decision Register, Architecture Design, Release Readiness, Integration/Storage Testing, Test Strategy and requirement/test index consistently require written Nepal legal/tax/accounting and relevant authority determinations, exact payment-provider/bank approval for the customer collection/custody/refund/settlement flow, approved seller agreements and disclosures, separate future design, all six commercial decisions, and explicit Business Owner activation approval.
+
+The requirement-to-test register assigns NJ-LTI-007-01. The seller capability has five initial mapped cases, NJ-SELLER-01 through NJ-SELLER-05, including a launch-negative check that the feature remains unavailable. These are planned specifications only. Test Strategy §12 previously said the scenarios still needed unique IDs; that wording has been corrected to acknowledge the assigned IDs while preserving the need for detailed acceptance expansion against the future approved design. No test has been executed.
+
+**Disposition:** LTI-007 remains open and gated. Its existence in the matrix, legal register or test index does not establish legal classification, government authorisation, provider approval, implementation or activation readiness.
+
+### 12.3 Material post-19-December deltas reviewed
+
+- PRs #30–#33 are project-control/status and audit chronology synchronisations; they do not change the substantive content of the two later requirement rows.
+- PR #34 (Audit Area 14) recorded two Phase 3 documentary gaps relevant to launch planning: the expired-payment-attempt terminal rule is ambiguous against delayed-provider-success reconciliation, and `goods_receipts.receipt_state` lacks an explicit CHECK requirement in the data dictionary/constraint catalogue. PRs #35–#38 synchronised subsequent audit/status baselines; they did not amend the approved Phase 3 baseline.
+- PRs #39–#41 reconcile project-control chronology and phase authority; they do not change the substantive BIZ-FUTURE-SELLER or LTI-007 requirements.
+- PR #42 completed mapping parity (41/41 requirement mappings; 77 planned test IDs present) and selected cross-document corrections. It did not perform a full 41-row content review or establish test execution.
+
+The proposed domain-level [Release Priority Matrix](RELEASE_PRIORITY_MATRIX.md) records these post-19-December Phase 3 follow-up items as controlled dependencies, not silent changes to approved design.
+
+### 12.4 Limits and protected disposition
+
+This targeted supplement does not repeat the original 39-row review, certify legal/provider interpretations, close F-01–F-21, close LTI-001–LTI-007, or establish launch readiness. F-12 and F-20 remain deliberately open. All planned test cases remain unexecuted. Stage 6 final audit and Business Owner approval remain pending. No implementation authority is created.
