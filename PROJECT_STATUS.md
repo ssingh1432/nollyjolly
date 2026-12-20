@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Status last reconciled:** after PR #46 (20 December 2026); owner scope directions recorded in a separate reviewable decision/impact document.
+**Status last reconciled:** after PR #47 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -11,7 +11,7 @@ This file is the single current status summary. Detailed requirements, approved 
 - **Phase 2 — Architecture & Technical Design:** approved.
 - **Phase 3 — Database & Backend Design:** logical design baseline approved by the Business Owner on 18 December 2026. Controlled documentary follow-up and cross-document reconciliation remain in progress. Audit Area 14 identified an ambiguous expired-payment-attempt terminal rule against delayed-provider-success reconciliation and a missing explicit CHECK requirement for `goods_receipts.receipt_state` in the data dictionary/constraint catalogue. These require controlled review; they do not authorise a silent amendment to the approved baseline.
 - **Phase 4 — Authentication & Accounts:** not started. D-005 approves Supabase Auth as the provider direction only. Detailed account, role, session and authentication design has not commenced. LTI-002 remains open; passwordless-first remains a proposal.
-- **Owner scope direction (20 December 2026):** advanced customer-facing catalogue search is approved for initial-release planning. COD is intended for launch subject to written LTI-001/LTI-004 advice and an explicitly approved coordinated Phase 3 amendment. Marketplace capability is directed to be included as a complete default-off capability behind one owner-controlled master switch; this is a proposed change to the current single-vendor Phase 3 design and is not yet incorporated into or approved as a Phase 3 amendment. See [Business Owner Scope Decisions and Impact Assessment](docs/business/OWNER_SCOPE_DECISIONS_AND_IMPACT_ASSESSMENT.md).
+- **Owner scope direction (20 December 2026):** advanced customer-facing catalogue search is approved for initial-release planning. COD is intended for launch subject to written LTI-001/LTI-004 advice and an explicitly approved coordinated Phase 3 amendment. Marketplace capability remains in the planned product, default OFF. Phase 3 must first become schema-ready through a controlled impact assessment and amendment; complete seller workflows are a later implementation milestone and can be enabled by one master switch without a code change only after they are built and tested. See [Business Owner Scope Decisions and Impact Assessment](docs/business/OWNER_SCOPE_DECISIONS_AND_IMPACT_ASSESSMENT.md).
 - **Stage 5 documentation:** completed and merged as a documentation deliverable; this is not evidence of deployed controls.
 - **Stage 6 — Full Cross-Document Audit and Final Approval:** in progress. Audit Areas 1–18 are completed focused documentary passes only. PR #42 completed Area 18. Final Stage 6 disposition and explicit Business Owner approval remain pending.
 
@@ -19,7 +19,7 @@ This file is the single current status summary. Detailed requirements, approved 
 
 - Current Requirements Traceability Matrix: 41 requirement rows.
 - Requirement-to-test index: 41 matching requirement mappings.
-- Planned test catalogue: 77 unique test IDs, all mapped in the current index.
+- Planned test catalogue: 81 unique test IDs, including expanded BIZ-007 multilingual search coverage; all remain planned, not executed.
 - Mapping parity does not establish complete acceptance criteria, implementation, execution, pass status or accepted evidence.
 - No application exists and no tests have been executed.
 
@@ -28,17 +28,18 @@ This file is the single current status summary. Detailed requirements, approved 
 - F-01–F-21 remain open as recorded. F-12 and F-20 remain deliberately open and must not be closed without explicit Business Owner direction and supporting evidence.
 - LTI-001–LTI-007 remain open/conditional. External legal, accounting, customs, government, product, courier, bank and provider evidence remains outstanding as recorded.
 - LTI-001 COD customer-payment versus courier-remittance conflict remains blocked pending written Nepal counsel/accountant disposition and an explicit Business Owner-approved coordinated Phase 3 amendment. Documentation alone cannot resolve it.
-- BIZ-FUTURE-SELLER / LTI-007 remains a future marketplace-seller capability, disabled at launch. It does not alter the approved single-vendor Phase 3 schema and requires all legal, government, provider/bank, tax/accounting, commercial, contractual, design, test and owner-activation gates before implementation or activation.
+- BIZ-FUTURE-SELLER / LTI-007 remains a planned marketplace capability, default OFF and unavailable at initial single-vendor launch. A controlled Phase 3 schema-readiness impact assessment/amendment is required; complete seller workflows are a later implementation milestone. All legal, government, provider/bank, tax/accounting, commercial, contractual, design, test and activation gates remain mandatory.
 
 ## Current planning work
 
-1. Reconcile the Business Owner's 20 December scope directions through the [owner scope decision and impact assessment](docs/business/OWNER_SCOPE_DECISIONS_AND_IMPACT_ASSESSMENT.md); its marketplace and search impacts require focused follow-up before the release matrix is finalised.
-2. Prepare a separate marketplace Phase 3 impact map and a focused BIZ-007 advanced-search specification. Do not silently amend the approved Phase 3 baseline.
-3. Reconcile the proposed [Release Priority Matrix](docs/RELEASE_PRIORITY_MATRIX.md) against the owner's directions while preserving all legal, security and provider gates.
-4. After scope and impact reconciliation, classify DB-001–DB-230 individually in evidence-led batches; preserve original wording and approval status and do not reclassify by inference.
-5. Pursue written professional advice for LTI-001 and LTI-004 in parallel; advice and any required Phase 3 amendment remain external-evidence and owner-approval gates.
+1. Complete the BIZ-007 advanced multilingual catalogue-search specification and reconcile its requirement/test mappings and release priority.
+2. Review DB-001–DB-230 once and record both proposed release class and marketplace impact in one combined register, in controlled batches. Preserve original wording and approval status.
+3. Use that combined register to prepare the marketplace Phase 3 schema-readiness impact map and coordinated design amendment; do not add guessed columns/tables.
+4. Pursue written Nepal professional advice for LTI-001/LTI-004 and prepare the coordinated COD Phase 3 amendment only after the advice is available.
+5. Reconcile all 41 requirement rows, 81 planned test IDs and the remaining canonical documents against the owner scope directions.
+6. Track every remaining finding and external gate with evidence needed, dependency, owner and next action; F-12 and F-20 remain deliberately open.
+7. Produce one Stage 6 close-out evidence summary against [Stage 6 Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md). No Audit Area 19 is created without a distinct substantive audit gap.
 
-No Audit Area 19 is created by the release-priority planning deliverable. A new audit area should be defined only if a distinct substantive audit gap is identified.
 
 ## Work restrictions
 

@@ -193,7 +193,7 @@ Internal APIs are required for the web application and later platform applicatio
 - Messaging: email, SMS and WhatsApp. WhatsApp order updates and support depend on approved business access/templates/provider rules. SMS OTP and urgent updates must have rate and cost controls. Email supports receipts and account messages.
 - Social channels: Facebook, Instagram and TikTok integrations depend on current API permissions, business account eligibility and regional availability.
 - Cloudflare: DNS/CDN/security and R2 object storage.
-- Analytics/search services: select only after privacy, cost, data location and technical fit are assessed.
+- Initial customer catalogue search uses PostgreSQL full-text search plus `pg_trgm` within the existing database; no external search provider is selected or required for the small initial catalogue. Any future external analytics/search service requires separate privacy, cost, data-location and technical-fit review.
 
 ### 6.2 Reliability patterns
 
@@ -216,8 +216,9 @@ Future developer portal, API keys, sandbox, SDKs and public API access are plann
 - Nepali, English and Hindi localisation.
 - A saved customer language preference always takes priority. On a first visit with no saved preference, browser-language detection may suggest a supported language; English is the fallback when no supported language can be determined.
 - Guest and registered checkout.
-- Product filters, category-specific specifications, search/autocomplete and typo tolerance.
-- Advanced multilingual search, Romanised Nepali, semantic, image and voice search are later capabilities.
+- Advanced conventional catalogue search across published products, brands, categories and approved attributes, with autocomplete, bounded typo tolerance, combined filters, relevance/price/newest sorting and safe matched-term highlighting.
+- Search supports English, Nepali and Hindi, including curated Romanised Nepali/Hindi aliases. Devanagari fuzzy matching remains conservative until representative testing demonstrates acceptable quality.
+- Semantic/AI, image and voice search, personalised ranking and recommendations remain later capabilities.
 - Product comparison (up to three), guest/registered wishlist, product reviews and verified-purchase indicators.
 - Product media galleries with responsive images, lazy loading and user-initiated video playback; no autoplay product videos.
 - Clothing size charts first; saved measurements and recommendations later, with explicit privacy controls and deletion.
@@ -583,7 +584,7 @@ No production infrastructure or customer-facing application changes are required
 
 ## Future conditional verified-business marketplace-seller capability (disabled at launch)
 
-The launch operating model remains NollyJolly's own single-vendor retail operation. A future marketplace-seller facility may be present in the product roadmap/design, but it must remain disabled and inaccessible to applicants, customers and sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorisation and tax/compliance steps, approved the marketplace-seller agreement and operating policies, and explicitly authorised activation. No marketplace-seller onboarding, seller product publication, seller checkout or seller settlement is permitted before that gate.
+The initial launch operating model remains NollyJolly's own single-vendor retail operation. Marketplace capability remains part of the planned product, default OFF. Phase 3 must first receive a controlled schema-readiness impact assessment and coordinated amendment; complete seller onboarding, listing, order, settlement and dispute workflows are a later implementation milestone. The master switch can activate the complete capability without a code change only after those workflows are built and tested. It must remain disabled and inaccessible to applicants, customers and sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorisation and tax/compliance steps, approved the marketplace-seller agreement and operating policies, and explicitly authorised activation. No marketplace-seller onboarding, seller product publication, seller checkout or seller settlement is permitted before that gate.
 
 If activated after those gates, the intended commercial model is a managed marketplace/intermediary arrangement inspired by common marketplace settlement practice:
 - Only Nepal-registered businesses that pass documented verification may apply. Verify legal identity, business registration, PAN, VAT registration where applicable, authorised representative, verified bank account and other documents required by current Nepal law and NollyJolly policy. Record status, reviewer, evidence, decision and expiry/reverification requirements. Application is not approval.
