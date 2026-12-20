@@ -1,9 +1,9 @@
 # NollyJolly — Proposed Release-Priority Matrix
 
-**Status:** Draft planning proposal — not approved by the Business Owner  
+**Status:** Updated working release-planning proposal — owner scope directions recorded; final release-band acceptance remains pending  
 **Prepared:** 20 December 2026  
-**Baseline:** Current 41-row Requirements Traceability Matrix after PR #42  
-**Launch model:** Nepal-focused, single-vendor retail. The future marketplace-seller capability remains disabled at launch.
+**Baseline:** Current 41-row Requirements Traceability Matrix and owner scope directions recorded through PR #47  
+**Launch model:** Nepal-focused single-vendor retail at initial launch. Marketplace capability remains part of the planned product, default OFF and unavailable until its complete implementation and all external/operational gates are satisfied.
 
 ## 1. Purpose and decision boundary
 
@@ -30,7 +30,7 @@ A requirement may contain more than one sub-capability. Where that is true, the 
 | Product catalogue and compliance | BIZ-002; BIZ-004; LTI-005 | **L1 + G.** A controlled catalogue and accurate product/SKU data are core. Supplier/importer/title/customs/product-category evidence is a gate before purchasing, importing, listing or selling affected goods. | Every launch SKU needs accurate product, origin, safety/authenticity, warranty and price evidence. Supplier dispatch through a Nepal-authorised freight company does not by itself settle importer-of-record, title or tax treatment. |
 | Pricing, landed cost and promotions | BIZ-003 | **L1 for approved price, landed-cost and margin controls; L2 candidate for advanced campaign mechanics.** | Actual supplier, import, courier, tax and payment costs are needed. Owner approval is required for pricing formulas, discount limits and campaign rules. No commercial formula is inferred here. |
 | Procurement and inventory | BIZ-005 | **L1.** Stock, preorder, reservations, purchase orders, goods receipt, damaged/quarantined stock and auditable movements support the retail model. | Audit Area 14 recorded a missing explicit CHECK requirement for `goods_receipts.receipt_state` in the data dictionary/constraint catalogue. Resolve through controlled Phase 3 follow-up before implementation; do not silently amend the approved baseline. |
-| Search and product discovery | BIZ-007 | **L1 for basic catalogue search/filter; L2 candidates for wishlist, comparison, recommendations and semantic/image/voice discovery.** | Confirm the actual customer journey and minimum acceptance criteria. Advanced personalisation requires privacy, cost and abuse controls. |
+| Search and product discovery | BIZ-007 | **L1 for the owner-approved advanced conventional catalogue search** (Nepali, Hindi and English; Romanised Nepali/Hindi aliases; autocomplete, typo tolerance, public catalogue fields, combined filters, relevance/price/newest sorting, matched-term highlighting and no-result recovery). **L2/F** for semantic/AI, image/voice search, personalisation, recommendations, wishlist and comparison as separately specified capabilities. | Use PostgreSQL full-text search plus `pg_trgm` in the existing database; no external search provider for the small initial catalogue. Apply conservative Devanagari fuzzy rules and validate language quality. See [BIZ-007 Advanced Catalogue Search Specification](business/BIZ_007_ADVANCED_CATALOGUE_SEARCH_SPEC.md). |
 | Customer identity, profile and checkout | BIZ-006; BIZ-008; LTI-002 | **L1 + G.** Guest/registered customer access, safe address handling, cart, server-side quote/repricing, stock validation and idempotent order placement are core. Authentication design is gated. | Phase 4 has not started. Supabase Auth is the approved provider direction only. LTI-002 requires written legal/security/provider disposition before authentication design is implemented; passwordless-first remains a proposal. |
 | Payments, invoices and financial reconciliation | BIZ-009; BIZ-012; LTI-001; LTI-004 | **G + L1.** Payment collection, receipt/invoice, refunds, settlement and accounting evidence are launch-critical business controls. | B-009 payment-method scope is approved, but merchant eligibility, QR flows, fees, settlement, refunds and provider/bank approvals are unverified. LTI-001 COD customer-payment versus courier-remittance semantics remain blocked pending written Nepal counsel/accountant advice and an owner-approved coordinated Phase 3 amendment. LTI-004 invoice and tax treatment requires accountant confirmation. Audit Area 14's expired-payment-attempt terminal rule also remains a controlled Phase 3 follow-up. |
 | Delivery, courier and fulfilment | BIZ-010; LTI-001; LTI-005 | **G + L1.** Delivery zones, charges, dispatch, tracking, proof of delivery, failed delivery and COD settlement are core operating capabilities. | Courier coverage, rates, contracts, COD collection evidence, remittance SLA, liability and agency status must be verified. A delivery event alone is not proof of COD collection. |
@@ -46,7 +46,7 @@ A requirement may contain more than one sub-capability. Where that is true, the 
 | Architecture and environments | ARCH-001; ARCH-002 | **G.** | Verify provider plan, region, pricing, environment separation, secrets, backups, migration/release and rollback design before purchase or provisioning. No infrastructure is currently authorised. |
 | Operational resilience and support readiness | OPS-001–OPS-003 | **G.** | Named two-person responsibilities, incident response, backup/restore, provider continuity, support hours, recovery evidence and rehearsal must be demonstrable before launch. Planned RPO/RTO values are not measured results. |
 | Quality, accessibility and performance | QA-001–QA-003 | **G.** | Approve measurable acceptance criteria, device/network populations, thresholds and test evidence. F-20 remains open; planned test specifications are not executed or passed results. |
-| Future marketplace-seller facility | BIZ-FUTURE-SELLER; LTI-007 | **F — excluded from initial single-vendor launch and disabled.** | Written Nepal legal/tax/accounting and authority determinations; exact provider/bank fund-flow approval; seller agreements/disclosures; all six commercial decisions; separate workflow/data/API/security/privacy/operations/test design; and explicit Business Owner activation approval are mandatory. Existing single-vendor merchant approvals and Phase 3 schema do not extend to this capability. |
+| Marketplace-seller capability | BIZ-FUTURE-SELLER; LTI-007 | **F — not part of initial single-vendor trading; included in the planned product roadmap.** Phase 3 follow-up must make the logical design schema-ready after a complete impact assessment and coordinated amendment. Seller onboarding, seller listings, seller order operations, payouts and disputes are a later implementation milestone and must remain dark/unavailable until built, verified and legally/provider-authorised. The one master switch is a no-code activation control only after the complete feature exists. | Seller identity/ownership, tenant-safe RLS, seller/order attribution, financial segregation, commission, settlement, refunds/disputes, audit, privacy, APIs and tests require a coordinated design. Legal classification, government authorisation, written bank/provider fund-flow approval, seller agreements, customer disclosures and all six commercial decisions remain gates. Do not build a large untested marketplace codebase before validating the single-vendor shop. |
 
 ## 4. Coverage and interpretation
 
@@ -62,9 +62,9 @@ The proposal accounts for all 41 current requirement rows:
 
 This grouping is not a substitute for the row-level traceability matrix or the 77 planned test mappings. It does not imply every row is fully designed, accepted or release-ready.
 
-## 5. Business Owner decisions required
+## 5. Owner review and release-plan disposition
 
-Before this proposal can become the approved release plan, the Business Owner should explicitly decide:
+The Business Owners have already issued the scope directions recorded in PR #47. This matrix translates those directions into proposed release bands; the following operational choices still need a recorded release-plan disposition:
 
 1. Whether the proposed G, L1, L2 and F bands are accepted, changed or rejected.
 2. The minimum feature set within mixed rows (especially search/discovery, admin, notifications, support/community, marketing and analytics).
@@ -73,7 +73,7 @@ Before this proposal can become the approved release plan, the Business Owner sh
 5. The measurable acceptance criteria and evidence required for every L1 capability and G gate.
 6. Which L2 candidates should be sequenced first after the single-vendor release, with separate estimates and approvals.
 
-**Approval record:** Pending. No band or scope decision is final until the Business Owner records explicit approval.
+**Approval record:** The underlying scope directions are recorded as owner decisions. The release bands and sequencing in this matrix remain a proposal until the Business Owners accept the final release plan. This distinction does not reopen the already-issued scope decisions.
 
 ## 6. Non-negotiable boundaries
 
