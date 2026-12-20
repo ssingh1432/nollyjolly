@@ -465,6 +465,7 @@ No other release class changed. DB-041 remains L2. No row is classified F in thi
 
 - **DB-020 M1 → M2:** cancellation/change decisions must preserve seller/item ownership and seller-level approval/refund consequences in a multi-seller order; the single-vendor rule model cannot be reused unchanged.
 - **DB-021 M1 → M2:** tracking/exception records must attribute shipment and fulfilment responsibility to seller-owned items; the single-vendor shipment model cannot distinguish that responsibility unchanged.
+- **DB-039 M2 → M1:** the decision is customer-level failed-COD-delivery risk assessment, reason recording, appeal and human review. It does not itself require seller identity, seller ownership, seller/item attribution, isolation or seller/platform financial separation; COD provider/legal gates remain independent.
 - DB-019, DB-023 and DB-025 retain M2 with explicit seller-aware dimensions and reasons in their row rationales.
 - All other reviewed rows are M1. No M0 or M3 assignment is evidenced in this batch.
 
