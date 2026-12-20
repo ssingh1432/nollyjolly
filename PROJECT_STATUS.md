@@ -33,7 +33,7 @@ This file is the single current status summary. Detailed requirements, approved 
 ## Current planning work
 
 1. BIZ-007 advanced multilingual catalogue-search specification and its requirement/test mappings are documented in PR #48.
-2. Continue the single-pass DB-001–DB-230 review in the [combined release and marketplace impact register](docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md). Batch 1 (DB-001–DB-025) is documented; 205 decisions remain. Each row records a proposed release class and marketplace impact, with source-confidence notes where historical decision IDs/titles are not individually explicit.
+2. Continue the single-pass DB-001–DB-230 review in the [combined release and marketplace impact register](docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md). Batches 1–2 (DB-001–DB-050) are documented; 180 decisions remain. Each row records a proposed release class and marketplace impact, with source-confidence notes where historical decision IDs/titles are not individually explicit.
 3. After the combined register is complete, use it to prepare the marketplace Phase 3 schema-readiness impact map and coordinated design amendment; do not add guessed columns/tables.
 4. Pursue written Nepal professional advice for LTI-001/LTI-004 and prepare the coordinated COD Phase 3 amendment only after the advice is available.
 5. Reconcile all 41 requirement rows, 81 planned test IDs and the remaining canonical documents against the owner scope directions.
