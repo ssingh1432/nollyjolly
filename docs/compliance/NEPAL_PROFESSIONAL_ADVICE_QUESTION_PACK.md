@@ -19,6 +19,17 @@ Please identify:
 
 Please distinguish legal requirements from recommended accounting practice, provider contract conditions and conservative internal controls.
 
+### 1.1 Owner-approved staged referral sequence — 20 December 2026
+
+The owners have deferred external professional engagement for now. When they are ready to proceed:
+
+1. Send **Sections 2–3 only** to one Nepal-qualified lawyer and one Nepal-qualified accountant, using the separate adviser cover briefs in Section 9. Each adviser receives only the questions relevant to that professional's role.
+2. Hold **Section 5 (supplier, importer-of-record and customs/title chain)** until the supplier/freight-company chain is selected.
+3. Hold **Section 4 (customer grievance clocks)** until the COD and invoice/receipt questions in Sections 2–3 have been answered.
+4. Do not treat this sequencing as a waiver. Written advice is mandatory before the earliest of Phase 4 start, any payment-provider application, or COD implementation.
+
+LTI-001 and LTI-004 remain open. COD remains launch-intended but blocked. The approved Phase 3 COD mapping is unchanged. No COD amendment, payment-state change, or API/workflow change is to be drafted before written advice is received and reviewed.
+
 ## 2. COD: customer payment to courier and later remittance
 
 **Relevant issue:** LTI-001. The design currently distinguishes customer payment discharge from courier custody, remittance to NollyJolly and bank reconciliation. The approved Phase 3 design must not be silently amended; a coordinated owner-approved amendment is required after advice.
@@ -125,3 +136,58 @@ Please distinguish legal requirements from recommended accounting practice, prov
 - Obtain written advice and any required authority/provider confirmation. Record assumptions, evidence and limitations.
 - After advice, prepare one coordinated, reviewable Phase 3 amendment covering affected workflows, data dictionary, API projections, constraints, test cases and traceability. The Business Owner must explicitly approve the amendment before it becomes the controlled baseline.
 - Keep customer-facing seller and grievance responsibility clear. Outsourcing courier, freight or supplier functions does not by itself remove NollyJolly's statutory obligations.
+
+
+## 9. Initial adviser cover briefs and written-advice record
+
+These are prepared templates for use when the owners are ready to engage advisers. They do not indicate that an adviser has been contacted or that advice has been received.
+
+### 9.1 Cover brief — Nepal counsel
+
+**Matter:** NollyJolly single-vendor e-commerce retail — COD customer payment and invoice/receipt obligations.
+
+**Business facts:** NollyJolly is intended to operate as a Nepal-focused, single-vendor e-commerce retailer and remain the customer-facing seller. COD is intended for launch, but is currently blocked pending written professional advice. The proposed operating question concerns a delivery provider collecting the customer's COD payment on the business's behalf and remitting the collected amount later. The provider/contract/evidence model is not being treated as legally settled. The approved Phase 3 COD mapping remains unchanged.
+
+**Decision requested:** Provide a written Nepal-law opinion on whether and under what agency/contract/evidence conditions payment to the delivery provider discharges the customer's payment obligation to NollyJolly; identify the legally relevant collection event and the seller's invoice/receipt duties at that event. Identify any facts or documents required before a final conclusion.
+
+**Questions enclosed for counsel only:**
+- Section 2, Questions 1–6: legal effect of courier collection, agency/authority, subcontracting, collection evidence, exceptions and required contract terms.
+- Section 3, Questions 2–4: legal interpretation of “immediately”, the COD trigger, whether the courier receipt can satisfy any part of the seller's obligation, and applicable document/authorisation requirements.
+
+**Not requested in this first referral:** Customs/importer-of-record advice, grievance-clock advice, or a technical redesign. Please identify any accounting/tax questions that require a separate accountant's opinion.
+
+### 9.2 Cover brief — Nepal accountant / tax adviser
+
+**Matter:** NollyJolly single-vendor e-commerce retail — COD settlement accounting and invoice/receipt/tax timing.
+
+**Business facts:** NollyJolly is intended to operate as a Nepal-focused, single-vendor e-commerce retailer and remain the customer-facing seller. COD is intended for launch, but is currently blocked pending written professional advice. The business needs to distinguish the customer's payment event from later courier remittance and bank reconciliation without assuming that the legal or accounting treatment is already settled. Actual PAN/VAT status and final courier/provider arrangements must be confirmed from the documents supplied to the adviser. The approved Phase 3 COD mapping remains unchanged.
+
+**Decision requested:** Provide written accounting and tax advice on the recognition and reconciliation of COD collections, the correct invoice/payment-receipt documents and issue timing for the relevant payment modes, fiscal authorisation, tax treatment, refund/credit-note handling and required records. State which conclusions depend on PAN/VAT status, contracts, receipts or provider arrangements.
+
+**Questions enclosed for the accountant only:**
+- Section 2, Questions 7–11: accounting entries, supporting records, recognition dates, gross/net COD treatment, fees/deductions and reconciliation controls.
+- Section 3, Questions 1–7: invoice type by payment mode, timing, issuer, fiscal numbering/e-invoicing authorisation, failed/partial/reversed payments, refunds/credit notes and tax treatment.
+
+**Not requested in this first referral:** Customs/importer-of-record advice or grievance-clock advice. Please identify any legal questions that require a separate Nepal counsel opinion.
+
+### 9.3 Written-advice receipt template
+
+Create one record for each adviser and each distinct written response. Do not combine a lawyer's opinion and an accountant's advice into one unattributed conclusion.
+
+| Field | Record |
+|---|---|
+| Adviser name | |
+| Qualification and professional body/registration (if applicable) | |
+| Adviser role (lawyer / accountant / other) | |
+| Date received | |
+| Question(s) answered | |
+| Written answer (attach or quote with exact source/page reference) | |
+| Conditions, assumptions and limits | |
+| Documents/facts reviewed by adviser | |
+| Questions not answered / further evidence required | |
+| Related LTI ID(s) | |
+| Evidence file/reference and storage location | |
+| Owner review date and disposition | |
+
+**Evidence rule:** An AI-generated answer is not professional advice and must never be entered as a received-advice record or represented as external evidence. If general research is undertaken later, label it **“unverified research, not advice”** and keep it outside the external evidence register. Do not infer an answer to customer payment discharge, courier remittance, receipt/invoice timing, or tax treatment.
+
