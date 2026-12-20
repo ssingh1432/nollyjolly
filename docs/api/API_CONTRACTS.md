@@ -77,9 +77,11 @@ Supabase Auth owns core sign-in, password reset and token/session primitives. Th
 | GET /api/catalog/products | Public | Search/filter products | Published products only; bounded pagination; no supplier cost/internal fields |
 | GET /api/catalog/products/{slug} | Public | Product detail | Approved translation, variants, size guide, public media and current availability |
 | GET /api/catalog/products/{id}/availability | Public | Availability summary | Never expose exact warehouse stock unless owner-approved; recheck at checkout |
-| GET /api/catalog/search | Public | Keyword/semantic search | Published catalogue only; safe query limits and deterministic fallback |
+| GET /api/catalog/search | Public | Conventional multilingual catalogue search, autocomplete, filters and sorting | Published catalogue only; allow-listed fields; bounded query/page/filter sizes; PostgreSQL full-text plus `pg_trgm`; no external search provider; public projection only |
 
 Product API responses must distinguish missing/untranslated content from fallback language and must not invent product specifications.
+
+The search route accepts a bounded query, optional supported language hint, allow-listed category/attribute filters, approved sort key/direction and bounded pagination. It returns only published public catalogue fields, safe availability labels, safe matched-term highlighting and bounded suggestions. Unknown filter/sort keys are rejected. Query execution is rate-limited and privacy-aware. Detailed behaviour and language rules are specified in [BIZ-007 Advanced Catalogue Search Specification](../business/BIZ_007_ADVANCED_CATALOGUE_SEARCH_SPEC.md). Semantic/AI, image, voice and personalised search are not part of this route's initial-release contract.
 
 ## 6. Cart and checkout endpoints
 
