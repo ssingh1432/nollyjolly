@@ -70,7 +70,7 @@ This reconciles the no-code activation requirement with the need to avoid buildi
 2. Complete the single-pass DB-001–DB-230 combined release/marketplace-impact register in batches, preserving original decisions.
 3. Use that register to prepare the marketplace Phase 3 impact map and identify the precise design amendment required.
 4. Obtain written Nepal legal/accounting advice for LTI-001/LTI-004; only then prepare the coordinated COD amendment.
-5. Reconcile all 41 requirement rows and 77 planned test mappings against owner scope and the combined decision register.
+5. Reconcile all 41 requirement rows and 81 planned test IDs against owner scope and the combined decision register.
 6. Reconcile the remaining canonical documents and external-gate register; retain F-12/F-20 as open.
 7. Produce one Stage 6 close-out evidence summary and obtain the Business Owners' final disposition.
 
