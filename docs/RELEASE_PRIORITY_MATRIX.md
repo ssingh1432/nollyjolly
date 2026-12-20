@@ -60,7 +60,7 @@ The proposal accounts for all 41 current requirement rows:
 - Quality: QA-001–QA-003 (3 rows).
 - Legal/technical impact: LTI-001–LTI-007 (7 rows).
 
-This grouping is not a substitute for the row-level traceability matrix or the 77 planned test mappings. It does not imply every row is fully designed, accepted or release-ready.
+This grouping is not a substitute for the row-level traceability matrix or the 81 planned test IDs. It does not imply every row is fully designed, accepted or release-ready.
 
 ## 5. Owner review and release-plan disposition
 
