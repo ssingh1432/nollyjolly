@@ -430,11 +430,11 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 - G/L1/L2/F and M1/M2 remain proposed planning labels. They do not override approved requirements, legal/provider gates, or owner approval, and do not authorise schema/API/RLS/workflow changes.
 - No Phase 3 amendment, application code, SQL, migration, database object, integration, deployment or test execution is included.
 
-## 16. PR #61 classification reconciliation — DB-019–DB-043
+## 23. PR #61 classification reconciliation — DB-019–DB-043
 
 **Review scope:** 25 individually reviewed decisions (DB-019–DB-043), against the approved three-axis method in [DB Decision Classification Rules](DB_DECISION_CLASSIFICATION_RULES.md). The 25 rows above have revised release classes, typed gate flags and marketplace-impact tags. Original decision wording and historical approval status in [Phase 3 Decision History](PHASE_3_DECISION_HISTORY.md) are unchanged.
 
-### 16.1 Review summary
+### 23.1 Review summary
 
 - Historical source: individually numbered entries DB-019–DB-043 and narratives §§7.19–7.43 checked.
 - Current design: Commerce Workflows, Domain Model, Core Commerce Data Dictionary, API Contracts, RLS and integration design checked where applicable.
@@ -445,7 +445,7 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 - **Marketplace-impact counts (this batch only):** M0 **0**; M1 **20**; M2 **5**; M3 **0**.
 - These counts cover **only DB-019–DB-043 (25 rows)**. They are not counts for all 230 decisions and must not be extrapolated to unreconciled rows.
 
-### 16.2 Every release-class change
+### 23.2 Every release-class change
 
 The following nine rows change from the legacy first-pass **G** tag to **L1** because their capability timing is initial-release candidate; the legal/security/provider prerequisite is now recorded independently on the gate axis:
 
@@ -461,14 +461,14 @@ The following nine rows change from the legacy first-pass **G** tag to **L1** be
 
 No other release class changed. DB-041 remains L2. No row is classified F in this batch.
 
-### 16.3 Marketplace-impact retags
+### 23.3 Marketplace-impact retags
 
 - **DB-020 M1 → M2:** cancellation/change decisions must preserve seller/item ownership and seller-level approval/refund consequences in a multi-seller order; the single-vendor rule model cannot be reused unchanged.
 - **DB-021 M1 → M2:** tracking/exception records must attribute shipment and fulfilment responsibility to seller-owned items; the single-vendor shipment model cannot distinguish that responsibility unchanged.
 - DB-019, DB-023 and DB-025 retain M2 with explicit seller-aware dimensions and reasons in their row rationales.
 - All other reviewed rows are M1. No M0 or M3 assignment is evidenced in this batch.
 
-### 16.4 Row-by-row source checks, missing evidence and owner inputs
+### 23.4 Row-by-row source checks, missing evidence and owner inputs
 
 Every reviewed row has at least one outstanding detail, source check, owner input or external evidence item. The following list is exhaustive for DB-019–DB-043:
 
@@ -500,7 +500,7 @@ Every reviewed row has at least one outstanding detail, source check, owner inpu
 | DB-042 | Verify courier milestone/event quality and reliable ETA inputs; owner to set delay thresholds, customer update rules and serious-case escalation targets. |
 | DB-043 | Verify courier-supported proof types and authentication; owner to approve acceptable evidence and escalation rules; define disputed/missing-proof, privacy and retention handling. |
 
-### 16.5 Evidence limitations and protected boundaries
+### 23.5 Evidence limitations and protected boundaries
 
 - Evidence labels in the revised rows distinguish **source verified**, **source unclear** and **approval evidence missing**. “Source verified” means the sources support the proposed classification; it does not mean every detailed workflow is complete.
 - No original decision wording, historical approval status or approved Phase 3 design text was changed.
