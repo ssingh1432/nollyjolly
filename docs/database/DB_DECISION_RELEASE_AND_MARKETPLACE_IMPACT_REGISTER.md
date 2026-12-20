@@ -430,7 +430,7 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 - G/L1/L2/F and M1/M2 remain proposed planning labels. They do not override approved requirements, legal/provider gates, or owner approval, and do not authorise schema/API/RLS/workflow changes.
 - No Phase 3 amendment, application code, SQL, migration, database object, integration, deployment or test execution is included.
 
-## 23. PR #61 classification reconciliation — DB-019–DB-043
+## 23. PR #64 classification reconciliation — DB-019–DB-043
 
 **Review scope:** 25 individually reviewed decisions (DB-019–DB-043), against the approved three-axis method in [DB Decision Classification Rules](DB_DECISION_CLASSIFICATION_RULES.md). The 25 rows above have revised release classes, typed gate flags and marketplace-impact tags. Original decision wording and historical approval status in [Phase 3 Decision History](PHASE_3_DECISION_HISTORY.md) are unchanged.
 
