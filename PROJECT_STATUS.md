@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Status last reconciled:** after PR #57 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
+**Status last reconciled:** after PR #58 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -33,8 +33,8 @@ This file is the single current status summary. Detailed requirements, approved 
 ## Current planning work
 
 1. BIZ-007 advanced multilingual catalogue-search specification and its requirement/test mappings are documented in PR #48.
-2. The first-pass DB-001–DB-230 combined release and marketplace-impact register is complete. All 230 decisions have proposed classifications, rationale, dependencies and source-confidence notes where needed. These remain planning proposals, not final release approval or authorisation for design changes.
-3. Perform a consistency review of the complete register against the historical source and approved requirements, then use the reconciled register to prepare the marketplace Phase 3 schema-readiness impact map and coordinated design amendment; do not add guessed columns/tables.
+2. The first-pass DB-001–DB-230 combined release and marketplace-impact register is complete. All 230 decisions have proposed classifications, rationale, dependencies and source-confidence notes where needed. A cross-document consistency review is in progress; PR #59 clarifies the distinction between human-authored/moderated product Q&A (L2 candidate) and AI-grounded answer generation (F). Classifications remain planning proposals, not final release approval or authorisation for design changes.
+3. Continue the consistency review of the complete register against the historical source and approved requirements, then use the reconciled register to prepare the marketplace Phase 3 schema-readiness impact map and coordinated design amendment; do not add guessed columns/tables.
 4. Pursue written Nepal professional advice for LTI-001/LTI-004 and prepare the coordinated COD Phase 3 amendment only after the advice is available.
 5. Reconcile all 41 requirement rows, 81 planned test IDs and the remaining canonical documents against the owner scope directions.
 6. Track every remaining finding and external gate with evidence needed, dependency, owner and next action; F-12 and F-20 remain deliberately open.
