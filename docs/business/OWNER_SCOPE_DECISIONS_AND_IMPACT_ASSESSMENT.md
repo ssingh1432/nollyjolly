@@ -38,6 +38,8 @@ While OFF, seller application/onboarding, seller product publication, seller che
 
 **Still unresolved:** The phrase “one switch” is interpreted here as one owner-only master activation control, not a collection of independent seller feature toggles. The control surface, maker/checker requirement, emergency disable behaviour and whether the master switch may only be changed after an approval record exists must be specified in the detailed design. The six commercial/legal marketplace decisions remain open: commission rate; commission basis before/after discounts; promotional discount funding; payout schedule; refund/chargeback/reserve rules; and legal classification/required authorisation.
 
+**Delivery sequencing — schema-ready versus feature-complete but dark:** The marketplace must remain part of the planned product and ultimately be activatable through one configuration switch without a code change at activation time. This does not require the entire seller platform to be implemented before the initial single-vendor launch. First, complete a controlled Phase 3 impact assessment and design the required schema-ready foundations (seller identity/verification, seller ownership and attribution, tenant-safe RLS, seller-linked order records, financial segregation, audit and privacy). Do not assume particular columns or tables before reviewing all DB decisions and the existing 93-table design. Seller onboarding, seller listing, seller order operations, payouts, refunds/disputes and customer-facing marketplace routes may be implemented as a later, separately gated milestone. The switch can enable them without new code only after those capabilities have been built and tested. Until then, the switch remains OFF and all seller-facing and marketplace transaction paths remain unavailable.
+
 ### 2.2 Customer experience and advanced search
 
 **Owner direction — approved initial-release scope:** Provide an advanced, customer-facing search experience within the website, including:
@@ -56,6 +58,8 @@ Search must return only published, customer-visible catalogue data. It must not 
 This approval does not include semantic, image, voice or AI-powered search, personalised ranking, recommendations, wishlist or comparison unless separately approved. Typo tolerance and suggestions are conventional catalogue-search capabilities and must not silently introduce an external AI/search provider or unapproved cross-border data processing.
 
 **Design impact:** Existing architecture notes already mention filters, autocomplete and typo tolerance, and the API design includes a public catalogue search route. The exact behaviour, ranking rules, attribute filter model, response contract, performance/accessibility criteria, abuse controls and test scenarios still require a focused BIZ-007 design supplement and traceability update.
+
+**Search-engine and language direction:** Use PostgreSQL full-text search plus `pg_trgm` within the existing database for the small initial catalogue; do not add an external search provider. Support Nepali and Hindi in Devanagari, English, and curated Romanised Nepali/Hindi aliases. Apply conservative fuzzy matching to Devanagari until a representative corpus proves acceptable precision and latency. The detailed acceptance, query, privacy and security rules are in [BIZ-007 Advanced Catalogue Search Specification](BIZ_007_ADVANCED_CATALOGUE_SEARCH_SPEC.md).
 
 ### 2.3 Payments and COD
 
