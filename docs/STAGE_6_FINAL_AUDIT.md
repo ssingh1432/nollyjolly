@@ -657,7 +657,7 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 
 ## 5R. Project-control chronology and phase-authority status reconciliation — Stage 6 Audit Area 17
 
-**Review baseline:** `main` after PR #38 merge commit `49d377725d4b0241bc8e6c58e381f9d4e1f8e146` (20 December 2026). This focused documentary pass checks the current project-control roadmap and Master Prompt status instructions against the merged Stage 6 audit baseline. It addresses stale chronology and phase-completion wording; it is not a new technical review of the underlying phase specifications.
+**Review baseline:** `main` after PR #38 merge commit `49d377725d4b0241bc8e6c58e381f9d4e1f8e146` (20 December 2026); Area 17 was subsequently merged through PR #39. This focused documentary pass checks the current project-control roadmap and Master Prompt status instructions against the merged Stage 6 audit baseline. It addresses stale chronology and phase-completion wording; it is not a new technical review of the underlying phase specifications.
 
 ### 5R.1 Findings and corrections
 
@@ -676,4 +676,4 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 4. Stage 6 remains in progress. Explicit Business Owner approval of the complete documentation programme and separate implementation authorisation remain required before coding.
 5. No findings or external gates are closed, downgraded or reclassified; no tests are executed by this documentary review.
 
-**Disposition:** Audit Area 17's project-control chronology and phase-authority status reconciliation is complete in this proposed change. PR #37 completed Audit Area 16; PR #38 synchronized that merged baseline. Areas 1–16 remain completed focused documentary passes only. Phase 3 follow-up remains in progress, Phase 4 remains not started, and Stage 6/final Business Owner approval remain in progress. F-12 and F-20 and all external evidence gates retain their existing open/conditional dispositions. No implementation authority is created.
+**Disposition:** Audit Area 17's project-control chronology and phase-authority status reconciliation was merged through PR #39 (`5e85b5afdcc8eb06de70104f9965ccde3eef1c69`). PR #37 completed Audit Area 16; PR #38 synchronized that merged baseline. Areas 1–17 are completed focused documentary passes only. Phase 3 follow-up remains in progress, Phase 4 remains not started, and Stage 6/final Business Owner approval remain in progress. F-12 and F-20 and all external evidence gates retain their existing open/conditional dispositions. No implementation authority is created.
