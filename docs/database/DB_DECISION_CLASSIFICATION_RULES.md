@@ -1,6 +1,6 @@
 # NollyJolly — DB Decision Classification Rules
 
-**Status:** Proposed rules for Business Owner review; no decision rows are reclassified by this document.
+**Status:** Approved classification method (PR #61, merged 20 December 2026); applied through controlled row-level reconciliation PRs.
 **Applies to:** The combined DB-001–DB-230 release and marketplace-impact register.
 **Purpose:** Establish a consistent, evidence-led planning method before any further row-level classification.
 
@@ -87,4 +87,4 @@ These rules must be reviewed and merged by the Business Owners before any furthe
 
 Do not prepare the marketplace Phase 3 impact map until all 230 decisions have been individually reconciled under the approved rules. Record completion as part of the existing Stage 6 DB decision-classification and canonical-consistency exit criteria. This document does not create a new Audit Area or change any other Stage 6 criterion.
 
-The COD legal/accounting advice work proceeds in parallel. The Business Owners should send the existing Nepal professional advice question pack to the selected Nepal-qualified accountant and lawyer promptly. Waiting for external advice is a real critical-path dependency; documentation work cannot replace or shorten that external review.
+The COD legal/accounting advice is a parked external dependency by joint owner decision dated 20 December 2026, recorded in the owner decision and external-gate register (PR #62). LTI-001 and LTI-004 remain open; COD remains launch-intended but blocked; the approved Phase 3 COD mapping is unchanged. Do not draft a COD amendment, payment-state change or API/workflow change before written advice is received and reviewed. When the owners are ready, use the staged referral in the Nepal Professional Advice Question Pack: Sections 2–3 to one Nepal-qualified lawyer and one accountant; hold customs Section 5 until the supplier chain is chosen and grievance Section 4 until the initial questions are answered. AI-generated content is not professional advice. This deferral does not alter the DB-019–DB-043 reconciliation sequence or permit the marketplace impact map before all 230 decisions are individually reconciled.
