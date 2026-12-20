@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 20 December 2026  
-**Status last reconciled:** after PR #54 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
+**Status last reconciled:** after PR #55 (20 December 2026); Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -33,7 +33,7 @@ This file is the single current status summary. Detailed requirements, approved 
 ## Current planning work
 
 1. BIZ-007 advanced multilingual catalogue-search specification and its requirement/test mappings are documented in PR #48.
-2. Continue the single-pass DB-001–DB-230 review in the [combined release and marketplace impact register](docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md). Batches 1–7 (DB-001–DB-175) are documented; 55 decisions remain. Each row records a proposed release class and marketplace impact, with source-confidence notes where historical decision IDs/titles are not individually explicit.
+2. Continue the single-pass DB-001–DB-230 review in the [combined release and marketplace impact register](docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md). Batches 1–8 (DB-001–DB-200) are documented; 30 decisions remain. Each row records a proposed release class and marketplace impact, with source-confidence notes where historical decision IDs/titles are not individually explicit.
 3. After the combined register is complete, use it to prepare the marketplace Phase 3 schema-readiness impact map and coordinated design amendment; do not add guessed columns/tables.
 4. Pursue written Nepal professional advice for LTI-001/LTI-004 and prepare the coordinated COD Phase 3 amendment only after the advice is available.
 5. Reconcile all 41 requirement rows, 81 planned test IDs and the remaining canonical documents against the owner scope directions.
