@@ -1,7 +1,7 @@
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Status:** Stage 6 working control document — system-wide mapping in progress; not final Business Owner approval  
-**Current Stage 6 baseline:** PR #27 merge commit `9d9038d3e7f34a859b0b6e802014ce60428fd19b` (19 December 2026). Audit Areas 1–9 are completed focused documentary passes; Audit Area 10 reconciles all 41 requirement rows with the test index and planned test catalogue. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
+**Current Stage 6 baseline:** PR #33 merge commit `37ef3186a757c39512664ac3408da362a5e7f73a` (20 December 2026). Audit Areas 1–13 are completed focused documentary passes; Audit Area 14's state-machine/schema-constraint parity recheck is documented in the current proposed change set; Audit Area 10 reconciles all 41 requirement rows with the test index and planned test catalogue. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional. No implementation or executed test evidence is implied.
 **Purpose:** Provide one project-wide map from approved business requirements and master-prompt commitments to functional workflows, data/API design, security/privacy, legal/operational controls and verification evidence. The initial 39-row review is recorded in the [Requirements Completeness Audit](REQUIREMENTS_COMPLETENESS_AUDIT.md).
 
 > **Approval boundary:** This matrix is a navigation and gap-control artifact. It does not approve a new feature, change the approved architecture or Phase 3 design, close a legal issue, certify a provider, or authorize implementation. A requirement marked “mapped” means relevant documentation has been identified; it does not mean the feature is built, fully specified for its release, tested or legally cleared.
@@ -185,6 +185,17 @@ The API permission vocabulary is a capability model, not a role grant. The launc
 The API contract now names the Business Owner as launch approver for refund approval, supplier commitment, required stock-adjustment approval, customer remedy/policy decisions, financial reconciliation resolution and staff/privileged access. Inventory adjustment request and approval are separate operations. The Developer cannot approve their own privileged access or substitute technical permission for owner authority. The Test Strategy now specifies future negative tests for unauthorised Developer approvals, self-grant prevention, unappointed-role denial, approval-before-side-effect, revocation/expiry and compensating-review evidence.
 
 **Status:** Documentary authority boundaries reconciled. F-12 remains open for final role bundles, exact grants/scopes, routine/material thresholds, delegation, complete owner/admin workflows and route-by-route permission/RLS/test evidence. No actual permissions, RLS policies or API routes have been implemented.
+
+## 7B. Stage 6 Audit Area 14 — state-machine and schema-constraint parity recheck
+
+The fresh documentary comparison rechecked order/payment/fulfilment projection values across workflow, data dictionary and API contract; internal payment-attempt, refund, return, purchase-order, shipment, stock-reservation and COD-remittance state vocabularies; and the goods-receipt lifecycle and its constraint documentation.
+
+- The order/payment/fulfilment projection allow-lists reviewed match across the three canonical sources.
+- Two gaps remain: the expired-payment-attempt terminal rule is ambiguous against the delayed-provider-success reconciliation narrative; and goods_receipts.receipt_state lacks an explicit database CHECK requirement in the data dictionary and constraint catalogue.
+- Route permission vocabulary and table policy assignments are documentary intent only. Full route-by-route permission-to-grant/RLS/negative-test mapping remains open under F-12.
+- No approved Phase 1–3 design was amended; no SQL or migrations were created. F-01–F-21 remain open, including deliberately open F-12 and F-20. LTI-001–LTI-007 and external evidence gates remain open/conditional. No tests were executed.
+
+See [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5O for scope, evidence boundaries and required controlled follow-up.
 
 ## 8. Audit checklist and open gaps
 
