@@ -710,4 +710,4 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 
 F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and all external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. No test has been executed or passed. No approved Phase 1–3 decision is reopened. Phase 4 remains not started. No application code, SQL, migrations, integrations, infrastructure, DNS, provider configuration, deployment or launch work is authorised. This is a focused documentary pass only and does not constitute final Stage 6 or Business Owner approval.
 
-**Disposition:** Audit Area 18 was merged in PR #42 (merge commit `6c76798dd2c0de2678dd3c6702cddfffdba10812`) and is a completed focused documentary pass. It does not close F-12, F-20, F-01 or any LTI item and does not grant implementation authority.
+**Disposition:** Audit Area 18 was merged in PR #42 (merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c`) and is a completed focused documentary pass. It does not close F-12, F-20, F-01 or any LTI item and does not grant implementation authority.
