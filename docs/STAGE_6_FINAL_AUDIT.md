@@ -653,3 +653,27 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 5. This area reconciles status language in the named controlling documents; it does not claim that every Phase 3 technical document or all 17 phase plans have received a new line-by-line content audit.
 
 **Disposition:** Audit Area 16's phase-status and commencement-boundary reconciliation was merged through PR #37 (`632948eb1db487589a2168f4b6d0fab93b8a8011`). Phase 3's approved logical design baseline is preserved while its follow-up documentation work remains in progress. Phase 4 remains not started. Stage 6 remains in progress; all recorded findings and external evidence gates retain their existing dispositions; no final Business Owner approval or implementation authority is created.
+
+
+## 5R. Project-control chronology and phase-authority status reconciliation — Stage 6 Audit Area 17
+
+**Review baseline:** `main` after PR #38 merge commit `49d377725d4b0241bc8e6c58e381f9d4e1f8e146` (20 December 2026). This focused documentary pass checks the current project-control roadmap and Master Prompt status instructions against the merged Stage 6 audit baseline. It addresses stale chronology and phase-completion wording; it is not a new technical review of the underlying phase specifications.
+
+### 5R.1 Findings and corrections
+
+- [x] Identified that the Master Delivery and Documentation Plan's Stage 6 roadmap summary still described the audit as only through Area 14 and cited PRs only through #34, despite merged Areas 15–16 and PR #38's baseline synchronization.
+- [x] Updated the Master Delivery and Documentation Plan to record PRs #18–#38 as merged for the current Stage 6 programme, Areas 1–16 as completed focused documentary passes, and Stage 6/final approval as still in progress.
+- [x] Identified that the Master Project Prompt's current-state paragraph incorrectly described Phase 3 as wholly completed and approved, conflicting with the controlled status established by Audit Area 16.
+- [x] Corrected the Master Project Prompt to distinguish the approved Phase 3 logical design baseline from ongoing Phase 3 follow-up and cross-document reconciliation.
+- [x] Recorded PR #37 as the Area 16 completion PR and PR #38 as the subsequent merged-baseline synchronization PR; neither is represented as final Stage 6 approval.
+- [x] Preserved Phase 4 as not started, F-01–F-21 as open (including deliberately open F-12 and F-20), and LTI-001–LTI-007/external evidence gates as open or conditional.
+
+### 5R.2 Remaining controls and limitations
+
+1. This pass corrects project-control chronology and authority wording only. It does not establish that every phase document has received a fresh line-by-line audit.
+2. Phase 3's approved logical design baseline remains unchanged. The Area 14 payment-attempt/reconciliation and goods-receipt constraint clarification candidates remain open for controlled follow-up.
+3. Phase 4 remains not started. Existing authentication references do not constitute Phase 4 commencement or implementation authorisation.
+4. Stage 6 remains in progress. Explicit Business Owner approval of the complete documentation programme and separate implementation authorisation remain required before coding.
+5. No findings or external gates are closed, downgraded or reclassified; no tests are executed by this documentary review.
+
+**Disposition:** Audit Area 17's project-control chronology and phase-authority status reconciliation is complete in this proposed change. PR #37 completed Audit Area 16; PR #38 synchronized that merged baseline. Areas 1–16 remain completed focused documentary passes only. Phase 3 follow-up remains in progress, Phase 4 remains not started, and Stage 6/final Business Owner approval remain in progress. F-12 and F-20 and all external evidence gates retain their existing open/conditional dispositions. No implementation authority is created.
