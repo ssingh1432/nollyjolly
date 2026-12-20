@@ -159,7 +159,7 @@ Performance thresholds, test corpus, language coverage, false-positive/false-neg
 
 - Primary business requirement: BIZ-007.
 - Related Phase 3 decisions: DB-006, DB-011, DB-012, DB-115, DB-121, DB-126, DB-127, DB-129 and DB-204. DB-129 concerns broad permission-aware internal business search; it must not be treated as the public BIZ-007 route. DB-204 includes AI/natural-language/semantic discovery and remains a later capability beyond the initial conventional search specification.
-- Related test mapping: NJ-BIZ-007-01 and NJ-BIZ-007-02; expand the test catalogue with language, transliteration, filtering, sorting, privacy, accessibility and abuse cases before implementation.
+- Related test mapping: NJ-BIZ-007-01 through NJ-BIZ-007-06 in the Requirement-to-Test Traceability Register. All are planned acceptance cases; none has been executed.
 - Related controls: public catalogue projection, RLS/server authorisation, privacy, rate limits, accessibility and operational monitoring.
 
 No AI, semantic, image, voice or personalisation feature is implied. No external search provider is selected. No tests have been executed.
