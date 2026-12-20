@@ -1,6 +1,6 @@
 # DB Decision Release and Marketplace Impact Register
 
-**Status:** Working classification register — Batch 1 of 10 (DB-001–DB-025)  
+**Status:** Working classification register — Batches 1–2 of 10 (DB-001–DB-050)  
 **Baseline:** Phase 3 Decision History and Phase 3 Decision Traceability Matrix on `main` after PR #48 (20 December 2026)  
 **Purpose:** Record one proposed release classification and one marketplace-impact assessment for each original DB decision.  
 **Boundary:** This is a planning classification only. It does not amend approved Phase 3 decisions, authorise implementation, close external gates or change the historical approval status.
@@ -53,7 +53,7 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 | DB-024 | Electronics warranty and after-sales support | L1 | M1 | Required where the catalogue includes products with warranty promises. Warranty terms, supplier/manufacturer service capacity and Nepal legal requirements must be verified. Seller-specific warranty responsibility requires later marketplace design. |
 | DB-025 | Product recalls and safety warnings | G | M2 | Safety case handling, stop-sale/quarantine, traceability and customer remedy are pre-launch controls. Marketplace readiness must later support seller/product/batch responsibility and seller-linked customer/order impact without delaying urgent safety action. |
 
-## 3. Source quality and interpretation notes
+## 5. Source quality and interpretation notes
 
 1. The historical decision file explicitly labels DB-019 onward. DB-001–DB-018 are represented in the historical design content and the approved traceability matrix, but the current historical text does not expose a separate numbered heading for each of DB-001–DB-009. Their descriptions above therefore use the traceability matrix's range-level labels and are marked with confidence notes rather than inventing exact decision titles.
 2. DB-010–DB-018 are mapped to the sequential product catalogue, content, publishing, pricing, promotion, inventory and procurement decisions in the historical record. The source-to-ID mapping should be confirmed against the original decision chronology before these rows are treated as high-confidence.
@@ -61,11 +61,53 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 4. DB-007 and DB-008 retain their existing Phase 3 design approval status. Proposed release class does not reopen or alter that approval.
 5. Marketplace M2 flags identify areas needing coordinated Phase 3 schema-readiness analysis; they do not approve any table, column, RLS policy, API or workflow change.
 
-## 4. Batch status
+## 6. Batch 1 status (historical)
 
-- Decisions individually assessed in this batch: **25 / 230**.
-- Decisions remaining: **205**.
+- Decisions individually assessed in Batch 1: **25 / 230**.
+- At the time Batch 1 was completed, decisions remaining were **205**.
 - No original decision wording or historical approval status has been changed.
 - No Phase 3 amendment is made by this register.
 - No application code, SQL, migration, database object, integration or deployment work is included.
 - Confidence remains provisional where the historical record does not expose a separately labelled decision title or where the original chronology needs reconciliation.
+
+
+## 3. Batch 2 — DB-026 to DB-050
+
+| Decision | Original decision area / concise source description | Proposed release class | Marketplace impact | Rationale, dependency and confidence |
+|---|---|---:|---:|---|
+| DB-026 | Customer complaints and disputes | L1 | M1 | Accessible complaint intake, case ownership, escalation and auditable resolution are essential customer-service controls for initial commerce. Nepal statutory deadlines, escalation routes and retention require legal verification before launch. **High confidence** in source title. |
+| DB-027 | Customer account security and session management | G | M1 | Authentication, MFA/recovery safeguards, server-side session revocation and ownership enforcement are security prerequisites for account features. Detailed design belongs to the not-yet-started Phase 4; current provider capabilities must be verified. |
+| DB-028 | Customer sign-in methods and identity-provider choices | L1 | M1 | Email/password is a baseline candidate; Google and phone OTP are conditional on provider support, Nepal delivery, cost, abuse controls and owner enablement. Do not treat every provider as committed or enabled. |
+| DB-029 | Customer registration information and profile completion | L1 | M1 | Minimal registration and progressive collection support initial customer accounts and checkout. Field inventory, retention and legal basis must align with DB-030 and the approved privacy baseline. |
+| DB-030 | Customer personal-data privacy and governance | G | M1 | Data inventory, lawful purpose, consent, retention, rights handling, processor safeguards and breach response are foundational prerequisites. Nepal legal/privacy review and operational procedures remain outstanding. |
+| DB-031 | Saved delivery addresses and map-pin locations | L1 | M1 | Multiple saved addresses and customer-selected map pins support checkout and delivery. Mapping/geocoding provider, cost, availability, location-data minimisation and consent require verification; no marketplace seller location model is inferred. |
+| DB-032 | Customer phone-number verification and sensitive-action checks | G | M1 | Phone verification is a security and fraud-control prerequisite where phone numbers are relied upon, including the intended COD workflow. OTP provider, delivery reliability, cost, privacy and COD legal/accounting gates remain open. |
+| DB-033 | Customer password reset and account recovery | G | M1 | Secure verified-email/phone recovery and controlled staff-assisted exceptions are required before account access is enabled. Recovery channels, provider support and anti-takeover controls belong to Phase 4 design. |
+| DB-034 | Guest checkout and post-purchase account linking | L1 | M1 | Guest checkout reduces purchase friction and is an initial commerce capability. Secure order ownership, verified account linking, privacy and duplicate-account handling require detailed design and tests. |
+| DB-035 | Order invoices and receipts delivery | G | M1 | Customer documents are required, but the legally correct document type, issue trigger, numbering, tax treatment and delivery channels must be confirmed by Nepal-qualified advisers before the workflow is enabled. |
+| DB-036 | Multi-shipment invoicing and fulfilment documents | G | M1 | Split-shipment documents and financial reconciliation depend on verified Nepal accounting rules and the actual fulfilment arrangement. Preserve parent-order linkage and avoid duplicate or premature invoicing. |
+| DB-037 | Partial availability and unavailable order items | L1 | M1 | Customer choice for available/unavailable quantities supports reliable initial fulfilment. Depends on atomic stock reservation, shipment allocation, clear customer consent and consistent payment/refund treatment. |
+| DB-038 | Product becomes unavailable after customer payment | L1 | M1 | Explicit exception handling and customer-approved refund, wait or alternative options are essential commerce safeguards. Refund approval, accounting allocation, stock revalidation and provider/legal controls remain prerequisites. |
+| DB-039 | Failed COD delivery and customer risk review | G | M2 | COD is intended for launch but remains blocked pending LTI-001/LTI-004 advice and a controlled Phase 3 amendment. Fair attribution, appeal and human review are required; marketplace seller responsibility and settlement effects need schema-readiness analysis. |
+| DB-040 | Customer delivery-address changes after order placement | L1 | M1 | Controlled pre-dispatch address changes support customer service. Preserve immutable order-time history, revalidate serviceability and prevent unauthorised changes after dispatch. |
+| DB-041 | Customer delivery date and time-slot changes | L2 | M1 | Useful self-service capability, but depends on verified capacity, operating schedules, courier/serviceability data and reliable slot commitments. Stage after core delivery operations are established. |
+| DB-042 | Delivery-delay detection, customer updates and resolution tracking | L1 | M1 | Timely customer updates and staff escalation are important initial operational controls. Distinguish confirmed delay from risk/stale tracking and verify courier event availability before making promises. |
+| DB-043 | Delivery confirmation and proof of delivery | L1 | M1 | Shipment-level delivery evidence is required for reliable order closure and disputes. OTP or other evidence depends on courier capability, privacy safeguards and provider verification. |
+| DB-044 | Incomplete orders and missing-item reports | L1 | M1 | Customer reporting, dispatch comparison and controlled remedies are core post-purchase support. Evidence must be proportionate; refunds/replacements require authorised approval and split shipments must be reconciled. |
+| DB-045 | Products damaged during delivery | L1 | M1 | Damage reporting and fair investigation/remedy are essential customer protections. Legal time limits, courier evidence, evidence retention and refund/replacement controls require verification. |
+| DB-046 | Wrong product, colour, size or variant received | L1 | M1 | Order-snapshot versus dispatched-variant checks and authorised correction are core fulfilment safeguards. Requires reliable pick/pack evidence, return/quarantine handling and lawful remedies. |
+| DB-047 | Quantity shortage in a delivered order | L1 | M1 | Item/quantity-level reporting and reconciliation protect customers and financial accuracy. Depends on shipment-level records, partial-refund accounting, evidence and authorised remedy controls. |
+| DB-048 | Extra item received that was not ordered | G | M1 | The report and investigation workflow is an initial customer-protection need, but treatment of unsolicited goods, return/collection costs and privacy incidents requires Nepal legal review before policy automation. Do not charge customers without explicit agreement. |
+| DB-049 | Order reported not received despite courier-delivered status | G | M2 | Evidence-based investigation and remedy are required, but courier proof standards, privacy and legal treatment need verification. Marketplace readiness must account for seller/fulfilment responsibility and financial remedy allocation. |
+| DB-050 | Counterfeit or suspected counterfeit reports | G | M2 | Authenticity standards, supplier traceability, Nepal legal/regulatory duties and proportionate stop-sale/remedy controls are pre-launch safeguards. Marketplace design must later attribute seller responsibility and preserve urgent platform-wide safety controls. |
+
+## 4. Batch status
+
+- Decisions individually assessed in this batch: **25 / 230** (DB-026–DB-050).
+- Cumulative decisions individually assessed: **50 / 230**.
+- Decisions remaining: **180**.
+- Proposed classifications remain planning labels, not implementation, legal clearance, test evidence or launch approval.
+- No original decision wording or historical approval status has been changed.
+- No Phase 3 amendment is made by this register.
+- No application code, SQL, migration, database object, integration or deployment work is included.
+- Legal, provider, accounting and operational dependencies are retained in the row rationales; confidence is high for the individually headed DB-026–DB-048 source titles and based on the traceability/source index for DB-049–DB-050.
