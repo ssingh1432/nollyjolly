@@ -1,7 +1,7 @@
 # NollyJolly — Business Owner Scope Decisions and Impact Assessment
 
 **Decision date:** 20 December 2026  
-**Authority:** Explicit Business Owner direction recorded in the project conversation on 20 December 2026  
+**Authority:** Markush and Punam, Business Owners; explicit joint owner direction recorded in the project conversation on 20 December 2026  
 **Status:** Owner scope directions captured; controlled document reconciliation and Phase 3 impact assessment are in progress. This record does not authorise implementation, launch, or a silent change to an approved design.
 
 ## 1. Purpose and decision boundary
