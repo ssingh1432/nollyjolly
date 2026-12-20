@@ -66,12 +66,12 @@ Marketplace impact is assessed against the owner direction: marketplace remains 
 
 ## 6. Batch 1 status (historical)
 
-- Decisions individually assessed in Batch 1: **25 / 230**.
-- At the time Batch 1 was completed, decisions remaining were **205**.
+- Original first-pass source batch coverage: **25 / 230** (DB-001–DB-025); this is a historical batch count, not a PR #61 rules reconciliation count.
+- DB-019–DB-025 have now been individually reconciled under PR #61 rules in the DB-019–DB-043 batch. DB-001–DB-018 remain unreconciled under those rules.
 - No original decision wording or historical approval status has been changed.
 - No Phase 3 amendment is made by this register.
 - No application code, SQL, migration, database object, integration or deployment work is included.
-- DB-001–DB-018 source descriptions have now been checked against the historical decision log. A reproducible 20-row sample across DB-001–DB-230 was also compared with the source decision log; DB-015 exposed the DB-010–DB-018 one-ID shift, which this correction fixes. The remaining 19 sampled titles were substantively aligned. This is a spot check, not a complete second review of all 230 rows.
+- DB-001–DB-018 source descriptions were checked against the historical decision log in PR #60. A reproducible 20-row sample across DB-001–DB-230 was also compared with the source decision log; DB-015 exposed the DB-010–DB-018 one-ID shift, which that correction fixes. The remaining 19 sampled titles were substantively aligned. This is a spot check, not a complete second review of all 230 rows.
 
 
 ## 3. Batch 2 — DB-026 to DB-050
