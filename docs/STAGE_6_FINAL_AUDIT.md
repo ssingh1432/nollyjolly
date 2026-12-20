@@ -2,7 +2,7 @@
 
 **Status:** In progress. PR #20 completed Audit Area 3 (requirement-to-test traceability); PR #21 added the brand identity guidelines; PR #22 completed Audit Area 4 (privacy, retention and customer data rights); PR #23 completed Audit Area 5 (operational resilience and recovery); PR #24 completed Audit Area 6 (launch scope and future marketplace-seller boundary); PR #25 completed Audit Area 7 (release evidence, quality gates and final acceptance governance); PR #26 completed Audit Area 8 (canonical status and protected-gate reconciliation); PR #27 completed Audit Area 9 (requirements-completeness finding-register reconciliation); PR #28 completed Audit Area 10 (41-row requirements and test-index reconciliation); PR #29 completed Audit Area 11 (Phase 1 business-baseline consistency and evidence-gap review); PR #30 (merge commit `f30cbe26a03351645c05b09e5d4332c44ae0d7cb`) completed Audit Area 12 (repository-wide Markdown file-target navigation and controlling-status reconciliation); PR #31 (merge commit `22d28bc22f2c07eff205320b0b49628c1c724f7d`) synchronized the merged baseline. Audit Areas 1–13 are completed focused documentary passes; PR #32 merged Audit Area 13 and its current closeout baseline. Stage 6 and final Business Owner approval remain in progress. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 and external evidence gates remain open/conditional.
 
-**Latest merged baseline:** PR #32 merge commit `78d3c1d8dd7e6df1441f62899a7a8a6842c4d670` (20 December 2026). Audit Areas 1–13 are completed focused documentary passes, not final programme approval. Area 12's merged scan checked 43 Markdown files and 403 relative Markdown file-target links, with zero missing targets. Area 13's merged inline Markdown fragment-reference inventory checked 43 Markdown files and found zero inline fragment references; anchor-target validation was not applicable for that syntax. External URL availability, reference-style definitions, raw HTML links, generated heading IDs and rendered navigation remain unchecked. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
+**Latest merged baseline:** PR #33 merge commit `37ef3186a757c39512664ac3408da362a5e7f73a` (20 December 2026), synchronizing the merged Area 13 baseline. Audit Areas 1–13 are completed focused documentary passes, not final programme approval. Audit Area 14's state-machine/schema-constraint parity recheck is documented in the current proposed change set. Area 12's merged scan checked 43 Markdown files and 403 relative Markdown file-target links, with zero missing targets. Area 13's merged inline Markdown fragment-reference inventory checked 43 Markdown files and found zero inline fragment references; anchor-target validation was not applicable for that syntax. External URL availability, reference-style definitions, raw HTML links, generated heading IDs and rendered navigation remain unchecked. F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and external evidence gates remain open/conditional. None of these focused passes claims that the entire repository has received final audit or approval.
 
 ## 1. Purpose and boundary
 
@@ -484,6 +484,33 @@ This pass verifies register-level consistency and historical row-count provenanc
 5. No tests were executed. No code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were changed.
 
 **Disposition:** Audit Area 13's inline Markdown fragment-reference inventory was merged through PR #32 (`78d3c1d8dd7e6df1441f62899a7a8a6842c4d670`). No inline heading-anchor references were present, so anchor-target validation was not applicable for that syntax. Stage 6 remains in progress; final Business Owner approval and implementation authority remain withheld.
+
+## 5O. State-machine and schema-constraint parity recheck — Stage 6 Audit Area 14
+
+**Review baseline:** main at PR #33 merge commit 37ef3186a757c39512664ac3408da362a5e7f73a. This is a fresh documentary comparison of the current workflow, data dictionary, API projection contract, constraint catalogue, authorization design and planned test register. It is not implementation or database verification.
+
+### Scope and reconciliation results
+
+- [x] Rechecked order, payment and fulfilment projection allow-lists across Commerce Workflows §§3 and 14, the orders data-dictionary definition and API Contracts §13. The documented projection values match across those three sources.
+- [x] Rechecked the payment-attempt, refund, return-request, purchase-order, shipment, stock-reservation and COD-remittance state vocabularies against their workflow descriptions/transition tables and corresponding data-dictionary entries. The enumerated state sets reviewed are aligned, subject to the specific exceptions below.
+- [x] Rechecked the goods-receipt lifecycle in Commerce Workflows §5 and §14.7 against goods_receipts.receipt_state in the data dictionary. The named state vocabulary matches, but the data-dictionary rule does not explicitly specify a database CHECK allow-list, and the Index and Constraint Catalogue does not record that state constraint.
+- [x] Rechecked the route-by-route API permission vocabulary against the RLS permission vocabulary and the table access-policy assignments for the sampled commerce and approval operations. The documents describe intended authorization only; the route-by-route permission-to-grant/RLS/test mapping remains incomplete under F-12.
+
+### Documentary gaps requiring controlled disposition
+
+1. **Expired payment attempt versus delayed provider success:** Commerce Workflows §12.2 marks expired as terminal (none allowed next state), while §3.1/§3.2 says a delayed provider success after local expiry enters reconciliation/under_review. The documents do not clearly distinguish an immutable expired attempt from a separate reconciliation case/event. Clarify this through a controlled design decision before implementation; do not silently revive or rewrite an expired attempt.
+2. **Goods-receipt state constraint:** goods_receipts.receipt_state enumerates in_progress, inspected, partially_accepted, accepted, disputed and closed, but its dictionary rule lacks an explicit CHECK requirement. The constraint catalogue also lacks a corresponding state constraint entry. Record this as a Phase 3 design clarification/amendment candidate; do not imply that a physical constraint exists or add SQL.
+3. **Authorization verification boundary:** The API and RLS documents provide intended route permissions and table policy classes, but a complete route-by-route grant/RLS/negative-test mapping and owner-approved role catalogue remain outstanding. F-12 stays open.
+
+### Protected status and limits
+
+- F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. No finding is closed, downgraded or reclassified by this pass.
+- LTI-001–LTI-007 and external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional.
+- The approved Phase 1–3 baseline is not amended by this documentary review. Any change to state semantics or database constraints requires a controlled proposal, impact review and explicit approval before being treated as approved.
+- Planned acceptance tests remain specifications only. No application/database implementation exists and no tests were executed.
+- No application code, SQL, migrations, integrations, infrastructure, DNS, provider accounts or deployments were created or changed.
+
+**Disposition:** Audit Area 14's focused documentary parity recheck is complete in this proposed change set. The two identified state/constraint gaps and the F-12 authorization evidence gap remain open for controlled follow-up. Stage 6 remains in progress; final Business Owner approval and implementation authority remain withheld.
 
 ## 6. Final approval criteria
 
