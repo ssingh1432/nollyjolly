@@ -26,7 +26,7 @@ The owners have deferred external professional engagement for now. When they are
 1. Send **Sections 2–3 only** to one Nepal-qualified lawyer and one Nepal-qualified accountant, using the separate adviser cover briefs in Section 9. Each adviser receives only the questions relevant to that professional's role.
 2. Hold **Section 5 (supplier, importer-of-record and customs/title chain)** until the supplier/freight-company chain is selected.
 3. Hold **Section 4 (customer grievance clocks)** until the COD and invoice/receipt questions in Sections 2–3 have been answered.
-4. Do not treat this sequencing as a waiver. Written advice is mandatory before the earliest of Phase 4 start, any payment-provider application, or COD implementation.
+4. Do not treat this sequencing as a waiver. Under the joint Business Owner decision dated 21 December 2026, written Nepal lawyer/accountant advice is required before the earlier of (a) any payment-provider application or (b) any COD implementation. Phase 4 start is not a COD-specific trigger.
 
 LTI-001 and LTI-004 remain open. COD remains launch-intended but blocked. The approved Phase 3 COD mapping is unchanged. No COD amendment, payment-state change, or API/workflow change is to be drafted before written advice is received and reviewed.
 
