@@ -304,3 +304,21 @@ The [commerce workflows](COMMERCE_WORKFLOWS.md) §§14.4, 14.5 and 14.7 provide 
 | DB-018 replenishment | Suggestions are advisory; no PO commitment without required human approval. Receipt does not imply payment or supplier evidence verification. |
 
 The proposed alert crossing and re-arm rule remains subject to confirmation of the available-stock projection; it is not established by the receipt state table. Likewise, proposed promotion exclusion precedence is not an approved policy. Map these distinctions to planned acceptance cases and the API before final review. No executed tests, owner approval, external advice or source verification is claimed.
+
+
+## Final review register — reconciliation versus approval
+
+The status at the top records the original approved design amendment. It does not extend approval to the later proposed reconciliation sections. The original §1 reference to variant_snapshot is not a settled size-guide storage decision: the later order-snapshot review identifies the dictionary mismatch and proposes alternatives. Retain both records for review; obtain an explicit owner decision and coordinated dictionary/API amendment before treating either representation as final.
+
+| Area | Reconciled documentary position | Remaining decision or evidence |
+|---|---|---|
+| DB-010 | Category standard, product override, versioned guide and purchase-time history mapped to planned cases. | Snapshot field, payload, precision, retention and placement concurrency require approval. |
+| DB-011 | Primary category preview and no silent deletion documented. | Maximum depth, inheritance and URL policy require approval. |
+| DB-012–013 | Typed values, variant linkage, impact preview and historical versions mapped. | Conditional rules, units, filter normalisation and conversion policy require approval. |
+| DB-014 | AI descriptions remain deferred; no implementation authorised. | Separate future owner decision required. |
+| DB-015 | Draft, approval and immediate unpublish boundaries documented. | Exact grants, scopes, delegation and exceptions remain open under F-12. |
+| DB-016 | Price proposal, historical amounts and approval separated from live price activation. | Cost allocation, accounting treatment, scope precedence, margin and rounding require approval and applicable professional advice. |
+| DB-017 | Sequential discount example and historical promotion snapshot mapped. | Campaign ordering, exclusion precedence, intermediate rounding and exception authority require approval. |
+| DB-018 | Receipt reconciliation, accepted-only posting, retry and advisory replenishment mapped. | Available-stock projection, alert reset, exception authority and supplier/import evidence remain open. |
+
+Review the linked [API mapping](../api/API_CONTRACTS.md) and [planned acceptance register](../testing/REQUIREMENT_TEST_TRACEABILITY.md) together with this design. These additions do not establish that the proposed policies are approved or that tests have passed. F-20 remains open; F-12, LTI-001, LTI-004 and the other legal gates retain their existing status. COD remains deferred pending written Nepal professional legal/accounting advice and an owner-approved coordinated amendment. No implementation, migration or scope expansion is authorised. PR #132 remains subject to owner review; merge is not performed by this record.
