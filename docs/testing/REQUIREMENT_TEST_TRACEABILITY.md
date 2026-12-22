@@ -183,3 +183,21 @@ Existing targets (LCP 2.5s, INP 200ms, CLS 0.1 and ordinary API 300ms) remain de
 - LTI-001 through LTI-007 remain open unless separately closed through evidence and owner approval.
 - Marketplace seller activation tests are future conditional requirements; the launch negative check is the only applicable launch-scope test in that group.
 - No implementation, SQL, migrations, database objects, provider integration, infrastructure, DNS, deployment or test execution is authorised by this register.
+
+## 7. Catalogue and inventory amendment — planned acceptance cases
+
+These are design specifications, not executed tests or release approval. Developer prepares fixtures and records results; Business Owner accepts business outcomes. External advice and approved rules are prerequisites where applicable. F-20 remains open. See [design amendment](../database/CATALOGUE_INVENTORY_GAP_DESIGN.md) and [gap assessment](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md).
+
+| Test ID | Decision | Setup and expected result | Evidence to retain |
+|---|---|---|---|
+| NJ-CAT-010-01 | DB-010 | Assign a product-specific chart; other products retain the standard. A published revision is immutable and an existing order retains its purchased chart snapshot. | Chart versions, assignment and order snapshot |
+| NJ-CAT-011-01 | DB-011 | Preview a primary-category change with incompatible or missing required attributes; no silent deletion; prevent publication until required values are supplied. Reject cycles. | Preview and before/after records |
+| NJ-CAT-012-01 | DB-012 | Validate date and single/multiple choice values; store stable choice keys and show translated labels in ne/en/hi. Reject incompatible typed values. | Typed values and language fixtures |
+| NJ-CAT-013-01 | DB-013 | Preview affected products for a change to type, unit, meaning, required flag or choices. No activation without owner approval; preserve old/new snapshots and existing values. | Impact list, approval and version history |
+| NJ-CAT-015-01 | DB-015 | Developer drafts and submits; owner approves publication. Developer may unpublish immediately but cannot republish or archive. | State transitions and actor decisions |
+| NJ-PRI-016-01 | DB-016 | With approved cost inputs and margin, calculate cost/(1-margin); reject invalid margin, show breakdown, and do not change live price without owner approval. Preserve effective price history and placed-order snapshot. | Calculation, approval and price history |
+| NJ-PRI-017-01 | DB-017 | Apply 10% then 20% to NPR 1,000: NPR 720 before any other applicable adjustments. Check combined margin; require recorded exception below floor. Apply approved rounding rules only when agreed. | Calculation trace, exception and order snapshot |
+| NJ-INV-018-01 | DB-018 | Set threshold by variant and warehouse; alert once when available stock crosses to at or below threshold. No threshold means no low-stock alert; zero available is out of stock. | Balance and alert timeline |
+| NJ-INV-018-02 | DB-018 | Inspect receipt against approved PO; only accepted units post to sellable stock. Repeat posting with same key: no duplicate movement. Disputed/damaged units are not sellable; receipt does not imply payment. | Receipt, movement ledger and retry results |
+
+Pricing and promotion cases remain blocked on approved rounding, cost treatment and applicable margin settings. Supplier/import and accounting advice remain separate external gates. No test has been executed by this documentation update.
