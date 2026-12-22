@@ -48,6 +48,13 @@ A requirement may contain more than one sub-capability. Where that is true, the 
 | Quality, accessibility and performance | QA-001–QA-003 | **G.** | Approve measurable acceptance criteria, device/network populations, thresholds and test evidence. F-20 remains open; planned test specifications are not executed or passed results. |
 | Marketplace-seller capability | BIZ-FUTURE-SELLER; LTI-007 | **F — not part of initial single-vendor trading; included in the planned product roadmap.** Phase 3 follow-up must make the logical design schema-ready after a complete impact assessment and coordinated amendment. Seller onboarding, seller listings, seller order operations, payouts and disputes are a later implementation milestone and must remain dark/unavailable until built, verified and legally/provider-authorised. The one master switch is a no-code activation control only after the complete feature exists. | Seller identity/ownership, tenant-safe RLS, seller/order attribution, financial segregation, commission, settlement, refunds/disputes, audit, privacy, APIs and tests require a coordinated design. Legal classification, government authorisation, written bank/provider fund-flow approval, seller agreements, customer disclosures and all six commercial decisions remain gates. Do not build a large untested marketplace codebase before validating the single-vendor shop. |
 
+### Owner direction of 22 December 2026
+
+- DB-141, DB-143, DB-146 and DB-149: the first release requires only the minimum controls (basic access limits, incident plan and key alerts). Advanced and AI-assisted features come later.
+- DB-142: all of its export governance is required at first release. Broad export features remain an L2 candidate.
+
+This does not accept the other proposed release bands or close any gate.
+
 ## 4. Coverage and interpretation
 
 The proposal accounts for all 41 current requirement rows:
