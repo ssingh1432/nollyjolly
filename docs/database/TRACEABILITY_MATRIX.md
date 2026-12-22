@@ -29,7 +29,7 @@ The historical record preserves the original discussion and decisions. The speci
 
 | Decision | Current state | Closure required |
 |---|---|---|
-| DB-007 — RLS policy matrix | Specified in ACCESS_CONTROL_RLS.md across all 99 dictionary tables, with direct-client grant outcomes, server/worker paths, safe projections and negative-test requirements; design approved 18 December 2026; later implementation security tests remain required |
+| DB-007 — RLS policy matrix | Specified in ACCESS_CONTROL_RLS.md across all 99 dictionary tables, with direct-client grant outcomes, server/worker paths, safe projections and negative-test requirements; design approved 18 December 2026 for 93 tables and 22 December 2026 for 6 additions; later implementation security tests remain required |
 | DB-008 — API/workflow contracts | Specified in API_CONTRACTS.md and COMMERCE_WORKFLOWS.md, including canonical quote/order identifiers, atomic checkout, state projections and endpoint mapping; design approved 18 December 2026; later implementation contract tests remain required |
 | DB-003 — Mumbai region | Planning choice | Verify actual region availability and plan constraints at Supabase project creation |
 | DB-016/DB-017/DB-224/DB-225 — pricing/promotions | Business direction approved; formulas/thresholds not final | Validate landed-cost inputs, margin rules, discount caps, rounding and approval matrix |
@@ -56,7 +56,7 @@ The historical record preserves the original discussion and decisions. The speci
 
 - [x] All DB-001 through DB-230 are represented in the historical decision record and mapped here.
 - [x] No approved business decision is silently changed by a technical default.
-- [x] Launch-support table catalogue and typed data dictionary are complete at 99 table definitions; field-level and relationship audit passed.
+- [x] Launch-support table catalogue and typed data dictionary are complete at 99 table definitions (93 approved 18 December 2026 plus 6 approved 22 December 2026); field-level and relationship audit passed for the original 93; the 6 additions have table-name parity only.
 - [x] Table-level RLS/grants and server permission paths are specified.
 - [x] State machines and transactional invariants match the schema and API contracts.
 - [x] Integration failure/retry/reconciliation and storage controls are specified.
