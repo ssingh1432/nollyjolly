@@ -135,3 +135,21 @@ Compared the six proposed tables against the corresponding entries in CORE_COMME
 | stock_thresholds | Same five fields; dictionary specifies variant and warehouse FKs, composite PK and nonnegative quantity; catalogue specifies composite PK and quantity bound. | Confirm available-stock calculation against inventory workflow and crossing/reset semantics. |
 
 The catalogue is a summary, not a substitute for the dictionary's detailed rules. Matching field names do not establish complete relationship or behavioural parity. Remaining issues above are not approved decisions. No implementation is authorised.
+
+## Original decision crosswalk — source comparison
+
+Compared the original decision summaries in PHASE_3_DECISION_HISTORY.md with this amendment. This checks direction, not complete requirement-to-test verification.
+
+| Decision | Original direction | Amendment coverage and outstanding verification |
+|---|---|---|
+| DB-010 | Category charts with product overrides | §1 versioning and assignment; verify original measurement requirements and historical order snapshot. |
+| DB-011 | One primary category governs defaults | §2 preview and no silent deletion; verify hierarchy, inheritance and category depth. |
+| DB-012 | Typed, validated, translated category attributes at product or variant level | §3 date and choice storage; verify conditional requirements, units, filtering and variant linkage. |
+| DB-013 | Owner-managed changes with impact review and audit | §4 controlled activation; verify version history, affected values and approval evidence. |
+| DB-014 | Human-reviewed AI drafts | Deferred by owner; no launch AI workflow or provider approved. |
+| DB-015 | Granular owner-configurable catalogue actions | §5 action matrix; verify against original configurable permission requirement, including audit and exceptions. |
+| DB-016 | Transparent suggested prices, owner approval | §6 margin formula and proposal; cost treatment, rounding and accounting advice remain open. |
+| DB-017 | Approved promotions, validation, margin guardrails and expiry | §7 launch stacking and expiry; advanced recommendations deferred; verify rounding and margin exception policy. |
+| DB-018 | Auditable inventory and purchasing, human approval before commitments | §§8–9 thresholds and receipt posting; verify full reconciliation and purchasing workflow and external advice. |
+
+This is a partial source comparison. The detailed original requirements and test mappings must still be checked individually; the original decision summaries alone cannot establish source verification. No row is marked verified by this review.
