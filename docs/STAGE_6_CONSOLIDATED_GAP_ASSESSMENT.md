@@ -118,3 +118,8 @@ The [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) maps DB-010–018
 - The BIZ-002–BIZ-005 mapping is a requirement-group reference, not proof that every original requirement has been verified. The new planned cases supplement the original register. Owner review of complete coverage and execution evidence remain outstanding under F-20.
 
 This boundary check does not change the original requirement status, approve a supplier commitment, or authorise implementation. No existing entries are removed.
+
+
+### PR #132 — planned-test reference integrity check
+
+On the PR branch, a textual cross-check of the catalogue, pricing and inventory test IDs in the design amendment, API contracts and consolidated assessment against the canonical planned-test rows found 35 unique IDs, no duplicate rows among those IDs, and no references to missing IDs in those three documents. This is a reference-integrity check only: it does not establish completeness of business requirements, correctness of expected results, execution, source verification or approval. The original business-requirement tests remain in force. All existing gates and external advice requirements remain open.
