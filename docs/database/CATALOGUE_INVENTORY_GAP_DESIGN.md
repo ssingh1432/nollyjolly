@@ -322,3 +322,8 @@ The status at the top records the original approved design amendment. It does no
 | DB-018 | Receipt reconciliation, accepted-only posting, retry and advisory replenishment mapped. | Available-stock projection, alert reset, exception authority and supplier/import evidence remain open. |
 
 Review the linked [API mapping](../api/API_CONTRACTS.md) and [planned acceptance register](../testing/REQUIREMENT_TEST_TRACEABILITY.md) together with this design. These additions do not establish that the proposed policies are approved or that tests have passed. F-20 remains open; F-12, LTI-001, LTI-004 and the other legal gates retain their existing status. COD remains deferred pending written Nepal professional legal/accounting advice and an owner-approved coordinated amendment. No implementation, migration or scope expansion is authorised. PR #132 remains subject to owner review; merge is not performed by this record.
+
+
+## Owner decision — documentation baseline only
+
+The owner explicitly approved both proposed treatments from section 4 of the final preservation review: (1) accept the product-specific size-chart override design at the documentation level, retaining immutable published versions; (2) accept the explicit promotion stacking policy field, with its default behaviour still subject to outstanding promotion and margin decisions. This is not approval of the default stackable behaviour. This decision does not authorise implementation, migrations, merging PR #132, or closure of any outstanding audit or legal gate. No other decisions are implied.
