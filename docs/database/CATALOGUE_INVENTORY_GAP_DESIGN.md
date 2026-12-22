@@ -1,6 +1,6 @@
 # Catalogue and inventory: proposed design amendment (DB-010–018)
 
-**Status:** Proposed on 22 December 2026 for Business Owner review. It addresses the nine "fix before coding" rows in the [gap list](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md). It is logical design only: no SQL, migration or code. The approved 93-table baseline is unchanged until this proposal is approved and folded into it under the DECISIONS.md change-control rule. It does not verify any source, grant any permission or close any gate. F-12 stays open: new permission keys are denied until assigned.
+**Status:** Approved by both Business Owners on 22 December 2026 and folded into the Phase 3 design documents. It addresses the nine "fix before coding" rows in the [gap list](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md). It is logical design only: no SQL, migration or code. The baseline is now 99 tables. It does not verify any source, grant any permission or close any gate. F-12 stays open: new permission keys are denied until assigned.
 
 Common API rules (API_CONTRACTS §2) apply to every route below: server-side permission check, unknown fields rejected, version check on edits, idempotency on writes, audit event. Approvals use the existing `approval_requests` table (immutable `payload_snapshot`). A Business Owner approves publishing, price changes, promotions and impactful attribute changes; the developer prepares drafts.
 
@@ -56,7 +56,8 @@ Choice values store `option_key`, not translated text.
 | Publish or republish | No | Approves |
 | Impactful attribute change | Prepares | Approves |
 | Price change or promotion | Prepares | Approves |
-| Unpublish or archive | **Open** | **Open** |
+| Unpublish | Yes, at once, to hide a faulty listing | Yes |
+| Republish or archive | No | Yes |
 
 - Routes: `POST /api/admin/products/{id}/submit` (catalog.product.edit), then the existing `.../publish`, then `.../unpublish` (catalog.product.unpublish) and `.../archive` (catalog.product.archive).
 - State path: draft → review → approved → published → unpublished → archived. A rejected review returns to draft.
@@ -72,13 +73,13 @@ Choice values store `option_key`, not translated text.
 | POST /api/admin/prices/proposals | pricing.price.propose | Calculate and submit |
 | POST /api/admin/prices/proposals/{id}/approve | pricing.price.approve | Owner approval; writes variant_prices and price_history |
 
-- Owner direction, 22 December 2026: the profit target is a margin percentage, not a markup. Second Business Owner confirmation pending.
+- Owner direction, 22 December 2026: the profit target is a margin percentage, not a markup. Both Business Owners agree.
 - Open: target and floor percentages, rounding, cost allocation method. Accountant advice on cost treatment is still required.
 
 ## 7. Discount and promotion rules (DB-017)
 
 - Gap: no record of which items a promotion covers, no stacking or approval contract.
-- Rules: draft → review → approved → scheduled → active → paused/expired/cancelled. Owner approval before activation. Required: start, end, eligible items, type, value, usage limits and stacking rule. A result below the minimum margin is flagged and needs an explicit recorded exception. The server calculates at checkout and expiry is automatic. Proposed default: promotions do not stack.
+- Rules: draft → review → approved → scheduled → active → paused/expired/cancelled. Owner approval before activation. Required: start, end, eligible items, type, value, usage limits and stacking rule. A result below the minimum margin is flagged and needs an explicit recorded exception. The server calculates at checkout and expiry is automatic. Owner direction: more than one discount may apply to the same item; launch discounts are percentages. How they combine is open.
 - Storage: proposed table `promotion_targets` (promotion_id, target_type product/variant/category, target_id, is_excluded); add `stacking_policy` to `promotion_campaigns`.
 - API: `GET/POST/PATCH /api/admin/promotions` (pricing.promotion.view/manage) and `POST /api/admin/promotions/{id}/approve` (pricing.promotion.approve).
 - Recommendations stay deferred (L2).
@@ -103,7 +104,7 @@ Choice values store `option_key`, not translated text.
 
 - Receipt never implies payment. Stock-count differences use the existing adjustment request and owner approval. Replenishment suggestions stay advisory and never send an order.
 
-## Proposed tests (not yet in the canonical test matrix)
+## Planned tests (not yet in the canonical test matrix)
 
 | Area | Expected result |
 |---|---|
@@ -116,6 +117,6 @@ Choice values store `option_key`, not translated text.
 | Threshold crossing | One alert for the SKU and location |
 | Repeated receipt posting | Stock increases once |
 
-## If approved
+## Follow-up
 
-Update SCHEMA_CATALOG, the data dictionary, DOMAIN_MODEL, ACCESS_CONTROL_RLS, index catalogue, API_CONTRACTS, workflows and test traceability together. Six new tables would take the baseline from 93 to 99, so parity statements and checks need updating.
+Add these tests to the canonical test matrix. Security and permission tests for the new tables and routes remain required.

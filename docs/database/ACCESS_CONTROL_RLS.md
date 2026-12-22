@@ -266,6 +266,9 @@ Policy classes:
 | product_attribute_definitions | PUB/STAFF | SELECT on approved public projection only | Column-limited public SELECT with published-row RLS or a safe server projection; staff changes through permission-checked server route; Public definitions only for active published categories; editing by catalogue permission |
 | product_attribute_values | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public values only for published products; staff edit permission |
 | variant_attribute_values | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public values only for active variants of published products; staff edit permission |
+| product_attribute_translations | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Only rows of active definitions |
+| product_attribute_options | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Only rows of active definitions |
+| product_attribute_option_translations | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Only rows of active definitions |
 | product_media | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read only after moderation/publication; upload and moderation by authorised staff |
 | size_chart_templates | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Public read only when referenced by published products; owner/catalogue management |
 | size_chart_versions | PUB/STAFF | SELECT on approved public projection only | Public safe view for published fields; staff changes through permission-checked server route; Published immutable versions public when referenced; draft/review versions staff only |
@@ -308,6 +311,9 @@ Policy classes:
 | stock_count_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Assigned inventory staff; variance approval and ledger posting controlled |
 | stock_transfers | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Source/destination warehouse staff by scope; approval before dispatch |
 | stock_transfer_items | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and record/warehouse scope; audited writes; Same scope as parent transfer; quantities reconciled |
+| promotion_targets | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission; audited writes; owner approval before activation |
+| pricing_rules | FIN | REVOKE anon/authenticated table privileges | Restricted finance server operation; owner approval, immutable audit |
+| stock_thresholds | STAFF | REVOKE anon/authenticated table privileges | Staff server route with current permission and warehouse scope; audited writes |
 | refund_items | OWN-SRV/FIN | REVOKE anon/authenticated table privileges | User-scoped server route and trusted database path; own-resource checks; no browser direct table access; Customer sees own refund allocation through API; finance controls calculation/approval |
 | service_principals | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed registry; owner/security provisioning only; event validation lookup through restricted server operation |
 | integration_accounts | PRIVATE | REVOKE anon/authenticated table privileges | Unexposed schema; specific server operation only; Owner/security/integration administration only; credentials remain in external secret storage |
@@ -351,8 +357,11 @@ These are the maximum public column sets for direct public reads or `security_in
 | product_translations | product_id, language_code, name, slug, short_description, description, seo_title, seo_description | Only approved translations attached to published products; content_state is not public |
 | product_categories | product_id, category_id | Only links between published products and active categories |
 | product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required | Only active published-category definitions; validation_rules and internal admin metadata remain private |
-| product_attribute_values | product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | Only values for published products; value_json must be schema-validated and safe for public display |
-| variant_attribute_values | variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json | Only values for active variants of published products; value_json must be schema-validated |
+| product_attribute_values | product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_date, value_json | Only values for published products; value_json must be schema-validated and safe for public display |
+| variant_attribute_values | variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_date, value_json | Only values for active variants of published products; value_json must be schema-validated |
+| product_attribute_translations | attribute_definition_id, language_code, label, description | Only active definitions |
+| product_attribute_options | id, attribute_definition_id, option_key, sort_order | Only active options of active definitions |
+| product_attribute_option_translations | option_id, language_code, label | Only translations of active options |
 | size_chart_templates | id, category_id, chart_name, measurement_subject | Only templates referenced by a published product's active chart |
 | size_chart_versions | id, template_id, version_number, unit_code | Published immutable versions only; draft/review state is not exposed |
 | size_chart_measurements | chart_version_id, measurement_key, label, sort_order | Only measurements belonging to a published immutable chart version |

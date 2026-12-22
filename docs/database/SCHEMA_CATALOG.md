@@ -80,12 +80,15 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 | product_variants | id, product_id, sku, barcode, variant_label, is_active, fulfilment_mode, created_at, updated_at | unique SKU; unique barcode when present; FK to product | Independently purchasable item |
 | preorder_rules | id, variant_id, maximum_preorder_quantity, supplier_product_id, purchase_order_id, expected_availability_date, customer_terms_version, status, approved_by, created_at | approved supply/cap required before activation | Controlled preorder availability |
 | preorder_allocations | id, preorder_rule_id, order_item_id, quantity, status, created_at | quantity cap enforced transactionally | Preorder-to-order allocation |
-| product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules, created_at, updated_at | unique category/key; data type constrained | Category data rules |
-| product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json, updated_at | exactly one typed value; unique product/definition | Product specifications |
-| variant_attribute_values | id, variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_json, created_at | exactly one typed value; only variant-defining attributes | Size/colour/capacity options |
+| product_attribute_definitions | id, category_id, attribute_key, label, data_type, unit_code, is_variant_defining, is_filterable, is_required, validation_rules, description, display_order, lifecycle_state, version, created_at, updated_at | unique category/key; data type constrained | Category data rules |
+| product_attribute_values | id, product_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_date, value_json, updated_at | exactly one typed value; unique product/definition | Product specifications |
+| variant_attribute_values | id, variant_id, attribute_definition_id, value_text, value_numeric, value_boolean, value_date, value_json, created_at | exactly one typed value; only variant-defining attributes | Size/colour/capacity options |
+| product_attribute_translations | attribute_definition_id, language_code, label, description | composite PK; language ne/en/hi | Translated attribute labels |
+| product_attribute_options | id, attribute_definition_id, option_key, sort_order, is_active | unique definition/key | Choice values |
+| product_attribute_option_translations | option_id, language_code, label | composite PK; language ne/en/hi | Translated choice labels |
 | product_media | id, product_id, variant_id, object_key, media_type, alt_text, sort_order, publication_state, created_at | unique object key; variant belongs to product | Product media reference |
 | size_chart_templates | id, category_id, chart_name, measurement_subject, created_at | subject distinguishes body from garment | Reusable charts |
-| size_chart_versions | id, template_id, version_number, unit_code, publication_state, published_at, created_at | unique template/version; published versions immutable | Versioned chart |
+| size_chart_versions | id, template_id, product_id, version_number, unit_code, publication_state, published_at, created_at | unique template/product/version; product_id set only for a product override; published versions immutable | Versioned chart |
 | size_chart_measurements | id, chart_version_id, measurement_key, label, sort_order | unique chart/key | Measurement dimensions |
 | size_chart_values | id, chart_version_id, measurement_id, size_label, minimum_value, maximum_value, nominal_value, created_at | unique chart/size/measurement; range checks | Size values |
 | product_size_chart_assignments | product_id, chart_version_id, override_state, assigned_by, assigned_at | product PK; explicit chosen chart | Product chart assignment |
@@ -96,10 +99,12 @@ Authorization must never rely on user-editable user_metadata. Permission changes
 |---|---|---|---|
 | variant_prices | id, variant_id, currency_code, selling_price, compare_at_price, effective_from, effective_until, approval_reference, created_by, created_at | no overlapping effective price periods for same variant/currency; approved change reference | Current and scheduled approved prices |
 | price_history | id, variant_id, old_price, new_price, currency_code, reason, source_evidence, changed_by, approved_by, effective_at | append-only; link to approval where required | Price audit history |
-| promotion_campaigns | id, campaign_key, status, starts_at, ends_at, discount_type, discount_value, budget_cap, approval_reference, created_by, created_at | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
+| promotion_campaigns | id, campaign_key, status, starts_at, ends_at, discount_type, discount_value, budget_cap, stacking_policy, approval_reference, created_by, created_at | valid dates, caps, stacking and margin rules; approval before activation | Owner-approved promotion rules |
 | coupons | id, promotion_id, code_hash, usage_limit, per_customer_limit, is_active, created_at | unique code hash; usage limits enforced transactionally | Coupon codes; raw secret code is not stored |
 | coupon_redemptions | id, coupon_id, order_id, customer_id, idempotency_key, request_hash, redeemed_at | unique idempotency key and coupon/order pair; usage limits enforced under coupon-row lock | Coupon usage history |
 | order_promotions | id, order_id, promotion_id, coupon_id, discount_amount, currency_code, rule_snapshot | immutable order-time snapshot | Applied promotion and discount allocation |
+| promotion_targets | id, promotion_id, target_type, target_id, is_excluded | FK campaign; validated target | Items a promotion covers |
+| pricing_rules | id, scope_type, scope_id, target_margin_percent, minimum_margin_percent, effective_from, approval_reference | margin below 100; owner approved | Margin targets; restricted |
 
 Product variants must not carry independent free-text prices that can drift from the approved pricing model. Current price is resolved from pricing records and snapshotted into orders.
 
@@ -127,6 +132,7 @@ A purchase order is not proof of payment or receipt. Supplier invoice approval, 
 |---|---|---|---|
 | warehouses | id, warehouse_code, name, address_snapshot, location_state, is_active, created_at | unique warehouse code | Physical stock location |
 | inventory_balances | variant_id, warehouse_id, on_hand, reserved, damaged, version, updated_at | composite PK; non-negative quantities; reserved + damaged <= on_hand; available = on_hand-reserved-damaged; version increments atomically | Transactional availability projection |
+| stock_thresholds | variant_id, warehouse_id, low_stock_quantity, updated_by, updated_at | composite PK; quantity >= 0 | Low-stock alert level |
 | inventory_movements | id, variant_id, warehouse_id, movement_type, quantity_delta, reference_type, reference_id, idempotency_key, actor_type, actor_profile_id, actor_service_principal_id, reason, occurred_at | append-only; non-zero delta; unique source/idempotency reference | Authoritative stock ledger |
 | stock_reservations | id, order_id, status, idempotency_key, expires_at, created_at, released_at | order_id required; created atomically with order; no checkout-session-owned hold | Order-owned stock hold |
 | stock_reservation_items | id, reservation_id, variant_id, warehouse_id, quantity, created_at | positive quantity; unique reservation/variant/warehouse | Reserved quantities |

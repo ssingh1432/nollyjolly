@@ -26,6 +26,10 @@ This is the concise index of material business and architecture decisions. Canon
 
 Approved by both Business Owners. Details: [gap assessment](docs/STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md). A Business Owner approves publishing, price changes, promotions and impactful attribute changes (the developer prepares drafts); low-stock thresholds are per SKU and location; price and discount rules are documented before coding with accountant advice on cost treatment; AI product descriptions are deferred. This does not authorise coding.
 
+## Catalogue and inventory design - 22 December 2026
+
+Approved by both Business Owners: the [design amendment](docs/database/CATALOGUE_INVENTORY_GAP_DESIGN.md) (baseline 93 to 99 tables); the developer may unpublish a faulty listing at once, only an owner republishes or archives; multiple percentage discounts may apply to one item; the profit target is a margin percentage. No code, migration or gate closure is authorised.
+
 ## Future conditional marketplace-seller capability (supplemental business decision context; disabled at launch)
 
 The launch operating model remains NollyJolly's own single-vendor retail operation. A future marketplace-seller facility may be present in the product roadmap/design, but it must remain disabled and inaccessible to applicants, customers and marketplace sellers until the Business Owner has obtained qualified Nepal legal advice, completed all required government registration/listing/authorization and tax/compliance steps, approved the marketplace-seller agreement and operating policies, and explicitly authorised activation. No marketplace-seller onboarding, marketplace-seller product publication, marketplace-seller checkout or marketplace-seller settlement is permitted before that gate.

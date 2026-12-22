@@ -56,8 +56,8 @@ The design follows the approved architecture:
 | Business and architecture baseline | Approved in Phases 1 and 2 |
 | Database engine and identity provider | Approved direction: PostgreSQL/Supabase and Supabase Auth |
 | Domain model | Reconciled design; Business Owner approved 18 December 2026 |
-| Relational schema and field dictionary | Reconciled across 93 tables and all field names; Business Owner approved 18 December 2026 |
-| RLS and permission matrix | 93/93 table assignments with explicit client grant outcomes and safe projections; DB-007 design approved; implementation security tests remain required |
+| Relational schema and field dictionary | 99 tables: 93 approved 18 December 2026 plus 6 approved 22 December 2026; the 6 additions were checked for dictionary/schema/RLS table-name parity only |
+| RLS and permission matrix | 99/99 table assignments with explicit client grant outcomes and safe projections; DB-007 design approved 18 December 2026, 6 additions approved 22 December 2026; implementation security tests remain required |
 | API and workflow contracts | Reconciled checkout/order/payment/COD/inventory/procurement and customer order identifiers; DB-008 design approved; implementation contract tests remain required |
 | Integration, storage, migration and test strategy | Proposed; provider/plan-specific verification remains open |
 | Legal/tax/invoice/retention rules | Require qualified Nepal professional review |

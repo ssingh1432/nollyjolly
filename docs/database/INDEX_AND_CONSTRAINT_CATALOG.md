@@ -50,7 +50,10 @@ Never use a database constraint as a substitute for server authorization or RLS.
 | product_categories | composite PK | No duplicate additional category assignment |
 | variant_prices | non-overlapping effective period | One deterministic effective price per variant/currency/time |
 | price_history | append-only identity | Never update/delete published price history |
-| size_chart_versions | UQ(template_id, version_number) | Unique chart revision |
+| size_chart_versions | UQ(template_id, product_id, version_number), nulls not distinct | Unique chart revision |
+| product_attribute_options | UQ(attribute_definition_id, option_key) | One key per choice |
+| stock_thresholds | PK(variant_id, warehouse_id) | One level per SKU and location |
+| goods_receipts | CHECK receipt_state allow-list | Valid receipt states |
 | size_chart_values | UQ(chart_version_id, size_label, measurement_id) | One value per chart/size/measurement |
 | customer_addresses | partial UQ customer_id where is_default | At most one default address per customer |
 | carts | exactly one identity owner | Either customer_id or guest_session_hash, never both/neither |
@@ -133,6 +136,7 @@ Column order is based on equality filters first, then range/order columns. Final
 | tracking_events(shipment_id, received_at DESC) | Shipment tracking timeline |
 | purchase_orders(supplier_id, status, created_at DESC) | Supplier procurement queue |
 | goods_receipts(purchase_order_id, received_at DESC) | PO receipt history |
+| promotion_targets(target_type, target_id) | Find promotions for an item |
 | supplier_products(supplier_id, variant_id, valid_from DESC) | Current supplier quote |
 | return_requests(status, requested_at) | Returns work queue |
 | refunds(status, created_at) | Refund approval/execution queue |

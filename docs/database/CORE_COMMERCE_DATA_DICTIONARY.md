@@ -296,6 +296,15 @@
 | reason | text | NN |  |
 | occurred_at | timestamptz | NN DEFAULT now() | Immutable event time |
 
+### stock_thresholds
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| variant_id | uuid | NN | PK part; FK product_variants.id |
+| warehouse_id | uuid | NN | PK part; FK warehouses.id |
+| low_stock_quantity | integer | NN | >= 0 |
+| updated_by | uuid | NN | FK profiles.id |
+| updated_at | timestamptz | NN DEFAULT now() |  |
+
 ### stock_reservations
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
@@ -596,12 +605,16 @@ These tables support the approved launch operating model. Where a provider/legal
 | category_id | uuid | NN | FK categories.id |
 | attribute_key | text | NN | Unique within category |
 | label | text | NN | Customer/admin label |
-| data_type | text | NN | CHECK text/number/boolean/option/multi_option |
+| data_type | text | NN | CHECK text/number/boolean/date/option/multi_option (option = single choice) |
 | unit_code | text | nullable | Controlled unit catalogue |
 | is_variant_defining | boolean | NN DEFAULT false |  |
 | is_filterable | boolean | NN DEFAULT false |  |
 | is_required | boolean | NN DEFAULT false |  |
 | validation_rules | jsonb | NN DEFAULT '{}' | Strictly validated schema, never executable code |
+| description | text | nullable | Customer-facing description |
+| display_order | integer | NN DEFAULT 0 |  |
+| lifecycle_state | text | NN DEFAULT 'draft' | CHECK draft/active/inactive/retired |
+| version | integer | NN DEFAULT 1 | Incremented on each activated change |
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() |  |
 
@@ -614,6 +627,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | value_text | text | nullable |  |
 | value_numeric | numeric(18,4) | nullable |  |
 | value_boolean | boolean | nullable |  |
+| value_date | date | nullable | For date attributes |
 | value_json | jsonb | nullable | For validated option structures only |
 | updated_at | timestamptz | NN DEFAULT now() | Exactly one typed value field is populated |
 
@@ -626,8 +640,33 @@ These tables support the approved launch operating model. Where a provider/legal
 | value_text | text | nullable |  |
 | value_numeric | numeric(18,4) | nullable |  |
 | value_boolean | boolean | nullable |  |
+| value_date | date | nullable | For date attributes |
 | value_json | jsonb | nullable |  |
 | created_at | timestamptz | NN DEFAULT now() | Exactly one typed value field; unique variant/definition |
+
+### product_attribute_translations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| attribute_definition_id | uuid | NN | PK part; FK product_attribute_definitions.id |
+| language_code | text | NN | PK part; CHECK ne/en/hi |
+| label | text | NN |  |
+| description | text | nullable |  |
+
+### product_attribute_options
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| attribute_definition_id | uuid | NN | FK product_attribute_definitions.id |
+| option_key | text | NN | Unique per definition; stored in values |
+| sort_order | integer | NN DEFAULT 0 |  |
+| is_active | boolean | NN DEFAULT true |  |
+
+### product_attribute_option_translations
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| option_id | uuid | NN | PK part; FK product_attribute_options.id |
+| language_code | text | NN | PK part; CHECK ne/en/hi |
+| label | text | NN |  |
 
 ### product_media
 | Column | Type | Nullability/default | Rule |
@@ -656,7 +695,8 @@ These tables support the approved launch operating model. Where a provider/legal
 |---|---|---|---|
 | id | uuid | NN | PK |
 | template_id | uuid | NN | FK size_chart_templates.id |
-| version_number | integer | NN | > 0; unique per template |
+| product_id | uuid | nullable | FK products.id; null = category standard, set = override for that product only |
+| version_number | integer | NN | > 0; unique per template and product |
 | unit_code | text | NN DEFAULT 'cm' | Approved unit |
 | publication_state | text | NN DEFAULT 'draft' | draft/review/published/retired |
 | published_at | timestamptz | nullable | Required when published |
@@ -705,9 +745,30 @@ These tables support the approved launch operating model. Where a provider/legal
 | discount_type | text | NN | fixed/percentage/bundle/shipping |
 | discount_value | numeric(18,4) | NN | Non-negative; capped by rule |
 | budget_cap | numeric(18,4) | nullable |  |
+| stacking_policy | text | NN DEFAULT 'stackable' | CHECK stackable/exclusive; launch discounts are percentage and may combine |
 | approval_reference | uuid | nullable | Required before activation |
 | created_by | uuid | NN | FK profiles.id |
 | created_at | timestamptz | NN DEFAULT now() |  |
+
+### promotion_targets
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| promotion_id | uuid | NN | FK promotion_campaigns.id |
+| target_type | text | NN | CHECK product/variant/category |
+| target_id | uuid | NN | Validated against target_type |
+| is_excluded | boolean | NN DEFAULT false |  |
+
+### pricing_rules
+| Column | Type | Nullability/default | Rule |
+|---|---|---|---|
+| id | uuid | NN | PK |
+| scope_type | text | NN | CHECK global/category/product |
+| scope_id | uuid | nullable | Null only for global |
+| target_margin_percent | numeric(5,2) | NN | >= 0 and < 100; share of selling price |
+| minimum_margin_percent | numeric(5,2) | NN | >= 0 and <= target |
+| effective_from | timestamptz | NN |  |
+| approval_reference | uuid | NN | FK approval_requests.id |
 
 ### coupons
 | Column | Type | Nullability/default | Rule |
@@ -790,7 +851,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | warehouse_id | uuid | NN | FK warehouses.id |
 | received_at | timestamptz | NN DEFAULT now() |  |
 | received_by | uuid | NN | FK profiles.id |
-| receipt_state | text | NN DEFAULT 'in_progress' | in_progress/inspected/partially_accepted/accepted/disputed/closed |
+| receipt_state | text | NN DEFAULT 'in_progress' | CHECK in_progress/inspected/partially_accepted/accepted/disputed/closed |
 
 ### goods_receipt_items
 | Column | Type | Nullability/default | Rule |

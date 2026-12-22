@@ -157,6 +157,32 @@ Admin routes are protected by server-side permission checks and immutable audit 
 
 These route paths and the route-by-route permission matrix are the canonical design baseline. Framework-specific handler organisation may differ, but a path, permission, actor scope or side-effect change requires the contract and traceability documents to be updated before implementation.
 
+### 9.1 Catalogue, pricing and inventory routes (approved design, 22 December 2026)
+
+Keys below are denied until assigned (F-12). Common rules in §2 apply, with version checks, idempotency and audit.
+
+| Method and route | Permission examples | Purpose |
+|---|---|---|
+| GET/POST /api/admin/size-charts | catalog.size_chart.view/manage | Templates and draft versions |
+| POST /api/admin/size-charts/{versionId}/publish | catalog.size_chart.publish | Publish an immutable version |
+| PUT /api/admin/products/{id}/size-chart | catalog.product.edit | Assign standard or override |
+| GET/POST/PATCH /api/admin/attributes | catalog.attribute.view/manage | Drafts and safe edits |
+| POST /api/admin/attributes/{id}/impact-preview | catalog.attribute.manage | List affected records |
+| POST /api/admin/attributes/{id}/activate | catalog.attribute.approve | Owner approval and activation |
+| POST /api/admin/prices/proposals | pricing.price.propose | Calculate and submit |
+| POST /api/admin/prices/proposals/{id}/approve | pricing.price.approve | Owner approval; writes variant_prices and price_history |
+| GET/POST /api/admin/goods-receipts | procurement.receipt.view/record | Start a receipt against an approved PO |
+| POST /api/admin/goods-receipts/{id}/inspect | procurement.receipt.record | Accepted, damaged and rejected quantities |
+| POST /api/admin/goods-receipts/{id}/post | procurement.receipt.post | Post accepted stock once |
+| POST /api/admin/goods-receipts/{id}/dispute | procurement.receipt.record | Raise a discrepancy |
+| PATCH /api/admin/categories/{id} | catalog.category.manage | Edit; previews affected attributes and size chart |
+| POST /api/admin/products/{id}/submit | catalog.product.edit | Submit for review |
+| POST /api/admin/products/{id}/unpublish | catalog.product.unpublish | Hide a listing at once |
+| POST /api/admin/products/{id}/archive | catalog.product.archive; Business Owner | Archive |
+| GET/POST/PATCH /api/admin/promotions | pricing.promotion.view/manage | Draft promotions and targets |
+| POST /api/admin/promotions/{id}/approve | pricing.promotion.approve; Business Owner | Approve |
+| PUT /api/admin/inventory/thresholds | inventory.threshold.manage | Low-stock levels |
+
 ## 10. Webhook and idempotency contract
 
 Each webhook:

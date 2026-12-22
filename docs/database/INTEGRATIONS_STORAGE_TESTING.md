@@ -185,7 +185,7 @@ All implementation remains blocked until the full documentation programme, inclu
 The following tests are mandatory before any production migration/release. They are specifications only and have not been run because no database or application implementation exists.
 
 ### 10.1 Schema and actor integrity
-- Verify all 93 launch-support table definitions, primary keys, foreign keys, unique/check constraints and nullability against the approved data dictionary.
+- Verify all 99 launch-support table definitions, primary keys, foreign keys, unique/check constraints and nullability against the approved data dictionary.
 - Verify event actor XOR rules: exactly one of actor_profile_id or actor_service_principal_id is set; actor_type matches the referenced principal category; inactive/revoked service principals cannot write events.
 - Verify approval requester/decision fields always reference real profiles; AI/worker cannot approve, self-approve or impersonate an owner/staff user.
 - Verify every foreign-key referencing column has a supporting index or a documented evidence-based exception.

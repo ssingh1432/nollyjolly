@@ -103,6 +103,8 @@ If a guest later registers, linking old orders requires proof of control of the 
 
 ## 5. Product, variant and measurement model
 
+- Attribute labels and choices have their own translations; attribute changes are versioned and impactful ones need owner approval.
+- A size-chart override belongs to one product. Promotions list their target items and may combine; pricing rules hold margin percentages.
 - Products hold shared product identity and descriptive content.
 - Product variants represent independently purchasable configurations and own the SKU.
 - Variant-defining attributes (size, colour, storage capacity, plug type) are distinct from descriptive product attributes.
@@ -113,6 +115,7 @@ If a guest later registers, linking old orders requires proof of control of the 
 
 ## 6. Inventory and procurement model
 
+- Low-stock thresholds are set per variant and warehouse (stock_thresholds).
 - Stock is counted per product variant and warehouse.
 - inventory_movements is the authoritative append-only history of stock changes.
 - inventory_balances is a transactionally maintained availability projection; it must reconcile to the movement ledger.
