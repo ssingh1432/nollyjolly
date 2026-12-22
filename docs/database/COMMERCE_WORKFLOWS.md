@@ -229,7 +229,7 @@ A request, approval, provider submission and successful refund are separate fact
 - Product states: draft → review → approved → published → unpublished → archived. The developer may unpublish at once to hide a faulty listing; only a Business Owner republishes or archives.
 - Publishing, price changes, promotions and impactful attribute changes need Business Owner approval.
 - The profit target is a margin percentage: suggested price = total cost / (1 − margin). Suggestions never change a live price.
-- Launch discounts are percentages and more than one may apply to an item. The minimum-margin check applies to the combined price; a result below it needs a recorded exception.
+- Launch discounts are percentages and more than one may apply to an item. Percentage discounts combine one after the other, each on the price left by the previous one (NPR 1,000 less 10% then 20% = NPR 720), not by adding the percentages; round at the payable amount (§14.5). The minimum-margin check applies to the combined price; a result below it needs a recorded exception.
 - A variant is low when available stock is at or below its location threshold; alert once per crossing.
 - Only accepted goods-receipt units create sellable stock, once.
 

@@ -79,7 +79,7 @@ Choice values store `option_key`, not translated text.
 ## 7. Discount and promotion rules (DB-017)
 
 - Gap: no record of which items a promotion covers, no stacking or approval contract.
-- Rules: draft → review → approved → scheduled → active → paused/expired/cancelled. Owner approval before activation. Required: start, end, eligible items, type, value, usage limits and stacking rule. A result below the minimum margin is flagged and needs an explicit recorded exception. The server calculates at checkout and expiry is automatic. Owner direction: more than one discount may apply to the same item; launch discounts are percentages. How they combine is open.
+- Rules: draft → review → approved → scheduled → active → paused/expired/cancelled. Owner approval before activation. Required: start, end, eligible items, type, value, usage limits and stacking rule. A result below the minimum margin is flagged and needs an explicit recorded exception. The server calculates at checkout and expiry is automatic. Owner direction: more than one discount may apply to the same item; launch discounts are percentages. Percentage discounts combine one after the other, each on the price left by the previous one (NPR 1,000 less 10% then 20% = NPR 720), not by adding the percentages.
 - Storage: proposed table `promotion_targets` (promotion_id, target_type product/variant/category, target_id, is_excluded); add `stacking_policy` to `promotion_campaigns`.
 - API: `GET/POST/PATCH /api/admin/promotions` (pricing.promotion.view/manage) and `POST /api/admin/promotions/{id}/approve` (pricing.promotion.approve).
 - Recommendations stay deferred (L2).

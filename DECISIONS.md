@@ -28,7 +28,7 @@ Approved by both Business Owners. Details: [gap assessment](docs/STAGE_6_CONSOLI
 
 ## Catalogue and inventory design - 22 December 2026
 
-Approved by both Business Owners: the [design amendment](docs/database/CATALOGUE_INVENTORY_GAP_DESIGN.md) (baseline 93 to 99 tables); the developer may unpublish a faulty listing at once, only an owner republishes or archives; multiple percentage discounts may apply to one item; the profit target is a margin percentage. No code, migration or gate closure is authorised.
+Approved by both Business Owners: the [design amendment](docs/database/CATALOGUE_INVENTORY_GAP_DESIGN.md) (baseline 93 to 99 tables); the developer may unpublish a faulty listing at once, only an owner republishes or archives; multiple percentage discounts may apply to one item, combined one after the other; the profit target is a margin percentage. No code, migration or gate closure is authorised.
 
 ## Future conditional marketplace-seller capability (supplemental business decision context; disabled at launch)
 

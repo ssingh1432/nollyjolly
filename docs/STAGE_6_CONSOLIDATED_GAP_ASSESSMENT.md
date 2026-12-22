@@ -6,7 +6,7 @@
 
 Start from [PR #94 crosswalk](database/DB_010_018_SOURCE_VERIFICATION.md). Historical decisions are in [decision history §9](database/PHASE_3_DECISION_HISTORY.md); compare [register](database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md), [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md), [design matrix](database/TRACEABILITY_MATRIX.md), [API contracts](api/API_CONTRACTS.md), [test traceability](testing/REQUIREMENT_TEST_TRACEABILITY.md), [schema catalogue](database/SCHEMA_CATALOG.md), [dictionary](database/CORE_COMMERCE_DATA_DICTIONARY.md), [workflows](database/COMMERCE_WORKFLOWS.md), and [DECISIONS](../DECISIONS.md). Findings below are documentary gaps or unconfirmed mappings, not proof of missing implementation. Individual original-source reconciliation remains incomplete; no row is marked verified. This is not a security assessment.
 
-**Update 22 December:** the [design amendment](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) for the nine A rows is approved and folded into the Phase 3 documents. The table below records the gaps as found. Still open: discount combination method, margin percentages, rounding, cost allocation, category depth, the two outside-advice rows and source verification.
+**Update 22 December:** the [design amendment](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) for the nine A rows is approved and folded into the Phase 3 documents. The table below records the gaps as found. Discounts combine one after the other. Still open: margin percentages, rounding, cost allocation, category depth, the two outside-advice rows and source verification.
 
 ## Specific gaps
 
