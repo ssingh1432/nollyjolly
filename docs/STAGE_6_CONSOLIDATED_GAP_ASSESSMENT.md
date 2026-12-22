@@ -123,3 +123,8 @@ This boundary check does not change the original requirement status, approve a s
 ### PR #132 — planned-test reference integrity check
 
 On the PR branch, a textual cross-check of the catalogue, pricing and inventory test IDs in the design amendment, API contracts and consolidated assessment against the canonical planned-test rows found 35 unique IDs, no duplicate rows among those IDs, and no references to missing IDs in those three documents. This is a reference-integrity check only: it does not establish completeness of business requirements, correctness of expected results, execution, source verification or approval. The original business-requirement tests remain in force. All existing gates and external advice requirements remain open.
+
+
+### PR #132 — owner approval of documentation-only merge approach
+
+The owner approved the approach of merging the documentation reconciliation while explicitly retaining outstanding implementation decisions and external advice. This is approval of the documentation-only approach, not a merge action or approval of proposed policies. No content is removed. The 12 original rows remain classified A 8, B 1, C 2, D 1; the 35 planned test IDs checked above are not executed evidence. Outstanding owner decisions, professional advice and existing gates remain open. No coding, migrations, Phase 4 or implementation is authorised. The owner retains the merge action.
