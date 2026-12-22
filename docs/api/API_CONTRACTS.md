@@ -522,3 +522,17 @@ The core dictionary's order_items.variant_snapshot contains selected options, no
 Order reads must return the stored purchase-time guide where the caller is entitled to see the order, not a live catalogue lookup. A subsequent chart revision, retirement or product archive must not change it. A mismatched product override or cross-version measurement is invalid; do not silently substitute a different guide. Define failure handling for a chart changed during placement before implementation. Corrections require a separate recorded process, not mutation of the placed snapshot.
 
 Planned coverage: NJ-CAT-010-01/02 and NJ-CAT-013-02 cover chart integrity and change control; order-placement and order-read fixtures must additionally cover snapshot capture, absent guide, later revision and unchanged historical response. These are proposed extensions, not executed tests. The exact order API schema, retention and concurrency handling remain review items.
+
+
+### Acceptance mapping addendum (PR #132; proposed)
+
+The following supplements the route-group mapping above. It does not introduce endpoints, approve schemas or authorise implementation. Test IDs refer to planned cases in [the acceptance register](../testing/REQUIREMENT_TEST_TRACEABILITY.md), not passed tests.
+
+| Contract boundary | Required documentary behaviour | Planned cases |
+|---|---|---|
+| Order placement and historical order read | Resolve the published guide server-side, record explicit absence or the purchased revision and measurement data; return the stored snapshot on subsequent reads. Reject inconsistent product/chart references. | NJ-CAT-010-03/04 |
+| Price proposal and historical order read | Preserve the purchased price and recorded inputs; a later price rule must not recalculate an existing order. | NJ-PRI-016-05 |
+| Promotion evaluation and historical order read | Preserve the applied rule and exception snapshot; a changed or expired campaign must not rewrite the order. | NJ-PRI-017-04 |
+| Receipt posting and retry | Reconcile accepted units to the movement and response; a retry must not create a second movement. | NJ-INV-018-08 |
+
+Exact payloads, validation failures, concurrency behaviour, retention and stock projection remain subject to the outstanding design decisions. This mapping is not a substitute for approval, executed evidence or external advice.
