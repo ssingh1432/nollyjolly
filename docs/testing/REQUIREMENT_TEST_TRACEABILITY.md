@@ -242,3 +242,18 @@ These extend §8 as planned cases only. They are not executed results or owner a
 | NJ-INV-018-07 | DB-018 | Reprocessing the same committed stock movement does not duplicate an alert; recovery above the threshold re-arms it for the next crossing. | Blocked pending available-stock projection and reset approval |
 
 No case is marked passed. F-20 remains open; external advice and owner decisions are not replaced by this register.
+
+
+## 10. Proposed historical snapshot and contract reconciliation
+
+These are additional planned acceptance cases, not executed tests or approved policy. They map the order-placement contract and historical-read proposal to the catalogue and inventory decisions. F-20 remains open.
+
+| Test ID | Decision | Expected result | Evidence / dependency |
+|---|---|---|---|
+| NJ-CAT-010-03 | DB-010 | Place an order with a selected chart revision; publish a newer revision and confirm the historical order still shows the purchased measurement subject, units and values. | Order snapshot and chart revisions; blocked pending snapshot schema approval |
+| NJ-CAT-010-04 | DB-010 | Reject a new order snapshot with a chart revision or measurement subject inconsistent with the selected product; do not alter existing orders. | Contract validation and unchanged historical record; blocked pending approved validation rules |
+| NJ-PRI-016-05 | DB-016 | Read an existing order after a price change; return the purchased price and recorded calculation inputs rather than recalculating from current rules. | Order snapshot, price history and API response; blocked pending approved snapshot fields |
+| NJ-PRI-017-04 | DB-017 | After a campaign expires or changes, return the original applied-rule and exception snapshot on the historical order. | Order and promotion history; blocked pending approved promotion and exception policy |
+| NJ-INV-018-08 | DB-018 | Reconcile accepted receipt quantities to the stock movement and API response; retries do not create a second movement. | Receipt, movement ledger and response; blocked pending approved receipt transition and stock projection |
+
+The cases do not establish implementation, provider, accounting or legal compliance. No case is passed; all unresolved prerequisites and owner decisions remain open.
