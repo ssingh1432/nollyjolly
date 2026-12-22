@@ -78,3 +78,10 @@ The ninth original A row is not a separate decision: the original list has eight
 - Both outside-advice rows remain open: accounting cost treatment and supplier/importer, title/customs and accounting evidence. No supplier commitment or payment is authorised by this document.
 - DB-014 AI drafting remains deferred; no AI provider or automatic publication is approved.
 - F-12, F-20, LTI-001, LTI-004 and all other existing gates remain open. No coding, migration, marketplace impact map, Phase 4 or build approval is implied.
+
+
+## PR #132 reconciliation — subsequent documentation review
+
+The original twelve gap rows (A 8, B 1, C 2, D 1) remain the discovery baseline, not a count of unresolved implementation tasks. No rows have been removed or reclassified by this update. The [design reconciliation](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) now includes field-level comparisons, proposed attribute and commercial/inventory behaviour, and remaining review criteria. The [test register](testing/REQUIREMENT_TEST_TRACEABILITY.md) contains supplemental planned cases; the [API contracts](api/API_CONTRACTS.md) contain proposed route mappings. These are documentary mappings, not executed tests or proof of source verification.
+
+Before requesting merge permission, reconcile the proposed behaviour against the canonical dictionary, workflows, original requirements and test register; identify any remaining discrepancies explicitly. Owner decisions on category hierarchy, configurable action assignments, pricing and promotion exceptions remain open. Accounting and supplier/importer, title and customs advice remain external dependencies. DB-014 remains deferred. Do not treat a proposal as owner approval, or a planned case as passed. F-12, F-20, LTI-001, LTI-004 and other existing gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorised.
