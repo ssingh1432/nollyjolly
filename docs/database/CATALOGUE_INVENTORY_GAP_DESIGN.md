@@ -236,3 +236,16 @@ This is a proposed design, not owner approval or an implementation instruction. 
 - Planned acceptance: NJ-CAT-012-02/03/04 and NJ-CAT-013-02. Extend these cases to cover cross-variant false matches, wrong-category definitions, inactive options, conditional dependencies and blocked conversion. These are proposed expectations, not executed tests.
 
 Owner decisions on hierarchy and inheritance remain open. This proposal does not authorize publication, migration or implementation.
+
+
+## Proposed commercial and inventory behaviour — review record
+
+The following are proposed clarifications, not new owner decisions or accounting advice.
+
+- Price proposals retain the cost inputs, currency, margin rule, calculation and approval reference. A proposal is not a live price. Resolve overlapping scope and effective periods before approval; global/category/product precedence is not yet approved. Reject ambiguous matches rather than silently selecting one. Preserve the existing workflow's final payable rounding and deterministic residual allocation. Cost allocation and rounding of suggested prices remain subject to owner and accountant review.
+- Promotion eligibility must be evaluated against the actual product and variant. Proposed: an exclusion overrides an inclusion within the same campaign; no implicit category descendant inclusion until hierarchy policy is approved. Apply eligible percentage discounts sequentially to the remaining amount. Record applied rule snapshots and final amounts. Campaign ordering, intermediate rounding and below-floor exception authority require owner review; do not silently approve an exception.
+- A threshold is scoped to a variant and warehouse. Proposed: evaluate the available quantity after a committed stock change; emit once when it moves from above the threshold to at or below it. Re-arm only after it rises above the threshold. Repeated processing of the same movement must not duplicate an alert. Confirm the projection against reservation and damaged-stock accounting before approval; no threshold means no alert.
+- Receipt inspection records received, accepted, damaged and rejected quantities per PO line. Reconcile cumulative receipts against the approved PO and documented over-delivery exceptions. Post only accepted quantities once, with retry identity; a dispute requires documented human resolution. Close partial receipts only with documented disposition, and accepted receipts only after PO reconciliation. Corrections to closed receipts use a separate adjustment record, not a silent rewrite. Receipt is not payment; replenishment remains advisory until an authorised person approves a PO.
+- Planned acceptance mapping: NJ-PRI-016-02/03, NJ-PRI-017-02 and NJ-INV-018-03/04/05/06. Extend the cases to include overlapping rules, excluded targets, retry identity, alert re-arming, cumulative receipts, dispute resolution and terminal closure. These are not executed tests. The exact mapping must be reviewed against the canonical register.
+
+No owner approval, external advice, source verification or implementation readiness is asserted. All existing gates and deferrals remain in force.
