@@ -1,0 +1,52 @@
+# Stage 6 — catalogue and inventory gap assessment (DB-010–018)
+
+**Working gap list.** Narrowed from the initial 230-row inventory. No Stage 6 completion, implementation, schema changes, marketplace Phase 3 impact map or Phase 4 is authorized. F-12, F-20, LTI-001, LTI-004, legal gates and COD deferral remain open. No owner approval inferred.
+
+## Method and limits
+
+Start from [PR #94 crosswalk](database/DB_010_018_SOURCE_VERIFICATION.md). Historical decisions are in [decision history §9](database/PHASE_3_DECISION_HISTORY.md); compare [register](database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md), [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md), [design matrix](database/TRACEABILITY_MATRIX.md), [API contracts](api/API_CONTRACTS.md), [test traceability](testing/REQUIREMENT_TEST_TRACEABILITY.md), [schema catalogue](database/SCHEMA_CATALOG.md), [dictionary](database/CORE_COMMERCE_DATA_DICTIONARY.md), [workflows](database/COMMERCE_WORKFLOWS.md), and [DECISIONS](../DECISIONS.md). Findings below are documentary gaps or unconfirmed mappings, not proof of missing implementation. Individual original-source reconciliation remains incomplete; no row is marked verified. This is not a security assessment.
+
+## Specific gaps
+
+A = fix before coding; B = owner decision; C = outside advice; D = can wait. Categories describe the gap, not the release class. The same decision can have multiple gaps. Where no specific gap has been established, do not infer that the decision is verified.
+
+| Decision | Release / marketplace | Source | Specific gap and location | Proposed fix | Category |
+|---|---|---|---|---|---|
+| DB-010 | L1 / M1 | unclear | PR #94: detailed override/version lifecycle not established by SCHEMA_CATALOG §5 and dictionary size-chart sections alone; API_CONTRACTS §9/§13 does not identify a size-chart administration contract in the inspected routes. | Cross-reference the override/version workflow and document its API and acceptance cases. | A |
+| DB-011 | L1 / M1 | unclear | PR #94: category hierarchy/default behavior needs reconciliation; SCHEMA_CATALOG §5 represents primary/additional categories, but API_CONTRACTS §9 does not specify the category-default change contract in inspected routes. | Map primary-category changes, defaults and hierarchy to requirements and API acceptance cases. | A |
+| DB-012 | L1 / M1 | unclear | CORE_COMMERCE_DATA_DICTIONARY §3 catalogue attribute definitions: data_type CHECK lists text/number/boolean/option/multi_option, not date; history §9 DB-012 and attribute requirements include date. Label/choice translation storage not established in the inspected definition. | Reconcile date support and label/choice translation representation with original requirements; document the intended design and API contract, without changing schema here. | A |
+| DB-013 | L1 / M1 | unclear | PR #94: SCHEMA_CATALOG §5 typed validation does not by itself establish impact review, controlled activation or version history for attribute changes. API_CONTRACTS §9 does not identify an attribute administration contract in inspected routes. | Document the change-review/activation lifecycle, version history and corresponding API and tests. | A |
+| DB-014 | L2 / M0 | unclear | PR #94: SCHEMA_CATALOG §5 product translations/publication state does not establish the AI draft and human review workflow; API_CONTRACTS §9 inspected routes do not identify that workflow. | Keep AI drafting deferred; specify review, evidence and provider scope before later release. | D |
+| DB-015 | L1 / M2 | unclear | PR #94 identifies missing detailed catalogue permission matrix and workflow approval. API_CONTRACTS §9 lists product editing and separate price/publish actions, but does not establish the full create/review/publish/unpublish/archive approval workflow. | Record the owner-approved catalogue action matrix and map each action to its contract and acceptance evidence. No new permissions approved here. | B |
+| DB-016 | L1 / M1 | unclear | PR #94: SCHEMA_CATALOG §§5–6 represents prices and landed costs, but suggested-price formula, allocation and owner approval workflow remain open; API_CONTRACTS §9 inspected routes do not specify the price approval contract. | Document calculation and approval requirements and obtain accountant validation of cost treatment; map price-change contract to planned tests. | A |
+| DB-016 | L1 / M1 | unclear | PR #94: accountant validation of cost allocation and suggested-price formula remains open (SCHEMA_CATALOG §6; COMMERCE_WORKFLOWS §7). | Obtain written accounting advice before relying on the cost model. | C |
+| DB-017 | L2 / M2 | unclear | PR #94: SCHEMA_CATALOG §5 promotion fields do not establish recommendation logic, stacking, margin guardrails or approval workflow; API_CONTRACTS §6 quote references promotions, but inspected routes do not identify promotion administration. | Document launch discount validation, approval, expiry and stacking contract; keep advanced recommendations separately deferred. | A |
+| DB-018 | L1 / M2 | unclear | NJ-BIZ-005-03 in testing/REQUIREMENT_TEST_TRACEABILITY.md expects approved SKU/location low-stock threshold; storage and rule mapping not established in inspected SCHEMA_CATALOG §7 and dictionary inventory sections. | Locate or document threshold representation and link it to the planned test; do not infer absence from this limited inspection. | A |
+| DB-018 | L1 / M2 | unclear | PR #94: detailed replenishment, reconciliation and approval workflow needs verification. API_CONTRACTS §13.8 describes inventory adjustment; inspected routes do not establish a goods-receipt contract. COMMERCE_WORKFLOWS §§5, 14.4, 14.7 describes receipt workflow and state; PROJECT_STATUS records missing explicit receipt-state CHECK. | Reconcile receipt-state documentation and PO/receipt/ledger acceptance cases; document receipt API boundary and human approval. No schema change in this PR. | A |
+| DB-018 | L1 / M2 | unclear | PR #94: supplier/importer, title/customs and accounting evidence remains external (requirements matrix BIZ-004; design traceability DB-018/199). | Obtain required external advice and evidence before supplier commitments or payments. | C |
+
+## API coverage check
+
+- Attributes and size charts: no dedicated administration contracts identified in the inspected API_CONTRACTS §9 routes or §13 shapes; this is a mapping gap, not a definitive absence claim.
+- Prices: public/checkout pricing and separate admin price action are referenced; detailed price approval contract not identified in inspected routes.
+- Promotions: checkout quote includes promotions; promotion administration, stacking and approval contract not established in inspected routes.
+- Goods receipts: inventory adjustment contract is not a goods-receipt contract; receipt workflow exists in COMMERCE_WORKFLOWS §§5, 14.4, 14.7. Dedicated receipt API contract not identified in inspected routes.
+
+## Summary
+
+Nine decisions, twelve gap rows: A 9, B 0, C 2, D 1. Counts are gap rows, not distinct decisions or closure counts. All nine source statuses remain unclear; no full decision/design/requirement/API/test agreement has been established. No verified status is inferred from PR #94.
+
+## Owner decisions — 22 December 2026
+
+Both Business Owners approved all four recommendations (confirmed in the project conversation).
+
+1. A Business Owner approves publishing, price changes, promotions and impactful (risky) attribute changes. The developer only prepares drafts.
+2. Low-stock alert thresholds are set per product variant (SKU) and location. Actual numbers are chosen later.
+3. Price and discount rules are written down before coding, and accountant advice is obtained on cost treatment.
+4. AI-written product descriptions wait for a later release. Staff write them for now.
+
+These decisions do not authorise coding or schema changes, verify any source, or close any gate. Accounting advice and supplier import, title and customs evidence remain open.
+
+## Remaining checks and boundaries
+
+The original decision entries, PR #94, selected design sections, requirements and planned test entries were inspected. A complete per-decision API, requirement, design and test crosswalk, and all relevant inventory/verification files from PRs #94–#130, have not been independently reconciled. Exact owner approval and outside-advice evidence remain unverified. No security-focused review was performed. This is a working gap list, not a closure assessment. No code, schema or implementation changes are proposed for execution.
