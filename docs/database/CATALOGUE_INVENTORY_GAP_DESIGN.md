@@ -1,6 +1,6 @@
 # Catalogue and inventory: proposed design amendment (DB-010–018)
 
-**Status:** Approved by both Business Owners on 22 December 2026 and folded into the Phase 3 design documents. It addresses the nine "fix before coding" rows in the [gap list](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md). It is logical design only: no SQL, migration or code. The baseline is now 99 tables. It does not verify any source, grant any permission or close any gate. F-12 stays open: new permission keys are denied until assigned.
+**Status:** Approved by both Business Owners on 22 December 2026 and folded into the Phase 3 design documents. It documents design responses to the eight original Category A rows and the Category B owner decision in the [gap list](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md); this is not a verification or closure declaration. It is logical design only: no SQL, migration or code. The baseline is now 99 tables. It does not verify any source, grant any permission or close any gate. F-12 stays open: new permission keys are denied until assigned.
 
 Common API rules (API_CONTRACTS §2) apply to every route below: server-side permission check, unknown fields rejected, version check on edits, idempotency on writes, audit event. Approvals use the existing `approval_requests` table (immutable `payload_snapshot`). A Business Owner approves publishing, price changes, promotions and impactful attribute changes; the developer prepares drafts.
 
@@ -104,7 +104,7 @@ Choice values store `option_key`, not translated text.
 
 - Receipt never implies payment. Stock-count differences use the existing adjustment request and owner approval. Replenishment suggestions stay advisory and never send an order.
 
-## Planned tests (not yet in the canonical test matrix)
+## Planned tests (now mapped in the canonical test matrix)
 
 | Area | Expected result |
 |---|---|
@@ -119,4 +119,4 @@ Choice values store `option_key`, not translated text.
 
 ## Follow-up
 
-Add these tests to the canonical test matrix. Security and permission tests for the new tables and routes remain required.
+The catalogue and inventory cases are mapped in [the canonical test matrix](../testing/REQUIREMENT_TEST_TRACEABILITY.md). They remain planned, not executed. Additional review and acceptance evidence remain required.
