@@ -1,6 +1,6 @@
 # Stage 6 — catalogue and inventory gap assessment (DB-010–018)
 
-**Draft only.** Narrowed from the initial 230-row inventory. No Stage 6 completion, implementation, schema changes, marketplace Phase 3 impact map or Phase 4 is authorized. F-12, F-20, LTI-001, LTI-004, legal gates and COD deferral remain open. No owner approval inferred.
+**Working gap list.** Narrowed from the initial 230-row inventory. No Stage 6 completion, implementation, schema changes, marketplace Phase 3 impact map or Phase 4 is authorized. F-12, F-20, LTI-001, LTI-004, legal gates and COD deferral remain open. No owner approval inferred.
 
 ## Method and limits
 
@@ -34,15 +34,19 @@ A = fix before coding; B = owner decision; C = outside advice; D = can wait. Cat
 
 ## Summary
 
-Nine decisions, twelve gap rows: A 8, B 1, C 2, D 1. Counts are gap rows, not distinct decisions or closure counts. All nine source statuses remain unclear; no full decision/design/requirement/API/test agreement has been established. No verified status is inferred from PR #94.
+Nine decisions, twelve gap rows: A 9, B 0, C 2, D 1. Counts are gap rows, not distinct decisions or closure counts. All nine source statuses remain unclear; no full decision/design/requirement/API/test agreement has been established. No verified status is inferred from PR #94.
 
-## Owner questions
+## Owner decisions — 22 December 2026
 
-1. For catalogue changes, who should approve the detailed action matrix and version activation? Recommendation: retain owner approval for impactful changes and document delegation explicitly.
-2. For low-stock alerts, should thresholds be defined per SKU and location? Recommendation: retain the planned test's SKU/location rule and ask the owners to approve the actual thresholds before coding.
-3. For pricing and promotions, should the current owner approval and margin rules be documented before coding? Recommendation: yes; obtain accountant advice on cost treatment and keep advanced recommendations deferred.
-4. Should the AI drafting workflow remain deferred? Recommendation: yes, without weakening human review of any published content.
+Both Business Owners approved all four recommendations (confirmed in the project conversation).
+
+1. A Business Owner approves publishing, price changes, promotions and impactful (risky) attribute changes. The developer only prepares drafts.
+2. Low-stock alert thresholds are set per product variant (SKU) and location. Actual numbers are chosen later.
+3. Price and discount rules are written down before coding, and accountant advice is obtained on cost treatment.
+4. AI-written product descriptions wait for a later release. Staff write them for now.
+
+These decisions do not authorise coding or schema changes, verify any source, or close any gate. Accounting advice and supplier import, title and customs evidence remain open.
 
 ## Remaining checks and boundaries
 
-The original decision entries, PR #94, selected design sections, requirements and planned test entries were inspected. A complete per-decision API, requirement, design and test crosswalk, and all relevant inventory/verification files from PRs #94–#130, have not been independently reconciled. Exact owner approval and outside-advice evidence remain unverified. No security-focused review was performed. Do not merge or treat this draft as a closure assessment. No code, schema or implementation changes are proposed for execution.
+The original decision entries, PR #94, selected design sections, requirements and planned test entries were inspected. A complete per-decision API, requirement, design and test crosswalk, and all relevant inventory/verification files from PRs #94–#130, have not been independently reconciled. Exact owner approval and outside-advice evidence remain unverified. No security-focused review was performed. This is a working gap list, not a closure assessment. No code, schema or implementation changes are proposed for execution.

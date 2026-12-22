@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 22 December 2026  
-**Status last reconciled:** PRs through #130 are merged; the numbered DB-001–DB-230 inventory is present, but individual source verification and closure remain incomplete. PR #131 is a draft catalogue and inventory gap assessment, not an approval or completion declaration. Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
+**Status last reconciled:** PRs through #130 are merged; the numbered DB-001–DB-230 inventory is present, but individual source verification and closure remain incomplete. PR #131 adds a catalogue and inventory working gap list and records owner decisions; it is not a completion declaration. Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
