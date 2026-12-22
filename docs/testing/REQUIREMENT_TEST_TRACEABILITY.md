@@ -226,3 +226,19 @@ Planned cases only; not executed. These supplement section 7 and do not approve 
 | NJ-INV-018-06 | DB-018 | Replenishment suggestion remains advisory; no supplier commitment occurs without required human approval and recorded send/acceptance. | Suggestion, approval and PO event history |
 
 External supplier/import/title/customs and accounting evidence remains outstanding; no planned case substitutes for professional advice or owner approval. No implementation, execution or gate closure is authorised.
+
+
+## 9. Proposed reconciliation cases for PR #132
+
+These extend §8 as planned cases only. They are not executed results or owner approval. The [design record](../database/CATALOGUE_INVENTORY_GAP_DESIGN.md) distinguishes proposed rules from unresolved decisions.
+
+| Test ID | Decision | Expected result | Evidence / dependency |
+|---|---|---|---|
+| NJ-CAT-012-05 | DB-012 | A filter requiring two variant attributes matches only when both occur on the same variant. Reject a definition from an inapplicable category and an inactive option in a new assignment. | Variant fixtures and validation results; category applicability policy |
+| NJ-CAT-012-06 | DB-012 | Evaluate a conditional requirement without cycles; reject missing dependent values when applicable. Shared groups do not silently inherit across categories. | Rule and group representation approval; blocked pending schema review |
+| NJ-CAT-013-03 | DB-013 | A changed definition preserves the prior version, unit, choices and affected values; an unresolved invalid conversion prevents activation. | Versioned snapshots and conversion approval |
+| NJ-PRI-016-04 | DB-016 | Reject ambiguous overlapping scope matches rather than silently selecting a rule; retain the cost inputs and calculation in the proposal. | Blocked pending scope precedence and accounting treatment |
+| NJ-PRI-017-03 | DB-017 | Excluded targets do not receive the same campaign's discount; apply eligible percentage discounts sequentially and retain the applied-rule snapshot. | Blocked pending owner approval of precedence, ordering and rounding |
+| NJ-INV-018-07 | DB-018 | Reprocessing the same committed stock movement does not duplicate an alert; recovery above the threshold re-arms it for the next crossing. | Blocked pending available-stock projection and reset approval |
+
+No case is marked passed. F-20 remains open; external advice and owner decisions are not replaced by this register.
