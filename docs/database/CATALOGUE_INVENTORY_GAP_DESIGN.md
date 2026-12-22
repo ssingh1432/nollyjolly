@@ -222,3 +222,17 @@ The [canonical test register](../testing/REQUIREMENT_TEST_TRACEABILITY.md) now i
 - **Deferred:** DB-014 AI drafting remains deferred. F-12, F-20, LTI-001, LTI-004 and all other open gates remain unchanged.
 
 The test register describes planned cases only. A completed documentary reconciliation requires each original requirement, design representation, API contract and planned acceptance case to agree, with unresolved decisions explicitly classified and evidence linked. It is not the same as executed acceptance or implementation readiness. No source status is promoted by this record.
+
+
+## Proposed attribute representation — reconciliation for review
+
+This is a proposed design, not owner approval or an implementation instruction. It uses the existing dictionary fields; any required schema amendment must be reviewed before coding.
+
+- A definition is scoped to its category and stable attribute key. Product values use the product/definition pair; variant values use the variant/definition pair and require a variant-defining definition. Validate that the definition applies to the product's primary category and that the variant belongs to the product. Reject duplicate values for the same pair.
+- A value populates exactly one typed column matching the definition. For option and multi_option, use validated option keys belonging to the same definition; reject unknown, duplicate or inactive choices for new assignments. Preserve historical choices. Display labels come from translations, never from the stored key.
+- Numeric values use the definition's controlled unit; do not compare values across units without an approved conversion. Filter only active, filterable definitions, using typed values and stable option keys, not translated labels. Variant filtering must match values on the same variant rather than combining different variants of a product.
+- Conditional requirements and shared groups are not fully represented by the current dictionary. Proposed validation_rules must be declarative, versioned and validated, with explicit dependency references and no cycles. A shared group is a reusable definition set, not implicit category inheritance. Its storage and membership, condition grammar and category applicability require explicit schema review; do not assume these are already implemented.
+- Before activation, preview affected products and variants, retain the old and proposed definition and value snapshots, and record a conversion plan. Block activation where required values are missing or invalid until an approved disposition exists. A version counter alone does not preserve history; the snapshot must identify the definition version, units, choices and affected values.
+- Planned acceptance: NJ-CAT-012-02/03/04 and NJ-CAT-013-02. Extend these cases to cover cross-variant false matches, wrong-category definitions, inactive options, conditional dependencies and blocked conversion. These are proposed expectations, not executed tests.
+
+Owner decisions on hierarchy and inheritance remain open. This proposal does not authorize publication, migration or implementation.
