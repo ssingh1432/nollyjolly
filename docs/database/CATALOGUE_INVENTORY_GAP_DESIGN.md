@@ -327,3 +327,8 @@ Review the linked [API mapping](../api/API_CONTRACTS.md) and [planned acceptance
 ## Owner decision — documentation baseline only
 
 The owner explicitly approved both proposed treatments from section 4 of the final preservation review: (1) accept the product-specific size-chart override design at the documentation level, retaining immutable published versions; (2) accept the explicit promotion stacking policy field, with its default behaviour still subject to outstanding promotion and margin decisions. This is not approval of the default stackable behaviour. This decision does not authorise implementation, migrations, merging PR #132, or closure of any outstanding audit or legal gate. No other decisions are implied.
+
+
+## Consistency review — owner decision precedence
+
+The owner approval above applies to the size-chart override design and the existence of a promotion stacking policy field only. The dictionary's proposed `DEFAULT 'stackable'` and wording that launch discounts may combine are not an approved default or authorization to combine campaigns. The default and combination behaviour remain open pending the outstanding promotion and margin decisions. This clarification does not change existing schema text; a coordinated amendment is required before implementation. Published chart versions remain immutable. No other gates or findings are closed.
