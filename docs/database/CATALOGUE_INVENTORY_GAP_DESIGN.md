@@ -64,15 +64,16 @@ Choice values store `option_key`, not translated text.
 ## 6. Price rules (DB-016)
 
 - Gap: cost basis, approval steps and price routes are not written down.
-- Rules: suggested price starts from purchase cost plus applicable landed and operating costs plus an owner-set profit target. The screen shows the breakdown, expected gross profit and margin. A suggestion never changes a live price. Each change records old and new value, reason, actor, approver, effective time and evidence. Effective periods do not overlap. Money uses exact decimals (COMMERCE_WORKFLOWS §14.5). Placed orders keep their price.
-- Storage: proposed table `pricing_rules` (id, scope_type, scope_id, target_type margin/markup, target_value, minimum_margin, effective_from, approval_reference). The proposed price and its cost breakdown are the `approval_requests` snapshot.
+- Rules: suggested price starts from purchase cost plus applicable landed and operating costs plus an owner-set profit margin percentage (share of the selling price): suggested price = total cost / (1 − margin), with margin below 100%. The screen shows the breakdown, expected gross profit and margin. A suggestion never changes a live price. Each change records old and new value, reason, actor, approver, effective time and evidence. Effective periods do not overlap. Money uses exact decimals (COMMERCE_WORKFLOWS §14.5). Placed orders keep their price.
+- Storage: proposed table `pricing_rules` (id, scope_type, scope_id, target_margin_percent, minimum_margin_percent, effective_from, approval_reference). The proposed price and its cost breakdown are the `approval_requests` snapshot.
 
 | Route | Permission key (proposed) | Purpose |
 |---|---|---|
 | POST /api/admin/prices/proposals | pricing.price.propose | Calculate and submit |
 | POST /api/admin/prices/proposals/{id}/approve | pricing.price.approve | Owner approval; writes variant_prices and price_history |
 
-- Open: margin or markup, target and floor values, rounding, cost allocation method. Accountant advice on cost treatment is still required.
+- Owner direction, 22 December 2026: the profit target is a margin percentage, not a markup. Second Business Owner confirmation pending.
+- Open: target and floor percentages, rounding, cost allocation method. Accountant advice on cost treatment is still required.
 
 ## 7. Discount and promotion rules (DB-017)
 
