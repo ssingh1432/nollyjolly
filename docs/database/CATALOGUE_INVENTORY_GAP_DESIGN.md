@@ -172,3 +172,26 @@ Source: [original Phase 3 decision history](PHASE_3_DECISION_HISTORY.md), [comme
 | DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01 and NJ-INV-018-02 | Verify stock calculation and alert reset, receipt state transitions, stock-count reconciliation and replenishment approval. External supplier/import/title/customs evidence remains outstanding. |
 
 All listed tests are planned only. A mapping is not proof of full requirement coverage. No row is promoted to source verified by this record. F-12, F-20, LTI-001, LTI-004 and legal gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorized.
+
+
+## Detailed source checks — catalogue and inventory
+
+The following checks compare the existing [data dictionary](CORE_COMMERCE_DATA_DICTIONARY.md), [schema catalogue](SCHEMA_CATALOG.md), [workflow](COMMERCE_WORKFLOWS.md) §§5, 14.4–14.7 and [decision history](PHASE_3_DECISION_HISTORY.md). They supplement, not replace, the preceding crosswalk. No implementation or executed test evidence is claimed.
+
+### DB-010–013: catalogue
+
+- DB-010: the schema catalogue distinguishes body from garment measurements; the amendment adds product-specific versions and immutable order snapshots. Check that the detailed measurement fields and snapshot content agree with the original chart requirements before declaring coverage complete.
+- DB-011: the catalogue specifies a canonical primary category and additional links, and rejects cycles. The amendment specifies a change preview and no silent deletion. Depth, inheritance and URL/SEO rules are still open; do not infer a maximum depth from the parent relationship.
+- DB-012: the dictionary specifies category-scoped keys, controlled units, typed values, variant-defining attributes and one typed value per record. The original decision also requires conditional values, shared groups, normalized filtering and category-appropriate display. These are not fully specified by the presence of validation_rules or value_json. Confirm representation and validation of each before sign-off; do not invent new tables or assume inheritance.
+- DB-013: the dictionary specifies lifecycle and version increment; the amendment requires impact review and approval. The original decision also requires a conversion plan and resolution of invalid values before activation. Verify the historical value and definition snapshot, including blocked conversions; a version number alone is not a history record.
+
+### DB-015–018: commercial and inventory
+
+- DB-015: the action matrix is an example of the owner/developer split, not proof of configurable assignments. Reconcile owner-managed action assignments, scope, exceptions and recorded decisions against the original decision. Do not infer approval authority from a role label alone.
+- DB-016: workflow §14.5 specifies exact monetary storage, currency-specific rounding at payable finalisation, line-first rounding and deterministic allocation residuals. The dictionary specifies margin bounds and approval reference. These do not settle the owner's target/floor values, cost allocation method or accounting treatment. Preserve the existing professional-advice gate; do not treat the formula as an approved accounting policy.
+- DB-017: the amendment records sequential percentage stacking and owner approval; the workflow's currency rounding rules apply to final payable amounts. The precedence of inclusion/exclusion targets, the intermediate discount rounding point and authority for below-floor exceptions need explicit reconciliation. No new exception authority is inferred.
+- DB-018: workflow §§5 and 14.4/14.7 require line-level final inspection (accepted + damaged + rejected = received), cumulative PO quantities, documented over-delivery exceptions, and posting accepted units once. Partial receipt closure requires documented disposition; accepted closure requires PO reconciliation. A disputed receipt needs an authorised human resolution with evidence; a closed receipt is terminal, with corrections recorded separately. The threshold table identifies variant and warehouse; the workflow specifies one alert per crossing. Reset/re-arm behaviour and the available-stock projection still need a complete acceptance mapping. Replenishment remains advisory and cannot send a PO.
+
+### Acceptance evidence still required
+
+The existing planned cases cover the core examples, not every rule above. Add or map cases for conditional attributes and units; variant and filter consistency; invalid conversion and historical snapshots; configurable action assignments; currency rounding and residuals; promotion precedence and exceptions; cumulative receipts, dispute resolution, terminal closure and over-delivery; and threshold re-arming. Record each case as planned until executed. Owner decisions and external advice must be obtained where the source leaves policy open. No source-verification label or gate is changed by this review.
