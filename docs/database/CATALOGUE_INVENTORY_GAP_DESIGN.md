@@ -195,3 +195,30 @@ The following checks compare the existing [data dictionary](CORE_COMMERCE_DATA_D
 ### Acceptance evidence still required
 
 The existing planned cases cover the core examples, not every rule above. Add or map cases for conditional attributes and units; variant and filter consistency; invalid conversion and historical snapshots; configurable action assignments; currency rounding and residuals; promotion precedence and exceptions; cumulative receipts, dispute resolution, terminal closure and over-delivery; and threshold re-arming. Record each case as planned until executed. Owner decisions and external advice must be obtained where the source leaves policy open. No source-verification label or gate is changed by this review.
+
+
+## Acceptance coverage reconciliation
+
+The [canonical test register](../testing/REQUIREMENT_TEST_TRACEABILITY.md) now includes supplemental planned cases in §8. The following mapping separates documented rules from decisions and evidence still required. It does not declare source verification or execution complete.
+
+| Decision | Supplemental planned cases | Disposition |
+|---|---|---|
+| DB-010 | NJ-CAT-010-02 | Compare chart measurement fields and snapshot against original chart requirements; retain product-only override. |
+| DB-011 | NJ-CAT-011-02/03 | Additional categories do not change defaults. Depth, inheritance and URL/SEO policy remain open; do not infer policy from parent_id. |
+| DB-012 | NJ-CAT-012-02/03/04 | Typed values and controlled units exist; conditional rules, shared groups, linkage and normalized filters require a defined representation and validation. |
+| DB-013 | NJ-CAT-013-02 | Version increment alone is not historical evidence. Map conversion plans, invalid values and historical snapshots to approval records. |
+| DB-014 | None for launch | Owner deferral preserved; no AI provider or automatic publication approved. |
+| DB-015 | NJ-CAT-015-02 | Action examples do not settle configurable assignments or exceptions; obtain owner approval of scope and delegation. |
+| DB-016 | NJ-PRI-016-02/03 | Workflow §14.5 defines line-first rounding and deterministic residuals; specific cost allocation, rule precedence and accountant validation remain open. |
+| DB-017 | NJ-PRI-017-02 | Sequential percentage stacking is recorded; target precedence, intermediate rounding and exception authority remain open. |
+| DB-018 | NJ-INV-018-03/04/05/06 | Workflow §§5, 14.4 and 14.7 specify receipt reconciliation and closure; threshold reset semantics and external evidence remain open. |
+
+## Remaining disposition and closure criteria
+
+- **Internal documentation:** reconcile the detailed chart measurement/snapshot fields; define conditional attributes, shared groups, variant linkage and filter normalization; specify version-history and conversion representation; reconcile action assignment and exception contracts; define promotion target precedence and receipt/threshold acceptance coverage. These require review against the canonical design documents, not merely new test IDs.
+- **Owner decisions:** category hierarchy/depth and inheritance, catalogue action assignments and exceptions, target/floor margin settings and promotion exception authority. No new decision is inferred here.
+- **External advice:** accounting cost treatment and supplier/importer, title and customs evidence remain open. Do not rely on a proposed calculation as accounting approval or commit to a supplier.
+- **Later settings:** actual low-stock thresholds are selected later; their calculation and alert behaviour must be specified before implementation.
+- **Deferred:** DB-014 AI drafting remains deferred. F-12, F-20, LTI-001, LTI-004 and all other open gates remain unchanged.
+
+The test register describes planned cases only. A completed documentary reconciliation requires each original requirement, design representation, API contract and planned acceptance case to agree, with unresolved decisions explicitly classified and evidence linked. It is not the same as executed acceptance or implementation readiness. No source status is promoted by this record.
