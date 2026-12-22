@@ -513,3 +513,12 @@ This appendix maps the proposed routes in [the catalogue and inventory amendment
 | Replenishment | Advisory suggestion and proposed PO | No supplier commitment without required human approval and recorded send/acceptance. External supplier/import evidence remains a separate gate. | NJ-INV-018-06 |
 
 Common write behaviour follows §2: validate current state and version, reject unknown fields, use idempotency and retain audit evidence. Approval is not execution; recheck the approved snapshot and current state before execution. Exact request/response schemas, error codes and unresolved policies must be agreed before implementation. Planned cases are not executed tests. This appendix does not change F-12, F-20, LTI-001, LTI-004, COD deferral or external-advice gates.
+
+
+### Order placement and chart snapshot reconciliation (proposed)
+
+The core dictionary's order_items.variant_snapshot contains selected options, not an explicit size guide. The chart proposal therefore requires an approved order snapshot contract; do not infer that the current field already satisfies it. At placement, resolve the published chart for the product, validate any product override and capture the applicable guide (version, assignment type, subject, unit, size labels, measurement keys and values, and displayed guide content), or explicit absence. The exact field and payload remain subject to review. Do not accept client-supplied chart content as authoritative.
+
+Order reads must return the stored purchase-time guide where the caller is entitled to see the order, not a live catalogue lookup. A subsequent chart revision, retirement or product archive must not change it. A mismatched product override or cross-version measurement is invalid; do not silently substitute a different guide. Define failure handling for a chart changed during placement before implementation. Corrections require a separate recorded process, not mutation of the placed snapshot.
+
+Planned coverage: NJ-CAT-010-01/02 and NJ-CAT-013-02 cover chart integrity and change control; order-placement and order-read fixtures must additionally cover snapshot capture, absent guide, later revision and unchanged historical response. These are proposed extensions, not executed tests. The exact order API schema, retention and concurrency handling remain review items.
