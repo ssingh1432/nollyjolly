@@ -1,7 +1,7 @@
 # NollyJolly — Canonical Project Status
 
 **As of:** 22 December 2026  
-**Status last reconciled:** PRs through #130 are merged; the numbered DB-001–DB-230 inventory is present, but individual source verification and closure remain incomplete. PR #131 adds a catalogue and inventory working gap list and records owner decisions; it is not a completion declaration. Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
+**Status last reconciled:** PRs through #131 are merged; the numbered DB-001–DB-230 inventory is present, but individual source verification and closure remain incomplete. PR #131 adds a catalogue and inventory working gap list and records owner decisions; PR #132 documents the proposed design amendment and planned acceptance cases. Neither is a completion declaration. Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
 This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
 
@@ -19,7 +19,7 @@ This file is the single current status summary. Detailed requirements, approved 
 
 - Current Requirements Traceability Matrix: 41 requirement rows.
 - Requirement-to-test index: 41 matching requirement mappings.
-- Planned test catalogue: 81 unique test IDs, including expanded BIZ-007 multilingual search coverage; all remain planned, not executed.
+- Planned test catalogue: 85 unique test IDs, including the nine catalogue and inventory cases added in PR #132; all remain planned, not executed.
 - Mapping parity does not establish complete acceptance criteria, implementation, execution, pass status or accepted evidence.
 - No application exists and no tests have been executed.
 
