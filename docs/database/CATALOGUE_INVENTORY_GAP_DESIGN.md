@@ -274,3 +274,16 @@ The original [Phase 3 requirements](PHASE_3_DECISION_HISTORY.md) §7 require cat
 - The customer guide must distinguish body from garment measurements, show centimetres and explain how to measure. A fit helper is not a guaranteed fit. Precision, unit conversion and final presentation require review; no numeric precision policy is inferred from storage alone.
 - A placed order must retain the applicable version and the actual guide content used at purchase, including measurement subject, units, size labels and values. A later assignment or revision must not rewrite it. The order snapshot field and retention representation must be reconciled with the order dictionary and API before implementation.
 - NJ-CAT-010-01/02 are planned evidence for these rules. Add cross-version measurement rejection and cross-product override rejection to their fixtures. Neither case has been executed. The snapshot representation and precision policy remain review items; no source status or gate is closed.
+
+
+## Order snapshot reconciliation — DB-010, DB-012 and DB-013
+
+The [core commerce dictionary](CORE_COMMERCE_DATA_DICTIONARY.md) defines order_items.variant_snapshot as selected options and retains product name and SKU snapshots. It does not explicitly define a size-guide snapshot. Do not assume the existing selected-options field already preserves the guide shown at purchase.
+
+Proposed representation for review: add a separately documented, versioned size-guide snapshot to the order item, or explicitly extend the existing snapshot contract after reviewing its consumers. The snapshot should identify the chart version and assignment type, measurement subject, unit, size labels, measurement keys and values, and the displayed guide content needed to reproduce the purchase-time guide. Preserve the selected variant separately. Do not depend on a live product assignment or a mutable label to reconstruct history.
+
+At placement, resolve the applicable published chart for the product, validate the override belongs to that product and capture the guide used for the order. If no guide applies, record that absence explicitly rather than fabricating a chart. Later edits, retirement, category reassignment or product archive must not change the placed order snapshot. Existing order commercial snapshots remain immutable; any correction requires a separate recorded process.
+
+The dictionary's chart values reference both a version and a measurement. Validate that the measurement belongs to that same version and that each size/measurement pair is unique. The published chart's subject and unit must be retained with the snapshot, not inferred from current settings. The proposed order field, exact payload and retention treatment require review; this is not a schema migration or an approved contract.
+
+Acceptance mapping: NJ-CAT-010-01/02 and NJ-CAT-013-02 should cover a product override, mismatched measurement version, absent guide, and a later chart change leaving an earlier order unchanged. Add explicit order API and order-placement coverage after the representation is approved. These are planned cases, not executed evidence. No gate is closed.
