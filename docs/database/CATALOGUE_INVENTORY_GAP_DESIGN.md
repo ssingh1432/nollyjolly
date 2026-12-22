@@ -249,3 +249,17 @@ The following are proposed clarifications, not new owner decisions or accounting
 - Planned acceptance mapping: NJ-PRI-016-02/03, NJ-PRI-017-02 and NJ-INV-018-03/04/05/06. Extend the cases to include overlapping rules, excluded targets, retry identity, alert re-arming, cumulative receipts, dispute resolution and terminal closure. These are not executed tests. The exact mapping must be reviewed against the canonical register.
 
 No owner approval, external advice, source verification or implementation readiness is asserted. All existing gates and deferrals remain in force.
+
+
+## Original catalogue requirement reconciliation — DB-012, DB-013, DB-015
+
+The original [Phase 3 decision history](PHASE_3_DECISION_HISTORY.md) requires explicit shared groups, conditional requirements, normalized filters, controlled change and owner-configurable action permissions. The following proposed clarifications preserve that direction; they do not approve a schema or grant access.
+
+- Common product facts are distinct from category-specific specifications. A missing optional brand or unknown specification must not be fabricated to satisfy an editor. Unverified supplier claims are not published as confirmed facts.
+- Shared definitions must retain a stable meaning and identifier across applicable categories. The current category_id field alone does not represent explicit multi-category membership. A reviewed membership representation is required; do not duplicate definitions or assume implicit inheritance.
+- A product-level value applies to the whole product; a variant-level value applies to the specific purchasable SKU. The same fact is not copied to every variant without a business reason. Customer display excludes empty, internal and supplier-only fields; filter keys are normalized independently of translated labels.
+- Conditional rules must identify their dependencies, evaluate against the applicable product or variant and reject cycles. Their exact grammar and group membership storage remain design review items. Invalid conversions block activation; prior definitions and values remain available for historical orders and audit.
+- The owner-configurable permission model is broader than the illustrative developer/owner matrix in §5. The owner may assign separate create, edit, submit, publish, unpublish and archive actions to roles or specifically authorised staff, subject to approved delegation. Draft rights do not imply publish rights. Preserve the recorded owner decision that a Business Owner approves publishing and impactful changes; any delegation or exception requires explicit owner approval and reconciliation with F-12. The immediate unpublish safety action is not permission to republish.
+- Record actor, time, affected scope, previous/new assignment or definition, validation result and outcome. Exact grants, delegation and exception thresholds remain unapproved; do not close F-12.
+
+Planned coverage: NJ-CAT-012-02 through 06, NJ-CAT-013-02/03 and NJ-CAT-015-01/02. These cases require the approved representation and permission policy before execution. No source verification or test pass is claimed.
