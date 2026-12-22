@@ -493,3 +493,23 @@ If the marketplace-seller facility is legally authorised and explicitly activate
 - Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, marketplace-seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
 
 The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.
+
+
+## Catalogue and inventory design reconciliation (PR #132; proposed)
+
+This appendix maps the proposed routes in [the catalogue and inventory amendment](../database/CATALOGUE_INVENTORY_GAP_DESIGN.md) to business outcomes. It is a documentation proposal, not an implementation contract approved for release. Existing route and approval rules remain in force. The developer prepares drafts; Business Owner approval is required for reserved actions. No permission grant is implied.
+
+| Route group | Input and precondition | Result and failure boundary | Planned acceptance |
+|---|---|---|---|
+| Size charts and product assignment | Category template, measurement subject, version and product-specific override; assignment identifies the product | Publish a new immutable version after approval; other products retain their assignment; placed orders retain their snapshot. Reject mismatched product/override state. | NJ-CAT-010-01/02 |
+| Category change | Product, proposed primary category, preview and confirmed version | Report missing/incompatible attributes; retain values; block publication with missing required data. Additional categories do not change defaults; reject cycles. | NJ-CAT-011-01/02/03 |
+| Attribute draft and impact preview | Category, stable key, type, unit, validation, translations, required/filter/variant flags | Validate values; return affected products and variants; do not silently convert existing data. Conditional rules, shared groups and normalization remain to be specified. | NJ-CAT-012-01/02/03/04 |
+| Attribute activation | Reviewed version, impact and conversion plan, owner approval | Block unresolved invalid values or stale approval; preserve historical definition and values. Activation is not a destructive rewrite. | NJ-CAT-013-01/02 |
+| Catalogue actions | Product, action, current version, approval where required | Developer may draft/submit and immediately unpublish; owner approves publication, republishing and archive. Configurable assignment scope and exceptions require owner decision. | NJ-CAT-015-01/02 |
+| Price proposal and approval | Cost breakdown, currency, target margin, effective time and approval | Show calculation; proposal does not change live price. Approval records price history; placed orders retain price. Reject invalid margin; cost allocation and thresholds remain open. | NJ-PRI-016-01/02/03 |
+| Promotion draft and approval | Targets, exclusions, dates, percentage, stacking policy and limits | Require approval before activation; apply sequential discounts and check combined margin; expire automatically. Unsettled precedence, rounding and exception authority block final contract. | NJ-PRI-017-01/02 |
+| Stock threshold | Variant, warehouse and nonnegative threshold | Store per variant/location; one alert per crossing; no threshold means no low-stock alert. Define reset and available-stock projection before final approval. | NJ-INV-018-01/05 |
+| Goods receipt inspection, posting and dispute | Approved PO, warehouse, receipt lines, quantities, evidence and retry identity | Reconcile quantities; post accepted units once; segregate damaged units; reject unapproved over-delivery; record dispute and human resolution. Closed receipts use separate corrections. Receipt does not imply payment. | NJ-INV-018-02/03/04 |
+| Replenishment | Advisory suggestion and proposed PO | No supplier commitment without required human approval and recorded send/acceptance. External supplier/import evidence remains a separate gate. | NJ-INV-018-06 |
+
+Common write behaviour follows §2: validate current state and version, reject unknown fields, use idempotency and retain audit evidence. Approval is not execution; recheck the approved snapshot and current state before execution. Exact request/response schemas, error codes and unresolved policies must be agreed before implementation. Planned cases are not executed tests. This appendix does not change F-12, F-20, LTI-001, LTI-004, COD deferral or external-advice gates.
