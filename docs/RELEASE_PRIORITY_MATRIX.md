@@ -53,6 +53,8 @@ A requirement may contain more than one sub-capability. Where that is true, the 
 - DB-141, DB-143, DB-146 and DB-149: the first release requires only the minimum controls (basic access limits, incident plan and key alerts). Advanced and AI-assisted features come later.
 - DB-142: all of its export governance is required at first release. Broad export features remain an L2 candidate.
 
+Punam agreed to this direction on 22 December 2026, as confirmed by the other Business Owner.
+
 This does not accept the other proposed release bands or close any gate.
 
 ## 4. Coverage and interpretation
