@@ -153,3 +153,22 @@ Compared the original decision summaries in PHASE_3_DECISION_HISTORY.md with thi
 | DB-018 | Auditable inventory and purchasing, human approval before commitments | §§8–9 thresholds and receipt posting; verify full reconciliation and purchasing workflow and external advice. |
 
 This is a partial source comparison. The detailed original requirements and test mappings must still be checked individually; the original decision summaries alone cannot establish source verification. No row is marked verified by this review.
+
+
+## Detailed requirement and acceptance reconciliation — working record
+
+Source: [original Phase 3 decision history](PHASE_3_DECISION_HISTORY.md), [commerce workflows](COMMERCE_WORKFLOWS.md), and [canonical test matrix](../testing/REQUIREMENT_TEST_TRACEABILITY.md). This is a documentation crosswalk, not an approval or executed test report. The following checks distinguish mapped coverage from remaining evidence.
+
+| Decision | Original requirement and design mapping | Planned acceptance evidence | Remaining reconciliation |
+|---|---|---|---|
+| DB-010 | Category standard with product override; §1 immutable versions and assignment | NJ-CAT-010-01 | Confirm measurement definitions and historical snapshot fields against the original requirement and dictionary. |
+| DB-011 | Primary category governs defaults; additional categories do not change them; §2 preview | NJ-CAT-011-01 | Hierarchy depth and inheritance remain open; verify category URL and SEO behavior. |
+| DB-012 | Typed, translated category attributes at product or variant level; §3 | NJ-CAT-012-01 | Conditional requirements, units, normalized filters, shared groups and variant linkage need detailed mapping and acceptance cases. |
+| DB-013 | Owner-managed changes with impact review and historical values; §4 | NJ-CAT-013-01 | Confirm conversion plans, version history and handling of invalid values before activation. |
+| DB-014 | Human-reviewed AI drafts | Deferred; no launch AI test claimed | Preserve owner deferral; no provider or workflow approval implied. |
+| DB-015 | Granular owner-configurable catalogue actions; §5 | NJ-CAT-015-01 | Verify configurable assignments, exceptions and audit evidence; role examples alone do not establish configurable permissions. |
+| DB-016 | Transparent suggested prices and owner approval; §6 | NJ-PRI-016-01 | Cost allocation, rounding and margin thresholds remain open; accounting advice required. |
+| DB-017 | Approved promotions, validation, margin guardrails and expiry; §7 | NJ-PRI-017-01 | Verify combined-margin exception authority, rounding and target precedence; no launch AI recommendations. |
+| DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01 and NJ-INV-018-02 | Verify stock calculation and alert reset, receipt state transitions, stock-count reconciliation and replenishment approval. External supplier/import/title/customs evidence remains outstanding. |
+
+All listed tests are planned only. A mapping is not proof of full requirement coverage. No row is promoted to source verified by this record. F-12, F-20, LTI-001, LTI-004 and legal gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorized.
