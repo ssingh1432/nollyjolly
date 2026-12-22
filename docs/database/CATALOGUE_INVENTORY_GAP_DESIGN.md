@@ -287,3 +287,20 @@ At placement, resolve the applicable published chart for the product, validate t
 The dictionary's chart values reference both a version and a measurement. Validate that the measurement belongs to that same version and that each size/measurement pair is unique. The published chart's subject and unit must be retained with the snapshot, not inferred from current settings. The proposed order field, exact payload and retention treatment require review; this is not a schema migration or an approved contract.
 
 Acceptance mapping: NJ-CAT-010-01/02 and NJ-CAT-013-02 should cover a product override, mismatched measurement version, absent guide, and a later chart change leaving an earlier order unchanged. Add explicit order API and order-placement coverage after the representation is approved. These are planned cases, not executed evidence. No gate is closed.
+
+
+## Commercial and receipt cross-check against canonical workflows
+
+The [commerce workflows](COMMERCE_WORKFLOWS.md) §§14.4, 14.5 and 14.7 provide the following baseline. This review does not approve additional policy.
+
+| Topic | Baseline and reconciliation |
+|---|---|
+| DB-016 monetary totals | Exact numeric storage with currency; currency-specific finalisation, line totals rounded first, separately rounded charges, deterministic recorded allocation residuals. Four-decimal intermediate values are not a blanket currency precision policy. Preserve placed order amounts and currency. |
+| DB-016 costing | A deterministic allocation requirement does not select a landed-cost allocation basis, margin floor or accountant-approved treatment. Keep these decisions open; no automatic price activation from a cost proposal. |
+| DB-017 discounts | Sequential percentage stacking is recorded; the final payable rounding baseline does not settle intermediate discount rounding, overlapping campaign order or exception authority. Keep those decisions open and block ambiguous activation. |
+| DB-018 receipt | Each line references the PO item and warehouse; cumulative received quantity is checked against ordered quantity and approved over-delivery exceptions. Final inspection reconciles accepted + damaged + rejected = received. |
+| DB-018 posting | Only accepted units post sellable stock once. Damaged units are segregated and unavailable; rejected units are documented for return/credit. A delivered package is not a fully received PO. |
+| DB-018 closure | Follow §14.7: partial acceptance requires documented disposition before closure; accepted closure requires PO reconciliation; disputes require authorised human resolution with evidence. Closed is terminal; corrections use separate adjustment/claim records. |
+| DB-018 replenishment | Suggestions are advisory; no PO commitment without required human approval. Receipt does not imply payment or supplier evidence verification. |
+
+The proposed alert crossing and re-arm rule remains subject to confirmation of the available-stock projection; it is not established by the receipt state table. Likewise, proposed promotion exclusion precedence is not an approved policy. Map these distinctions to planned acceptance cases and the API before final review. No executed tests, owner approval, external advice or source verification is claimed.
