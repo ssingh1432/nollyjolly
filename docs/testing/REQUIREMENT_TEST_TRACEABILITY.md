@@ -201,3 +201,28 @@ These are design specifications, not executed tests or release approval. Develop
 | NJ-INV-018-02 | DB-018 | Inspect receipt against approved PO; only accepted units post to sellable stock. Repeat posting with same key: no duplicate movement. Disputed/damaged units are not sellable; receipt does not imply payment. | Receipt, movement ledger and retry results |
 
 Pricing and promotion cases remain blocked on approved rounding, cost treatment and applicable margin settings. Supplier/import and accounting advice remain separate external gates. No test has been executed by this documentation update.
+
+
+## 8. Supplemental catalogue and inventory acceptance coverage
+
+Planned cases only; not executed. These supplement section 7 and do not approve unsettled policies. Cases depending on unresolved rules are blocked until the named prerequisite is approved. Existing F-20 and external gates remain open.
+
+| Test ID | Decision | Setup and expected result | Evidence / prerequisite |
+|---|---|---|---|
+| NJ-CAT-010-02 | DB-010 | Distinguish body and garment measurement subjects; preserve the selected chart version and measurements in the placed-order snapshot after a new version is published. | Chart and order snapshots; measurement field reconciliation |
+| NJ-CAT-011-02 | DB-011 | Change an additional category without changing the primary category, default chart or operational defaults. Preview primary changes without discarding values. | Before/after category assignments and preview |
+| NJ-CAT-011-03 | DB-011 | Exercise category hierarchy, inheritance and URL/SEO behaviour against the approved policy; reject invalid assignments. | Blocked pending hierarchy and inheritance policy |
+| NJ-CAT-012-02 | DB-012 | Apply a conditional requirement and a controlled numeric unit; reject missing or invalid values when the condition applies. | Blocked pending conditional-rule representation and validation |
+| NJ-CAT-012-03 | DB-012 | Store a common attribute once at product level and a variant-defining value at variant level; reject mismatched definitions. | Product and variant records; approved linkage rules |
+| NJ-CAT-012-04 | DB-012 | Equivalent controlled values produce one filter option; customer display omits empty and internal fields and shows translated labels. | Normalisation and language fixtures; approved filtering rules |
+| NJ-CAT-013-02 | DB-013 | Preview a type or unit conversion with invalid existing values; block activation until a mapping plan resolves them; retain historical definitions and values. | Conversion plan, blocked result, snapshots and approval |
+| NJ-CAT-015-02 | DB-015 | Change a catalogue action assignment through the approved owner process; enforce the resulting scope and retain the decision history. | Blocked pending approved assignments, scope and exception rules |
+| NJ-PRI-016-02 | DB-016 | Round persisted line totals at currency precision, sum persisted lines and separately rounded charges, and record deterministic allocation residuals. | Calculation trace; approved currency and allocation rules |
+| NJ-PRI-016-03 | DB-016 | Reject overlapping effective rules and show the applicable rule for each scope. | Blocked pending scope precedence and effective-period policy |
+| NJ-PRI-017-02 | DB-017 | Evaluate included and excluded targets and stacked discounts against approved precedence; flag a below-floor result and require authorised exception evidence. | Blocked pending precedence, rounding and exception authority |
+| NJ-INV-018-03 | DB-018 | Reconcile cumulative receipts to PO quantities; reject excess without a separately approved over-delivery exception. Final inspection requires accepted + damaged + rejected = received per line. | PO, receipt lines, exception and movement ledger |
+| NJ-INV-018-04 | DB-018 | Resolve a disputed receipt with authorised human evidence; partial closure requires disposition, accepted closure requires PO reconciliation, and closed records cannot be rewritten. | Transition history, evidence and separate correction record |
+| NJ-INV-018-05 | DB-018 | Cross the low-stock threshold, remain below it, recover above it and cross again; one alert per crossing and no alert without a threshold. | Balance timeline; approved available-stock and reset semantics |
+| NJ-INV-018-06 | DB-018 | Replenishment suggestion remains advisory; no supplier commitment occurs without required human approval and recorded send/acceptance. | Suggestion, approval and PO event history |
+
+External supplier/import/title/customs and accounting evidence remains outstanding; no planned case substitutes for professional advice or owner approval. No implementation, execution or gate closure is authorised.
