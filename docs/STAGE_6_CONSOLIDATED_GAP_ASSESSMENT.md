@@ -6,6 +6,8 @@
 
 Start from [PR #94 crosswalk](database/DB_010_018_SOURCE_VERIFICATION.md). Historical decisions are in [decision history §9](database/PHASE_3_DECISION_HISTORY.md); compare [register](database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md), [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md), [design matrix](database/TRACEABILITY_MATRIX.md), [API contracts](api/API_CONTRACTS.md), [test traceability](testing/REQUIREMENT_TEST_TRACEABILITY.md), [schema catalogue](database/SCHEMA_CATALOG.md), [dictionary](database/CORE_COMMERCE_DATA_DICTIONARY.md), [workflows](database/COMMERCE_WORKFLOWS.md), and [DECISIONS](../DECISIONS.md). Findings below are documentary gaps or unconfirmed mappings, not proof of missing implementation. Individual original-source reconciliation remains incomplete; no row is marked verified. This is not a security assessment.
 
+**Update 22 December:** a [proposed design amendment](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) addresses the nine A rows. They stay open until the owners approve it and it is folded into the baseline.
+
 ## Specific gaps
 
 A = fix before coding; B = owner decision; C = outside advice; D = can wait. Categories describe the gap, not the release class. The same decision can have multiple gaps. Where no specific gap has been established, do not infer that the decision is verified.

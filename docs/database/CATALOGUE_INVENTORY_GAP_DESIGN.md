@@ -1,0 +1,120 @@
+# Catalogue and inventory: proposed design amendment (DB-010–018)
+
+**Status:** Proposed on 22 December 2026 for Business Owner review. It addresses the nine "fix before coding" rows in the [gap list](../STAGE_6_CONSOLIDATED_GAP_ASSESSMENT.md). It is logical design only: no SQL, migration or code. The approved 93-table baseline is unchanged until this proposal is approved and folded into it under the DECISIONS.md change-control rule. It does not verify any source, grant any permission or close any gate. F-12 stays open: new permission keys are denied until assigned.
+
+Common API rules (API_CONTRACTS §2) apply to every route below: server-side permission check, unknown fields rejected, version check on edits, idempotency on writes, audit event. Approvals use the existing `approval_requests` table (immutable `payload_snapshot`). A Business Owner approves publishing, price changes, promotions and impactful attribute changes; the developer prepares drafts.
+
+## 1. Size charts (DB-010)
+
+- Gap: a product override has no defined owner or version rule; no administration routes.
+- Design: add nullable `product_id` to `size_chart_versions`. Null means the category standard; set means an override for that product only. `product_size_chart_assignments.override_state` must agree with it. Version numbers are unique per template and product. Published versions are immutable; a correction is a new version.
+- Orders: keep the chart version shown at purchase in `order_items.variant_snapshot`.
+
+| Route | Permission key (proposed) | Purpose |
+|---|---|---|
+| GET/POST /api/admin/size-charts | catalog.size_chart.view/manage | Templates and draft versions |
+| POST /api/admin/size-charts/{versionId}/publish | catalog.size_chart.publish | Publish an immutable version |
+| PUT /api/admin/products/{id}/size-chart | catalog.product.edit | Assign standard or override |
+
+## 2. Categories (DB-011)
+
+- Gap: what happens when a primary category changes is not defined.
+- Design: every product has exactly one primary category; additional categories never change defaults. Cycles are rejected. Changing the primary category returns a preview of missing or incompatible attributes and the size chart affected. Nothing is deleted silently. A published product cannot keep missing required attributes.
+- API: `PATCH /api/admin/categories/{id}` (catalog.category.manage); the primary category changes through `PATCH /api/admin/products/{id}` with the preview confirmed.
+- Open: maximum category depth.
+
+## 3. Attribute types and translations (DB-012)
+
+- Gap: `date` is missing; translated labels and choices have no storage.
+- Design: `data_type` becomes text/number/boolean/date/option/multi_option (`option` is single choice). Add `value_date` to product and variant attribute values; exactly one typed value stays populated.
+
+| Proposed table | Columns | Constraints |
+|---|---|---|
+| product_attribute_translations | attribute_definition_id, language_code, label, description | PK definition/language; ne/en/hi |
+| product_attribute_options | id, attribute_definition_id, option_key, sort_order, is_active | unique definition/key |
+| product_attribute_option_translations | option_id, language_code, label | PK option/language; ne/en/hi |
+
+Choice values store `option_key`, not translated text.
+
+## 4. Attribute change control (DB-013)
+
+- Gap: no lifecycle, impact review or version history.
+- Design: add `lifecycle_state` (draft/active/inactive/retired), `version`, `description` and `display_order` to `product_attribute_definitions`. Changing type, unit, meaning, required flag or choices, or retiring an attribute, is impactful: preview affected products, then owner approval. Prior and new definitions are kept in the approval snapshot and `audit_events`. Existing values are never silently converted or deleted.
+
+| Route | Permission key (proposed) | Purpose |
+|---|---|---|
+| GET/POST/PATCH /api/admin/attributes | catalog.attribute.view/manage | Drafts and safe edits |
+| POST /api/admin/attributes/{id}/impact-preview | catalog.attribute.manage | List affected records |
+| POST /api/admin/attributes/{id}/activate | catalog.attribute.approve | Owner approval and activation |
+
+## 5. Catalogue action matrix (DB-015)
+
+| Action | Developer | Business Owner |
+|---|---|---|
+| Create or edit a draft | Yes | Yes |
+| Submit for review | Yes | Yes |
+| Publish or republish | No | Approves |
+| Impactful attribute change | Prepares | Approves |
+| Price change or promotion | Prepares | Approves |
+| Unpublish or archive | **Open** | **Open** |
+
+- Routes: `POST /api/admin/products/{id}/submit` (catalog.product.edit), then the existing `.../publish`, then `.../unpublish` (catalog.product.unpublish) and `.../archive` (catalog.product.archive).
+- State path: draft → review → approved → published → unpublished → archived. A rejected review returns to draft.
+
+## 6. Price rules (DB-016)
+
+- Gap: cost basis, approval steps and price routes are not written down.
+- Rules: suggested price starts from purchase cost plus applicable landed and operating costs plus an owner-set profit target. The screen shows the breakdown, expected gross profit and margin. A suggestion never changes a live price. Each change records old and new value, reason, actor, approver, effective time and evidence. Effective periods do not overlap. Money uses exact decimals (COMMERCE_WORKFLOWS §14.5). Placed orders keep their price.
+- Storage: proposed table `pricing_rules` (id, scope_type, scope_id, target_type margin/markup, target_value, minimum_margin, effective_from, approval_reference). The proposed price and its cost breakdown are the `approval_requests` snapshot.
+
+| Route | Permission key (proposed) | Purpose |
+|---|---|---|
+| POST /api/admin/prices/proposals | pricing.price.propose | Calculate and submit |
+| POST /api/admin/prices/proposals/{id}/approve | pricing.price.approve | Owner approval; writes variant_prices and price_history |
+
+- Open: margin or markup, target and floor values, rounding, cost allocation method. Accountant advice on cost treatment is still required.
+
+## 7. Discount and promotion rules (DB-017)
+
+- Gap: no record of which items a promotion covers, no stacking or approval contract.
+- Rules: draft → review → approved → scheduled → active → paused/expired/cancelled. Owner approval before activation. Required: start, end, eligible items, type, value, usage limits and stacking rule. A result below the minimum margin is flagged and needs an explicit recorded exception. The server calculates at checkout and expiry is automatic. Proposed default: promotions do not stack.
+- Storage: proposed table `promotion_targets` (promotion_id, target_type product/variant/category, target_id, is_excluded); add `stacking_policy` to `promotion_campaigns`.
+- API: `GET/POST/PATCH /api/admin/promotions` (pricing.promotion.view/manage) and `POST /api/admin/promotions/{id}/approve` (pricing.promotion.approve).
+- Recommendations stay deferred (L2).
+
+## 8. Low-stock thresholds (DB-018)
+
+- Gap: test NJ-BIZ-005-03 expects a threshold per SKU and location; none is stored.
+- Design: proposed table `stock_thresholds` (variant_id, warehouse_id, low_stock_quantity >= 0, updated_by, updated_at), PK variant/warehouse. A variant is low when available (on_hand − reserved − damaged) is at or below the threshold, and out of stock at zero. No row means no low-stock alert. One alert per crossing, not per movement.
+- API: `PUT /api/admin/inventory/thresholds` (inventory.threshold.manage). Actual numbers are chosen later.
+
+## 9. Goods receipts, reconciliation and replenishment (DB-018)
+
+- Gap: no receipt API; the receipt state has no CHECK constraint.
+- Design: `goods_receipts.receipt_state` gets a CHECK for in_progress/inspected/partially_accepted/accepted/disputed/closed, with transitions as in COMMERCE_WORKFLOWS §14.7. Only accepted units create sellable stock, once, by idempotency key.
+
+| Route | Permission key (proposed) | Purpose |
+|---|---|---|
+| GET/POST /api/admin/goods-receipts | procurement.receipt.view/record | Start a receipt against an approved PO |
+| POST /api/admin/goods-receipts/{id}/inspect | procurement.receipt.record | Accepted, damaged and rejected quantities |
+| POST /api/admin/goods-receipts/{id}/post | procurement.receipt.post | Post accepted stock once |
+| POST /api/admin/goods-receipts/{id}/dispute | procurement.receipt.record | Raise a discrepancy |
+
+- Receipt never implies payment. Stock-count differences use the existing adjustment request and owner approval. Replenishment suggestions stay advisory and never send an order.
+
+## Proposed tests (not yet in the canonical test matrix)
+
+| Area | Expected result |
+|---|---|
+| Size chart override | Changes one product only; old orders keep their version |
+| Category change | Missing or incompatible attributes are listed; nothing is deleted |
+| Date and translated choice | Saved, validated and shown in ne/en/hi |
+| Impactful attribute change | Blocked without owner approval |
+| Publish by developer | Denied |
+| Price or promotion without approval | No live change |
+| Threshold crossing | One alert for the SKU and location |
+| Repeated receipt posting | Stock increases once |
+
+## If approved
+
+Update SCHEMA_CATALOG, the data dictionary, DOMAIN_MODEL, ACCESS_CONTROL_RLS, index catalogue, API_CONTRACTS, workflows and test traceability together. Six new tables would take the baseline from 93 to 99, so parity statements and checks need updating.
