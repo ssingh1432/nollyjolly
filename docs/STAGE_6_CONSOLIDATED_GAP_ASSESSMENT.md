@@ -85,3 +85,25 @@ The ninth original A row is not a separate decision: the original list has eight
 The original twelve gap rows (A 8, B 1, C 2, D 1) remain the discovery baseline, not a count of unresolved implementation tasks. No rows have been removed or reclassified by this update. The [design reconciliation](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) now includes field-level comparisons, proposed attribute and commercial/inventory behaviour, and remaining review criteria. The [test register](testing/REQUIREMENT_TEST_TRACEABILITY.md) contains supplemental planned cases; the [API contracts](api/API_CONTRACTS.md) contain proposed route mappings. These are documentary mappings, not executed tests or proof of source verification.
 
 Before requesting merge permission, reconcile the proposed behaviour against the canonical dictionary, workflows, original requirements and test register; identify any remaining discrepancies explicitly. Owner decisions on category hierarchy, configurable action assignments, pricing and promotion exceptions remain open. Accounting and supplier/importer, title and customs advice remain external dependencies. DB-014 remains deferred. Do not treat a proposal as owner approval, or a planned case as passed. F-12, F-20, LTI-001, LTI-004 and other existing gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorised.
+
+
+## PR #132 — row-level reconciliation disposition
+
+The following is a documentary crosswalk, not a change to the original classifications or a closure record. References to the amendment are to [CATALOGUE_INVENTORY_GAP_DESIGN](database/CATALOGUE_INVENTORY_GAP_DESIGN.md); test IDs are planned in [the acceptance register](testing/REQUIREMENT_TEST_TRACEABILITY.md). The [API appendix](api/API_CONTRACTS.md) maps the proposed contract boundaries. The original source rows remain the authority for the discovery baseline.
+
+| Original row | Documentary disposition | Remaining prerequisite |
+|---|---|---|
+| DB-010 A | Amendment §1 and order snapshot reconciliation; NJ-CAT-010-01–04 | Approve snapshot representation, retention, precision and concurrent placement behaviour. |
+| DB-011 A | Amendment §2; NJ-CAT-011-01–03 | Approve hierarchy depth, inheritance and URL policy. |
+| DB-012 A | Amendment §3 and attribute reconciliation; NJ-CAT-012-01–06 | Approve conditional rules, units, filtering and product/variant applicability. |
+| DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–03 | Approve conversion and activation rules and reconcile historical versions. |
+| DB-014 D | AI drafting deferred by owner decision | Separate future scope and approval; no launch implementation. |
+| DB-015 B | Amendment §5; NJ-CAT-015-01/02 | Exact grants, scopes and delegation remain under F-12; the recorded action matrix is not a grant. |
+| DB-016 A | Amendment §6; NJ-PRI-016-01–05 | Approve scope, margin, rounding and allocation; accounting advice is separate. |
+| DB-016 C | Cost treatment advice remains external | Written accountant advice and owner-approved coordinated amendment before reliance. |
+| DB-017 A | Amendment §7; NJ-PRI-017-01–04 | Approve campaign ordering, exclusions, rounding and exception authority; advanced recommendations remain deferred. |
+| DB-018 A (threshold) | Amendment §8; NJ-INV-018-01/05/07 | Owner selects actual SKU/location values; approve available-stock projection and reset semantics. |
+| DB-018 A (receipts) | Amendment §9; NJ-INV-018-02–04/06/08 | Reconcile receipt state, exceptions and ledger projection; approve authority and evidence rules. |
+| DB-018 C | Supplier/importer, title, customs and accounting evidence remains external | Obtain required professional advice and evidence before commitment or payment. |
+
+This crosswalk covers all twelve original rows (A 8, B 1, C 2, D 1); it does not claim twelve closed gaps. The original four owner decisions are retained above. Later proposals do not extend those decisions without approval. The six proposed tables' field and relationship comparisons and the historical snapshot mismatch are documented in the design amendment; they do not constitute a deployed schema. All acceptance cases remain planned or blocked, not passed. Source verification, owner review and external evidence remain distinct from documentary coverage. No gate is closed and no implementation is authorised.
