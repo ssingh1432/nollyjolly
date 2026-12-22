@@ -263,3 +263,14 @@ The original [Phase 3 decision history](PHASE_3_DECISION_HISTORY.md) requires ex
 - Record actor, time, affected scope, previous/new assignment or definition, validation result and outcome. Exact grants, delegation and exception thresholds remain unapproved; do not close F-12.
 
 Planned coverage: NJ-CAT-012-02 through 06, NJ-CAT-013-02/03 and NJ-CAT-015-01/02. These cases require the approved representation and permission policy before execution. No source verification or test pass is claimed.
+
+
+## Size-chart source reconciliation — DB-010
+
+The original [Phase 3 requirements](PHASE_3_DECISION_HISTORY.md) §7 require category-standard charts, explicit product overrides, centimetre measurements, body/garment distinction and historical traceability. The dictionary provides templates, versions, measurements, values and product assignments. The following is the proposed acceptance contract, not a final schema approval:
+
+- A chart version identifies its template, applicable product (if an override), measurement subject and unit. A standard assignment must reference a published category-standard version applicable to the primary category. A product override must belong to that product and must not alter another product's assignment.
+- Measurements have stable keys and labels within a version, with size labels and at least one of minimum, maximum or nominal value. Reject minimum above maximum, a measurement from a different version, or duplicate size/measurement pairs. Do not force every category to use the same dimensions or size labels.
+- The customer guide must distinguish body from garment measurements, show centimetres and explain how to measure. A fit helper is not a guaranteed fit. Precision, unit conversion and final presentation require review; no numeric precision policy is inferred from storage alone.
+- A placed order must retain the applicable version and the actual guide content used at purchase, including measurement subject, units, size labels and values. A later assignment or revision must not rewrite it. The order snapshot field and retention representation must be reconciled with the order dictionary and API before implementation.
+- NJ-CAT-010-01/02 are planned evidence for these rules. Add cross-version measurement rejection and cross-product override rejection to their fixtures. Neither case has been executed. The snapshot representation and precision policy remain review items; no source status or gate is closed.
