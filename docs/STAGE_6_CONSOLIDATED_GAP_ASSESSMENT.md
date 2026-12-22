@@ -107,3 +107,14 @@ The following is a documentary crosswalk, not a change to the original classific
 | DB-018 C | Supplier/importer, title, customs and accounting evidence remains external | Obtain required professional advice and evidence before commitment or payment. |
 
 This crosswalk covers all twelve original rows (A 8, B 1, C 2, D 1); it does not claim twelve closed gaps. The original four owner decisions are retained above. Later proposals do not extend those decisions without approval. The six proposed tables' field and relationship comparisons and the historical snapshot mismatch are documented in the design amendment; they do not constitute a deployed schema. All acceptance cases remain planned or blocked, not passed. Source verification, owner review and external evidence remain distinct from documentary coverage. No gate is closed and no implementation is authorised.
+
+
+### Original requirement boundary check
+
+The [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) maps DB-010–018 to BIZ-002–BIZ-005. The following distinction prevents the new catalogue/inventory cases from being mistaken for complete business-requirement verification:
+
+- BIZ-005 includes variant stock, reservations, movements, POs, goods receipt, damaged/quarantined stock and low-stock controls. The DB-018 receipt and threshold cases cover only a subset. They do not independently verify reservation concurrency, no-negative-stock behaviour, the entire stock ledger or recovery. Retain the original NJ-BIZ-005-03 threshold case alongside the new NJ-INV-018 cases; do not replace it or mark BIZ-005 passed.
+- BIZ-004 includes supplier onboarding, authenticity, import chain, customs, title, permits and supplier performance. A receipt or PO approval is not evidence that these obligations are satisfied. The logistics direction is approved, but importer-of-record, title, invoice/customs model and category permits still require qualified Nepal review. Keep LTI-005 and the external DB-018 row open.
+- The BIZ-002–BIZ-005 mapping is a requirement-group reference, not proof that every original requirement has been verified. The new planned cases supplement the original register. Owner review of complete coverage and execution evidence remain outstanding under F-20.
+
+This boundary check does not change the original requirement status, approve a supplier commitment, or authorise implementation. No existing entries are removed.
