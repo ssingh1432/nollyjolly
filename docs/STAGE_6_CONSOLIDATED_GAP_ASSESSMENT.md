@@ -6,7 +6,7 @@
 
 Start from [PR #94 crosswalk](database/DB_010_018_SOURCE_VERIFICATION.md). Historical decisions are in [decision history §9](database/PHASE_3_DECISION_HISTORY.md); compare [register](database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md), [requirements matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md), [design matrix](database/TRACEABILITY_MATRIX.md), [API contracts](api/API_CONTRACTS.md), [test traceability](testing/REQUIREMENT_TEST_TRACEABILITY.md), [schema catalogue](database/SCHEMA_CATALOG.md), [dictionary](database/CORE_COMMERCE_DATA_DICTIONARY.md), [workflows](database/COMMERCE_WORKFLOWS.md), and [DECISIONS](../DECISIONS.md). Findings below are documentary gaps or unconfirmed mappings, not proof of missing implementation. Individual original-source reconciliation remains incomplete; no row is marked verified. This is not a security assessment.
 
-**Update 22 December:** the [design amendment](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) for the nine A rows is approved and folded into the Phase 3 documents. The table below records the gaps as found. Discounts combine one after the other. Still open: margin percentages, rounding, cost allocation, category depth, the two outside-advice rows and source verification.
+**Update 22 December:** the [design amendment](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) for the original A rows is approved and folded into the Phase 3 documents. The table below records the gaps as found. Discounts combine one after the other. Still open: margin percentages, rounding, cost allocation, category depth, the two outside-advice rows and source verification.
 
 ## Specific gaps
 
@@ -36,7 +36,7 @@ A = fix before coding; B = owner decision; C = outside advice; D = can wait. Cat
 
 ## Summary
 
-Nine decisions, twelve gap rows: A 9, B 0, C 2, D 1. Counts are gap rows, not distinct decisions or closure counts. All nine source statuses remain unclear; no full decision/design/requirement/API/test agreement has been established. No verified status is inferred from PR #94.
+Nine decisions, twelve gap rows: A 8, B 1, C 2, D 1 (corrected recount of the table). Counts are gap rows, not distinct decisions or closure counts. All nine source statuses remain unclear; no full decision/design/requirement/API/test agreement has been established. No verified status is inferred from PR #94.
 
 ## Owner decisions — 22 December 2026
 
@@ -52,3 +52,29 @@ These decisions do not authorise coding or schema changes, verify any source, or
 ## Remaining checks and boundaries
 
 The original decision entries, PR #94, selected design sections, requirements and planned test entries were inspected. A complete per-decision API, requirement, design and test crosswalk, and all relevant inventory/verification files from PRs #94–#130, have not been independently reconciled. Exact owner approval and outside-advice evidence remain unverified. No security-focused review was performed. This is a working gap list, not a closure assessment. No code, schema or implementation changes are proposed for execution.
+
+## Follow-up review on PR #132 — documentation only
+
+The original rows above are the findings at discovery, not a claim that each fix is still unwritten. The approved amendment supplies proposed design coverage, and the [canonical test register](testing/REQUIREMENT_TEST_TRACEABILITY.md) now contains planned cases. Neither a documented design nor a planned test is executed evidence or full source verification.
+
+| Original A row | Amendment / contract | Planned test | Remaining disposition |
+|---|---|---|---|
+| DB-010 | Amendment §1; size-chart routes and version fields | NJ-CAT-010-01 | Design documented; verify against original requirements and exact relationships before verification. |
+| DB-011 | Amendment §2; category change preview | NJ-CAT-011-01 | Design documented; maximum depth remains an owner setting to classify. |
+| DB-012 | Amendment §3; date and translation tables | NJ-CAT-012-01 | Design documented; verify field-level representation and original requirement. |
+| DB-013 | Amendment §4; attribute impact and version workflow | NJ-CAT-013-01 | Design documented; verify full source and approval history mapping. |
+| DB-016 | Amendment §6; price proposal and approval | NJ-PRI-016-01 | Formula documented; cost allocation, rounding and accountant advice remain open. |
+| DB-017 | Amendment §7; promotion targets and sequential discounts | NJ-PRI-017-01 | Launch stacking documented; margin settings, rounding and exception details remain open. |
+| DB-018 (threshold) | Amendment §8; variant/warehouse threshold | NJ-INV-018-01 | Rule documented; actual values are later owner settings; verify original test mapping. |
+| DB-018 (receipts) | Amendment §9; receipt API and state allow-list | NJ-INV-018-02 | Design documented; reconcile receipt transitions and source evidence; import advice remains open. |
+
+The ninth original A row is not a separate decision: the original list has eight A rows (DB-010, 011, 012, 013, 016, 017 and two DB-018 rows). The prior summary's A 9 count is inconsistent with the actual table. The DB-015 owner decision is now recorded in amendment §5 with NJ-CAT-015-01; it was originally category B, not A. Recount the original table as A 8, B 1, C 2, D 1 (12 rows). The historical owner-decision summary above is retained as a record, not a closure declaration.
+
+### Open design and evidence items
+
+- Confirm whether category depth, target/floor margin percentages and low-stock values are configurable settings or need a further owner decision. Actual threshold values can be chosen later; this does not settle the calculation, rounding or cost-allocation rules.
+- The six added tables have only table-name parity across the cited documents. Field, relationship and constraint reconciliation is still required; do not infer it from the table count.
+- The original-source crosswalk remains partial. Reconcile each decision with its original requirement, design, API and planned tests; do not mark source verified solely because a new design is approved.
+- Both outside-advice rows remain open: accounting cost treatment and supplier/importer, title/customs and accounting evidence. No supplier commitment or payment is authorised by this document.
+- DB-014 AI drafting remains deferred; no AI provider or automatic publication is approved.
+- F-12, F-20, LTI-001, LTI-004 and all other existing gates remain open. No coding, migration, marketplace impact map, Phase 4 or build approval is implied.
