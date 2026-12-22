@@ -120,3 +120,18 @@ Choice values store `option_key`, not translated text.
 ## Follow-up
 
 The catalogue and inventory cases are mapped in [the canonical test matrix](../testing/REQUIREMENT_TEST_TRACEABILITY.md). They remain planned, not executed. Additional review and acceptance evidence remain required.
+
+## Field-level reconciliation — documentation review
+
+Compared the six proposed tables against the corresponding entries in CORE_COMMERCE_DATA_DICTIONARY and SCHEMA_CATALOG on this branch. This is a documentary comparison, not implementation or executed test evidence.
+
+| Table | Field and constraint comparison | Remaining issue |
+|---|---|---|
+| product_attribute_translations | Same four fields; dictionary specifies composite PK, definition FK and language allow-list. Catalogue specifies PK and languages. | Confirm delete behaviour and required translation coverage. |
+| product_attribute_options | Same five fields; dictionary specifies definition FK, unique option key per definition, ordering and active defaults. Catalogue specifies uniqueness. | Confirm lifecycle and how stored values reference an option belonging to the correct definition. |
+| product_attribute_option_translations | Same three fields; dictionary specifies option FK, composite PK and language allow-list; catalogue specifies PK and languages. | Confirm delete behaviour and missing-translation fallback. |
+| promotion_targets | Same five fields; dictionary specifies campaign FK, target type allow-list, validated target ID and exclusion default. Catalogue specifies campaign FK and target validation. | Define inclusion/exclusion precedence and target integrity for each type. |
+| pricing_rules | Same seven fields; dictionary specifies scope allow-list, nullable global scope, margin bounds and approval FK. Catalogue specifies margin below 100 and approval. | Reconcile scope precedence, effective-period end/overlap handling, rounding and cost allocation; accounting advice remains required. |
+| stock_thresholds | Same five fields; dictionary specifies variant and warehouse FKs, composite PK and nonnegative quantity; catalogue specifies composite PK and quantity bound. | Confirm available-stock calculation against inventory workflow and crossing/reset semantics. |
+
+The catalogue is a summary, not a substitute for the dictionary's detailed rules. Matching field names do not establish complete relationship or behavioural parity. Remaining issues above are not approved decisions. No implementation is authorised.
