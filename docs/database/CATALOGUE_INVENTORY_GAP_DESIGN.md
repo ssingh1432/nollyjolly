@@ -53,6 +53,8 @@ Choice values store `option_key`, not translated text.
 
 - Gap: no lifecycle, impact review or version history.
 - Design: add `lifecycle_state` (draft/active/inactive/retired), `version`, `description` and `display_order` to `product_attribute_definitions`. Changing type, unit, meaning, required flag or choices, or retiring an attribute, is impactful: preview affected products, then owner approval. Prior and new definitions are kept in the approval snapshot and `audit_events`. Existing values are never silently converted or deleted.
+- DB-013 version-history requirement: the integer `version` on a mutable current-definition row is not, by itself, historical storage. Each activated revision must remain immutable and preserve the full meaning needed to interpret values: type, unit, validation rules, required/variant/filter flags, option keys and labels, translations and lifecycle/effective context. Existing product/variant values must remain interpretable against the revision under which they were entered. A proposed implementation must bind each value to an immutable revision or preserve an equivalent complete historical snapshot; the storage choice is not approved here.
+- A change that alters meaning, unit, choices or applicability must not rewrite historical values. Preview affected records, classify each as still valid, requiring an explicitly approved mapping, or requiring owner disposition. Block activation while any affected value has no approved disposition. A new revision must not make old option keys or translated labels disappear from historical interpretation. No automatic conversion, deletion or fallback is permitted.
 
 | Route | Permission key (proposed) | Purpose |
 |---|---|---|
