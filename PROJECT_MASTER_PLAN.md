@@ -110,3 +110,8 @@ This dated addendum is the current status snapshot; earlier dated roadmap and re
 - F-12 and F-20 remain open. LTI-001, LTI-004 and LTI-005 remain open. Required Nepal legal/accounting advice, supplier/import-chain verification, retention decisions and independent qualified security/access-control review have not been supplied or completed. No such review or assurance is claimed.
 - GitHub currently reports `mergeable: true`, but there are no submitted PR reviews, no inline review threads and no commit status checks reported. This is not substantive approval.
 - Phase 4 remains not started and is not authorised by this PR. This checkpoint does not approve implementation, migrations, integrations, test execution, security/RLS changes, closure of external gates or merging. The Business Owner retains the merge decision and must give separate explicit instruction.
+
+
+### Snapshot sequencing note — 23 December 2026
+
+The readiness checkpoint above was appended as a new commit to this same PR, so its stated head SHA, ahead count and addition count describe the immediately preceding snapshot. Use the live PR metadata for current commit identifiers and counts; the substantive readiness conclusions and open gates remain unchanged. This note preserves the earlier checkpoint as historical evidence.
