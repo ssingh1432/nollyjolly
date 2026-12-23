@@ -384,3 +384,36 @@ Column-level SELECT grants must match this table exactly. If the chosen Supabase
 - Payment/refund projections exclude provider secrets, raw payloads, internal risk flags and staff-only reconciliation notes.
 - Approval request/decision payload snapshots are visible only to the requester/assigned approver/authorised owner through a field-filtered server response; no blanket table SELECT.
 - Customer order/document/support projections return only the authenticated customer's own records and approved fields; storage object access is independently authorised and short-lived.
+
+
+## Independent PR #132 security/access-control review handoff — 23 December 2026
+
+**Status: REVIEW REQUIRED — NOT PERFORMED.** This section defines the evidence required from an independent qualified reviewer. It is not a security finding, approval, certification or substitute for verification against the actual Supabase project and PostgreSQL version.
+
+### Review scope
+
+1. Review the complete PR #132 diff against `main`, not only this file. Confirm the review commit SHA and identify the exact files and line ranges examined.
+2. Review the table-level authorization matrix for all 99 logical tables, including the six catalogue/inventory additions: `product_attribute_translations`, `product_attribute_options`, `product_attribute_option_translations`, `promotion_targets`, `pricing_rules` and `stock_thresholds`.
+3. Review the public projection allow-lists and row restrictions, especially attribute definitions/options/translations and published product/variant relationships. Confirm that internal validation metadata, supplier/pricing data, inventory thresholds, promotion targeting and staff-only fields are not exposed through public projections.
+4. Assess the intended deny-by-default model, anon/authenticated GRANT/REVOKE boundaries, RLS coverage, UPDATE USING/WITH CHECK requirements, ownership/scope enforcement, server-side authorization and storage-policy separation.
+5. Assess privileged paths: service-role isolation, worker/provider identities, any SECURITY DEFINER helper restrictions, fixed safe search path, identity derivation, PUBLIC EXECUTE revocation, narrow grants and abuse/negative-test requirements.
+6. Assess staff role/permission administration, delegation, separation of duties, emergency unpublish boundaries, audit evidence and the unresolved F-12 requirements. Do not mark F-12 closed based only on this review of the logical policy.
+7. Confirm that the approved six-table additions are represented consistently in the schema catalogue, typed dictionary and RLS assignment matrix. This document review has verified table-name parity only; it is not field-level or runtime security verification.
+8. Review the 31 line-level deletions/replacements against their replacements and the approved preservation decision. Confirm no file deletion or unexplained loss of historical evidence.
+
+### Required reviewer output
+
+The independent reviewer must provide a dated, attributable written report containing:
+
+- reviewer identity, qualifications, independence and review scope;
+- exact PR head SHA, base SHA and documents/lines reviewed;
+- each finding with severity, affected file/line, impact, evidence and required remediation;
+- explicit distinction between logical-document review and actual deployed database/Supabase verification;
+- negative-test or other verification evidence actually performed, environment/version and results; and
+- a clear outcome: approve, approve with non-blocking observations, or reject pending remediation.
+
+Any unresolved high/critical finding blocks merge. Any material change after review requires the reviewer to assess the changed lines and affected security assumptions again. No finding may be marked fixed without evidence.
+
+### Review boundary and outstanding gates
+
+The reviewer must not infer that policies, grants, RLS, functions, storage rules or negative tests have been deployed or executed. The actual database project/schema and implementation security tests remain separate verification gates. F-12 remains open until its permission bundles, grants, scopes, thresholds, delegation, audit evidence and required independent review are all evidenced and reconciled. No security review is claimed by this handoff. No security/RLS implementation, migration, grant change, policy change, integration, test execution or PR merge is authorised by this document.
