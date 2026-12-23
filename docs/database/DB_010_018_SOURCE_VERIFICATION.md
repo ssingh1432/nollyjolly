@@ -27,3 +27,16 @@ The historical entries support the recorded decisions, not a claim that every de
 ## Boundaries
 
 PR #61 rules remain unchanged. F-12 and F-20 deliberately remain open; LTI-001 and LTI-004 remain open. COD remains deferred subject to the existing written professional advice gate. No coding, marketplace Phase 3 impact map or coordinated design amendment is authorised by this batch. No change to canonical completion counts is proposed here.
+
+
+## PR #132 reconciliation gate status — 23 December 2026
+
+This is a documentation-control record, not a gate closure or merge approval.
+
+1. **DB-010–018 documentation reconciliation:** substantially cross-mapped across the design amendment, data dictionary, schema catalogue, API contracts, workflow, traceability and source-verification records. It is not complete: the unresolved items below still prevent a fully reconciled, implementation-ready contract. In particular, the order-time size-chart snapshot representation must be decided and coordinated across dictionary/API; DB-011 depth bounds and URL/SEO policy; DB-012 translation fallback, unit normalization and shared-group representation; DB-013 immutable revision linkage and conversion disposition; DB-015 action assignments/scope/exceptions; DB-016 effective-period end/overlap and accountant-approved cost treatment; DB-017 campaign order/tie-break, exclusions, intermediate rounding and below-floor exception authority; DB-018 alert event/deduplication/re-arm, threshold-change trigger, stock-count/ledger reconciliation and replenishment approval remain open. DB-014 AI drafting remains deferred.
+2. **Owner decisions and professional advice:** the approved decisions are recorded in DECISIONS.md and the design amendment. No numeric margin values, category URL policy, catalogue action assignments, promotion precedence/exception authority or stock-alert event policy are inferred. Written Nepal professional legal/accounting advice, supplier/importer/title/customs evidence and other applicable external confirmations have not been supplied; LTI-001/LTI-004, F-12 and F-20 remain open.
+3. **Independent qualified review:** still required for the two access-control policy changes in docs/database/ACCESS_CONTROL_RLS.md. This reconciliation does not inspect, validate or alter those security-policy rows. A qualified independent reviewer must provide a recorded review outcome before merge.
+4. **PR review and checks:** no submitted PR reviews are recorded at this checkpoint. The head commit has no reported status-check entries. A required reviewer must review the complete PR, and any repository-required checks must pass; planned acceptance cases are not executed tests.
+5. **GitHub mergeability signal (separate operational check):** GitHub currently reports mergeable: true. This is not a conflict diagnosis, substantive review, approval or permission to merge. Recheck this signal immediately before the owner merges; do not treat a transient/unknown mergeability value as proof of a conflict.
+
+The planned acceptance register contains 124 unique test-row IDs with no duplicate row IDs in the checked table. None of these cases has been executed or marked passed by this documentation work. PR #132 remains open and unmerged. The Business Owner alone decides when to merge.
