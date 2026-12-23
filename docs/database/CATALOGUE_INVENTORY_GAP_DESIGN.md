@@ -315,8 +315,8 @@ The status at the top records the original approved design amendment. It does no
 | Area | Reconciled documentary position | Remaining decision or evidence |
 |---|---|---|
 | DB-010 | Category standard, product override, versioned guide and purchase-time history mapped to planned cases. | Snapshot field, payload, precision, retention and placement concurrency require approval. |
-| DB-011 | Primary category preview and no silent deletion documented. | Maximum depth, inheritance and URL policy require approval. |
-| DB-012–013 | Typed values, variant linkage, impact preview and historical versions mapped. | Conditional rules, units, filter normalisation and conversion policy require approval. |
+| DB-011 | Primary category preview and no silent deletion documented; owner approved configurable depth and explicit inheritance. | Numeric depth bounds, validation configuration and URL/SEO policy remain to be specified. |
+| DB-012–013 | Typed values, variant linkage, impact preview and versioned attribute history documented; explicit inheritance approved. | Conditional rules, units, filter normalisation, shared-group representation, conversion and invalid-value handling remain open. |
 | DB-014 | AI descriptions remain deferred; no implementation authorised. | Separate future owner decision required. |
 | DB-015 | Draft, approval and immediate unpublish boundaries documented. | Exact grants, scopes, delegation and exceptions remain open under F-12. |
 | DB-016 | Price proposal, historical amounts and approval separated from live price activation. | Cost allocation, accounting treatment, scope precedence, margin and rounding require approval and applicable professional advice. |
@@ -334,3 +334,8 @@ The owner explicitly approved both proposed treatments from section 4 of the fin
 ## Consistency review — owner decision precedence
 
 The owner approval above applies to the size-chart override design and the existence of a promotion stacking policy field only. The dictionary's proposed `DEFAULT 'stackable'` and wording that launch discounts may combine are not an approved default or authorization to combine campaigns. The default and combination behaviour remain open pending the outstanding promotion and margin decisions. This clarification does not change existing schema text; a coordinated amendment is required before implementation. Published chart versions remain immutable. No other gates or findings are closed.
+
+
+## Owner decisions — DB-011–013 (23 December 2026)
+
+The owner approved configurable category hierarchy depth, explicit (non-implicit) attribute inheritance, and versioned attribute-definition history. Implications and limits are recorded in [DECISIONS.md](../../DECISIONS.md). These decisions do not set a numeric depth bound, approve a shared-group schema, settle conditional-rule/unit/filter representation, approve conversion of existing values, or authorise implementation. Corresponding acceptance cases NJ-CAT-011-04, NJ-CAT-012-07 and NJ-CAT-013-04 are planned only and have not been executed.
