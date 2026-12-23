@@ -180,15 +180,15 @@ Source: [original Phase 3 decision history](PHASE_3_DECISION_HISTORY.md), [comme
 
 | Decision | Original requirement and design mapping | Planned acceptance evidence | Remaining reconciliation |
 |---|---|---|---|
-| DB-010 | Category standard with product override; §1 immutable versions and assignment | NJ-CAT-010-01 | Confirm measurement definitions and historical snapshot fields against the original requirement and dictionary. |
-| DB-011 | Primary category governs defaults; additional categories do not change them; §2 preview | NJ-CAT-011-01 | Hierarchy depth and inheritance remain open; verify category URL and SEO behavior. |
-| DB-012 | Typed, translated category attributes at product or variant level; §3 | NJ-CAT-012-01 | Conditional requirements, units, normalized filters, shared groups and variant linkage need detailed mapping and acceptance cases. |
-| DB-013 | Owner-managed changes with impact review and historical values; §4 | NJ-CAT-013-01 | Confirm conversion plans, version history and handling of invalid values before activation. |
+| DB-010 | Category standard with product override; §1 immutable versions and purchase-time snapshot | NJ-CAT-010-01–06 | Confirm measurement definitions, exact snapshot payload/retention, precision and concurrent placement behaviour against the original requirement and dictionary. |
+| DB-011 | Primary category governs defaults; additional categories do not change them; §2 preview | NJ-CAT-011-01–05 | Configurable depth and explicit no-silent-inheritance are owner-approved; numeric bounds/count convention, safe limit reduction and URL/SEO/redirect policy remain open. |
+| DB-012 | Typed, translated category attributes at product or variant level; §3 | NJ-CAT-012-01–10 | Typed values and stable option keys are represented; declarative conditional dependencies, unit normalization, filter policy, translation coverage and shared/cross-category applicability remain open. |
+| DB-013 | Owner-managed changes with impact review and historical values; §4 | NJ-CAT-013-01–05 | Immutable revision content and historical value interpretation are required; storage linkage, conversion mapping, invalid-value disposition and activation evidence remain open. |
 | DB-014 | Human-reviewed AI drafts | Deferred; no launch AI test claimed | Preserve owner deferral; no provider or workflow approval implied. |
 | DB-015 | Granular owner-configurable catalogue actions; §5 | NJ-CAT-015-01 | Verify configurable assignments, exceptions and audit evidence; role examples alone do not establish configurable permissions. |
-| DB-016 | Transparent suggested prices and owner approval; §6 | NJ-PRI-016-01 | Cost allocation, rounding and margin thresholds remain open; accounting advice required. |
-| DB-017 | Approved promotions, validation, margin guardrails and expiry; §7 | NJ-PRI-017-01 | Verify combined-margin exception authority, rounding and target precedence; no launch AI recommendations. |
-| DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01–09 | Available-stock projection is defined; alert event/deduplication and reset representation remain open. Receipt classification and cumulative PO quantity rules are clarified; full ledger/stock-count reconciliation, replenishment approval and external supplier/import/title/customs evidence remain outstanding. |
+| DB-016 | Transparent suggested prices and owner approval; §6 | NJ-PRI-016-01–06 | Category-default/product-override scope approved; numeric margins, effective-period end/overlap, cost allocation, rounding and accountant advice remain open. |
+| DB-017 | Approved promotions, validation, margin guardrails and expiry; §7 | NJ-PRI-017-01–05 | Sequential percentage direction recorded; campaign ordering/tie-break, exclusions, intermediate rounding and below-floor exception authority remain open; no launch AI recommendations. |
+| DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01–09 | Available-stock projection is defined; alert event/deduplication, threshold-change trigger and reset representation remain open. Receipt classification and cumulative PO quantity rules are clarified; full ledger/stock-count reconciliation, replenishment approval and external supplier/import/title/customs evidence remain outstanding. |
 
 All listed tests are planned only. A mapping is not proof of full requirement coverage. No row is promoted to source verified by this record. F-12, F-20, LTI-001, LTI-004 and legal gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorized.
 
@@ -222,15 +222,15 @@ The [canonical test register](../testing/REQUIREMENT_TEST_TRACEABILITY.md) now i
 
 | Decision | Supplemental planned cases | Disposition |
 |---|---|---|
-| DB-010 | NJ-CAT-010-02 | Compare chart measurement fields and snapshot against original chart requirements; retain product-only override. |
-| DB-011 | NJ-CAT-011-02/03 | Additional categories do not change defaults. Depth, inheritance and URL/SEO policy remain open; do not infer policy from parent_id. |
-| DB-012 | NJ-CAT-012-02/03/04 | Typed values and controlled units exist; conditional rules, shared groups, linkage and normalized filters require a defined representation and validation. |
-| DB-013 | NJ-CAT-013-02 | Version increment alone is not historical evidence. Map conversion plans, invalid values and historical snapshots to approval records. |
+| DB-010 | NJ-CAT-010-02–06 | Compare body/garment fields, category standard/product override, explicit absence, purchase-time snapshot and concurrent chart publication behaviour against the original requirement. |
+| DB-011 | NJ-CAT-011-02/03/04/05 | Additional categories do not change defaults. Configurable depth and explicit no-silent-inheritance are approved; numeric bounds/count convention, safe limit reduction and URL/SEO policy remain open. |
+| DB-012 | NJ-CAT-012-02–10 | Typed values and controlled units exist; declarative conditional rules, unit normalization, same-variant filtering, translation coverage and shared/cross-category applicability require a defined representation and validation. |
+| DB-013 | NJ-CAT-013-02–05 | Version increment alone is not historical evidence. Preserve immutable revision content and value meaning; map conversions, invalid values and historical snapshots to approval records. |
 | DB-014 | None for launch | Owner deferral preserved; no AI provider or automatic publication approved. |
 | DB-015 | NJ-CAT-015-02 | Action examples do not settle configurable assignments or exceptions; obtain owner approval of scope and delegation. |
-| DB-016 | NJ-PRI-016-02/03 | Workflow §14.5 defines line-first rounding and deterministic residuals; specific cost allocation, rule precedence and accountant validation remain open. |
-| DB-017 | NJ-PRI-017-02 | Sequential percentage stacking is recorded; target precedence, intermediate rounding and exception authority remain open. |
-| DB-018 | NJ-INV-018-03/04/05/06 | Workflow §§5, 14.4 and 14.7 specify receipt reconciliation and closure; threshold reset semantics and external evidence remain open. |
+| DB-016 | NJ-PRI-016-02/03/06 | Workflow §14.5 defines line-first rounding and deterministic residuals; category-default/product-override precedence is approved, but effective-period end/overlap representation, cost allocation and accountant validation remain open. |
+| DB-017 | NJ-PRI-017-02/03/05 | Sequential percentage direction is recorded; campaign ordering/tie-break, exclusion precedence, intermediate rounding and below-floor exception authority remain open. |
+| DB-018 | NJ-INV-018-03/04/05/06/07/09 | Workflow §§5, 14.4 and 14.7 specify receipt reconciliation and closure; alert deduplication/reset, threshold-change trigger, full stock ledger reconciliation and external evidence remain open. |
 
 ## Remaining disposition and closure criteria
 
