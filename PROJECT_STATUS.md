@@ -61,3 +61,10 @@ PR #132 is a documentation-only proposal and remains open and unmerged. The four
 5. **GitHub mergeability:** a separate operational signal, not a fifth substantive approval gate and not a synonym for a merge conflict. GitHub currently reports mergeable: true; recheck at merge time. A false or unknown value must be investigated from the actual GitHub state and must not automatically be described as a merge conflict.
 
 The test traceability register contains 124 unique planned test-row IDs; none is claimed executed or passed. Do not merge based solely on this status note. The Business Owner retains the merge decision.
+
+
+## DB-011 owner decision and test-register count update — 23 December 2026
+
+The Business Owner has approved the DB-011 product URL, sharing and availability behaviour recorded in DECISIONS.md, the catalogue/inventory design amendment, API contract, gap assessment and source-verification record. This resolves the category-independent product URL, public sharing/viewing, unavailable-product persistence/status, alternatives/fallback, availability-over-age and permanent category-redirect policy questions. Remaining DB-011 specification details are route/slug format, redirect status/chain handling, numeric hierarchy-depth bounds/count convention, multiple-category matching, close-price tolerance/ranking, unavailable-record retention and API state mapping.
+
+Six planned DB-011 acceptance cases (NJ-CAT-011-06 through NJ-CAT-011-11) have been added for stable product URLs, anonymous public access, native sharing/copy, age-independent availability, unavailable states and category redirects. The current traceability table contains 135 unique test-row IDs with no duplicate IDs. All remain planned, not executed; this count supersedes the earlier 124-ID count above and in earlier PR notes. No test pass, source verification, implementation readiness or gate closure is claimed.
