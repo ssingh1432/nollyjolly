@@ -774,7 +774,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | effective_from | timestamptz | NN |  |
 | approval_reference | uuid | NN | FK approval_requests.id |
 
-### coupons
+**DB-016 design note (not a schema approval):** the current `pricing_rules` fields include `effective_from` but no `effective_to`, so the documented non-overlapping effective-period rule is not fully represented. The `global` scope value is present in the draft dictionary, but a global fallback has not been approved; the recorded owner decision is category defaults with explicit product-level overrides. Do not treat the current field list as resolving rule expiry, precedence or overlap.\n\n### coupons
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
