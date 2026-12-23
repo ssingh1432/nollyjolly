@@ -73,7 +73,7 @@ The ninth original A row is not a separate decision: the original list has eight
 ### Open design and evidence items
 
 - Category hierarchy depth and margin scope are now decided: category-level target/minimum margins are defaults, with explicit product-level overrides. Numeric target/floor percentages, detailed effective-period handling, low-stock values and calculation settings remain open. This does not settle cost allocation, rounding or accounting treatment.
-- The six added tables have only table-name parity across the cited documents. Field, relationship and constraint reconciliation is still required; do not infer it from the table count.
+- The six proposed tables have now been compared field-by-field across the design amendment, data dictionary and schema catalogue. Field-name parity is recorded, but relationship integrity, lifecycle/delete behaviour, effective-period representation, alert-event history and behavioural constraints remain unresolved as detailed in the amendment; do not infer implementation or approval from matching field lists.
 - The original-source crosswalk remains partial. Reconcile each decision with its original requirement, design, API and planned tests; do not mark source verified solely because a new design is approved.
 - Both outside-advice rows remain open: accounting cost treatment and supplier/importer, title/customs and accounting evidence. No supplier commitment or payment is authorised by this document.
 - DB-014 AI drafting remains deferred; no AI provider or automatic publication is approved.
