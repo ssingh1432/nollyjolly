@@ -620,6 +620,8 @@ These tables support the approved launch operating model. Where a provider/legal
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() |  |
 
+**DB-012 design note (not a schema approval):** `validation_rules` remains declarative and strictly allow-listed, never executable. Conditional dependencies must be explicitly applicable and acyclic; unknown or invalid dependencies must not silently satisfy a required rule. Numeric unit normalization, translation fallback/coverage, shared attribute grouping and cross-category applicability remain unresolved. The dictionary's current columns do not define these contracts.
+
 ### product_attribute_values
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
