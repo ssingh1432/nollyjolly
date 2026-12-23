@@ -1521,3 +1521,126 @@ It does not authorise:
 * Test execution or claims of passing tests.
 
 The existing Nepal legal, accounting, supplier-verification and import-related dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
+
+### DB-018 Technical Decision 6 — supplier and import evidence storage, retention, retrieval and traceability
+
+Approved by the Business Owner on 23 December 2026, all 82 points, as written.
+
+This decision defines how NollyJolly preserves and retrieves evidence supporting supplier verification, purchase orders, dispatches, goods receipts, import/customs processes, supplier claims and landed costs. Evidence must be traceable, protected against silent alteration, and independently retrievable throughout its approved retention period. Recording a document does not establish that its contents are genuine, legally sufficient, or professionally verified.
+
+### A. Evidence identity and classification
+
+1. Every stored evidence item must have a unique, durable identity.
+2. Each item must have an explicit evidence category, including supplier identity and verification; supplier quotation and commercial terms; purchase order and supplier acceptance; supplier invoice, credit note or debit note; dispatch, packing list and transport documentation; goods receipt and inspection evidence; freight, insurance and handling charges; customs declarations, assessments, duties and clearance evidence; tax and other government-issued evidence; landed-cost calculation and allocation support; and supplier discrepancy, damage, shortage and credit claims.
+3. Evidence must identify its issuing party or source where known.
+4. Evidence must record its relevant reference number, issue date and effective date where applicable.
+5. The system must distinguish the date a document was issued, the date an event occurred, and the date NollyJolly received or recorded the evidence.
+6. Missing, unknown or unverified metadata must remain explicitly identifiable; it must not be invented.
+7. Evidence categories and verification states must use controlled values rather than arbitrary free-text classifications.
+
+### B. Evidence provenance and verification
+
+8. Every evidence item must record how it was obtained: supplier submission, staff upload, official portal download, authorised third-party source or another explicitly identified method.
+9. The submitting or recording person or system must be identifiable.
+10. The evidence record must preserve the original source reference and any available submission or retrieval context.
+11. Verification must be a separate recorded action, not an automatic consequence of upload.
+12. Verification records must identify the reviewer, timestamp, verification outcome and supporting basis.
+13. Verification states must distinguish Pending verification, Verified, Rejected, Expired, Superseded and Unable to verify.
+14. A rejected, expired or unverified document must not be presented as verified evidence.
+15. Verification of a supplier's identity must not automatically verify every document issued by that supplier.
+16. Verification of a document must not be interpreted as confirmation of its legal sufficiency, tax treatment, ownership implications or customs compliance.
+17. Where independent confirmation is required, the evidence record must identify the confirming authority or qualified professional and preserve the confirmation received.
+18. Corrections to verification decisions must create a further auditable record; previous decisions must remain visible.
+
+### C. Document integrity, versions and preservation
+
+19. The original submitted or retrieved evidence file must be preserved separately from any preview, extracted text, converted copy or annotated working version.
+20. Each stored file must have an integrity reference, such as a cryptographic content hash, calculated using a documented method.
+21. The integrity reference must support later detection of accidental or unauthorised content changes.
+22. Re-uploading identical content must be detectable without silently discarding its separate submission context.
+23. A changed document must be stored as a new version or new evidence item linked to the earlier record; it must not silently overwrite the original.
+24. Annotations, translations, OCR output, summaries and internal notes must be identifiable as derived material, not original source evidence.
+25. Derived material must retain a reference to the exact source evidence version from which it was produced.
+26. A failed upload, incomplete transfer or integrity-check failure must not create a record falsely presented as complete evidence.
+27. Original evidence and its version history must remain available to authorised reviewers for the applicable retention period.
+
+### D. Business relationship and traceability
+
+28. Supplier verification evidence must link to the exact supplier identity it concerns.
+29. Supplier quotations and commercial terms must link to the relevant supplier and, where applicable, supplier-product or variant record.
+30. Purchase-order evidence must link to the exact purchase order and version it supports.
+31. Supplier acceptance evidence must link to the exact purchase-order version and the supplier response being recorded.
+32. Supplier invoices and credit/debit notes must link to the relevant supplier and purchase order or other documented transaction reference.
+33. Dispatch and transport evidence must link to the relevant purchase order, shipment or consignment where applicable.
+34. Goods-receipt and inspection evidence must link to the relevant receipt, receipt lines, purchase-order lines and warehouse.
+35. Customs and import evidence must link to the relevant consignment or import transaction where that relationship is established by supporting documentation.
+36. Freight, insurance, customs, tax and other landed-cost evidence must link to the relevant cost record and supporting supplier, invoice, consignment or import reference.
+37. Landed-cost allocation evidence must preserve the original cost amount, currency, allocation basis, affected items and resulting allocated amounts.
+38. The system must not infer a legal or accounting relationship merely because two documents share a supplier, date, amount or reference-like text.
+39. Where a relationship is uncertain or disputed, it must be flagged for human review rather than silently linked.
+40. Evidence must be traceable in both directions: from the business transaction to its supporting documents, and from each document to the transactions it supports.
+
+### E. Import, customs and landed-cost safeguards
+
+41. Import-related evidence must distinguish documents that are available, submitted, assessed, paid, released or otherwise confirmed, where the relevant source supports those states.
+42. A customs declaration must not be treated as proof of customs payment or final clearance unless the relevant evidence establishes that outcome.
+43. A payment receipt must not by itself establish release of goods or completion of all import requirements.
+44. Goods receipt must not be interpreted as proof of importer-of-record status, ownership transfer, customs clearance or tax compliance.
+45. Landed-cost records must distinguish actual evidenced costs from estimates, quotations, accruals or provisional amounts.
+46. Estimated or provisional costs must not be presented as final verified costs.
+47. Any subsequent invoice, credit, refund, assessment or adjustment must be recorded as additional evidence and reconciled without erasing the original estimate or recorded amount.
+48. The system must preserve the source currency and original amount alongside any separately approved conversion or accounting value.
+49. No customs classification, tax rate, duty treatment, importer-of-record status, title-transfer rule or accounting treatment may be inferred by the software without the required professional or authoritative confirmation.
+50. Unresolved import, title, customs, permit and accounting questions must remain visible as open dependencies.
+
+### F. Retention, legal holds and disposal
+
+51. Every evidence category must be subject to an explicitly approved retention rule before production implementation.
+52. Retention periods must not be invented or assumed from a generic default.
+53. Retention rules must identify the applicable record category, triggering event, retention period, responsible authority and approved disposal method.
+54. Where legal, tax, accounting, contractual or dispute requirements impose different periods, the applicable rule must be determined by qualified advice and documented approval.
+55. A legal hold, audit hold, investigation or active dispute must suspend routine disposal of affected evidence.
+56. The hold record must identify its authority, scope, start date, reason and release decision.
+57. Releasing a hold must itself be an auditable authorised action.
+58. Expiry of a routine retention period must not automatically delete evidence subject to a hold or unresolved dispute.
+59. Approved disposal must preserve a minimal audit record of the evidence identity, category, disposal authority, decision, timestamp and outcome, subject to applicable law.
+60. Backup copies and replicated storage must be included in the approved retention and disposal design; deletion from the primary interface alone must not be represented as complete disposal.
+
+### G. Retrieval, access and disclosure
+
+61. Evidence must be retrievable by its durable identity and through authorised business relationships, including supplier, purchase order, receipt, consignment, invoice and landed-cost record.
+62. Retrieval must expose the original evidence separately from derived previews, OCR output, translations and annotations.
+63. Users must be able to identify the evidence verification state, version, provenance and relevant linked business records.
+64. Access must follow the approved least-privilege and scope rules; supplier, financial, personal and import documents must not become generally accessible merely because they are linked to a business record.
+65. Viewing, downloading, exporting, replacing, annotating, verifying and disposing of evidence must be distinguishable auditable actions.
+66. External disclosure or sharing must require an authorised purpose and permission; a document's internal availability must not imply permission to send it externally.
+67. Exported evidence must retain sufficient identifying metadata and relationship references to preserve its provenance.
+68. Retrieval failure, missing files, unavailable storage or broken references must be flagged as evidence exceptions; the system must not display a missing document as if it were available.
+
+### H. Audit, reconciliation and operational safeguards
+
+69. Material evidence actions must record actor or system identity, action, timestamp, evidence identity/version, reason and outcome.
+70. Evidence records must be reconcilable against the related suppliers, purchase orders, supplier communications, receipts, consignments and landed-cost records.
+71. Missing mandatory evidence, duplicate references, inconsistent amounts, expired supplier documents and broken transaction links must produce reviewable exceptions.
+72. Evidence reconciliation must not silently change supplier commitments, purchase orders, receipt quantities, inventory balances or accounting values.
+73. Concurrent uploads, verification decisions and version changes must not cause evidence to be overwritten or falsely marked verified.
+74. Retry handling must not create duplicate business events or lose the distinction between separate submissions of the same file.
+75. Storage backup, restoration and integrity checking must be included in the future operational design and verified before production use.
+76. Access-control and storage security must receive the required independent qualified review; this decision does not establish that current access controls are secure.
+
+### I. Technical boundaries
+
+77. Evidence metadata, original file storage, derived material, verification decisions, business links, retention rules and audit events must remain logically distinguishable.
+78. Every file and metadata relationship must use durable references that can be checked for integrity and existence.
+79. File storage and metadata updates must have defined failure and retry behaviour so incomplete uploads cannot be mistaken for completed evidence.
+80. The exact database entities, keys, constraints, indexes, object-storage structure, encryption and key-management design, access policies, backup configuration, retention automation and API contracts remain subject to verification against the actual database, storage provider and security architecture.
+81. The design must account for storage-provider outages, unavailable source portals, failed retrieval, corrupted files and restoration from backup.
+82. No supplier, customs, tax, freight or government portal integration is assumed to exist until its official capabilities, access method, credentials and permitted use are verified.
+
+### Approval boundary
+
+This decision defines technical behaviour only. It does not authorise a particular evidence-storage provider or production storage configuration; any database schema, migration, application implementation or automated retention/deletion job; supplier, customs, tax, freight or government portal integration; a specific legal retention period or disposal schedule; a legal conclusion on importer-of-record, ownership/title transfer, customs clearance, permits or tax treatment; an accounting conclusion on invoice sufficiency, landed-cost allocation, tax recognition or cost treatment; changes to security/RLS policies or claims of independent security assurance; test execution or claims of passing tests.
+
+Existing Nepal legal, accounting, supplier-verification, import/title/customs and independent-assurance dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
+
+No implementation, migration, integration, retention automation, test execution or assurance is authorised or claimed. PR #132 remains open and unmerged; this approval is not merge authorisation.
