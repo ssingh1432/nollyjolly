@@ -58,3 +58,12 @@ This checkpoint is additive and clarifies precedence; it does not delete or rewr
 - **DB-017 consistency warning:** Any earlier phrase describing sequential discount stacking or discounts combining is not an owner approval of the default, campaign combination, campaign order, tie-break or intermediate rounding. The owner approved the existence of a stacking-policy field only; its default and combination semantics remain open. Preserve the later explicit clarification in the design and API contract as controlling. Do not infer campaign ordering from timestamps, IDs or storage/UI order.
 
 The above cross-check is documentary only. It does not verify source completeness, approve schema, grant permissions, execute tests or close any external or audit gate. DB-014 remains deferred; DB-015 permission assignments remain outside this review and require independent qualified review of the access-control changes.
+
+
+## Targeted cross-document reconciliation — DB-010 and DB-015–018 (23 December 2026)
+
+The design, workflow, API and traceability records have been checked for cross-document ambiguity. The sequential percentage-discount wording in older design/workflow/API examples is superseded as launch policy: only the existence of a stacking-policy field was approved. The campaign combination default/permission, order/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open. Preserve the historical examples but do not use them as an approved launch rule.
+
+DB-010 retains the approved product-specific chart override and immutable published-version design; snapshot payload, retention, precision/units and concurrency remain open. DB-015 action assignments/scope/delegation/exceptions remain owner decisions; no RLS review is claimed. DB-016 category defaults/product overrides are approved, while numeric margins, effective periods, cost allocation, suggested-price rounding and accountant validation remain open. DB-018 alert lifecycle, stock-count/ledger reconciliation, discrepancy authority and replenishment approval remain open; proposed re-arm tests are not policy approval.
+
+All cases are planned and unexecuted. This update does not close external advice, F-12, F-20, LTI-001 or LTI-004, and does not authorise implementation or merge.
