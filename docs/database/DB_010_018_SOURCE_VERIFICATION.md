@@ -856,3 +856,101 @@ The Business Owner approved the following technical requirements:
 54. Final database constraints, transaction isolation, locking, expiry scheduling, API contracts and physical schema remain subject to verification against the actual database engine and schema.
 
 This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, fulfilment integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/accounting/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+### DB-018 Technical Decision 5 — replenishment calculations, purchase-order approval and supplier communication
+
+Approved by the Business Owner on 23 December 2026, all 71 points, as written.
+
+This decision connects the approved stock-balance, receipt, reservation and transfer controls to replenishment. A replenishment recommendation is advisory and cannot commit NollyJolly to a supplier purchase without explicit Business Owner approval.
+
+#### A. Replenishment calculation inputs
+1. Every replenishment recommendation identifies the product variant and destination warehouse.
+2. Use the approved available-stock definition: Available Stock = On Hand − Reserved − Damaged.
+3. Stock in transit is not available physical stock.
+4. Confirmed outstanding purchase-order quantities and incoming transfers are recorded separately from available stock.
+5. Distinguish confirmed incoming quantities from proposed, unapproved or disputed purchases.
+6. Support explicitly configured minimum stock, target stock and safety-stock quantities.
+7. Supplier lead time is an explicit input supported by recorded supplier information.
+8. Missing or unverified lead time is flagged; no value is invented.
+9. Preserve input values, sources and calculation timestamp.
+10. Identify the calculation rule/configuration version.
+
+#### B. Recommendation calculation and generation
+11. Generate recommendations independently for each applicable variant and warehouse.
+12. Recommended quantity accounts for available stock, target stock, safety stock and confirmed incoming quantities.
+13. Outstanding PO quantities are not counted twice.
+14. Incoming warehouse transfers are not counted twice.
+15. Damaged, rejected, disputed and quarantined quantities are not available stock.
+16. Respect verified minimum order quantities and supplier ordering constraints.
+17. Respect pack sizes and ordering multiples where applicable.
+18. Missing, inconsistent or unverified required inputs cause a human-review flag; the recommendation is not presented as reliable.
+19. Preserve calculation inputs, resulting quantity, assumptions, exceptions and timestamp.
+20. Generation does not create a PO or supplier commitment.
+
+#### C. Recommendation lifecycle and recalculation
+21. Every recommendation has a unique, durable identity.
+22. States distinguish Draft, Pending owner review, Approved, Rejected, Superseded and Expired.
+23. Recalculation creates a new version/record linked to the original; historical recommendations are not silently overwritten.
+24. Material changes in available stock, incoming quantities, supplier lead time or replenishment settings trigger recalculation or an outdated flag.
+25. Approval does not remain automatically valid after material changes to underlying quantities or assumptions.
+26. An outdated approved recommendation requires renewed Business Owner review before PO creation.
+27. Detect duplicate generation for the same inputs and applicable calculation period.
+28. Retries/repeated requests do not create duplicate recommendations.
+29. Recommendation history, including superseded and rejected records, remains auditable.
+
+#### D. Business Owner approval
+30. Every PO proposal requires explicit Business Owner approval before PO creation or supplier commitment.
+31. Approval identifies the exact recommendation version and quantities.
+32. Approval evidence records approver, decision, timestamp, supplier, variants, quantities, costs and currency.
+33. Approval also identifies expected delivery details and exceptions.
+34. Recommendation approval is not supplier acceptance or payment approval.
+35. Changes after approval to supplier, quantity, cost, currency, destination warehouse or other material terms require renewed approval.
+36. Staff or automated processes cannot approve their own unauthorised purchase commitments.
+37. Rejection reason is preserved; a rejected recommendation requires new approval before conversion to a PO.
+
+#### E. Purchase-order creation and supplier communication
+38. A PO is created only from an explicitly approved recommendation or separately approved purchasing decision.
+39. Each PO has a unique, durable identity and references approval evidence.
+40. Preserve approved supplier, variants, quantities, unit costs, currency, destination warehouse and expected delivery details.
+41. PO creation is idempotent; retries do not create duplicate POs.
+42. PO creation does not imply supplier acceptance.
+43. Supplier communication is a separate recorded action.
+44. Sending uses the approved PO version and does not silently alter approved terms.
+45. Supplier submission attempts have durable identities and retry protection.
+46. Record supplier responses separately as accepted, rejected, partially accepted or awaiting response.
+47. Supplier acceptance preserves response evidence and timestamp.
+48. Supplier acceptance of different quantities, costs or terms requires Business Owner review and renewed approval before accepting the revised commitment.
+49. Silence or failure to respond is not acceptance.
+50. Recommendation generation authorises no automated supplier commitment, PO dispatch or payment.
+
+#### F. Changes, cancellation and exception handling
+51. Changes to an approved but unsent PO require renewed approval before submission.
+52. Changes to a PO already sent preserve the original version and supplier communication history.
+53. Cancellation requests are recorded separately from supplier-confirmed cancellation.
+54. Supplier cancellation/amendment responses are retained as evidence.
+55. A PO is not marked cancelled merely because an internal cancellation request exists.
+56. Partial supplier acceptance preserves accepted and outstanding quantities separately.
+57. Over-delivery, price differences, unavailable products and delivery delays are escalated for human decision.
+58. Failed/retried operations do not create duplicate POs, supplier messages or approvals.
+59. Material actions retain actor, timestamp, reason, previous state, new state and supporting evidence.
+
+#### G. Reconciliation and audit
+60. Reconcile recommendations against the stock ledger, balance projections, active reservations, warehouse transfers and outstanding POs.
+61. Reconcile PO quantities against subsequent goods receipts under the approved DB-018 receipt lifecycle.
+62. Supplier acceptance and goods receipt remain separate business events.
+63. Discrepancies create durable records and require investigation.
+64. Reconciliation does not silently change POs, stock balances or supplier commitments.
+65. Historical recommendations, approvals, POs, supplier communications and receipts remain traceable.
+
+#### H. Technical boundaries
+66. Recommendation calculation, approval, PO creation and supplier communication are separate operations with explicit state transitions.
+67. All operations support durable identities and idempotency under retries and concurrent processing.
+68. Concurrent approvals and PO creation cannot result in duplicate supplier commitments.
+69. Calculation precision and quantity representation are compatible with verified product units and approved currency-handling rules.
+70. Physical schema, database constraints, indexes, transaction isolation, locking, scheduling, API contracts and supplier integration design remain subject to verification against the actual database engine, existing schema and supplier capabilities.
+71. Supplier integration is not assumed available or operational until its supported communication method and credentials are verified.
+
+#### Approval boundary
+This is a technical-behaviour decision only. It does not authorise automatic PO creation or supplier commitments, automatic supplier acceptance, automatic payments, supplier API integration, database migrations, application implementation, test execution or claims of passing tests. Existing Nepal legal, accounting, supplier-verification and import-related dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
+
+No implementation, migration, integration, test execution, independent assurance or professional-gate closure is authorised or claimed. PR #132 remains open and unmerged; this approval is not merge authorisation.
