@@ -1159,3 +1159,23 @@ The Business Owner explicitly approved the following technical behaviour:
 14. Failed or retried reconciliation and stocktake processing must not duplicate movements or erase evidence.
 
 This decision defines required technical behaviour, not final SQL, table layout, database-specific locking syntax or migration design. These require verification against the actual database engine and schema. It does not authorise schema changes, migrations, application code or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-018 technical decision 2 — low-stock alert event identity and deduplication — approved 23 December 2026
+
+The Business Owner approved the following technical requirements:
+
+1. Every low-stock downward crossing creates one durable alert event for its variant, warehouse and threshold version.
+2. The event references the exact triggering inventory movement and resulting available-stock calculation.
+3. Each event has a unique, durable identity. The same triggering movement cannot create duplicate events, including after retries or concurrent processing.
+4. Event creation, stock movement and balance projection update are transactionally consistent. A failed transaction must not leave a partial alert.
+5. Alert delivery attempts are separate from alert-event creation. Retrying delivery reuses the original event identity.
+6. Re-arm state is persisted independently for each variant, warehouse and threshold version.
+7. Re-arm occurs only after available stock rises strictly above the applicable threshold.
+8. A threshold change creates a new threshold version but does not itself trigger an alert when stock is already at or below the new threshold. The new version remains disarmed until stock recovers above its threshold.
+9. Concurrent stock movements must not create duplicate crossing events or lose a valid crossing. The implementation must serialize or safely detect competing state transitions.
+10. Acknowledgement changes the alert's acknowledgement status only; it does not reset the crossing state.
+11. Alert events and delivery history are retained durably for audit. Corrections must be additional traceable records, not silent edits.
+12. Exact database constraints, unique indexes, transaction isolation and locking remain subject to verification against the actual database engine and schema.
+
+This decision specifies technical behaviour only. It does not authorise schema changes, migrations, application code, alert integration or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
