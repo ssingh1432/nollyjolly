@@ -396,3 +396,21 @@ The Business Owner approved the following exact technical specification for the 
 6. Introducing any additional value in future requires a separate explicit Business Owner decision and coordinated updates to the schema, API contract, validation and tests before that value can be used.
 
 This specification aligns the field with the approved DB-017 rule that only one promotion may apply per order line. It does not authorise implementation, migration or test execution; it does not claim that validation or tests have been implemented or passed. The remaining DB-017 technical specifications are still open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 2 — campaign priority — 23 December 2026
+
+The Business Owner approved the following exact technical specification for campaign priority:
+
+1. Add a required integer `priority` field to `promotion_campaigns`.
+2. Higher integer values represent higher priority.
+3. Priority must be explicitly assigned before a campaign can be approved or activated. No implicit default priority is allowed.
+4. When multiple campaigns qualify for an order line, evaluate their eligibility first, then select the campaign with the highest priority.
+5. If two or more eligible campaigns share the highest priority, flag a priority conflict and do not apply a promotion to that order line until resolved.
+6. If an eligible campaign has no valid priority, flag the configuration as invalid and do not automatically select a campaign.
+7. Record the selected campaign ID and priority in the order's promotion evidence so the decision can be audited later.
+8. Changing a campaign's priority requires Business Owner approval and an audit record. Historical orders must retain the priority and campaign selection applied at purchase time.
+
+Draft campaigns may temporarily have no priority, but they cannot be approved or activated without one. Priority changes must not rewrite historical order records. No automatic fallback to lowest discount, newest campaign, oldest campaign or any other tie-break rule is permitted. Integer range and database/API validation details remain open for coordinated technical design.
+
+This is an approved documentation-level technical specification only. It does not authorise implementation, migration or test execution, and does not claim that validation or tests have been implemented or passed. DB-017 implementation details not expressly settled above remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
