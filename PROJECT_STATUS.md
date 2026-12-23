@@ -108,3 +108,7 @@ Latest PR #132 fetch: open, unmerged; 114 commits ahead of `main`, zero behind; 
 A targeted pass identified two stale summary statements in the data dictionary/source-verification register. Additive precedence notes now clarify that DB-011 category redirect policy is approved at policy level (technical route/redirect handling remains open), and that DB-017 has no approved sequential stacking direction or campaign-combination permission (only the field's existence is approved). Earlier wording remains as historical source text and is not controlling where it conflicts with the later owner decision.
 
 This correction does not close the remaining DB-010–018 reconciliation, approve implementation, perform security/RLS review, execute tests, supply professional advice or change PR #132 merge status. F-12, F-20, LTI-001 and LTI-004 remain open.
+
+## Traceability count correction — 23 December 2026
+
+The earlier checkpoint statement above reporting 135 unique test-row IDs is incorrect and is superseded. The current traceability register contains 130 distinct test IDs with no duplicate IDs. All are planned and unexecuted. This count correction is documentary only and does not indicate test completion, test pass, or closure of any requirement or audit gate.
