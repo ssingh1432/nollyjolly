@@ -103,7 +103,7 @@ The following is a documentary crosswalk, not a change to the original classific
 | DB-016 C | Cost treatment advice remains external | Written accountant advice and owner-approved coordinated amendment before reliance. |
 | DB-017 A | Amendment §7; NJ-PRI-017-01–04 | Approve campaign ordering, exclusions, rounding and exception authority; advanced recommendations remain deferred. |
 | DB-018 A (threshold) | Amendment §8; NJ-INV-018-01/05/07 | Owner selects actual SKU/location values; approve available-stock projection and reset semantics. |
-| DB-018 A (receipts) | Amendment §9; NJ-INV-018-02–04/06/08 | Reconcile receipt state, exceptions and ledger projection; approve authority and evidence rules. |
+| DB-018 A (receipts) | Amendment §9; NJ-INV-018-02–04/06/08/09 | Receipt line classification and cumulative PO quantity rules are clarified; verify state transitions, over-delivery exception authority and ledger projection. |
 | DB-018 C | Supplier/importer, title, customs and accounting evidence remains external | Obtain required professional advice and evidence before commitment or payment. |
 
 This crosswalk covers all twelve original rows (A 8, B 1, C 2, D 1); it does not claim twelve closed gaps. The original four owner decisions are retained above. Later proposals do not extend those decisions without approval. The six proposed tables' field and relationship comparisons and the historical snapshot mismatch are documented in the design amendment; they do not constitute a deployed schema. All acceptance cases remain planned or blocked, not passed. Source verification, owner review and external evidence remain distinct from documentary coverage. No gate is closed and no implementation is authorised.
@@ -142,3 +142,6 @@ DB-012 clarification: the current `validation_rules` field is not authority for 
 
 
 DB-013 clarification: the existing `version` counter is not sufficient evidence of historical versioning because the current definition row alone does not preserve prior definition content. Each activated revision must remain interpretable with its options, labels, units, validation and applicability context; existing values must remain tied to their original meaning. The implementation storage model is not approved. No value conversion or activation is permitted without preview, approved disposition and retained evidence.
+
+
+DB-018 receipt clarification: an in-progress receipt may have unclassified quantities, but every line must reconcile accepted + damaged + rejected = received before the inspected state. Cumulative receipt quantity per PO line must stay within the approved PO unless a separate authorised and evidenced over-delivery exception is approved. Only accepted quantities post to sellable stock, once. This does not approve supplier commitments or replace supplier/importer, title/customs or accounting advice.
