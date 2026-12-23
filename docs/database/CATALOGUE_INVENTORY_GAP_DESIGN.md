@@ -396,3 +396,12 @@ This additive note is controlling where earlier examples or shorthand conflict w
 - **DB-018:** Available stock is a derived quantity only to the extent the authoritative balance components and reservations are defined. The alert lifecycle still needs a durable crossing event, deduplication identity, reset/re-arm rule and threshold-change behaviour. Planned cases describing a re-arm outcome are not approval of that policy. Stock-count-to-ledger reconciliation, discrepancy approval, replenishment decision authority and supplier/import evidence remain open. Replenishment suggestions are advisory; no PO or supplier commitment is created without the required human approval.
 
 All listed cases remain planned, not executed. This note does not close F-12, F-20, LTI-001, LTI-004 or external professional-advice gates, and does not authorise implementation, migrations or merge.
+
+
+## DB-011 final owner-policy approval and supersession — 23 December 2026
+
+The Business Owner approved the exact consolidated DB-011 policy now recorded in DECISIONS.md. This later decision supersedes earlier wording that category depth is configurable without a numeric maximum and earlier wording that product URL format, hierarchy bounds or alternative-ranking priority were still awaiting owner policy decisions.
+
+Controlling policy: product URLs use `/products/product-name-ID`; the unique product ID is permanent and independent of product name/category; old product-name URLs permanently redirect to the current canonical URL; category depth is at most three levels including the top-level category; sharing uses the native device/browser share menu with Copy link always available; public product viewing requires no login; unavailable products retain their URL, disable ordering and show the approved pop-up plus persistent status wording; and up to eight in-stock alternatives are ranked by category relevance, then product type or brand relevance, then closest price. If no suitable alternatives exist, link to the main shop page.
+
+Still-open technical specification only: slug normalization/ID representation, redirect status and canonical/chain mechanics, discontinued/fault-withdrawn record retention, API availability-state mapping, multiple-category matching, exact price tolerance and tie-breaking. Do not describe the newly approved policy points as unresolved owner decisions. Tests remain planned/unexecuted. This note does not authorise implementation, migration, professional-gate closure, independent assurance or merge of PR #132.
