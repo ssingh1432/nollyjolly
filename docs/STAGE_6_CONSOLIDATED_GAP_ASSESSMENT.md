@@ -72,7 +72,7 @@ The ninth original A row is not a separate decision: the original list has eight
 
 ### Open design and evidence items
 
-- Confirm whether category depth, target/floor margin percentages and low-stock values are configurable settings or need a further owner decision. Actual threshold values can be chosen later; this does not settle the calculation, rounding or cost-allocation rules.
+- Category hierarchy depth and margin scope are now decided: category-level target/minimum margins are defaults, with explicit product-level overrides. Numeric target/floor percentages, detailed effective-period handling, low-stock values and calculation settings remain open. This does not settle cost allocation, rounding or accounting treatment.
 - The six added tables have only table-name parity across the cited documents. Field, relationship and constraint reconciliation is still required; do not infer it from the table count.
 - The original-source crosswalk remains partial. Reconcile each decision with its original requirement, design, API and planned tests; do not mark source verified solely because a new design is approved.
 - Both outside-advice rows remain open: accounting cost treatment and supplier/importer, title/customs and accounting evidence. No supplier commitment or payment is authorised by this document.
@@ -84,7 +84,7 @@ The ninth original A row is not a separate decision: the original list has eight
 
 The original twelve gap rows (A 8, B 1, C 2, D 1) remain the discovery baseline, not a count of unresolved implementation tasks. No rows have been removed or reclassified by this update. The [design reconciliation](database/CATALOGUE_INVENTORY_GAP_DESIGN.md) now includes field-level comparisons, proposed attribute and commercial/inventory behaviour, and remaining review criteria. The [test register](testing/REQUIREMENT_TEST_TRACEABILITY.md) contains supplemental planned cases; the [API contracts](api/API_CONTRACTS.md) contain proposed route mappings. These are documentary mappings, not executed tests or proof of source verification.
 
-Before requesting merge permission, reconcile the proposed behaviour against the canonical dictionary, workflows, original requirements and test register; identify any remaining discrepancies explicitly. Owner decisions on category hierarchy, configurable action assignments, pricing and promotion exceptions remain open. Accounting and supplier/importer, title and customs advice remain external dependencies. DB-014 remains deferred. Do not treat a proposal as owner approval, or a planned case as passed. F-12, F-20, LTI-001, LTI-004 and other existing gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorised.
+Before requesting merge permission, reconcile the proposed behaviour against the canonical dictionary, workflows, original requirements and test register; identify any remaining discrepancies explicitly. Owner decisions on configurable catalogue action assignments and promotion exceptions remain open. Pricing margin scope is now decided (category defaults with product overrides), but percentages, cost allocation and accounting validation remain open. Accounting and supplier/importer, title and customs advice remain external dependencies. DB-014 remains deferred. Do not treat a proposal as owner approval, or a planned case as passed. F-12, F-20, LTI-001, LTI-004 and other existing gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorised.
 
 
 ## PR #132 — row-level reconciliation disposition
@@ -128,3 +128,8 @@ On the PR branch, a textual cross-check of the catalogue, pricing and inventory 
 ### PR #132 — owner approval of documentation-only merge approach
 
 The owner approved the approach of merging the documentation reconciliation while explicitly retaining outstanding implementation decisions and external advice. This is approval of the documentation-only approach, not a merge action or approval of proposed policies. No content is removed. The 12 original rows remain classified A 8, B 1, C 2, D 1; the 35 planned test IDs checked above are not executed evidence. Outstanding owner decisions, professional advice and existing gates remain open. No coding, migrations, Phase 4 or implementation is authorised. The owner retains the merge action.
+
+
+## Owner decision — DB-016 margin scope (23 December 2026)
+
+Both Business Owners approve configuring target and minimum profit margins at both category and product levels. Category-level settings are defaults; an explicitly configured product-level setting overrides the category default for that product. This decision does not approve any numeric percentage, global fallback, cost allocation method, rounding rule, or accounting treatment. Conflicting, missing or out-of-period rules must not be silently resolved by an invented default. Accountant advice remains required before the cost model is relied upon. This is a documentation decision only; no implementation, migration, or gate closure is authorised.
