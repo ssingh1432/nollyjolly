@@ -463,3 +463,25 @@ The Business Owner approved the following exact technical specification for camp
 Draft campaigns may temporarily have no priority, but they cannot be approved or activated without one. Priority changes must not rewrite historical order records. No automatic fallback to lowest discount, newest campaign, oldest campaign or any other tie-break rule is permitted. Integer range and database/API validation details remain open for coordinated technical design.
 
 This is an approved documentation-level technical specification only. It does not authorise implementation, migration or test execution, and does not claim that validation or tests have been implemented or passed. DB-017 implementation details not expressly settled above remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 3 — campaign eligibility and target matching — 23 December 2026
+
+The Business Owner approved the following exact technical specification for campaign eligibility and target matching:
+
+1. Retain `promotion_targets` as the campaign-target record, using `promotion_id`, `target_type`, `target_id` and `is_excluded`.
+2. Permit only three target types: `product`, `variant` and `category`.
+3. A product inclusion applies to all variants belonging to that product.
+4. A variant inclusion applies only to that exact variant.
+5. A category inclusion applies only to products explicitly assigned to that exact category. It does not automatically include child categories or descendants.
+6. A product, variant or category exclusion overrides every matching inclusion within the same campaign.
+7. A campaign must have at least one valid inclusion target before it can be approved or activated.
+8. Validate that each target ID refers to an existing record of the declared target type. Invalid or deleted targets block campaign approval or activation.
+9. Evaluate eligibility using the actual product, selected variant and explicit category assignments at checkout.
+10. If no inclusion matches, or any exclusion matches, the campaign is ineligible for that order line.
+11. Preserve the campaign's target configuration and the eligibility outcome in the order's promotion evidence.
+12. Changes to campaign targets require Business Owner approval and an audit record. Historical orders must retain the target configuration used when purchased.
+
+No automatic category inheritance, cross-campaign exclusion effects or promotion stacking are introduced. The approved highest-priority campaign rule applies after eligibility evaluation. Exact database constraints and referential-integrity implementation for polymorphic target IDs; handling category reassignment or product deletion while campaigns are active; and API validation and checkout error details remain open for separate technical decisions.
+
+This is documentation-level technical approval only. It does not authorise implementation, migration or test execution and does not claim that validation or tests have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
