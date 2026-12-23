@@ -67,3 +67,12 @@ The design, workflow, API and traceability records have been checked for cross-d
 DB-010 retains the approved product-specific chart override and immutable published-version design; snapshot payload, retention, precision/units and concurrency remain open. DB-015 action assignments/scope/delegation/exceptions remain owner decisions; no RLS review is claimed. DB-016 category defaults/product overrides are approved, while numeric margins, effective periods, cost allocation, suggested-price rounding and accountant validation remain open. DB-018 alert lifecycle, stock-count/ledger reconciliation, discrepancy authority and replenishment approval remain open; proposed re-arm tests are not policy approval.
 
 All cases are planned and unexecuted. This update does not close external advice, F-12, F-20, LTI-001 or LTI-004, and does not authorise implementation or merge.
+
+## Source-verification precedence correction — DB-011 and DB-017 (23 December 2026)
+
+The earlier summary rows above are retained as historical source descriptions, but their status wording is superseded as follows:
+
+- **DB-011:** Category URL/SEO policy is not wholly open. The owner-approved policy includes permanent category URL redirects and permanent category-independent product URLs. Remaining open items are technical: route/slug format, redirect status/chain handling, numeric hierarchy-depth bounds/count convention, and related validation/storage details. Do not reopen the approved policy decision.
+- **DB-017:** The owner did not approve launch percentage stacking direction, sequential application, campaign combination or a margin exception workflow. Only the existence of the stacking_policy field is approved. The earlier source-row wording that describes a launch stacking direction is superseded. Combination permission/default, campaign ordering/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open.
+
+This correction changes no source-verification classification and does not claim that any source, test, professional or audit gate has been independently verified or closed.
