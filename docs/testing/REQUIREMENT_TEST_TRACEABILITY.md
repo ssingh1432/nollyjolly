@@ -304,3 +304,13 @@ The following controls resolve cross-document ambiguity without closing outstand
 - **DB-018:** receipt quantity classification and accepted-only posting requirements are documented; full stock-count/ledger reconciliation, discrepancy authority, alert event/deduplication/reset/re-arm, threshold-change trigger, replenishment approval and supplier/import evidence remain open. Test descriptions of a proposed re-arm behaviour do not approve it.
 
 No planned test is represented as executed. No professional, security or audit gate is closed.
+
+## DB-011 and DB-017 test-row precedence correction — 23 December 2026
+
+The planned rows above are retained for traceability, but their older expected-result wording is subject to these controlling clarifications:
+
+- **DB-011:** The product URL, public sharing/viewing, unavailable-state, alternatives/fallback and permanent category-redirect policies are owner-approved. NJ-CAT-011-03/05 remain blocked only on their technical hierarchy/redirect details; they must not report the approved URL/redirect policy itself as unresolved.
+- **DB-017:** NJ-PRI-017-02/03 must not be executed as written because they assume approved stacking/discount precedence or sequential application. The owner approved only the existence of a stacking-policy field. These rows remain blocked/planned until combination permission/default, campaign ordering/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority are explicitly approved. Do not treat their current expected results as approved requirements or pass criteria.
+- **DB-018:** NJ-INV-018-05/07 describe a proposed crossing/re-arm behaviour only. They remain blocked pending explicit alert lifecycle, deduplication, reset/re-arm and threshold-change policy; test wording is not owner approval.
+
+No test is executed or passed by this note.
