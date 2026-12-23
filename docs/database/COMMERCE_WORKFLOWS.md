@@ -467,7 +467,7 @@ A reservation may be extended only through an explicit recorded event and policy
 | disputed | inspected, partially_accepted, accepted, closed | Authorised human resolves discrepancy with evidence; no silent quantity rewrite |
 | closed | none | Terminal; later correction uses a new audited adjustment/claim record |
 
-A goods receipt may not be marked accepted while any received quantity remains unclassified. Rejected quantities do not enter inventory; damaged quantities are segregated and unavailable; accepted quantities are posted once using idempotent inventory movements.
+A goods receipt may not be marked accepted while any received quantity remains unclassified. Rejected quantities do not enter inventory; damaged quantities are segregated and unavailable; accepted quantities are posted once using idempotent inventory movements. Cumulative receipt quantities across all receipts for a purchase-order line must not exceed its approved quantity unless a separately authorised and evidenced over-delivery exception is recorded. Before a receipt enters `inspected`, every received unit must be classified; an in-progress receipt may have unclassified units. A closed receipt is immutable; corrections use a separate audited adjustment or supplier-claim record.
 
 ### 14.8 Order payment and fulfilment projection mapping
 
