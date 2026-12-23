@@ -291,3 +291,16 @@ The following cases operationalise the owner-approved DB-011 customer behaviour.
 | NJ-CAT-011-09 | DB-011 | Open an old product URL for a product still in stock; confirm normal product presentation and ordering regardless of listing age. | Stable URL, in-stock availability and successful orderability evidence; planned only. |
 | NJ-CAT-011-10 | DB-011 | For out-of-stock, discontinued and fault-withdrawn products, confirm the same URL resolves, the correct pop-up and persistent page status appear, ordering is disabled, and same-category close-price in-stock alternatives are offered or the main shop fallback is shown. | Separate fixtures for each unavailable state, persistent status, disabled order action, alternatives/fallback and API state; close-price tolerance/ranking remain to be specified; planned only. |
 | NJ-CAT-011-11 | DB-011 | Change a category page URL and confirm the old category URL permanently redirects to the new URL without changing any product's permanent URL. | Old/new category URL, redirect and unchanged product URL evidence; redirect status/chain policy remains to be specified; planned only. |
+
+
+## Focused reconciliation clarification — DB-010 and DB-015–018 (23 December 2026)
+
+The following controls resolve cross-document ambiguity without closing outstanding policy or evidence gates:
+
+- **DB-010:** product-specific chart override and immutable published versions are accepted at documentation level. Exact order snapshot payload, retention, precision/unit representation and concurrent checkout/publication semantics remain open. Planned snapshot cases remain unexecuted.
+- **DB-015:** action matrix examples do not establish configurable assignments, scopes, delegation or exceptions. Those require explicit owner approval and auditable evidence. No access-control/RLS assessment is claimed here.
+- **DB-016:** category defaults and explicit product overrides for target/minimum margin are approved. Numeric values, global fallback, effective-period overlap, cost allocation, suggested-price rounding and written accountant validation remain open.
+- **DB-017:** only the stacking-policy field is approved. Earlier sequential discount examples in the design/workflow/API are historical and superseded as launch policy. Combination permission/default, campaign order/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open.
+- **DB-018:** receipt quantity classification and accepted-only posting requirements are documented; full stock-count/ledger reconciliation, discrepancy authority, alert event/deduplication/reset/re-arm, threshold-change trigger, replenishment approval and supplier/import evidence remain open. Test descriptions of a proposed re-arm behaviour do not approve it.
+
+No planned test is represented as executed. No professional, security or audit gate is closed.
