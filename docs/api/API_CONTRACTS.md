@@ -562,3 +562,9 @@ This appendix records the owner-approved customer behaviour; it is not an implem
 - If a category page URL changes, the old category URL permanently redirects to its new URL. This does not alter the permanent product URL.
 
 The existing `/api/catalog/products/{slug}` route is only a draft route shape; its slug/public identifier must be reconciled with the permanent category-independent product URL decision. Specify canonical route format, redirect status/chain handling, distinct API availability states, status persistence, multiple-category selection, similar-product tolerance/ranking, and matching acceptance tests before implementation. This contract does not authorise login bypass for any non-public resource.
+
+## DB-017 owner-decision supersession — 23 December 2026
+
+Any API examples or prose elsewhere in this contract that imply sequential campaign combination, a stackable default, a campaign ordering rule or an approved below-floor exception are superseded by this clarification. The owner approved the existence of a stacking-policy field only. Campaign combination permission/default, order/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open. An API must not silently choose among overlapping eligible campaigns; ambiguous combinations must remain blocked pending an approved policy. The historical NPR 1,000 sequential example is not a launch contract.
+
+DB-010 order snapshot details, DB-015 configurable action assignments, and DB-018 alert lifecycle/reconciliation remain unresolved as described in the source-verification register. No test execution or approval is implied.
