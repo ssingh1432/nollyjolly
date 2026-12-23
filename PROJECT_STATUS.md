@@ -102,3 +102,9 @@ The design amendment, workflow, API contract, test traceability and source-verif
 **Traceability count correction:** a direct scan of the current canonical traceability file finds 130 distinct test-case IDs (204 total ID mentions); all are planned and unexecuted. This replaces the earlier 135-row/unique-ID checkpoint count, which was not reproduced by the current file scan. No duplicates among the 130 distinct IDs.
 
 Latest PR #132 fetch: open, unmerged; 114 commits ahead of `main`, zero behind; 17 changed files; 979 additions and 31 deletions; no submitted reviews. GitHub currently reports `mergeable: false`; this alone does not prove a merge conflict and no conflicting file has been identified. Recheck immediately before any merge attempt. The four substantive merge prerequisites remain outstanding. Do not merge without the owner's explicit instruction.
+
+## DB-011 and DB-017 cross-document precedence correction — 23 December 2026
+
+A targeted pass identified two stale summary statements in the data dictionary/source-verification register. Additive precedence notes now clarify that DB-011 category redirect policy is approved at policy level (technical route/redirect handling remains open), and that DB-017 has no approved sequential stacking direction or campaign-combination permission (only the field's existence is approved). Earlier wording remains as historical source text and is not controlling where it conflicts with the later owner decision.
+
+This correction does not close the remaining DB-010–018 reconciliation, approve implementation, perform security/RLS review, execute tests, supply professional advice or change PR #132 merge status. F-12, F-20, LTI-001 and LTI-004 remain open.
