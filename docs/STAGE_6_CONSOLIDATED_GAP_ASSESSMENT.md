@@ -430,3 +430,17 @@ The following remain separate technical specifications:
 - API validation and checkout failure behaviour.
 
 This is a documentation policy approval only. It does not authorise implementation, migration or test execution. No test is represented as executed or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 1 — stacking_policy launch values — 23 December 2026
+
+The Business Owner approved the following exact technical specification for the existing `promotion_campaigns.stacking_policy` field:
+
+1. Retain `stacking_policy` as a required text field.
+2. Set the launch default to `exclusive`.
+3. Permit only `exclusive` as a valid launch value.
+4. Reject `stackable` and every unknown or unsupported value during validation.
+5. No administrator action or API request may enable promotion stacking at launch.
+6. Introducing any additional value in future requires a separate explicit Business Owner decision and coordinated updates to the schema, API contract, validation and tests before that value can be used.
+
+This specification aligns the field with the approved DB-017 rule that only one promotion may apply per order line. It does not authorise implementation, migration or test execution; it does not claim that validation or tests have been implemented or passed. The remaining DB-017 technical specifications are still open. PR #132 remains open and unmerged; this approval is not merge authorisation.
