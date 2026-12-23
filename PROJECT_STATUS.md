@@ -88,3 +88,8 @@ Latest observed PR head: `4e83e9bac23c7ca144c3b26b2da47a7552bf9b94`. The PR rema
 GitHub currently reports `mergeable: false`. This is recorded only as the current operational mergeability signal. The response does not establish a merge conflict or identify a conflicting file; do not describe it as a conflict without separate direct evidence. Recheck the live PR state immediately before any merge attempt. This signal does not alter the four substantive merge prerequisites.
 
 The PR description still states that multiple percentage discounts may apply sequentially. That statement is inconsistent with the controlling owner decision: only the existence of the stacking-policy field was approved; default and combination semantics remain open. The PR description must be corrected before the description and branch documentation can be considered fully reconciled. No owner decision is inferred by this checkpoint.
+
+
+## Latest PR #132 state correction — 23 December 2026
+
+After the PR description clarification was saved, the latest live PR fetch reports `mergeable: true` (superseding the immediately preceding transient `false` observation). The branch is 108 commits ahead and zero behind `main`; no submitted reviews or status-check entries are recorded. This does not satisfy substantive merge prerequisites. PR #132 remains open and unmerged. Do not describe the earlier false signal as a merge conflict; no conflicting file has been identified.
