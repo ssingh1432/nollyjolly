@@ -213,3 +213,14 @@ Related specifications:
 
 - COD settlement distinguishes expected, collected, remitted and independently received amounts. Evidence references and each transition are audited; delivery tracking is not proof of cash receipt.
 - Goods receipt line quantities distinguish received, accepted, damaged and rejected. Only accepted quantities become sellable stock; final inspection must reconcile the full received quantity.
+
+
+## Catalogue and promotion policy precedence clarification — 23 December 2026
+
+The earlier summary sentence in Section 5 stating that promotions “may combine” is retained as historical wording but is superseded by the later Business Owner-approved DB-017 exclusive-campaign policy recorded in `DECISIONS.md`, `COMMERCE_WORKFLOWS.md`, `CATALOGUE_INVENTORY_GAP_DESIGN.md` and the DB-017 closure review. The controlling launch behaviour is:
+
+- Promotions do not automatically combine; only one eligible promotion may apply to each order line.
+- The launch `stacking_policy` value is `exclusive` only; no sequential or additive discount calculation is authorised.
+- Where multiple campaigns are eligible, apply the approved explicit-priority selection and tie-handling rules. Eligibility and exclusion rules are evaluated as specified in the DB-017 decisions.
+
+This addendum clarifies precedence without deleting or rewriting the historical sentence and does not create a new policy decision. It does not authorise implementation, migration or test execution. No test is claimed executed or passed; PR #132 remains open and unmerged pending its independent review and other outstanding readiness gates.
