@@ -98,3 +98,15 @@ Until the full documentation programme is complete and explicitly approved:
 ### Conditional future marketplace-seller capability
 
 Document the future verified-business marketplace-seller capability as a separate post-launch, legally gated workstream. It is not part of initial launch implementation. Its discovery and legal/provider requirements are documented, but detailed seller workflows, schema/API, security/privacy, accounting, commission and settlement specifications must be completed and approved before implementation is considered. No marketplace-seller facility may be activated merely because it exists in the website roadmap.
+
+
+## Current PR #132 and Phase 4 readiness checkpoint — 23 December 2026
+
+This dated addendum is the current status snapshot; earlier dated roadmap and reconciliation entries are retained as historical records and are not silently rewritten.
+
+- PR #132 is open, unmerged and not a draft. The current head is `c97444fcca2edfcac7208f4cc889c0ab75e17455`. The comparison against `main` reports 440 commits ahead and 0 behind; the PR tree diff is 17 documentation files, 14,175 additions and 31 line-level deletions. No file is deleted. The 31 line-level replacements were previously confirmed by the Business Owner for retention. The large commit count is a history/review consideration and must not be mistaken for 440 changed files.
+- The latest cross-document review records 99 catalogue tables and 135 unique canonical test-row definitions. All 135 test rows remain planned or blocked; none is executed or passed.
+- DB-010–DB-018 owner-policy reconciliation is complete only for the decisions explicitly approved. Physical schema and database-source verification, DB-018-T01–T15 technical dependencies, API/concurrency specifications, implementation verification and test execution remain open as recorded in the canonical design and source-verification documents.
+- F-12 and F-20 remain open. LTI-001, LTI-004 and LTI-005 remain open. Required Nepal legal/accounting advice, supplier/import-chain verification, retention decisions and independent qualified security/access-control review have not been supplied or completed. No such review or assurance is claimed.
+- GitHub currently reports `mergeable: true`, but there are no submitted PR reviews, no inline review threads and no commit status checks reported. This is not substantive approval.
+- Phase 4 remains not started and is not authorised by this PR. This checkpoint does not approve implementation, migrations, integrations, test execution, security/RLS changes, closure of external gates or merging. The Business Owner retains the merge decision and must give separate explicit instruction.
