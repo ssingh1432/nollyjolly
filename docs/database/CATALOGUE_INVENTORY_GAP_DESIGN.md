@@ -162,13 +162,13 @@ Compared the original decision summaries in PHASE_3_DECISION_HISTORY.md with thi
 | Decision | Original direction | Amendment coverage and outstanding verification |
 |---|---|---|
 | DB-010 | Category charts with product overrides | §1 versioning and assignment; verify original measurement requirements and historical order snapshot. |
-| DB-011 | One primary category governs defaults | §2 preview and no silent deletion; verify hierarchy, inheritance and category depth. |
-| DB-012 | Typed, validated, translated category attributes at product or variant level | §3 date and choice storage; verify conditional requirements, units, filtering and variant linkage. |
-| DB-013 | Owner-managed changes with impact review and audit | §4 controlled activation; verify version history, affected values and approval evidence. |
+| DB-011 | One primary category governs defaults | §2 preview and no silent deletion; configurable depth and explicit no-silent-inheritance approved; numeric bounds, safe limit reduction and URL/SEO policy remain open. |
+| DB-012 | Typed, validated, translated category attributes at product or variant level | §3 date/choice storage; declarative conditional rules, unit normalization, translation coverage, shared groups and cross-category applicability remain open. |
+| DB-013 | Owner-managed changes with impact review and audit | §4 controlled activation; immutable revision content and historical value interpretation are required; storage linkage, conversion and activation evidence remain open. |
 | DB-014 | Human-reviewed AI drafts | Deferred by owner; no launch AI workflow or provider approved. |
 | DB-015 | Granular owner-configurable catalogue actions | §5 action matrix; verify against original configurable permission requirement, including audit and exceptions. |
-| DB-016 | Transparent suggested prices, owner approval | §6 margin formula and proposal; cost treatment, rounding and accounting advice remain open. |
-| DB-017 | Approved promotions, validation, margin guardrails and expiry | §7 launch stacking and expiry; advanced recommendations deferred; verify rounding and margin exception policy. |
+| DB-016 | Transparent suggested prices, owner approval | §6 margin formula and proposal; category defaults/product overrides approved; numeric margins, effective-period end/overlap, cost treatment, rounding and accounting advice remain open. |
+| DB-017 | Approved promotions, validation, margin guardrails and expiry | §7 percentage stacking direction recorded; campaign ordering/tie-break, exclusions, intermediate rounding and below-floor exception authority remain open; advanced recommendations deferred. |
 | DB-018 | Auditable inventory and purchasing, human approval before commitments | §§8–9 thresholds and receipt posting; verify full reconciliation and purchasing workflow and external advice. |
 
 This is a partial source comparison. The detailed original requirements and test mappings must still be checked individually; the original decision summaries alone cannot establish source verification. No row is marked verified by this review.
@@ -188,7 +188,7 @@ Source: [original Phase 3 decision history](PHASE_3_DECISION_HISTORY.md), [comme
 | DB-015 | Granular owner-configurable catalogue actions; §5 | NJ-CAT-015-01 | Verify configurable assignments, exceptions and audit evidence; role examples alone do not establish configurable permissions. |
 | DB-016 | Transparent suggested prices and owner approval; §6 | NJ-PRI-016-01 | Cost allocation, rounding and margin thresholds remain open; accounting advice required. |
 | DB-017 | Approved promotions, validation, margin guardrails and expiry; §7 | NJ-PRI-017-01 | Verify combined-margin exception authority, rounding and target precedence; no launch AI recommendations. |
-| DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01 and NJ-INV-018-02 | Verify stock calculation and alert reset, receipt state transitions, stock-count reconciliation and replenishment approval. External supplier/import/title/customs evidence remains outstanding. |
+| DB-018 | Auditable inventory and purchasing with human approval; §§8–9 | NJ-INV-018-01–09 | Available-stock projection is defined; alert event/deduplication and reset representation remain open. Receipt classification and cumulative PO quantity rules are clarified; full ledger/stock-count reconciliation, replenishment approval and external supplier/import/title/customs evidence remain outstanding. |
 
 All listed tests are planned only. A mapping is not proof of full requirement coverage. No row is promoted to source verified by this record. F-12, F-20, LTI-001, LTI-004 and legal gates remain open. No coding, migrations, marketplace impact map or Phase 4 is authorized.
 
