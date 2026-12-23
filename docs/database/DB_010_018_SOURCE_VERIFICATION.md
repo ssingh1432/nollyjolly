@@ -289,3 +289,17 @@ This delivery decision does not approve an NCM integration, API implementation, 
 ## DB-017 owner-policy approval — 23 December 2026
 
 The Business Owner approved the DB-017 promotion policy: promotions do not automatically combine; only one promotion applies per order line; the existence of `stacking_policy` does not authorise stacking; no sequential or additive calculation is permitted. Each campaign explicitly identifies eligible products, variants or categories; explicit exclusions override inclusions within that campaign; eligibility is checked against the purchased product/variant. Where multiple campaigns qualify, an explicit auditable priority selects the highest-priority campaign; missing or tied priorities cause a flagged conflict and no automatic selection. Percentage discounts use the applicable undiscounted selling price; only the selected campaign applies; rounding occurs once at the final payable amount under separately approved currency precision rules. Promotional prices are checked against the applicable minimum margin; below-minimum prices are blocked from automatic activation and no exception is authorised absent a separate owner decision. Every campaign requires Business Owner approval before activation; material campaign changes require applicable approval; applied campaign, eligibility, discount and calculation evidence and historical order rules must be preserved. Exact field values/storage, priority/conflict mechanics, matching, currency precision/rounding, promotion snapshots/history, API validation and checkout failure behaviour remain technical specifications. This is documentation approval only: no implementation, migration or test execution is authorised or claimed. Earlier sequential-discount wording remains historical and is superseded as launch policy. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 1 — stacking_policy launch values — 23 December 2026
+
+The Business Owner approved the following exact technical specification for the existing `promotion_campaigns.stacking_policy` field:
+
+1. Retain `stacking_policy` as a required text field.
+2. Set the launch default to `exclusive`.
+3. Permit only `exclusive` as a valid launch value.
+4. Reject `stackable` and every unknown or unsupported value during validation.
+5. No administrator action or API request may enable promotion stacking at launch.
+6. Introducing any additional value in future requires a separate explicit Business Owner decision and coordinated updates to the schema, API contract, validation and tests before that value can be used.
+
+This specification aligns the field with the approved DB-017 rule that only one promotion may apply per order line. It does not authorise implementation, migration or test execution; it does not claim that validation or tests have been implemented or passed. The remaining DB-017 technical specifications are still open. PR #132 remains open and unmerged; this approval is not merge authorisation.
