@@ -40,3 +40,10 @@ This is a documentation-control record, not a gate closure or merge approval.
 5. **GitHub mergeability signal (separate operational check):** GitHub currently reports mergeable: true. This is not a conflict diagnosis, substantive review, approval or permission to merge. Recheck this signal immediately before the owner merges; do not treat a transient/unknown mergeability value as proof of a conflict.
 
 The planned acceptance register contains 124 unique test-row IDs with no duplicate row IDs in the checked table. None of these cases has been executed or marked passed by this documentation work. PR #132 remains open and unmerged. The Business Owner alone decides when to merge.
+
+
+## DB-011 owner decision update — product URLs, sharing and availability (23 December 2026)
+
+The owner has approved permanent category-independent product URLs; native device/browser sharing plus an always-available Copy link action; public exact-product viewing without login; URL persistence and visible unavailable states for out-of-stock, discontinued and fault-withdrawn products; disabled ordering while unavailable; same-category, close-price, in-stock alternatives with main-shop fallback; availability-driven presentation regardless of listing age; and permanent redirects from changed category URLs. See DECISIONS.md, the DB-011 section in CATALOGUE_INVENTORY_GAP_DESIGN.md and the API contract appendix.
+
+This resolves the owner-policy decision on product/category URL behaviour. It does not resolve numeric category-depth bounds/count convention, permanent product route/slug format, category redirect status/chain handling, multiple-category alternative matching, close-price tolerance/ranking, unavailable-record retention, API state mapping or acceptance-test details. Those must be coordinated before implementation. No source verification, test execution, legal-gate closure or implementation approval is asserted by this update.
