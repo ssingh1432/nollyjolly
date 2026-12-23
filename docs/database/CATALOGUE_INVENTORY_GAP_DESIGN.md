@@ -1039,3 +1039,25 @@ External dependencies remain open: qualified Nepal legal advice on importer-of-r
 The approved policies provide expected outcomes for future coverage of ledger/projection reconciliation, stocktake variances, approved adjustments, reservation and transfer integrity, receipt idempotency, alert lifecycle, replenishment approval and supplier evidence. Existing test IDs and historical descriptions are retained; this addendum does not claim any test executed or passed. NJ-INV-018-05 and NJ-INV-018-07 may now be specified against the approved alert lifecycle policy, but their durable event/deduplication and concurrency mechanics remain technical prerequisites. NJ-BIZ-005-03 remains in force and is not replaced by DB-018 cases. All canonical test rows remain planned or blocked until implementation is separately authorised and evidence is produced.
 
 This is documentation-level owner approval only. It does not authorise or claim database schema changes, migrations, application code, alert integrations, test execution, independent assurance or professional-gate closure. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-018 technical decision 1 — stock ledger, balance projection and stocktake reconciliation — approved 23 December 2026
+
+The Business Owner explicitly approved the following technical behaviour:
+
+1. Inventory movements are append-only. Corrections use separate compensating movements; existing movement records are never silently edited or deleted.
+2. Every movement has a unique, durable source identity and idempotency reference. Reprocessing the same source event cannot create another movement.
+3. Each physical movement and its corresponding balance projection update commit atomically.
+4. `on_hand` must reconcile to the sum of applicable physical movements for the variant and warehouse.
+5. `reserved` must reconcile to active reservation-item quantities. Reservation creation, release and consumption must update the projection exactly once.
+6. `damaged` must reconcile to the recorded damaged/unavailable stock disposition. Damaged and quarantined quantities cannot become sellable without an authorised disposition.
+7. Each balance update increments its version. Concurrent changes must be detected and handled without lost updates or overselling.
+8. Reconciliation records the comparison time, variant, warehouse, ledger position, projected values, calculated values and discrepancy.
+9. A mismatch creates a durable discrepancy record and requires investigation. Reconciliation must not silently rewrite the ledger or automatically post an adjustment.
+10. A stocktake preserves its starting system quantity and ledger position, physical count, count time, responsible person and variance.
+11. Movements occurring during a stocktake must be accounted for when calculating the variance; they must not be mistaken for count discrepancies.
+12. A recount preserves the original count and records the new count, actor, time and reason.
+13. An approved stock adjustment is a separate idempotent movement linked to the stocktake, discrepancy and approval evidence.
+14. Failed or retried reconciliation and stocktake processing must not duplicate movements or erase evidence.
+
+This decision defines required technical behaviour, not final SQL, table layout, database-specific locking syntax or migration design. These require verification against the actual database engine and schema. It does not authorise schema changes, migrations, application code or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
