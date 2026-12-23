@@ -145,3 +145,12 @@ DB-013 clarification: the existing `version` counter is not sufficient evidence 
 
 
 DB-018 receipt clarification: an in-progress receipt may have unclassified quantities, but every line must reconcile accepted + damaged + rejected = received before the inspected state. Cumulative receipt quantity per PO line must stay within the approved PO unless a separate authorised and evidenced over-delivery exception is approved. Only accepted quantities post to sellable stock, once. This does not approve supplier commitments or replace supplier/importer, title/customs or accounting advice.
+
+
+## DB-011 owner decision — permanent product URLs, sharing and availability (23 December 2026)
+
+The owner has now decided the customer-facing URL and availability policy. Each product has one permanent public URL independent of category; a category change never changes that product URL. Listed products have a native device/browser Share action and an always-available Copy link action. Public product viewing through a shared URL requires no login and resolves the exact product.
+
+The same URL remains available for out-of-stock, discontinued and fault-withdrawn products. The page shows the relevant pop-up and persistent status, disables ordering while unavailable, and offers same-category, close-price, in-stock alternatives; if none exist, it directs the customer to the main shop. Availability, not listing age, determines presentation. Changed category URLs permanently redirect to their new URL.
+
+This resolves the owner-policy question previously recorded as open, but not the implementation-level specification. Numeric depth bounds/count convention remain open. Also specify the permanent product route/slug, category redirect status and chain behaviour, multiple-category matching, close-price tolerance and ranking, unavailable-record retention, API state mapping and acceptance cases. The owner-approved customer behaviour must not be weakened by these remaining details.
