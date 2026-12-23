@@ -279,3 +279,15 @@ The cases do not establish implementation, provider, accounting or legal complia
 | NJ-CAT-013-05 | DB-013 | Change an option label, unit or validation rule in a new revision; historical product/variant values still display using the prior revision's meaning, labels and unit, while new values use the approved revision. | Immutable revision evidence, value-to-revision linkage or equivalent snapshot, and before/after displays; storage model and migration remain unapproved; planned only. |
 
 These cases translate the owner's documentation decisions into planned verification. They do not approve a numeric depth limit, shared-group schema, conversion policy or implementation, and they have not been executed.
+
+
+## Additional acceptance cases — DB-011 product URL, sharing and availability decision (planned, not executed)
+
+The following cases operationalise the owner-approved DB-011 customer behaviour. They do not settle the remaining route, redirect, ranking or retention details and are not execution evidence.
+
+| NJ-CAT-011-06 | DB-011 | Change a product's primary/additional category and confirm its permanent public product URL remains unchanged and resolves the exact product. | Before/after category assignment, stable public URL and public product response; planned only. |
+| NJ-CAT-011-07 | DB-011 | Open a shared product URL while signed out; confirm the exact public product opens without login and exposes only public product data. | Anonymous request and response projection; planned only. |
+| NJ-CAT-011-08 | DB-011 | Verify every listed product exposes native Share and always-available Copy link actions; verify copy remains usable when a destination app is absent from the device/browser share menu. | Device/browser share-menu and copied-link evidence; app availability is platform-dependent; planned only. |
+| NJ-CAT-011-09 | DB-011 | Open an old product URL for a product still in stock; confirm normal product presentation and ordering regardless of listing age. | Stable URL, in-stock availability and successful orderability evidence; planned only. |
+| NJ-CAT-011-10 | DB-011 | For out-of-stock, discontinued and fault-withdrawn products, confirm the same URL resolves, the correct pop-up and persistent page status appear, ordering is disabled, and same-category close-price in-stock alternatives are offered or the main shop fallback is shown. | Separate fixtures for each unavailable state, persistent status, disabled order action, alternatives/fallback and API state; close-price tolerance/ranking remain to be specified; planned only. |
+| NJ-CAT-011-11 | DB-011 | Change a category page URL and confirm the old category URL permanently redirects to the new URL without changing any product's permanent URL. | Old/new category URL, redirect and unchanged product URL evidence; redirect status/chain policy remains to be specified; planned only. |
