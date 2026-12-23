@@ -21,7 +21,7 @@ The 17 phases below describe the eventual delivery roadmap. They are **not permi
 |---|---|---|---|
 | 1 | Business discovery and MVP scope | **Completed and approved** — canonical Phase 1 baseline exists; supplementary Phase 1 detail gaps remain explicitly tracked in Stage 6 and do not silently reopen the approved baseline | No application implementation authorised |
 | 2 | Architecture and technical design | **Completed and approved** — canonical architecture exists | No application implementation authorised |
-| 3 | Database and backend design | **Approved logical design baseline; Phase 3 follow-up in progress** — 93-table design, RLS, API and workflows were approved as design artifacts; Audit Area 14's payment-state and goods-receipt constraint clarifications and other recorded gaps remain subject to controlled review | No SQL/database implementation authorised |
+| 3 | Database and backend design | **Approved logical design baseline; Phase 3 follow-up in progress** — 99-table design (93 approved 18 December 2026 plus 6 approved 22 December 2026), RLS, API and workflows were approved as design artifacts; Audit Area 14's payment-state and goods-receipt constraint clarifications and other recorded gaps remain subject to controlled review | No SQL/database implementation authorised |
 | 4 | Authentication and accounts | **Not started** — existing authentication references are background design material only; Phase 4-specific documentation and readiness work have not commenced; LTI-002 and provider evidence remain open | Not started — no Phase 4 implementation authorised |
 | 5 | Storefront | **Partially documented** — storefront, catalogue, content and SEO requirements exist; detailed release acceptance and content workflows need reconciliation | Deferred — implementation gate remains closed pending documentation approval |
 | 6 | Cart, checkout and orders | **Documented foundation** — Phase 3 domain, workflow, API and data design exist; COD/payment and acceptance gaps remain | Deferred — implementation gate remains closed pending documentation approval |
@@ -98,3 +98,20 @@ Until the full documentation programme is complete and explicitly approved:
 ### Conditional future marketplace-seller capability
 
 Document the future verified-business marketplace-seller capability as a separate post-launch, legally gated workstream. It is not part of initial launch implementation. Its discovery and legal/provider requirements are documented, but detailed seller workflows, schema/API, security/privacy, accounting, commission and settlement specifications must be completed and approved before implementation is considered. No marketplace-seller facility may be activated merely because it exists in the website roadmap.
+
+
+## Current PR #132 and Phase 4 readiness checkpoint — 23 December 2026
+
+This dated addendum is the current status snapshot; earlier dated roadmap and reconciliation entries are retained as historical records and are not silently rewritten.
+
+- PR #132 is open, unmerged and not a draft. The current head is `c97444fcca2edfcac7208f4cc889c0ab75e17455`. The comparison against `main` reports 440 commits ahead and 0 behind; the PR tree diff is 17 documentation files, 14,175 additions and 31 line-level deletions. No file is deleted. The 31 line-level replacements were previously confirmed by the Business Owner for retention. The large commit count is a history/review consideration and must not be mistaken for 440 changed files.
+- The latest cross-document review records 99 catalogue tables and 135 unique canonical test-row definitions. All 135 test rows remain planned or blocked; none is executed or passed.
+- DB-010–DB-018 owner-policy reconciliation is complete only for the decisions explicitly approved. Physical schema and database-source verification, DB-018-T01–T15 technical dependencies, API/concurrency specifications, implementation verification and test execution remain open as recorded in the canonical design and source-verification documents.
+- F-12 and F-20 remain open. LTI-001, LTI-004 and LTI-005 remain open. Required Nepal legal/accounting advice, supplier/import-chain verification, retention decisions and independent qualified security/access-control review have not been supplied or completed. No such review or assurance is claimed.
+- GitHub currently reports `mergeable: true`, but there are no submitted PR reviews, no inline review threads and no commit status checks reported. This is not substantive approval.
+- Phase 4 remains not started and is not authorised by this PR. This checkpoint does not approve implementation, migrations, integrations, test execution, security/RLS changes, closure of external gates or merging. The Business Owner retains the merge decision and must give separate explicit instruction.
+
+
+### Snapshot sequencing note — 23 December 2026
+
+The readiness checkpoint above was appended as a new commit to this same PR, so its stated head SHA, ahead count and addition count describe the immediately preceding snapshot. Use the live PR metadata for current commit identifiers and counts; the substantive readiness conclusions and open gates remain unchanged. This note preserves the earlier checkpoint as historical evidence.
