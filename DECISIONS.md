@@ -110,3 +110,20 @@ For any proposed change to an approved decision:
 5. Update this register and every affected canonical document in the same reviewable change.
 
 A planning assumption or item requiring verification must not be represented as a completed purchase, legal conclusion, provider commitment or tested capability.
+
+
+## Owner decision — DB-011 product URLs, sharing and availability (23 December 2026)
+
+The Business Owner approves the following customer-facing behaviour for documentation and subsequent coordinated design work:
+
+1. Each product has one permanent public URL independent of its category. Category changes do not change the product URL.
+2. Every listed product has a Share action that invokes the device/browser native share menu. A Copy link action is always available. Availability of destination apps depends on the customer's device/browser; where an app is not offered, the customer may paste the copied URL into it. Do not promise universal app integration.
+3. A shared product URL opens the exact product without requiring login to view the public product page.
+4. The product URL remains resolvable when a product is temporarily out of stock, discontinued/no longer sold, or withdrawn/unavailable because of a fault. The page presents a clear status message/pop-up, retains a visible status after the pop-up is dismissed, and disables ordering while unavailable.
+5. An unavailable product page offers similar/related in-stock products. Similar-product matching is same category and close price. If no suitable in-stock alternatives exist, direct the customer to the main shop page.
+6. Availability, not listing age, determines whether the product is orderable and how it is presented. An old link to a product that is still in stock opens normally.
+7. When a category page URL changes, the old category URL permanently redirects to the new category URL.
+
+Customer-facing states: in-stock products open normally and are ready to order; temporarily out-of-stock products show an “Out of stock” status and alternatives; discontinued products show “This product is no longer available” and alternatives; fault-withdrawn products show “Unavailable”, disable ordering and offer alternatives. The visible status remains after the initial pop-up closes.
+
+These are approved product/customer behaviour decisions, not a final route format, slug format, redirect implementation, data model, search-ranking algorithm, stock reservation policy or implementation approval. The precise “close price” tolerance and tie-break/ranking for similar products, handling of products with multiple categories, permanent redirect status/chain policy, and treatment of deleted/legal-retention records must be specified in the coordinated design/API/test update. No login is required for public viewing; this does not grant access to customer, staff or non-public product data.
