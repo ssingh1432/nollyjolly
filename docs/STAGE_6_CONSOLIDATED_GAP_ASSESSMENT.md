@@ -93,7 +93,7 @@ The following is a documentary crosswalk, not a change to the original classific
 
 | Original row | Documentary disposition | Remaining prerequisite |
 |---|---|---|
-| DB-010 A | Amendment §1 and order snapshot reconciliation; NJ-CAT-010-01–04 | Approve snapshot representation, retention, precision and concurrent placement behaviour. |
+| DB-010 A | Amendment §1 and order snapshot reconciliation; NJ-CAT-010-01–06 | Approve snapshot representation, retention, precision and concurrent placement behaviour. |
 | DB-011 A | Amendment §2; NJ-CAT-011-01–05 | Configurable depth and explicit no-silent-inheritance are owner-approved; numeric bounds, depth-count convention, safe limit reduction, URL/SEO and redirect policy remain open. |
 | DB-012 A | Amendment §3 and attribute reconciliation; NJ-CAT-012-01–10 | Typed values and translations are represented; conditional dependency semantics, unit normalization, filter policy, translation coverage and shared/cross-category applicability remain open. |
 | DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–05 | Versioned history is owner-approved; immutable revision content and historical value interpretation are required, while storage/linkage, conversion, invalid-value handling and activation evidence remain open. |
