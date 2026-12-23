@@ -96,7 +96,7 @@ The following is a documentary crosswalk, not a change to the original classific
 | DB-010 A | Amendment §1 and order snapshot reconciliation; NJ-CAT-010-01–04 | Approve snapshot representation, retention, precision and concurrent placement behaviour. |
 | DB-011 A | Amendment §2; NJ-CAT-011-01–05 | Configurable depth and explicit no-silent-inheritance are owner-approved; numeric bounds, depth-count convention, safe limit reduction, URL/SEO and redirect policy remain open. |
 | DB-012 A | Amendment §3 and attribute reconciliation; NJ-CAT-012-01–09 | Typed values and translations are represented; conditional dependency semantics, unit normalization, filter policy, translation coverage and shared/cross-category applicability remain open. |
-| DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–03 | Approve conversion and activation rules and reconcile historical versions. |
+| DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–05 | Versioned history is owner-approved; immutable revision content and historical value interpretation are required, while storage/linkage, conversion, invalid-value handling and activation evidence remain open. |
 | DB-014 D | AI drafting deferred by owner decision | Separate future scope and approval; no launch implementation. |
 | DB-015 B | Amendment §5; NJ-CAT-015-01/02 | Exact grants, scopes and delegation remain under F-12; the recorded action matrix is not a grant. |
 | DB-016 A | Amendment §6; NJ-PRI-016-01–06 | Category-default/product-override scope is approved; numeric margins, effective periods, rounding and allocation remain open; accounting advice is separate. |
@@ -139,3 +139,6 @@ DB-011 clarification: the owner-approved setting is configurable hierarchy depth
 
 
 DB-012 clarification: the current `validation_rules` field is not authority for executable conditions. Conditional rules require a validated declarative format and acyclic, explicitly applicable dependencies. Numeric unit normalization and translation fallback/coverage remain unresolved; do not infer them from `unit_code` or the language allow-list. Multi-attribute variant filters must match one and the same variant. Shared groups and cross-category applicability need explicit design review consistent with the no-silent-inheritance decision. The added cases are planned only.
+
+
+DB-013 clarification: the existing `version` counter is not sufficient evidence of historical versioning because the current definition row alone does not preserve prior definition content. Each activated revision must remain interpretable with its options, labels, units, validation and applicability context; existing values must remain tied to their original meaning. The implementation storage model is not approved. No value conversion or activation is permitted without preview, approved disposition and retained evidence.
