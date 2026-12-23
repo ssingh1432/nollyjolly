@@ -956,3 +956,70 @@ The Business Owner approved the following technical requirements:
 12. Exact database constraints, unique indexes, transaction isolation and locking remain subject to verification against the actual database engine and schema.
 
 This decision specifies technical behaviour only. It does not authorise schema changes, migrations, application code, alert integration or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-018 technical decision 3 — goods receipt lifecycle, quantity reconciliation and idempotent stock posting — approved 23 December 2026
+
+The Business Owner approved the following technical requirements:
+
+**A. Receipt identity and lifecycle**
+1. Every goods receipt has a unique, durable receipt identity linked to its purchase order and supplier.
+2. Every receipt line references the corresponding purchase-order line and product variant.
+3. A receipt preserves its warehouse, supplier reference, receipt date, responsible person and supporting evidence.
+4. Receipt lifecycle states are Draft, Submitted for reconciliation, Partially accepted, Disputed and Closed.
+5. State transitions are validated; invalid transitions are rejected and recorded.
+6. A closed receipt is terminal. It cannot be reopened or silently edited; corrections require a separate traceable adjustment or correction record.
+7. Receipt status distinguishes accepted, disputed, rejected and outstanding quantities.
+
+**B. Quantity reconciliation**
+8. Each receipt line records purchase-order quantity, previously received quantity, quantity received in the current receipt, accepted quantity, damaged quantity, rejected quantity and outstanding quantity.
+9. For every receipt line: Received = Accepted + Damaged + Rejected.
+10. Cumulative quantities across all receipts are reconciled against the authorised purchase-order quantity.
+11. A receipt exceeding the remaining authorised purchase-order quantity is blocked from normal acceptance.
+12. An over-delivery exception requires documented evidence and explicit Business Owner approval before excess quantity can be accepted.
+13. Partial deliveries retain outstanding quantity and are not treated as complete purchase-order fulfilment.
+14. Quantity changes after submission require an auditable correction or new receipt record, not silent overwriting.
+
+**C. Acceptance and inventory posting**
+15. Only accepted quantities may increase sellable physical stock.
+16. Damaged, rejected, disputed and quarantined quantities do not increase sellable stock.
+17. Accepted quantities generate corresponding inventory ledger movements linked to the receipt and receipt line.
+18. Receipt acceptance and corresponding inventory movement and balance projection update commit atomically.
+19. Each accepted receipt line has a durable posting identity preventing the same accepted quantity from being posted twice.
+20. Partial acceptance posts only the accepted quantity. Later acceptance of outstanding quantities creates separate traceable postings.
+21. Receipt posting reconciles against the purchase-order line, receipt line and inventory ledger.
+22. Receipt acceptance does not automatically record supplier payment, invoice settlement, ownership transfer or customs clearance.
+
+**D. Idempotency and failure handling**
+23. Every receipt submission, reconciliation and stock-posting operation has a durable operation identity.
+24. Retrying the same operation returns or resumes the original result rather than creating another receipt, movement or stock increase.
+25. Duplicate supplier references are detectable and flagged for review; supplier references alone are not assumed globally unique.
+26. Failed transactions cannot leave a receipt marked accepted without its corresponding inventory movement.
+27. Concurrent processing of the same receipt or purchase-order line cannot cause duplicate acceptance or exceed authorised quantities.
+28. Conflicting submissions are detected and resolved without losing previously recorded evidence.
+29. Processing failures preserve enough information to identify the failed operation and safely retry or escalate it.
+
+**E. Disputes, corrections and closure**
+30. Disputed receipts remain unavailable for normal stock acceptance until an authorised human decision is recorded.
+31. The dispute record preserves reason, affected quantities, supporting evidence, responsible person, decision and decision timestamp.
+32. A partial receipt may be closed only after its accepted, damaged, rejected and outstanding quantities are reconciled and their disposition documented.
+33. Receipt closure verifies that all receipt lines reconcile and all required inventory postings have completed.
+34. A closed receipt preserves its final quantities, decisions, evidence and posting references.
+35. Corrections after closure use separate linked records and, where stock changes, separate compensating inventory movements.
+36. Corrections never erase the original receipt, acceptance, dispute or approval history.
+
+**F. Audit and traceability**
+37. Every lifecycle transition records previous state, new state, actor, timestamp and reason.
+38. Preserve relationships between purchase order, supplier, receipt, receipt line, inventory movement, stock discrepancy and approval evidence.
+39. Preserve original submitted quantities and subsequent authorised corrections.
+40. Reconciliation results and exceptions remain available for audit.
+41. Receipt evidence is retained under applicable approved legal, accounting and record-retention requirements.
+
+**G. Technical boundaries**
+42. The design supports transactional consistency between receipt state, accepted quantities, inventory ledger movements and balance projections.
+43. Database uniqueness constraints and idempotency enforcement prevent duplicate posting under retries and concurrent processing.
+44. Quantity reconciliation uses exact decimal or integer-based quantity representations appropriate to the verified product unit; binary floating-point arithmetic does not determine acceptance.
+45. Final database constraints, indexes, physical table relationships, transaction isolation, locking strategy, API payloads and migration design require verification against the actual database engine and schema.
+46. This decision introduces no automatic supplier acceptance, purchase-order creation, supplier payment or legal/accounting conclusion.
+
+This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, supplier integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. Nepal legal/accounting dependencies remain open, including importer-of-record, title transfer, customs, tax and landed-cost treatment. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
