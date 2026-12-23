@@ -284,3 +284,7 @@ If the marketplace-seller facility is legally authorised and explicitly activate
 - Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, marketplace-seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
 
 The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.
+
+## DB-017 promotion schema approval boundary — 23 December 2026
+
+The promotion_campaigns table's stacking_policy column is included in the logical catalogue, but the owner approved only the existence of a field. The catalogue's generic references to stacking and margin rules do not approve a field default, enum values, campaign eligibility semantics, permission to combine campaigns, sequential discount application, campaign ordering, exclusions, rounding or exception authority. Those remain open and require a coordinated owner-approved amendment before the logical schema can be treated as settled for DB-017. This catalogue remains a logical design, not executable SQL.
