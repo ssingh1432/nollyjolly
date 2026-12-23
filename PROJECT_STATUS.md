@@ -93,3 +93,12 @@ The PR description still states that multiple percentage discounts may apply seq
 ## Latest PR #132 state correction — 23 December 2026
 
 After the PR description clarification was saved, the latest live PR fetch reports `mergeable: true` (superseding the immediately preceding transient `false` observation). The branch is 108 commits ahead and zero behind `main`; no submitted reviews or status-check entries are recorded. This does not satisfy substantive merge prerequisites. PR #132 remains open and unmerged. Do not describe the earlier false signal as a merge conflict; no conflicting file has been identified.
+
+
+## Focused DB-010 and DB-015–018 reconciliation checkpoint — 23 December 2026
+
+The design amendment, workflow, API contract, test traceability and source-verification register now contain matching additive clarifications for the remaining documented boundaries. Earlier sequential-discount examples are retained as historical text but explicitly superseded as launch policy: only the stacking-policy field is approved; combination permission/default, campaign order/tie-break, exclusion precedence, intermediate rounding and below-floor exception authority remain open. DB-010 snapshot payload/retention/precision/concurrency; DB-015 configurable assignments/scope/delegation/exceptions; DB-016 numeric/effective-period/cost/accounting details; and DB-018 alert lifecycle, ledger reconciliation, discrepancy authority and replenishment approval remain open. No access-control/RLS assessment was performed.
+
+**Traceability count correction:** a direct scan of the current canonical traceability file finds 130 distinct test-case IDs (204 total ID mentions); all are planned and unexecuted. This replaces the earlier 135-row/unique-ID checkpoint count, which was not reproduced by the current file scan. No duplicates among the 130 distinct IDs.
+
+Latest PR #132 fetch: open, unmerged; 114 commits ahead of `main`, zero behind; 17 changed files; 979 additions and 31 deletions; no submitted reviews. GitHub currently reports `mergeable: false`; this alone does not prove a merge conflict and no conflicting file has been identified. Recheck immediately before any merge attempt. The four substantive merge prerequisites remain outstanding. Do not merge without the owner's explicit instruction.
