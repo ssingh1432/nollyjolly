@@ -91,7 +91,7 @@ Choice values store `option_key`, not translated text.
 - Owner direction, 22 December 2026: the profit target is a margin percentage, not a markup. Both Business Owners agree.
 - Owner decision, 23 December 2026: configure target and minimum profit margins at both category and product levels. Category-level values are defaults; an explicitly configured product-level value overrides the category value for that product. This does not approve numeric percentages, cost allocation, rounding, or accounting treatment. No global default or precedence beyond this category-to-product relationship is approved.
 - A proposal must identify the effective category rule and any product override used. If a required category rule is absent, conflicting or outside its effective period, do not silently invent a margin; keep the proposal unresolved pending an approved rule.
-- Open: target and floor percentages, effective-period details, rounding and cost allocation method. Accountant advice on cost treatment is still required.
+- Open: target and floor percentages, effective-period details, rounding and cost allocation method. The current `pricing_rules` dictionary has `effective_from` but no `effective_to`; the full effective-period representation and overlap rule therefore remain unreconciled. Although the dictionary allows `scope_type = global`, no global fallback is approved by the owner decision; category defaults and explicit product overrides are the approved scope direction. Accountant advice on cost treatment is still required.
 
 ## 7. Discount and promotion rules (DB-017)
 
