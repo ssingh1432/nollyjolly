@@ -490,3 +490,46 @@ The Business Owner approved the following exact technical specification for pres
 10. This decision defines required evidence and behaviour, not final table layout, column types, JSON format or migration. Those remain for coordinated technical design.
 
 This decision does not introduce promotion stacking or sequential discounts. DB-016 currency precision, rounding and accounting treatment remain open. This is documentation-level approval only; it does not authorise implementation, migration or test execution and does not claim that any tests have been executed or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 7 — calculation precision and currency rounding — 23 December 2026
+
+The Business Owner approved the following exact technical specification for promotion calculation precision and currency rounding:
+
+### 1. Decimal arithmetic
+1. All promotion-related monetary calculations must use exact decimal arithmetic or an equivalent fixed-point method.
+2. Binary floating-point arithmetic must not be used for monetary calculations.
+3. Percentage rates must be retained as exact decimal values, without silent conversion or truncation.
+4. Calculation precision must be sufficient to preserve the exact inputs and intermediate results until the final rounding operation.
+
+### 2. Calculation sequence
+1. Calculate the percentage discount against the applicable undiscounted selling price.
+2. Calculate the discount using the approved percentage rate and applicable quantity.
+3. Do not round intermediate unit prices, discount rates, discount amounts or line calculations.
+4. Aggregate the applicable unrounded amounts before calculating the final payable amount.
+5. Apply currency rounding once, at the final payable amount, consistent with the approved DB-017 policy.
+6. Do not apply sequential or additive promotions.
+
+### 3. Currency precision and rounding
+1. Each transaction must identify its currency using a valid currency code.
+2. The currency's permitted minor-unit precision must be explicitly configured and approved.
+3. The rounding mode must also be explicitly configured and approved.
+4. No assumed currency precision, default rounding mode or silent fallback is permitted.
+5. The applicable precision and rounding rule must be identifiable through a stable rule reference.
+6. The actual currency precision and rounding mode remain subject to the separate DB-016 accounting decision and appropriate professional advice.
+
+### 4. Evidence and reconciliation
+1. Preserve exact calculation inputs and unrounded intermediate results.
+2. Preserve the final rounded payable amount actually charged.
+3. Record the currency code, precision, rounding mode and rule reference used.
+4. Preserve sufficient evidence to reproduce the calculation independently.
+5. Do not independently round each order line and then sum those rounded values as a substitute for the approved final-payable rounding rule.
+6. The technical design must specify how the final order-level rounded amount is reconciled with individual order-line promotion evidence without introducing unapproved rounding or allocation rules.
+
+### 5. DB-016 boundary
+This decision does not approve actual target or minimum profit-margin percentages, total-cost composition or accounting treatment, suggested-price rounding rules, or currency precision or rounding rules for DB-016 pricing proposals. Those remain open under DB-016 pending the required accounting advice and separate decisions.
+
+### 6. Implementation boundary
+This is a documentation-level technical decision only. It does not approve a particular database column type, calculation library, table layout, migration, API implementation or test execution. No implementation or tests are claimed to have been completed.
+
+This decision does not authorise implementation, migration or test execution. It does not close DB-016 accounting dependencies or professional-advice gates. PR #132 remains open and unmerged; this approval is not merge authorisation.
