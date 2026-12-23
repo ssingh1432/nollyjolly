@@ -504,3 +504,10 @@ If the marketplace-seller facility is legally authorised and explicitly activate
 - Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, marketplace-seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
 
 The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.
+
+
+## Owner-decision precedence clarification — DB-017 (23 December 2026)
+
+The sequential-discount wording in §7.1 above is retained as historical context but is superseded as a launch requirement by the later owner clarification recorded in the catalogue design and PR #132. The owner approved only the existence of a promotion stacking-policy field. No permission to combine campaigns, default stacking value, campaign ordering/tie-break, exclusion precedence, intermediate rounding point or below-minimum-margin exception authority is approved. The NPR 1,000 example is not an approved launch calculation. Until the missing policy is explicitly approved, an ambiguous multi-campaign result must not be silently ordered or activated. Existing payable-finalisation rounding rules do not settle intermediate promotion rounding.
+
+This clarification is documentary only; it does not change code, schema or existing historical records.
