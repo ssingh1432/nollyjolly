@@ -39,6 +39,16 @@ Common API rules (API_CONTRACTS §2) apply to every route below: server-side per
 
 Choice values store `option_key`, not translated text.
 
+**DB-012 detailed contract — proposed for owner review, not approved schema:**
+
+- Conditional requirements must use a strictly validated, declarative allow-list in `validation_rules`; no executable code, arbitrary expressions or dynamic SQL. A condition may depend only on explicitly applicable attributes. Validate the dependency graph for cycles before activation; reject cyclic or unresolved references rather than guessing.
+- Evaluate a conditional required rule only when its condition is satisfied. If a required dependency is absent, inactive, retired or invalid, block the affected save/publication and show the exact dependency; do not treat an unknown condition as false.
+- Numeric attributes with units need a controlled unit catalogue and an agreed canonical comparison unit for filtering. Unit compatibility and conversion precision/rounding are not yet defined. Do not convert or overwrite stored values silently; any conversion of existing values belongs to the DB-013 preview, mapping and approval process.
+- Product-level values describe the product; variant-level values are allowed only for explicitly variant-defining attributes. A filter combining multiple variant attributes must match all requested values on the same variant, never across different variants of one product.
+- Translated labels and option labels use stable keys, not translated text, as identity. The required language coverage, missing-translation fallback and publication behaviour for incomplete translations remain owner decisions.
+- Shared attribute groups and cross-category applicability remain unresolved. The explicit-inheritance decision prohibits silent parent-category inheritance; this section does not approve a group table, shared-definition storage model or implicit cross-category reuse.
+
+
 ## 4. Attribute change control (DB-013)
 
 - Gap: no lifecycle, impact review or version history.
