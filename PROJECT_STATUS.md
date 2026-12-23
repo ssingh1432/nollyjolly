@@ -48,3 +48,16 @@ The Business Owners explicitly approved the trigger change on 21 December 2026: 
 ## Work restrictions
 
 Documentation and controlled review only. No application code, SQL, migrations, database objects, live integrations, infrastructure, DNS, provider configuration, deployments, test execution or launch work is authorised by this status record. Do not change approved Phase 1–3 decisions without explicit owner direction and a controlled evidence-backed amendment. Coding remains blocked pending complete documentation reconciliation and explicit Business Owner approval.
+
+
+## PR #132 merge prerequisites — 23 December 2026
+
+PR #132 is a documentation-only proposal and remains open and unmerged. The four substantive prerequisites are tracked separately from GitHub's mergeability signal:
+
+1. **Documentation reconciliation:** not complete. The DB-010–018 design, dictionary, schema, API, workflow, source-verification and planned-test documents have been cross-mapped, but unresolved contracts remain: DB-010 order-time chart snapshot payload/retention/concurrency; DB-011 numeric depth bounds/count convention and URL/SEO/redirect policy; DB-012 unit normalization/conversion, translation fallback and shared groups; DB-013 immutable revision linkage and conversion disposition; DB-015 action assignments/scope/exceptions; DB-016 numeric margins, effective periods/overlap, cost allocation and rounding; DB-017 campaign ordering/tie-break, exclusion precedence, intermediate rounding and below-floor exception authority; DB-018 alert event/deduplication/re-arm, threshold-change trigger and stock-count/ledger reconciliation. DB-014 remains deferred.
+2. **Owner decisions and external advice:** partially recorded, not complete. Existing approvals are documentation-only. Outstanding owner decisions and professional evidence remain open; no numeric margins, URL policy, action assignments, promotion precedence or alert-event policy are inferred. Written Nepal lawyer/accountant advice and supplier/importer/title/customs evidence remain outstanding. F-12, F-20, LTI-001 and LTI-004 remain open.
+3. **Independent qualified review:** outstanding for the two access-control policy changes. This status note does not inspect or review those security-policy rows. Obtain a recorded independent qualified review.
+4. **PR review and required checks:** no submitted PR reviews and no reported status-check entries at this checkpoint. Obtain the required review and passing repository-required checks. Planned tests are not execution evidence.
+5. **GitHub mergeability:** a separate operational signal, not a fifth substantive approval gate and not a synonym for a merge conflict. GitHub currently reports mergeable: true; recheck at merge time. A false or unknown value must be investigated from the actual GitHub state and must not automatically be described as a merge conflict.
+
+The test traceability register contains 124 unique planned test-row IDs; none is claimed executed or passed. Do not merge based solely on this status note. The Business Owner retains the merge decision.
