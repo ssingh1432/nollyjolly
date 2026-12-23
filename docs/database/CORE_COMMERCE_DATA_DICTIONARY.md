@@ -620,7 +620,9 @@ These tables support the approved launch operating model. Where a provider/legal
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() |  |
 
-**DB-013 design note (not a schema approval):** the `version` integer on `product_attribute_definitions` does not itself retain prior definition content. The historical record must preserve the complete activated definition revision and its labels, units, validation rules, flags, options and translations; each existing value must remain interpretable against the revision under which it was recorded, either by explicit revision linkage or an equivalent immutable snapshot. The exact storage model is not approved. No in-place reinterpretation or silent conversion of historical values is permitted.\n\n**DB-012 design note (not a schema approval):** `validation_rules` remains declarative and strictly allow-listed, never executable. Conditional dependencies must be explicitly applicable and acyclic; unknown or invalid dependencies must not silently satisfy a required rule. Numeric unit normalization, translation fallback/coverage, shared attribute grouping and cross-category applicability remain unresolved. The dictionary's current columns do not define these contracts.
+**DB-013 design note (not a schema approval):** the `version` integer on `product_attribute_definitions` does not itself retain prior definition content. The historical record must preserve the complete activated definition revision and its labels, units, validation rules, flags, options and translations; each existing value must remain interpretable against the revision under which it was recorded, either by explicit revision linkage or an equivalent immutable snapshot. The exact storage model is not approved. No in-place reinterpretation or silent conversion of historical values is permitted.
+
+**DB-012 design note (not a schema approval):** `validation_rules` remains declarative and strictly allow-listed, never executable. Conditional dependencies must be explicitly applicable and acyclic; unknown or invalid dependencies must not silently satisfy a required rule. Numeric unit normalization, translation fallback/coverage, shared attribute grouping and cross-category applicability remain unresolved. The dictionary's current columns do not define these contracts.
 
 ### product_attribute_values
 | Column | Type | Nullability/default | Rule |
@@ -774,7 +776,9 @@ These tables support the approved launch operating model. Where a provider/legal
 | effective_from | timestamptz | NN |  |
 | approval_reference | uuid | NN | FK approval_requests.id |
 
-**DB-016 design note (not a schema approval):** the current `pricing_rules` fields include `effective_from` but no `effective_to`, so the documented non-overlapping effective-period rule is not fully represented. The `global` scope value is present in the draft dictionary, but a global fallback has not been approved; the recorded owner decision is category defaults with explicit product-level overrides. Do not treat the current field list as resolving rule expiry, precedence or overlap.\n\n### coupons
+**DB-016 design note (not a schema approval):** the current `pricing_rules` fields include `effective_from` but no `effective_to`, so the documented non-overlapping effective-period rule is not fully represented. The `global` scope value is present in the draft dictionary, but a global fallback has not been approved; the recorded owner decision is category defaults with explicit product-level overrides. Do not treat the current field list as resolving rule expiry, precedence or overlap.
+
+### coupons
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
 | id | uuid | NN | PK |
