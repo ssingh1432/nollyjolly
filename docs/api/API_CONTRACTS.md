@@ -546,3 +546,19 @@ The following supplements the route-group mapping above. It does not introduce e
 | Receipt posting and retry | Reconcile accepted units to the movement and response; a retry must not create a second movement. | NJ-INV-018-08 |
 
 Exact payloads, validation failures, concurrency behaviour, retention and stock projection remain subject to the outstanding design decisions. This mapping is not a substitute for approval, executed evidence or external advice.
+
+
+## DB-011 owner-approved public product URL, sharing and availability contract (23 December 2026)
+
+This appendix records the owner-approved customer behaviour; it is not an implementation or final route-format approval.
+
+- Each product resolves through one permanent public URL independent of category. Category assignment changes must not change the product URL.
+- Every listed product exposes a Share action using the device/browser native share menu and an always-available Copy link action. Destination apps depend on the device/browser share menu; customers can paste a copied URL into an app not offered by that menu. Do not promise that every app is integrated.
+- GET of a shared product URL is public and does not require login; it resolves the exact product. The response contains only the approved public product projection.
+- The same URL remains resolvable for temporarily out-of-stock, discontinued/no-longer-sold and fault-withdrawn products. Return a distinct availability/status value and customer-facing message for each state. The page shows the message in a pop-up and retains a visible status after dismissal. All unavailable states disable add-to-cart/order actions.
+- In-stock products show the ordinary orderable product page. Temporarily out-of-stock products show “Out of stock”; discontinued products show “This product is no longer available”; fault-withdrawn products show “Unavailable”.
+- Unavailable product responses/pages offer similar/related in-stock products from the same category at a close price. If none qualify, direct the customer to the main shop page. Exact price tolerance and ranking remain open and must not be invented in implementation.
+- Availability, not listing age, determines the state; an old URL to an in-stock product remains normally orderable.
+- If a category page URL changes, the old category URL permanently redirects to its new URL. This does not alter the permanent product URL.
+
+The existing `/api/catalog/products/{slug}` route is only a draft route shape; its slug/public identifier must be reconciled with the permanent category-independent product URL decision. Specify canonical route format, redirect status/chain handling, distinct API availability states, status persistence, multiple-category selection, similar-product tolerance/ranking, and matching acceptance tests before implementation. This contract does not authorise login bypass for any non-public resource.
