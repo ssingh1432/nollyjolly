@@ -1148,3 +1148,78 @@ The Business Owner approved the following technical requirements:
 46. This decision introduces no automatic supplier acceptance, purchase-order creation, supplier payment or legal/accounting conclusion.
 
 This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, supplier integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. Nepal legal/accounting dependencies remain open, including importer-of-record, title transfer, customs, tax and landed-cost treatment. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-018 technical decision 4 — reservations and warehouse transfers — approved 23 December 2026
+
+The Business Owner approved the following technical requirements:
+
+**A. Reservation identity and integrity**
+1. Every reservation has a unique, durable reservation identity.
+2. Every reservation line identifies the exact product variant, warehouse and quantity.
+3. A reservation references its originating order or other explicitly authorised business operation.
+4. Reservation quantities are positive and use exact quantity representations.
+5. Reservation creation verifies available stock at the relevant warehouse.
+6. Concurrent reservation requests cannot reserve more stock than is available.
+7. Reservation creation and the corresponding reserved-balance projection update commit atomically.
+8. Each reservation line has an explicit lifecycle state: Active, Partially consumed, Consumed, Released or Expired.
+9. Invalid reservation state transitions are rejected and recorded.
+
+**B. Reservation expiry and release**
+10. Reservations requiring expiry have an explicit expiry timestamp.
+11. Expiry processing uses a consistent time basis and does not depend on a client device's clock.
+12. Expiry releases only the unconsumed quantity.
+13. Expiry processing is idempotent; repeated processing cannot release the same quantity twice.
+14. Manual release requires an authorised action and records actor, timestamp, reason and released quantity.
+15. A reservation cannot be released after its quantity has already been consumed.
+16. Partial release preserves consumed and remaining quantities separately.
+17. Failed expiry or release processing cannot leave reservation state inconsistent with the reserved balance.
+
+**C. Reservation consumption**
+18. Consumption references the exact reservation line and corresponding fulfilment or order operation.
+19. Consumption cannot exceed the remaining active reservation quantity.
+20. Consumption reduces reserved quantity and increases the appropriate physical stock disposition through a traceable inventory movement.
+21. Consumption and its ledger/projection changes commit atomically.
+22. Retrying the same consumption operation cannot consume stock twice.
+23. A reservation cannot be consumed after release or expiry unless an explicitly authorised new reservation has been created.
+24. Partial consumption preserves the remaining reservation quantity and lifecycle state.
+25. Historical reservation and consumption records remain auditable.
+
+**D. Warehouse transfer identity and dispatch**
+26. Every transfer has a unique, durable transfer identity.
+27. Every transfer line identifies variant, source warehouse, destination warehouse and quantity.
+28. Source and destination warehouses are distinct and valid.
+29. Transfer creation alone does not change physical stock.
+30. Dispatch requires explicit authorisation and sufficient available stock at the source warehouse.
+31. Dispatch creates a source-warehouse movement that removes the dispatched quantity from available physical stock.
+32. The same dispatch operation cannot post twice, including under retries or concurrent requests.
+33. Dispatch and corresponding inventory ledger/projection changes commit atomically.
+34. Dispatched quantities enter a separately identifiable in-transit disposition and are not sellable at either warehouse.
+
+**E. Transfer receipt and discrepancy handling**
+35. Destination receipt references the original transfer and its specific transfer lines.
+36. Only quantities physically received and accepted at destination increase destination sellable stock.
+37. Damaged, missing, disputed or rejected quantities do not become sellable.
+38. Destination receipt creates traceable inventory movements linked to the transfer.
+39. Destination receipt and corresponding ledger/projection changes commit atomically.
+40. Partial transfer receipts preserve received, damaged, rejected and outstanding quantities.
+41. Cumulative destination receipts cannot exceed dispatched quantity without a separately authorised exception.
+42. A transfer cannot be marked fully received while outstanding or disputed quantities remain unresolved.
+43. Transfer discrepancies require investigation and documented human resolution.
+44. Corrections require separate linked movements; original dispatch and receipt history remain intact.
+
+**F. Idempotency, concurrency and audit**
+45. Reservation and transfer operations have durable identities and idempotency controls.
+46. Concurrent operations cannot create duplicate reservations, releases, consumption, dispatches or receipts.
+47. Failed transactions cannot leave partial stock movements or inconsistent projections.
+48. Every lifecycle transition records actor, timestamp, previous state, new state and reason.
+49. Reconciliation compares reservation records, transfer records, inventory ledger movements and balance projections.
+50. Discrepancies are durable and investigated; reconciliation does not silently create corrective movements.
+
+**G. Technical boundaries**
+51. Reservation, consumption, dispatch and receipt operations preserve atomic consistency between business records, inventory ledger and balance projections.
+52. In-transit quantities remain distinct from on-hand, reserved, damaged and sellable stock.
+53. Expiry, retry and reconciliation workers are safe under repeated and concurrent execution.
+54. Final database constraints, transaction isolation, locking, expiry scheduling, API contracts and physical schema remain subject to verification against the actual database engine and schema.
+
+This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, fulfilment integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/accounting/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
