@@ -63,6 +63,7 @@ This future-state description is a planning requirement, not a statement that No
 | DB-011 category depth | Configurable | The Business Owner may configure category hierarchy depth; no numeric maximum is approved. Validation bounds, cycle prevention and safe handling of existing trees must be specified before implementation. |
 | DB-011/DB-012 attribute inheritance | Explicit | Parent-child category relationships do not silently inherit attribute definitions, required flags, values or defaults. Shared/reusable attribute applicability must be explicit; no storage model is approved by this decision. |
 | DB-013 attribute history | Versioned | Attribute definitions must retain historical versions and enough historical meaning to interpret existing product/variant values. A version counter alone is insufficient. Conversion, invalid-value handling, activation and snapshot details remain open. |
+| DB-016 pricing margin scope | Both | Configure target and minimum profit margins at category and product levels. Category values are defaults; an explicit product value overrides the category value for that product. Numeric percentages, cost allocation, rounding and accounting treatment remain open. No global fallback or other precedence is approved. |
 
 These are owner-approved documentation decisions only. They do not approve implementation, migrations, a particular schema/storage design, permission grants or closure of F-12, F-20, legal gates or external advice dependencies. Existing approval and change-control requirements remain in force.
 
