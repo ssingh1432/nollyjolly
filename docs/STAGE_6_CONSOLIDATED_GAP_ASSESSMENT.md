@@ -101,8 +101,8 @@ The following is a documentary crosswalk, not a change to the original classific
 | DB-015 B | Amendment §5; NJ-CAT-015-01/02 | Exact grants, scopes and delegation remain under F-12; the recorded action matrix is not a grant. |
 | DB-016 A | Amendment §6; NJ-PRI-016-01–06 | Category-default/product-override scope is approved; numeric margins, effective-period end/overlap representation, rounding and allocation remain open; accounting advice is separate. |
 | DB-016 C | Cost treatment advice remains external | Written accountant advice and owner-approved coordinated amendment before reliance. |
-| DB-017 A | Amendment §7; NJ-PRI-017-01–04 | Approve campaign ordering, exclusions, rounding and exception authority; advanced recommendations remain deferred. |
-| DB-018 A (threshold) | Amendment §8; NJ-INV-018-01/05/07 | Owner selects actual SKU/location values; approve available-stock projection and reset semantics. |
+| DB-017 A | Amendment §7; NJ-PRI-017-01–05 | Sequential percentage calculation is documented; campaign ordering/tie-break, exclusions, intermediate rounding and below-floor exception authority remain open; advanced recommendations remain deferred. |
+| DB-018 A (threshold) | Amendment §8; NJ-INV-018-01/05/07 | Available-stock projection is defined; owner selects actual SKU/location values; durable alert/deduplication state, threshold-change trigger and reset semantics remain open. |
 | DB-018 A (receipts) | Amendment §9; NJ-INV-018-02–04/06/08/09 | Receipt line classification and cumulative PO quantity rules are clarified; verify state transitions, over-delivery exception authority and ledger projection. |
 | DB-018 C | Supplier/importer, title, customs and accounting evidence remains external | Obtain required professional advice and evidence before commitment or payment. |
 
