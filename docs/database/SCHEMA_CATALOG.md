@@ -396,3 +396,35 @@ No implementation, migration, test execution/pass, professional-gate closure or 
 ## DB-014 owner confirmation — 23 December 2026
 
 The Business Owners expressly approve retaining DB-014 (AI-generated product descriptions) as **deferred**. No launch implementation is authorised, and no AI provider is approved for launch. A human-reviewed AI-draft workflow may be considered only as a separate future scope and would require its own explicit owner approval before implementation. Automatic publication of AI-generated descriptions is not approved. This confirmation preserves the existing deferral; it does not approve a workflow, provider, schema, API, migration, implementation or test execution. All other open project gates remain unchanged, and PR #132 must not be merged without separate explicit owner instruction.
+
+
+## DB-015 owner-policy approval — 23 December 2026
+
+The Business Owner approved the exact proposed DB-015 administrative-permissions policy. This approval is recorded append-only and controls over earlier incomplete or conflicting descriptions. The approved policy is:
+
+### A. Configurable permissions
+1. Each catalogue action has a separate permission: create, edit, submit, publish, unpublish, republish and archive.
+2. Business Owners control assignment of these permissions to named staff or roles.
+3. Every assignment specifies its permitted scope, such as the relevant catalogue or product records.
+4. No permission is granted merely because someone holds a particular job title or role.
+5. Unassigned permissions are denied by default.
+
+### B. Approval boundaries
+1. Developers may prepare and submit drafts.
+2. Developers may immediately unpublish a faulty listing.
+3. Publication, republishing and archiving require Business Owner approval.
+4. Price changes, promotions and impactful attribute changes retain their existing owner-approval requirements.
+5. No developer may approve their own reserved business action or grant themselves additional permissions.
+
+### C. Delegation and exceptions
+1. Delegation requires explicit Business Owner approval.
+2. Delegation identifies the authorised person, action, scope and validity period.
+3. No blanket delegation or implied exception is permitted.
+4. Emergency unpublishing does not grant permission to republish or archive.
+5. Any exception must be explicitly approved and recorded before it is acted upon.
+
+### D. Audit evidence
+Record the actor, action, affected records, scope, timestamp, previous and new permission assignments, approving owner, decision and outcome. Permission changes and consequential actions must be traceable.
+
+### E. Security and implementation boundary
+This is a business-policy approval, not an access-control implementation or security assessment. No RLS/security file or policy has been inspected or changed as part of this approval. Independent qualified security/access-control review remains mandatory. F-12 remains open until the required permission bundles, grants/scopes, thresholds, delegation rules and supporting evidence are complete. Technical implementation and tests remain blocked/planned until policy and independent review requirements are satisfied. No implementation, migration, test execution/pass, professional-gate closure or independent assurance is claimed or authorised by this approval. PR #132 remains open and unmerged; this approval is not merge authorisation.
