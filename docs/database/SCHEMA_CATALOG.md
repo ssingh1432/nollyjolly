@@ -288,3 +288,12 @@ The future operating model may be legally classified as a marketplace or interme
 ## DB-017 promotion schema approval boundary — 23 December 2026
 
 The promotion_campaigns table's stacking_policy column is included in the logical catalogue, but the owner approved only the existence of a field. The catalogue's generic references to stacking and margin rules do not approve a field default, enum values, campaign eligibility semantics, permission to combine campaigns, sequential discount application, campaign ordering, exclusions, rounding or exception authority. Those remain open and require a coordinated owner-approved amendment before the logical schema can be treated as settled for DB-017. This catalogue remains a logical design, not executable SQL.
+
+
+## DB-011 final owner-policy approval and supersession — 23 December 2026
+
+The Business Owner approved the exact consolidated DB-011 policy now recorded in DECISIONS.md. This later decision supersedes earlier wording that category depth is configurable without a numeric maximum and earlier wording that product URL format, hierarchy bounds or alternative-ranking priority were still awaiting owner policy decisions.
+
+Controlling policy: product URLs use `/products/product-name-ID`; the unique product ID is permanent and independent of product name/category; old product-name URLs permanently redirect to the current canonical URL; category depth is at most three levels including the top-level category; sharing uses the native device/browser share menu with Copy link always available; public product viewing requires no login; unavailable products retain their URL, disable ordering and show the approved pop-up plus persistent status wording; and up to eight in-stock alternatives are ranked by category relevance, then product type or brand relevance, then closest price. If no suitable alternatives exist, link to the main shop page.
+
+Still-open technical specification only: slug normalization/ID representation, redirect status and canonical/chain mechanics, discontinued/fault-withdrawn record retention, API availability-state mapping, multiple-category matching, exact price tolerance and tie-breaking. Do not describe the newly approved policy points as unresolved owner decisions. Tests remain planned/unexecuted. This note does not authorise implementation, migration, professional-gate closure, independent assurance or merge of PR #132.
