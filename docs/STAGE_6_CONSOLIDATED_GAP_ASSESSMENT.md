@@ -99,7 +99,7 @@ The following is a documentary crosswalk, not a change to the original classific
 | DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–05 | Versioned history is owner-approved; immutable revision content and historical value interpretation are required, while storage/linkage, conversion, invalid-value handling and activation evidence remain open. |
 | DB-014 D | AI drafting deferred by owner decision | Separate future scope and approval; no launch implementation. |
 | DB-015 B | Amendment §5; NJ-CAT-015-01/02 | Exact grants, scopes and delegation remain under F-12; the recorded action matrix is not a grant. |
-| DB-016 A | Amendment §6; NJ-PRI-016-01–06 | Category-default/product-override scope is approved; numeric margins, effective periods, rounding and allocation remain open; accounting advice is separate. |
+| DB-016 A | Amendment §6; NJ-PRI-016-01–06 | Category-default/product-override scope is approved; numeric margins, effective-period end/overlap representation, rounding and allocation remain open; accounting advice is separate. |
 | DB-016 C | Cost treatment advice remains external | Written accountant advice and owner-approved coordinated amendment before reliance. |
 | DB-017 A | Amendment §7; NJ-PRI-017-01–04 | Approve campaign ordering, exclusions, rounding and exception authority; advanced recommendations remain deferred. |
 | DB-018 A (threshold) | Amendment §8; NJ-INV-018-01/05/07 | Owner selects actual SKU/location values; approve available-stock projection and reset semantics. |
