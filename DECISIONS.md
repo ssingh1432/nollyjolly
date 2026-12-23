@@ -766,3 +766,57 @@ The Business Owner explicitly approved the following exact low-stock alert lifec
 7. Alert history must be durable and auditable. Acknowledging an alert must not itself re-arm it.
 
 This is an owner-approved behaviour policy, not a physical implementation specification. Durable event identity, deduplication/idempotency mechanics, threshold-version representation, reset/re-arm persistence and transaction/concurrency handling remain technical specification work. No database schema, migration, application code, alert delivery integration or tests are authorised or claimed complete or passed by this approval. Existing DB-018 stock-availability, receipt, ledger, discrepancy and replenishment requirements remain in force; unresolved DB-018 decisions and implementation dependencies remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-018 owner-approved stock control, discrepancy, replenishment and evidence policies — 23 December 2026
+
+The Business Owner explicitly approved the following four policy sections in full:
+
+### A. Stock ledger and balance reconciliation
+
+1. The append-only inventory movement ledger is the authoritative record of physical stock changes.
+2. `inventory_balances` is a derived projection, not an independently editable source of truth.
+3. Every physical stock change must have one traceable movement and source reference.
+4. Ledger movements and balance updates must commit atomically.
+5. Reconciliation must compare projected balances against the ledger and active reservations.
+6. A discrepancy must be flagged and investigated; the system must never silently overwrite ledger history or invent a balancing movement.
+
+### B. Stocktake and discrepancy handling
+
+1. Every stocktake preserves the system quantity, physical counted quantity, variance, warehouse, variant, count time and responsible person.
+2. A variance requires investigation and, where appropriate, a documented recount.
+3. No stocktake variance automatically changes sellable stock.
+4. A stock adjustment requires explicit Business Owner approval before posting.
+5. An approved adjustment creates a separate, auditable, idempotent inventory movement.
+6. Original count and discrepancy evidence must remain preserved.
+7. Disputed receipts and stock discrepancies remain unresolved until an authorised human records a decision and supporting evidence.
+
+### C. Replenishment and purchase-order authority
+
+1. Replenishment recommendations are advisory only.
+2. A recommendation must not create a supplier commitment or send a purchase order.
+3. Every purchase order requires explicit Business Owner approval before it is sent.
+4. The approved supplier, variants, quantities, costs, currency and expected delivery details must be recorded.
+5. The supplier send/acceptance event must be recorded separately from owner approval.
+6. No automatic purchase order, supplier acceptance or payment is permitted.
+
+### D. Supplier, import and landed-cost evidence
+
+1. Maintain traceable supplier identity and verification records.
+2. Preserve purchase orders, supplier invoices, dispatch evidence, goods receipts and supplier discrepancy/credit claims.
+3. Preserve relevant freight, customs, insurance, tax and other landed-cost evidence.
+4. Do not treat receipt of goods as proof of payment, ownership transfer or completed customs clearance.
+5. Supplier commitments and payments remain subject to the unresolved Nepal legal, import/title/customs and accounting requirements.
+6. No implementation may assume an importer-of-record, title-transfer or tax treatment that has not been professionally verified.
+
+### DB-018 remaining technical and external dependencies
+
+The four approved sections establish owner policy; they do not complete physical implementation design. The following remain open for separate technical specification and verification: durable stock movement identity and source references; balance rebuild and ledger reconciliation algorithm; discrepancy detection and repair workflow; stocktake cut-off, concurrent movements and recount handling; adjustment approval evidence, transaction boundaries and idempotency; reservation concurrency, expiry and no-overselling verification; transfer movement linkage and in-transit treatment; low-stock event identity, deduplication, threshold-versioning, persistent re-arm state and transaction/concurrency handling; receipt-state enforcement and atomic accepted-stock posting; replenishment calculation and approval workflow; and supplier/import evidence storage, retention and retrieval.
+
+External dependencies remain open: qualified Nepal legal advice on importer-of-record, title transfer, customs and applicable permits; accountant advice on invoices, tax, landed costs and accounting treatment; and supplier/freight-provider verification. LTI-005 and applicable professional gates remain open. A purchase order, goods receipt or landed-cost record does not itself resolve those dependencies.
+
+### DB-018 test and implementation status
+
+The approved policies provide expected outcomes for future coverage of ledger/projection reconciliation, stocktake variances, approved adjustments, reservation and transfer integrity, receipt idempotency, alert lifecycle, replenishment approval and supplier evidence. Existing test IDs and historical descriptions are retained; this addendum does not claim any test executed or passed. NJ-INV-018-05 and NJ-INV-018-07 may now be specified against the approved alert lifecycle policy, but their durable event/deduplication and concurrency mechanics remain technical prerequisites. NJ-BIZ-005-03 remains in force and is not replaced by DB-018 cases. All canonical test rows remain planned or blocked until implementation is separately authorised and evidence is produced.
+
+This is documentation-level owner approval only. It does not authorise or claim database schema changes, migrations, application code, alert integrations, test execution, independent assurance or professional-gate closure. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
