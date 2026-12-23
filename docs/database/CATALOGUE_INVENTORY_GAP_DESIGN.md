@@ -553,3 +553,54 @@ Record the actor, action, affected records, scope, timestamp, previous and new p
 
 ### E. Security and implementation boundary
 This is a business-policy approval, not an access-control implementation or security assessment. No RLS/security file or policy has been inspected or changed as part of this approval. Independent qualified security/access-control review remains mandatory. F-12 remains open until the required permission bundles, grants/scopes, thresholds, delegation rules and supporting evidence are complete. Technical implementation and tests remain blocked/planned until policy and independent review requirements are satisfied. No implementation, migration, test execution/pass, professional-gate closure or independent assurance is claimed or authorised by this approval. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-016 owner-policy approval and delivery-area decision — 23 December 2026
+
+The Business Owner approves the exact DB-016 target/minimum margin policy presented for review. The approved policy is:
+
+### A. Margin configuration
+1. Each category may have a target profit margin and a minimum profit margin.
+2. Each product may have its own explicitly configured target and minimum profit margins.
+3. Category values are defaults.
+4. An explicitly configured product-level value overrides the corresponding category-level value for that product only.
+5. Target and minimum margins are percentages of the selling price, not markups on cost.
+6. No global fallback is authorised.
+
+### B. Margin calculation and price proposals
+1. Profit margin is calculated as (selling price − total cost) ÷ selling price × 100.
+2. A suggested selling price may be calculated from an approved total cost and target margin as total cost ÷ (1 − target margin ÷ 100).
+3. A target margin must be below 100%.
+4. A proposed price must be checked against the applicable minimum margin.
+5. A proposal below the minimum margin must be flagged and must not be automatically activated.
+6. A suggested price never changes a live product price. Price changes require the existing Business Owner approval.
+
+### C. Cost and calculation transparency
+1. Each price proposal must show its cost inputs, applicable margin rules, suggested price, expected profit and resulting margin.
+2. The proposal must identify the category rule and any product-level override used.
+3. The proposal must retain the calculation inputs and applicable rule references.
+4. Historical orders retain their purchased prices and are not recalculated using subsequently changed pricing rules.
+
+### D. Effective periods and conflicts
+1. Pricing rules must identify the period during which they apply.
+2. A missing, conflicting or out-of-period rule must not result in an invented margin or silent fallback.
+3. Exact effective-period representation, expiry and overlap handling remain subject to separate technical specification.
+
+### E. Approval and audit
+1. Every price change must record the previous and proposed price, reason, actor, approving owner, effective time and supporting evidence.
+2. A proposal is not an approval to change a live price.
+3. No automatic price publication is authorised.
+
+### F. Outstanding matters and limits
+Actual target/minimum percentages; total-cost composition (including landed and operating costs); cost allocation and accounting treatment; currency precision and suggested-price rounding; effective-period end/overlap rules; and written accountant advice remain open. The approval does not claim accountant validation and does not authorise implementation, migration or test execution.
+
+### G. Owner-approved delivery policy (separate from DB-016 margin calculations)
+1. NollyJolly provides free delivery within Kathmandu Valley.
+2. For delivery destinations outside Kathmandu Valley, a delivery charge applies and is payable by the customer.
+3. The actual outside-Valley charge is to be determined using the applicable Nepal Can Move (NCM) rate for the relevant pickup/source, destination and delivery type, subject to confirmation against NollyJolly's merchant account and current NCM portal documentation.
+4. No specific flat rate, average rate, remote-area surcharge, weight rule, COD fee, return fee or delivery-type selection is approved by this decision.
+5. The information supplied about NCM's branches, rate-calculation API, order, tracking, reliability and webhook capabilities is an integration lead, not verified official API documentation. Production access, endpoints, request/response schemas, authentication, rate limits, pricing, sandbox behaviour and contractual terms must be confirmed inside the approved merchant portal or directly with NCM before implementation.
+6. No production token, credential or secret may be committed to repository documentation or source control. Credentials must be handled through an approved secret-management mechanism.
+7. No flat-rate fallback, cached-rate validity period, stale-rate policy or checkout behaviour during an NCM outage is approved. These require explicit technical and owner decisions; checkout must not silently invent or misrepresent a delivery charge.
+
+This delivery decision does not approve an NCM integration, API implementation, courier contract, production credentials or launch readiness. All other project gates remain unchanged. PR #132 remains open and unmerged; this approval is not merge authorisation.
