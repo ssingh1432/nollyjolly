@@ -378,3 +378,55 @@ Actual target/minimum percentages; total-cost composition (including landed and 
 7. No flat-rate fallback, cached-rate validity period, stale-rate policy or checkout behaviour during an NCM outage is approved. These require explicit technical and owner decisions; checkout must not silently invent or misrepresent a delivery charge.
 
 This delivery decision does not approve an NCM integration, API implementation, courier contract, production credentials or launch readiness. All other project gates remain unchanged. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 owner-policy approval — 23 December 2026
+
+The Business Owner explicitly approved the following promotion policy. This approval supersedes earlier sequential-discount wording as launch policy; earlier wording and examples remain historical only.
+
+### A. Promotion combination
+1. Promotions must not automatically combine on the same product or order line.
+2. Only one promotion may be applied to an order line.
+3. The existence of the `stacking_policy` field does not itself authorise promotion combination.
+4. No sequential or additive discount calculation is authorised.
+
+### B. Campaign eligibility and exclusions
+1. Every campaign must explicitly identify its eligible products, variants or categories.
+2. Explicit exclusions take precedence over inclusions within the same campaign.
+3. A product or variant excluded from a campaign must not receive that campaign's discount, even if its category is included.
+4. Campaign eligibility must be evaluated against the actual purchased product or variant.
+
+### C. Multiple eligible campaigns
+1. If multiple campaigns are eligible for the same order line, use an explicitly configured campaign priority.
+2. The highest-priority eligible campaign is applied.
+3. Campaign priority must be explicit and auditable.
+4. If priorities are missing or tied, no promotion is automatically selected. The conflict must be flagged for resolution.
+
+### D. Discount calculation and rounding
+1. Percentage discounts are calculated against the applicable undiscounted selling price.
+2. Only the selected campaign's discount is applied.
+3. Currency rounding occurs once at the final payable amount using the separately approved currency precision rules.
+4. No intermediate sequential-discount rounding is authorised.
+
+### E. Minimum profit margin protection
+1. Every promotional price must be checked against the applicable minimum profit margin.
+2. A promotional price below the minimum margin must be blocked from automatic activation.
+3. No below-minimum-margin exception is authorised under this policy.
+4. Any future exception mechanism requires a separate explicit owner decision.
+
+### F. Approval and audit
+1. Every promotion requires Business Owner approval before activation.
+2. Changes to campaign eligibility, exclusions, priority, discount value or validity require the applicable approval.
+3. The system must preserve the campaign, discount, eligibility and price calculation applied to each order.
+4. Historical orders must retain the promotion rules and discount actually applied at purchase time.
+
+### G. Technical and implementation boundaries
+The following remain separate technical specifications:
+- Exact `stacking_policy` values and storage representation.
+- Campaign priority representation and conflict handling.
+- Product, variant and category matching mechanics.
+- Currency precision and rounding implementation.
+- Promotion snapshots and historical retrieval.
+- API validation and checkout failure behaviour.
+
+This is a documentation policy approval only. It does not authorise implementation, migration or test execution. No test is represented as executed or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
