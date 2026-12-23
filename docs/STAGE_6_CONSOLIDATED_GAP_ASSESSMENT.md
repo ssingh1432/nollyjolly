@@ -1064,3 +1064,203 @@ This decision connects the approved stock-balance, receipt, reservation and tran
 This is a technical-behaviour decision only. It does not authorise automatic PO creation or supplier commitments, automatic supplier acceptance, automatic payments, supplier API integration, database migrations, application implementation, test execution or claims of passing tests. Existing Nepal legal, accounting, supplier-verification and import-related dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
 
 No implementation, migration, integration, test execution, independent assurance or professional-gate closure is authorised or claimed. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+### DB-018 Technical Decision 5 — exact approved 71-point wording
+
+Approved by the Business Owner on 23 December 2026. The following is the complete proposal approved, preserved verbatim.
+
+### DB-018 Technical Decision 5 — replenishment calculations, purchase-order approval and supplier communication
+
+This proposal connects the approved stock-balance, receipt, reservation and transfer controls to replenishment. Its central rule is that a replenishment recommendation is advisory; it cannot commit NollyJolly to a supplier purchase without explicit Business Owner approval.
+
+### A. Replenishment calculation inputs
+
+* Every replenishment recommendation must identify the product variant and destination warehouse.
+
+* Calculations must use the approved available-stock definition:
+
+\\text{Available Stock}=\\text{On Hand}-\\text{Reserved}-\\text{Damaged}
+
+* Stock already in transit must not be treated as available physical stock.
+
+* Confirmed outstanding purchase-order quantities and incoming transfers must be recorded separately from available stock.
+
+* The calculation must distinguish confirmed incoming quantities from proposed, unapproved or disputed purchases.
+
+* Replenishment settings must support an explicitly configured minimum stock level, target stock level and safety-stock quantity.
+
+* Supplier lead time must be an explicit input supported by recorded supplier information.
+
+* Missing or unverified lead-time information must be flagged; the system must not invent a value.
+
+* Replenishment calculations must preserve the input values, their sources and the calculation timestamp.
+
+* Each recommendation must identify the calculation rule or configuration version used.
+
+### B. Recommendation calculation and generation
+
+* Recommendations must be generated independently for each applicable variant and warehouse.
+
+* The recommended quantity must account for available stock, target stock, safety stock and confirmed incoming quantities.
+
+* Outstanding purchase-order quantities must not be counted twice.
+
+* Incoming warehouse transfers must not be counted twice.
+
+* Damaged, rejected, disputed and quarantined quantities must not be treated as available stock.
+
+* Recommendations must respect configured minimum order quantities and supplier ordering constraints where verified.
+
+* Pack sizes and ordering multiples must be respected where applicable.
+
+* If required inputs are missing, inconsistent or unverified, the recommendation must be flagged for human review rather than presented as reliable.
+
+* A recommendation must preserve its calculation inputs, resulting quantity, assumptions, exceptions and timestamp.
+
+* Recommendation generation must not create a purchase order or supplier commitment.
+
+### C. Recommendation lifecycle and recalculation
+
+* Every recommendation must have a unique, durable identity.
+
+* Recommendation states must distinguish at least:
+
+* Draft
+
+* Pending owner review
+
+* Approved
+
+* Rejected
+
+* Superseded
+
+* Expired
+
+* Recalculation must create a new recommendation version or record linked to the original; it must not silently overwrite historical recommendations.
+
+* A material change in available stock, incoming quantities, supplier lead time or replenishment settings must trigger recalculation or flag the recommendation as potentially outdated.
+
+* An approved recommendation must not automatically remain valid when its underlying quantities or assumptions materially change.
+
+* An outdated approved recommendation must require renewed Business Owner review before it can be used to create a purchase order.
+
+* Duplicate recommendation generation for the same calculation inputs and applicable calculation period must be detected.
+
+* Repeated requests or retries must not create duplicate recommendations.
+
+* Recommendation history must remain auditable, including superseded and rejected recommendations.
+
+### D. Business Owner approval
+
+* Every purchase-order proposal requires explicit Business Owner approval before purchase-order creation or supplier commitment.
+
+* Approval must identify the exact recommendation version and quantities being approved.
+
+* Approval evidence must record the approving person, decision, timestamp, approved supplier, variants, quantities, costs and currency.
+
+* Approval must also identify the applicable expected delivery details and any exceptions.
+
+* Approval of a replenishment recommendation alone must not be interpreted as supplier acceptance or payment approval.
+
+* Changes to supplier, quantity, cost, currency, destination warehouse or other material purchase terms after approval require renewed approval.
+
+* Staff or automated processes cannot approve their own unauthorised purchase commitments.
+
+* Rejected recommendations must preserve the rejection reason and cannot be converted into purchase orders without a new approval.
+
+### E. Purchase-order creation and supplier communication
+
+* A purchase order may be created only from an explicitly approved recommendation or separately approved purchasing decision.
+
+* Each purchase order must have a unique, durable identity and reference its approval evidence.
+
+* The purchase order must preserve the approved supplier, product variants, quantities, unit costs, currency, destination warehouse and expected delivery details.
+
+* Purchase-order creation must be idempotent; retries must not create duplicate purchase orders.
+
+* Purchase-order creation must not itself imply supplier acceptance.
+
+* Supplier communication must be a separate recorded action.
+
+* Sending a purchase order to a supplier must use the approved purchase-order version and must not silently alter approved terms.
+
+* Supplier submission attempts must have durable identities and retry protection.
+
+* Supplier responses must be recorded separately as accepted, rejected, partially accepted or awaiting response.
+
+* Supplier acceptance must preserve the supplier's response evidence and timestamp.
+
+* Supplier acceptance of different quantities, costs or terms from those approved must require Business Owner review and renewed approval before the revised commitment is accepted.
+
+* A supplier's silence or failure to respond must not be interpreted as acceptance.
+
+* No automated supplier commitment, purchase-order dispatch or payment is authorised by replenishment recommendation generation.
+
+### F. Changes, cancellation and exception handling
+
+* Changes to an approved but unsent purchase order require renewed approval before submission.
+
+* Changes to a purchase order already sent to a supplier must preserve the original version and supplier communication history.
+
+* Cancellation requests must be recorded separately from supplier-confirmed cancellation.
+
+* A supplier's cancellation or amendment response must be retained as evidence.
+
+* A purchase order must not be marked cancelled merely because an internal cancellation request was created.
+
+* Partial supplier acceptance must preserve accepted and outstanding quantities separately.
+
+* Exceptions involving over-delivery, price differences, unavailable products or delivery delays must be escalated for human decision.
+
+* Failed or retried operations must not create duplicate purchase orders, supplier messages or approvals.
+
+* All material actions must retain actor, timestamp, reason, previous state, new state and supporting evidence.
+
+### G. Reconciliation and audit
+
+* Replenishment recommendations must be reconcilable against the stock ledger, balance projections, active reservations, warehouse transfers and outstanding purchase orders.
+
+* Purchase-order quantities must reconcile against subsequent goods receipts under the already approved DB-018 receipt lifecycle.
+
+* Supplier acceptance and goods receipt must remain separate business events.
+
+* Discrepancies must create durable records and require investigation.
+
+* Reconciliation must not silently change purchase orders, stock balances or supplier commitments.
+
+* Historical recommendations, approvals, purchase orders, supplier communications and receipts must remain traceable.
+
+### H. Technical boundaries
+
+* Recommendation calculation, approval, purchase-order creation and supplier communication must be separate operations with explicit state transitions.
+
+* All operations must support durable identities and idempotency under retries and concurrent processing.
+
+* Concurrent approvals and purchase-order creation must not result in duplicate supplier commitments.
+
+* Calculation precision and quantity representation must be compatible with the verified product units and approved currency-handling rules.
+
+* The physical schema, database constraints, indexes, transaction isolation, locking, scheduling, API contracts and supplier integration design remain subject to verification against the actual database engine, existing schema and supplier capabilities.
+
+* Supplier integration must not be assumed available or operational until the supplier's supported communication method and credentials are verified.
+
+### Approval boundary
+
+This decision defines technical behaviour only.
+
+It does not authorise:
+
+* Automatic purchase-order creation or supplier commitments.
+
+* Automatic supplier acceptance.
+
+* Automatic payments.
+
+* Supplier API integration.
+
+* Database migrations or application implementation.
+
+* Test execution or claims of passing tests.
+
+The existing Nepal legal, accounting, supplier-verification and import-related dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
