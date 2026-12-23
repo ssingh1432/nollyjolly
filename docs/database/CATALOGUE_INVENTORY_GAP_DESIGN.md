@@ -807,3 +807,45 @@ This decision does not approve actual target or minimum profit-margin percentage
 This is a documentation-level technical decision only. It does not approve a particular database column type, calculation library, table layout, migration, API implementation or test execution. No implementation or tests are claimed to have been completed.
 
 This decision does not authorise implementation, migration or test execution. It does not close DB-016 accounting dependencies or professional-advice gates. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 8 — campaign behaviour after catalogue changes — 23 December 2026
+
+The Business Owner approved the following exact technical specification for campaign behaviour when products, variants or category assignments change after a campaign is configured or activated:
+
+### 1. Stable target identity
+1. Campaign targets remain linked to stable product, variant and category IDs, not names or display labels.
+2. Renaming a product, variant or category does not change campaign targeting.
+3. Changes to descriptions, images or other non-eligibility information do not independently require campaign reapproval.
+4. A change to a product's selling price does not change its target eligibility; the applicable percentage discount is recalculated against the current undiscounted selling price.
+
+### 2. Changes affecting campaign eligibility
+1. Changes to product-category assignments, variant-to-product relationships or other catalogue relationships that affect campaign eligibility must be identified.
+2. The system must identify all affected campaigns, including campaigns where the changed product or category is included or excluded.
+3. A category reassignment must not silently add a product to, or remove a product from, an active category-targeted campaign.
+4. Changes that could alter campaign eligibility must require Business Owner review and approval before taking effect.
+5. Where a change affects multiple campaigns, all affected campaigns must be identified and reviewed.
+
+### 3. Active campaign protection
+1. An affected active campaign must not continue applying promotions under an unreviewed change to its eligibility scope.
+2. The affected campaign must be placed into a review-required or suspended state until the Business Owner approves the revised eligibility configuration.
+3. No affected promotion may be applied during that period.
+4. Approval must identify the affected campaign, the catalogue change, the resulting eligibility scope and the effective time.
+5. Unaffected campaigns must continue operating normally.
+
+### 4. Deletion and archival
+1. Product, variant or category records referenced by campaign targets must not be hard-deleted while those references exist, consistent with Technical Decision 4.
+2. Archiving or withdrawing a catalogue item must not delete campaign target records or historical promotion evidence.
+3. If an item becomes unavailable for sale, it must not receive a promotion through checkout while unavailable.
+4. Any change that affects campaign eligibility must follow the review and approval requirements above.
+
+### 5. Historical orders and audit evidence
+1. Existing orders must retain the exact campaign configuration and eligibility evidence captured at purchase time.
+2. Later catalogue changes, campaign suspension or campaign reapproval must never recalculate historical orders.
+3. Record the actor, catalogue change, affected campaigns, previous and resulting assignments, Business Owner approval and effective timestamp.
+4. Preserve the previous campaign configuration and its audit history.
+
+### 6. Implementation boundary
+This decision defines required behaviour only. It does not approve database state values, transaction design, event handling, API implementation, migrations or tests. Those remain subject to separate technical specification.
+
+This is documentation-only approval. No implementation, migration or test execution is authorised or claimed complete. PR #132 remains open and unmerged; this approval is not merge authorisation.
