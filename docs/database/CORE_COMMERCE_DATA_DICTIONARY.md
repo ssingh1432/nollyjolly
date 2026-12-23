@@ -109,6 +109,8 @@
 | created_at | timestamptz | NN DEFAULT now() |  |
 | updated_at | timestamptz | NN DEFAULT now() |  |
 
+**DB-011 design note (not a schema approval):** category hierarchy depth is owner-configurable, but no numeric bound or configuration-storage design is approved. Any future hierarchy-limit reduction must not silently reparent, delete or orphan existing categories; an explicit restructuring decision is required first. Category URL/SEO and redirect policy remains open. The current columns above do not represent or settle those settings.
+
 ### category_translations
 | Column | Type | Nullability/default | Rule |
 |---|---|---|---|
