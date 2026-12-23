@@ -260,6 +260,7 @@ These are additional planned acceptance cases, not executed tests or approved po
 | NJ-PRI-016-05 | DB-016 | Read an existing order after a price change; return the purchased price and recorded calculation inputs rather than recalculating from current rules. | Order snapshot, price history and API response; blocked pending approved snapshot fields |
 | NJ-PRI-017-04 | DB-017 | After a campaign expires or changes, return the original applied-rule and exception snapshot on the historical order. | Order and promotion history; blocked pending approved promotion and exception policy |
 | NJ-INV-018-08 | DB-018 | Reconcile accepted receipt quantities to the stock movement and API response; retries do not create a second movement. | Receipt, movement ledger and response; blocked pending approved receipt transition and stock projection |
+| NJ-INV-018-09 | DB-018 | Keep a receipt in_progress while any received units remain unclassified; block transition to inspected until accepted + damaged + rejected equals received for every line. No unclassified or damaged/rejected quantity enters sellable stock. | Per-line quantity reconciliation, blocked transition and stock ledger; planned only. |
 
 The cases do not establish implementation, provider, accounting or legal compliance. No case is passed; all unresolved prerequisites and owner decisions remain open.
 
