@@ -105,12 +105,14 @@ Choice values store `option_key`, not translated text.
 
 - Gap: test NJ-BIZ-005-03 expects a threshold per SKU and location; none is stored.
 - Design: proposed table `stock_thresholds` (variant_id, warehouse_id, low_stock_quantity >= 0, updated_by, updated_at), PK variant/warehouse. A variant is low when available (on_hand − reserved − damaged) is at or below the threshold, and out of stock at zero. No row means no low-stock alert. One alert per crossing, not per movement.
+- Alert lifecycle requirement: the alert mechanism must distinguish a new downward crossing from repeated processing of the same balance/movement and must re-arm only after available stock rises above the threshold. The threshold row alone does not record alert/crossing history; the durable event/deduplication representation and retention are not yet reconciled or approved. Threshold changes while already below the threshold also need an explicit trigger policy; do not assume they generate an alert.
 - API: `PUT /api/admin/inventory/thresholds` (inventory.threshold.manage). Actual numbers are chosen later.
 
 ## 9. Goods receipts, reconciliation and replenishment (DB-018)
 
 - Gap: no receipt API; the receipt state has no CHECK constraint.
 - Design: `goods_receipts.receipt_state` gets a CHECK for in_progress/inspected/partially_accepted/accepted/disputed/closed, with transitions as in COMMERCE_WORKFLOWS §14.7. Only accepted units create sellable stock, once, by idempotency key.
+- Receipt quantity rules: while a receipt is being recorded, accepted + damaged + rejected may be less than received because inspection is incomplete; it must equal received before the receipt enters `inspected` or any accepted/partially_accepted terminal disposition. Cumulative received quantity across all receipts for a PO line must not exceed the approved ordered quantity unless a separately authorised, evidenced over-delivery exception exists. Only accepted quantities post once to sellable stock; damaged and rejected quantities never do. Corrections after closure use a separate audited adjustment/claim, not an edit to the closed receipt.
 
 | Route | Permission key (proposed) | Purpose |
 |---|---|---|
