@@ -2564,3 +2564,60 @@ This decision defines technical behaviour only. It does not authorise a particul
 Existing Nepal legal, accounting, supplier-verification, import/title/customs and independent-assurance dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
 
 No implementation, migration, integration, retention automation, test execution or assurance is authorised or claimed. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+## DB-018 remaining-items closure review and superseding status clarification — 23 December 2026
+
+The Business Owner approved this closure classification on 23 December 2026. DB-018 owner-policy reconciliation is complete for the six approved policy/technical decisions TD1–TD6. This is not a declaration that DB-018 physical technical design, implementation, testing, professional advice or independent assurance is complete.
+
+### 1. Owner-policy disposition
+
+The following subjects are resolved at owner-policy level: (a) append-only stock ledger, balance projection and stocktake reconciliation; (b) low-stock alert crossing, event identity, deduplication and re-arm policy; (c) goods receipt lifecycle, quantity classification and accepted-only idempotent stock posting; (d) reservations, consumption, expiry and warehouse transfers; (e) replenishment recommendations, explicit purchase-order approval and supplier communication; and (f) supplier/import evidence identity, provenance, integrity, versioning, business traceability, retention controls, retrieval and audit behaviour.
+
+No additional owner-policy decision is currently identified as necessary to define the approved DB-018 behaviour. These decisions do not approve a physical schema, storage provider, application implementation, integration, test execution or production deployment.
+
+### 2. Remaining technical specifications and classifications
+
+The following items remain open or blocked and must not be represented as implemented or verified:
+
+- DB18-T01 — verify the actual database engine, existing schema, primary-key types and compatibility. **Blocked — source verification.**
+- DB18-T02 — specify durable movement identity, source references, constraints and indexes. **Open — technical design.**
+- DB18-T03 — specify balance rebuild and ledger reconciliation algorithm. **Open — technical design.**
+- DB18-T04 — specify stocktake cut-off, concurrent movements and recount handling. **Open — technical design.**
+- DB18-T05 — specify discrepancy workflow, adjustment evidence, transaction boundaries and idempotency. **Open — technical design.**
+- DB18-T06 — specify reservation concurrency, expiry scheduling and overselling prevention. **Open — technical design.**
+- DB18-T07 — specify transfer dispatch, in-transit state and partial receipt mechanics. **Open — technical design.**
+- DB18-T08 — specify alert event persistence, threshold versions, re-arm state, delivery retries and concurrency. **Open — technical design.**
+- DB18-T09 — specify receipt-state enforcement and atomic accepted-stock posting. **Open — technical design.**
+- DB18-T10 — specify replenishment calculation execution, stale recommendation handling and scheduling. **Open — technical design.**
+- DB18-T11 — specify purchase-order creation, supplier communication and response reconciliation. **Open — technical design.**
+- DB18-T12 — specify evidence metadata, original-file storage, integrity checking, versioning and retrieval contracts. **Open — technical design.**
+- DB18-T13 — determine approved retention, legal holds, disposal and backup/restore requirements. **Blocked — professional and infrastructure decisions.**
+- DB18-T14 — complete API request/response contracts and error handling across DB-018. **Open — technical design.**
+- DB18-T15 — determine transaction isolation, locking, retries and concurrency strategy against the actual database. **Blocked — actual database verification.**
+
+The classifications above are tracking dispositions only. They do not authorise implementation or imply that a proposed design has been technically validated.
+
+### 3. External and independent dependencies
+
+- F-12 remains open. Required permission bundles, grants, scopes, thresholds, delegation and audit evidence must be completed, followed by independent qualified security/access-control review. No RLS/security review is claimed.
+- F-20 remains open. Complete requirement-to-document-to-test reconciliation and supporting verification evidence are still required.
+- LTI-001 and LTI-004 remain open pending the required written Nepal legal/accounting advice.
+- LTI-005 remains open pending supplier/freight-chain verification and qualified Nepal advice on importer-of-record, title, customs and applicable permits.
+- Accounting treatment remains open pending accountant advice on invoices, tax, landed costs and accounting treatment.
+- Evidence retention remains open pending approved category-specific retention and disposal rules informed by qualified advice.
+- Storage/access assurance remains open pending verified architecture and independent qualified review.
+- COD remains deferred pending the required written Nepal legal and accounting advice. No COD workflow or integration is authorised.
+
+### 4. Test and implementation status
+
+The canonical traceability register's 130 distinct test-row definitions remain planned or blocked; none is recorded as executed or passed. The original NJ-BIZ-005-03 case must remain alongside DB-018-specific cases. DB-018 coverage does not establish complete BIZ-005 or BIZ-004 verification. A receipt, purchase order or landed-cost record does not establish supplier/import compliance.
+
+No implementation, migration, schema change, supplier or government integration, retention automation, security review, test execution, independent assurance or professional-gate closure is claimed or authorised by this closure review.
+
+### 5. Superseding status clarification and historical wording
+
+Earlier status paragraphs that describe DB-018 alert behaviour, stock reconciliation, receipt handling, replenishment or supplier evidence as awaiting owner-policy decisions are historical snapshots. They must be retained as historical wording, but are superseded for current status by this approved review and the six approved DB-018 decisions. Their references to unresolved physical technical specifications, professional dependencies, independent review, implementation and testing remain applicable wherever those matters are listed above.
+
+Accordingly, DB-018 is **owner-policy reconciliation complete**, while technical specifications, source verification, external/professional dependencies, independent assurance, implementation and testing remain open or blocked as classified. Do not describe DB-018 as fully closed, production-ready, implemented or tested.
+
+F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open. PR #132 remains open and unmerged. This approval is not merge authorisation. No existing historical wording or files are removed by this clarification.
