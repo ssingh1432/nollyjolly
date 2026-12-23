@@ -60,9 +60,9 @@ The original rows above are the findings at discovery, not a claim that each fix
 | Original A row | Amendment / contract | Planned test | Remaining disposition |
 |---|---|---|---|
 | DB-010 | Amendment §1; size-chart routes and version fields | NJ-CAT-010-01 | Design documented; verify against original requirements and exact relationships before verification. |
-| DB-011 | Amendment §2; category change preview | NJ-CAT-011-01 | Design documented; maximum depth remains an owner setting to classify. |
-| DB-012 | Amendment §3; date and translation tables | NJ-CAT-012-01 | Design documented; verify field-level representation and original requirement. |
-| DB-013 | Amendment §4; attribute impact and version workflow | NJ-CAT-013-01 | Design documented; verify full source and approval history mapping. |
+| DB-011 | Amendment §2; category change preview | NJ-CAT-011-01 | Owner approved configurable category depth and explicit inheritance; numeric bounds and URL/SEO policy remain open. |
+| DB-012 | Amendment §3; date and translation tables | NJ-CAT-012-01 | Explicit inheritance approved; conditional rules, units, filter normalisation, shared-group representation and product/variant applicability remain open. |
+| DB-013 | Amendment §4; attribute impact and version workflow | NJ-CAT-013-01 | Versioned attribute history approved; conversion plans, invalid-value handling, activation evidence and historical snapshot details remain open. |
 | DB-016 | Amendment §6; price proposal and approval | NJ-PRI-016-01 | Formula documented; cost allocation, rounding and accountant advice remain open. |
 | DB-017 | Amendment §7; promotion targets and sequential discounts | NJ-PRI-017-01 | Launch stacking documented; margin settings, rounding and exception details remain open. |
 | DB-018 (threshold) | Amendment §8; variant/warehouse threshold | NJ-INV-018-01 | Rule documented; actual values are later owner settings; verify original test mapping. |
