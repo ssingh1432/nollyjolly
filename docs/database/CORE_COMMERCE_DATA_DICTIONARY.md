@@ -1342,3 +1342,68 @@ The Business Owner approved the exact consolidated DB-011 policy now recorded in
 Controlling policy: product URLs use `/products/product-name-ID`; the unique product ID is permanent and independent of product name/category; old product-name URLs permanently redirect to the current canonical URL; category depth is at most three levels including the top-level category; sharing uses the native device/browser share menu with Copy link always available; public product viewing requires no login; unavailable products retain their URL, disable ordering and show the approved pop-up plus persistent status wording; and up to eight in-stock alternatives are ranked by category relevance, then product type or brand relevance, then closest price. If no suitable alternatives exist, link to the main shop page.
 
 Still-open technical specification only: slug normalization/ID representation, redirect status and canonical/chain mechanics, discontinued/fault-withdrawn record retention, API availability-state mapping, multiple-category matching, exact price tolerance and tie-breaking. Do not describe the newly approved policy points as unresolved owner decisions. Tests remain planned/unexecuted. This note does not authorise implementation, migration, professional-gate closure, independent assurance or merge of PR #132.
+
+
+## DB-010 owner-approved size-chart and purchase-time snapshot policy — 23 December 2026
+
+The Business Owner explicitly approved the exact consolidated DB-010 policy below. This entry controls over earlier descriptions that left the approved behaviour unresolved. It is a documentation policy; it does not authorise implementation, migration or test execution.
+
+### 1. Product-specific size-chart overrides
+
+1. A product may use the standard size chart assigned to its category or an explicitly assigned product-specific override.
+2. When a valid product-specific override exists, it takes precedence over the category standard for that product only.
+3. If no product-specific override exists, the applicable category standard is used.
+4. A product-specific override must not silently change the chart used by other products in the same category.
+5. The administration interface must clearly identify the active chart assignment.
+
+### 2. Published chart versions
+
+1. Every published size chart must have a unique version within its applicable template and scope.
+2. A published version is immutable.
+3. Corrections or changes must create a new version. An existing published version must never be overwritten.
+4. Existing orders must continue to refer to the chart version captured when the order was placed.
+5. Publishing a new version must not silently change the historical chart attached to an existing order.
+
+### 3. Purchase-time snapshot
+
+When an order is placed, the system must save a self-contained snapshot of the exact size chart applicable to each ordered product. The snapshot must preserve:
+
+- Chart identity and version.
+- Applicable product or category assignment.
+- Size labels and displayed order.
+- Measurement names and displayed values.
+- Measurement units and displayed precision.
+- Instructions, notes and fit guidance shown with the chart.
+- Language or translated labels displayed to the customer.
+- Whether a chart was applicable.
+
+The snapshot is stored with the order item and remains independently interpretable even if the original chart is later changed, unpublished or removed from public use.
+
+### 4. No applicable chart
+
+1. The order item records an explicit no-applicable-chart state.
+2. Do not create an empty or misleading snapshot.
+3. Do not substitute an unrelated category or product chart.
+4. The absence of an applicable chart must be distinguishable from missing or failed snapshot data.
+
+### 5. Checkout and publication concurrency
+
+1. The chart displayed during checkout must be identified by its published version.
+2. At final order placement, verify that the applicable chart assignment and published version have not changed since the customer reviewed them.
+3. If either has changed, refresh the chart and require the customer to review the updated information before placing the order.
+4. The selected chart version and complete snapshot must be saved consistently with order placement.
+5. A failed snapshot operation must not result in an order being recorded with an incomplete or silently substituted chart.
+
+### 6. Snapshot retention
+
+1. Retain the purchase-time snapshot at least as long as the corresponding order record is retained under the approved order-retention policy.
+2. Removing or retiring the original chart must not remove the snapshot from an existing order.
+3. Longer retention, deletion exceptions or legal holds must follow approved retention and legal requirements.
+4. The exact retention schedule remains subject to applicable professional and legal advice.
+
+### 7. Implementation and verification boundary
+
+This policy defines required behaviour, not a specific database storage format, JSON payload structure, transaction implementation or migration. Implementation must demonstrate correct override precedence, immutable versions, complete interpretable snapshots, explicit chart absence, safe concurrent-change handling and retention consistent with the approved order-retention policy. Tests are planned and must be executed before implementation readiness is claimed.
+
+Remaining technical specification and evidence work includes the concrete snapshot representation and serialization, precision/unit encoding, transaction/concurrency implementation and approved order-retention schedule. These are not grounds to weaken the approved customer/order-history behaviour. No tests are represented as executed or passed. No professional advice or independent assurance is claimed.
+
