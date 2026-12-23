@@ -1324,3 +1324,12 @@ If the marketplace-seller facility is legally authorised and explicitly activate
 - Before implementation, obtain Nepal legal/tax/accounting advice and written payment-provider/bank approval; complete government registration/listing/authorisation, marketplace-seller contracts, customer disclosures, privacy terms, product/logistics/consumer obligations, financial controls and end-to-end test specifications. Contracts must not remove NollyJolly's statutory duties or customers' rights.
 
 The future operating model may be legally classified as a marketplace or intermediary. Do not represent the future model as legally exempt based on branding. No activation or implementation is authorised by this design note.
+
+## Reconciliation precedence note — DB-011 and DB-017 (23 December 2026)
+
+This note clarifies the status of earlier dictionary wording without deleting historical material:
+
+- **DB-011:** The earlier statement above that category URL/SEO and redirect policy remains open is superseded at policy level by the later owner decision recorded in DECISIONS.md and the catalogue design/API contract. Permanent category redirects are approved. Route/slug format, redirect status and chain handling, numeric hierarchy-depth bounds/count convention, and exact storage/validation details remain technical specification work. The product URL remains permanent and category-independent.
+- **DB-017:** stacking_policy is a field whose existence is approved only. Its stored default and combination semantics are not approved. The draft dictionary's CHECK stackable/exclusive wording is a candidate representation, not authority to combine campaigns or choose a default. Campaign order/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open. No campaign combination may be silently activated on the basis of this field.
+
+This is a documentation precedence clarification only; it does not approve schema, defaults, migrations or implementation.
