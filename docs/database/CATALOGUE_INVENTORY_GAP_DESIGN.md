@@ -21,7 +21,9 @@ Common API rules (API_CONTRACTS §2) apply to every route below: server-side per
 - Gap: what happens when a primary category changes is not defined.
 - Design: every product has exactly one primary category; additional categories never change defaults. Cycles are rejected. Changing the primary category returns a preview of missing or incompatible attributes and the size chart affected. Nothing is deleted silently. A published product cannot keep missing required attributes.
 - API: `PATCH /api/admin/categories/{id}` (catalog.category.manage); the primary category changes through `PATCH /api/admin/products/{id}` with the preview confirmed.
-- Open: maximum category depth.
+- Owner-approved documentation rule: category hierarchy depth is configurable by the Business Owner rather than hard-coded as a fixed universal limit. The permitted setting, validation bounds, cycle prevention and safe handling of existing category trees must be specified before implementation; no numeric maximum is approved by this decision.
+- Attribute inheritance: explicit rules only. Parent-child relationships do not silently inherit attribute definitions, required flags, values or defaults. Any reusable/shared attribute grouping must have explicit applicability and membership; this decision does not approve a particular storage model.
+- Attribute history: definitions are versioned. Impactful changes must preserve prior definition versions and the historical values/meaning needed to interpret existing products and variants. A version counter alone is insufficient; conversion, invalid-value handling, activation and snapshot details remain subject to the existing change-control review.
 
 ## 3. Attribute types and translations (DB-012)
 
