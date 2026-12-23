@@ -867,7 +867,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | quantity_accepted | integer | NN DEFAULT 0 | >= 0 |
 | quantity_damaged | integer | NN DEFAULT 0 | >= 0 |
 | quantity_rejected | integer | NN DEFAULT 0 | >= 0 |
-| inspection_notes | text | nullable | accepted+damaged+rejected <= received |
+| inspection_notes | text | nullable | During in_progress, accepted+damaged+rejected <= received; must equal received before inspected/accepted disposition. Cumulative receipts per PO line cannot exceed ordered quantity without separately approved over-delivery exception. |
 
 ### landed_cost_batches
 | Column | Type | Nullability/default | Rule |
