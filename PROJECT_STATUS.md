@@ -19,7 +19,7 @@ This file is the single current status summary. Detailed requirements, approved 
 
 - Current Requirements Traceability Matrix: 41 requirement rows.
 - Requirement-to-test index: 41 matching requirement mappings.
-- Planned test catalogue: 85 unique test IDs, including the nine catalogue and inventory cases added in PR #132; all remain planned, not executed.
+- Planned test catalogue: 124 unique test IDs, including 48 additional catalogue and inventory acceptance cases introduced by PR #132 relative to `main`; all remain planned, not executed.
 - Mapping parity does not establish complete acceptance criteria, implementation, execution, pass status or accepted evidence.
 - No application exists and no tests have been executed.
 
