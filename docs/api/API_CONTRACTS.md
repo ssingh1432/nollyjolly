@@ -183,6 +183,8 @@ Keys below are denied until assigned (F-12). Common rules in §2 apply, with ver
 | POST /api/admin/promotions/{id}/approve | pricing.promotion.approve; Business Owner | Approve |
 | PUT /api/admin/inventory/thresholds | inventory.threshold.manage | Low-stock levels |
 
+For DB-016 price proposals, category-level target/minimum margin settings are defaults and an explicit product-level setting overrides the category value for that product. The proposal contract must retain the applied rule reference and effective period. No global fallback or numeric margin is implied; unresolved or conflicting rules require clarification rather than silent selection. Cost allocation, suggested-price rounding and accountant validation remain open.
+
 ## 10. Webhook and idempotency contract
 
 Each webhook:
