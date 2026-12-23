@@ -356,3 +356,19 @@ The owner approval above applies to the size-chart override design and the exist
 ## Owner decisions — DB-011–013 (23 December 2026)
 
 The owner approved configurable category hierarchy depth, explicit (non-implicit) attribute inheritance, and versioned attribute-definition history. Implications and limits are recorded in [DECISIONS.md](../../DECISIONS.md). These decisions do not set a numeric depth bound, approve a shared-group schema, settle conditional-rule/unit/filter representation, approve conversion of existing values, or authorise implementation. Corresponding acceptance cases NJ-CAT-011-04, NJ-CAT-012-07 and NJ-CAT-013-04 are planned only and have not been executed.
+
+
+## Owner decision — DB-011 product URLs, sharing and availability (23 December 2026)
+
+The following customer-facing requirements are owner-approved and supersede the earlier statement in §2 that all category URL/SEO/redirect policy remains open. They do not settle the numeric hierarchy-depth configuration details.
+
+- **Permanent product URL:** every product has one permanent public URL independent of category. Changing its primary or additional category does not change that product URL.
+- **Share and copy:** every listed product exposes a Share action using the device/browser native share menu and an always-available Copy link action. The native menu offers only destinations supported by the customer's device/browser. If a desired app is absent, the customer can paste the copied link into it; no universal app availability is promised.
+- **Public access:** opening a shared product URL displays that exact product without requiring login. This public read does not expose private, staff, supplier or customer data.
+- **Unavailable product persistence:** the same product URL continues to resolve when the item is temporarily out of stock, discontinued/no longer sold, or withdrawn/unavailable because of a fault. The page displays a clear status in a pop-up and as a persistent visible page status after the pop-up is dismissed. Ordering is disabled in every unavailable state.
+- **State presentation:** in-stock items display the normal product page ready to order; temporarily out-of-stock items display “Out of stock”; discontinued items display “This product is no longer available”; fault-withdrawn items display “Unavailable”. The unavailable states offer similar/related in-stock products.
+- **Similar products:** the approved baseline is same-category, in-stock products at a close price. If no suitable in-stock alternatives exist, direct the customer to the main shop page. The price tolerance and ranking/tie-break rule remain to be specified; do not invent a numeric range.
+- **Age-independent availability:** listing age does not determine availability. An old product link opens normally when the product remains in stock and otherwise follows its current availability state.
+- **Category redirects:** when a category page URL changes, its old URL permanently redirects to the new URL. This category redirect rule is separate from product URLs, which remain category-independent.
+
+The owner supplied both the detailed state table and the concise summary; this section consolidates them without dropping requirements. Before implementation, coordinate the route/slug representation, permanent redirect status and chain/canonical handling, multiple-category matching, similar-product price tolerance and ranking, withdrawn/discontinued record retention, API response states and acceptance cases. These are specification details, not grounds to weaken the approved customer behaviour. No implementation, migration or permission change is authorised by this decision.
