@@ -724,3 +724,48 @@ The Business Owner approved the following exact technical specification for camp
 This decision defines required behaviour only. It does not approve database state values, transaction design, event handling, API implementation, migrations or tests. Those remain subject to separate technical specification.
 
 This is documentation-only approval. No implementation, migration or test execution is authorised or claimed complete. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 9 — API validation and checkout error behaviour — 23 December 2026
+
+The Business Owner approved the following technical specification for administrative campaign validation, API errors and checkout behaviour:
+
+### 1. Administrative campaign validation
+1. Validate campaign configuration server-side whenever a campaign is created, edited, submitted for approval or activated.
+2. Validate that `stacking_policy` is exactly `exclusive`; `priority` is an explicitly assigned positive integer within the approved range; and at least one valid inclusion target exists.
+3. Validate every product, variant and category target against its declared target type and actual referenced record. Reject duplicate targets and missing, deleted, mismatched or otherwise invalid references.
+4. Validate campaign configuration and eligibility rules, and require the applicable Business Owner approval before activation. A campaign with incomplete or invalid configuration cannot be approved or activated.
+5. Do not silently correct invalid values, assign defaults, select fallback targets or resolve priority conflicts automatically. Return actionable field-level validation details.
+
+### 2. Administrative API errors
+1. Use the existing API error envelope: `code`, `message`, `request_id`, optional `field_errors` and `retryable`.
+2. Preserve the established status conventions: 400 for malformed requests or invalid transitions; 403 for insufficient permission; 404 for an absent resource; 409 for stale versions or concurrent conflicts; 422 for business-rule validation failures; 429 for rate limiting; and 500 for unexpected server errors.
+3. Invalid priority, tied highest priority, missing inclusion, invalid or mismatched target references, unsupported stacking values and other campaign-rule violations must never be silently accepted.
+
+### 3. Checkout validation and promotion selection
+1. Revalidate campaign eligibility and configuration independently when producing a checkout quote; do not rely only on earlier administrative validation or a previously cached eligibility result.
+2. Apply the approved target matching, exclusion, priority and exclusive-promotion rules.
+3. If a campaign is invalid, an eligible highest-priority tie exists, a target is invalid, or an eligibility-affecting catalogue change remains unresolved, do not apply that promotion. Do not automatically select a fallback campaign.
+4. Calculate the undiscounted order amount independently and preserve the valid undiscounted checkout outcome.
+5. The customer may continue without the unavailable promotion only after the refreshed quote clearly displays the resulting payable amount and the customer explicitly accepts it. Never place an order using a stale quote or an undisclosed price increase.
+
+### 4. Checkout failure and retry behaviour
+1. If price, campaign configuration, eligibility or inventory changes make a quote stale, reject order placement and require a refreshed quote.
+2. Use 409 for a stale quote/version and 422 for a current business-rule validation failure, consistent with the existing API conventions.
+3. If required promotion evidence cannot be recorded, do not place an order with an incomplete promotion record, consistent with Technical Decision 6.
+4. Do not expose internal errors, database details or sensitive implementation information to customers.
+5. Set retryability accurately. A retry must not create duplicate orders, duplicate reservations or duplicate financial effects.
+
+### 5. Customer-facing messages
+Use clear messages that do not disclose internal implementation details. The approved message wording is:
+- “This promotion is currently unavailable. Please review your updated order total.”
+- “The price of an item in your cart has changed. Please review your updated order total.”
+- “Your checkout session has expired. Please review your order again.”
+- “We couldn't complete your order. Please try again.”
+The refreshed checkout must show the actual payable amount before the customer confirms the order.
+
+### 6. Audit evidence
+Preserve sufficient evidence to reconstruct and audit the validation and checkout outcome, including campaign ID and configuration version; validation result and reason; affected product, variant and category references; selected campaign and priority where applicable; quote ID and version; discount and calculation evidence; final amount and currency; and request/correlation ID and timestamp. Historical order evidence remains immutable under Technical Decision 6.
+
+### 7. Implementation boundary
+This decision specifies required behaviour and API error conventions only. It does not approve a final JSON schema, new database objects or constraints, transaction/locking implementation, routes, migrations, application code or tests. No implementation or tests are authorised or claimed complete or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
