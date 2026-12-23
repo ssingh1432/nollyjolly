@@ -719,3 +719,18 @@ The following dependencies and implementation/verification work remain open and 
 - **Margin guardrails:** actual target/minimum margin values, cost composition and accounting treatment belong to the still-open DB-016 work. DB-017 does not create numeric values or an exception path.
 
 No implementation, migration, database trigger, application code, test execution/pass, independent assurance or professional-gate closure is claimed or authorised by these documentation approvals. F-12, F-20 and the applicable legal/independent assurance gates remain open. PR #132 remains open and unmerged; mergeability is not substantive readiness and no merge is authorised.
+
+
+## DB-018 owner-approved low-stock alert lifecycle policy — 23 December 2026
+
+The Business Owner explicitly approved the following exact low-stock alert lifecycle policy:
+
+1. Generate one low-stock alert when available stock changes from above the configured threshold to at or below it.
+2. Do not generate repeated alerts while available stock remains at or below that threshold.
+3. Re-arm alert generation only after available stock rises strictly above the threshold.
+4. A repeated request, retry or duplicate processing of the same stock movement must not generate another alert.
+5. Changing a threshold while available stock is already at or below the new threshold must not automatically generate an alert. A new downward crossing is required after recovery, unless the Business Owner separately approves a threshold-change alert.
+6. Each alert must preserve the variant, warehouse, threshold value/version, previous and resulting available stock, triggering stock movement and timestamp.
+7. Alert history must be durable and auditable. Acknowledging an alert must not itself re-arm it.
+
+This is an owner-approved behaviour policy, not a physical implementation specification. Durable event identity, deduplication/idempotency mechanics, threshold-version representation, reset/re-arm persistence and transaction/concurrency handling remain technical specification work. No database schema, migration, application code, alert delivery integration or tests are authorised or claimed complete or passed by this approval. Existing DB-018 stock-availability, receipt, ledger, discrepancy and replenishment requirements remain in force; unresolved DB-018 decisions and implementation dependencies remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
