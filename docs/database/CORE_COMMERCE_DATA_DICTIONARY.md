@@ -745,7 +745,7 @@ These tables support the approved launch operating model. Where a provider/legal
 | discount_type | text | NN | fixed/percentage/bundle/shipping |
 | discount_value | numeric(18,4) | NN | Non-negative; capped by rule |
 | budget_cap | numeric(18,4) | nullable |  |
-| stacking_policy | text | NN DEFAULT 'stackable' | CHECK stackable/exclusive; launch discounts are percentage and may combine |
+| stacking_policy | text | NN | CHECK stackable/exclusive; default remains undecided pending owner approval of promotion and margin rules; combining promotions is not authorised by this field alone |
 | approval_reference | uuid | nullable | Required before activation |
 | created_by | uuid | NN | FK profiles.id |
 | created_at | timestamptz | NN DEFAULT now() |  |
