@@ -79,3 +79,12 @@ The DB-012/DB-013 cross-document review confirms a consistent behavioural baseli
 A consistency warning is recorded for DB-017: the owner approved the presence of a promotion stacking-policy field only. Earlier wording or examples about sequential discounts do not approve a default or campaign combination. Default, combination semantics, campaign order/tie-break, exclusions, intermediate rounding and below-floor exception authority remain open.
 
 No implementation, migration, test execution, permission grant, independent security review, professional advice or merge approval is claimed. PR #132 remains open and unmerged. The current traceability register contains 135 unique planned test-row IDs; none is executed or passed. GitHub mergeability remains a separate operational signal and was reported true at this checkpoint.
+
+
+## PR #132 operational checkpoint — 23 December 2026 (latest reconciliation commits)
+
+Latest observed PR head: `4e83e9bac23c7ca144c3b26b2da47a7552bf9b94`. The PR remains open and unmerged; 107 commits ahead of `main`, zero behind; 17 changed files; 917 additions and 31 deletions. No submitted PR reviews are recorded, and the combined commit-status response contains no status entries.
+
+GitHub currently reports `mergeable: false`. This is recorded only as the current operational mergeability signal. The response does not establish a merge conflict or identify a conflicting file; do not describe it as a conflict without separate direct evidence. Recheck the live PR state immediately before any merge attempt. This signal does not alter the four substantive merge prerequisites.
+
+The PR description still states that multiple percentage discounts may apply sequentially. That statement is inconsistent with the controlling owner decision: only the existence of the stacking-policy field was approved; default and combination semantics remain open. The PR description must be corrected before the description and branch documentation can be considered fully reconciled. No owner decision is inferred by this checkpoint.
