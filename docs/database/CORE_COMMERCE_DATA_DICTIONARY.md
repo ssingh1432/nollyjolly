@@ -1333,3 +1333,12 @@ This note clarifies the status of earlier dictionary wording without deleting hi
 - **DB-017:** stacking_policy is a field whose existence is approved only. Its stored default and combination semantics are not approved. The draft dictionary's CHECK stackable/exclusive wording is a candidate representation, not authority to combine campaigns or choose a default. Campaign order/tie-break, inclusion/exclusion precedence, intermediate rounding and below-floor exception authority remain open. No campaign combination may be silently activated on the basis of this field.
 
 This is a documentation precedence clarification only; it does not approve schema, defaults, migrations or implementation.
+
+
+## DB-011 final owner-policy approval and supersession — 23 December 2026
+
+The Business Owner approved the exact consolidated DB-011 policy now recorded in DECISIONS.md. This later decision supersedes earlier wording that category depth is configurable without a numeric maximum and earlier wording that product URL format, hierarchy bounds or alternative-ranking priority were still awaiting owner policy decisions.
+
+Controlling policy: product URLs use `/products/product-name-ID`; the unique product ID is permanent and independent of product name/category; old product-name URLs permanently redirect to the current canonical URL; category depth is at most three levels including the top-level category; sharing uses the native device/browser share menu with Copy link always available; public product viewing requires no login; unavailable products retain their URL, disable ordering and show the approved pop-up plus persistent status wording; and up to eight in-stock alternatives are ranked by category relevance, then product type or brand relevance, then closest price. If no suitable alternatives exist, link to the main shop page.
+
+Still-open technical specification only: slug normalization/ID representation, redirect status and canonical/chain mechanics, discontinued/fault-withdrawn record retention, API availability-state mapping, multiple-category matching, exact price tolerance and tie-breaking. Do not describe the newly approved policy points as unresolved owner decisions. Tests remain planned/unexecuted. This note does not authorise implementation, migration, professional-gate closure, independent assurance or merge of PR #132.
