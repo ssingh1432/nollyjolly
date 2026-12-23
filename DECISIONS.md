@@ -131,3 +131,69 @@ These are approved product/customer behaviour decisions, not a final route forma
 ## Supersession clarification — DB-017 promotion stacking (23 December 2026)
 
 The earlier 22 December catalogue/inventory summary and design-approval summary above that state multiple percentage discounts may apply and combine sequentially are retained as historical decision-record wording, but they are superseded by the later explicit owner clarification recorded in the catalogue design, API contract and PR #132 reconciliation. The controlling approval is limited to the existence of a promotion stacking-policy field. It does **not** approve campaign combination, sequential application, a default value, campaign ordering/tie-break, inclusion/exclusion precedence, intermediate rounding, or below-minimum-margin exception authority. No implementation or test may assume those behaviours until a further explicit owner decision is recorded here and in the affected canonical documents.
+
+
+## Owner-approved DB-011 product URL, category depth, sharing and unavailable-product policy — 23 December 2026
+
+The Business Owner explicitly approved the following consolidated policy. This entry supersedes the earlier DB-011 decision that category depth is configurable with no numeric maximum, and it resolves the policy-level questions about product URL format and alternative ranking. Earlier wording is retained as history; this later approval controls.
+
+### 1. Product URL and permanent identity
+
+1. Every product must have one permanent public URL in this format: `/products/product-name-ID`.
+2. `ID` is the product's permanent, unique identifier and must never change when its name or category changes.
+3. The product name portion is a readable URL slug and may change when the product name changes.
+4. Whenever the product name or slug changes, the previous URL must permanently redirect to the current canonical product URL.
+5. Redirects must preserve access to the same product and must not create unnecessary redirect chains.
+6. A shared product URL must open the exact product without requiring the visitor to log in.
+
+### 2. Category hierarchy
+
+1. The maximum category hierarchy depth is three levels.
+2. The top-level category counts as level one.
+3. No category may be created or assigned below level three.
+
+### 3. Product sharing
+
+1. Every listed product must provide a Share action.
+2. Share must invoke the device or browser's native sharing menu.
+3. Copy link must always be available as an alternative.
+4. The shared link must open the exact product page without requiring login.
+5. Customers may share through any application exposed by their device's native sharing menu. If their preferred application is unavailable, they can copy and paste the link.
+
+### 4. Unavailable products
+
+1. Product availability, not listing age, determines whether a product can be ordered.
+2. An older product URL must continue to work normally if the product remains in stock.
+3. If a product becomes unavailable, its original URL must remain usable.
+4. Ordering must be disabled for unavailable products.
+5. The customer must see a clear pop-up message and a persistent visible status on the product page after the pop-up is closed.
+
+Required customer-facing pop-up messages:
+
+| Product status | Pop-up wording |
+|---|---|
+| Temporarily out of stock | “Out of stock” |
+| No longer sold | “This product is no longer available” |
+| Removed because of a fault | “Unavailable” |
+
+### 5. Alternative products
+
+1. Show up to eight in-stock alternative products when the original product is unavailable.
+2. Rank alternatives using this priority: (a) category relevance; (b) product type or brand relevance; (c) closest price to the unavailable product.
+3. Only in-stock products may be shown as alternatives.
+4. If no suitable alternatives are available, show a link to the main shop page.
+5. The unavailable product's persistent status must remain visible after the pop-up is dismissed.
+
+### 6. Product-state behaviour
+
+- In-stock products remain normally viewable and orderable.
+- Temporarily out-of-stock products remain accessible through their original URL.
+- Discontinued products remain accessible through their original URL.
+- Products withdrawn because of a fault remain accessible through their original URL, but cannot be ordered.
+- Availability status must not be confused with the age of a product listing.
+
+### 7. Implementation and verification boundary
+
+This policy establishes the required product behaviour. It does not approve unspecified implementation details, including the exact permanent redirect status code and canonical URL handling; database retention requirements for discontinued or withdrawn products; API response mapping for product availability states; or exact price tolerance and tie-breaking rules for alternative-product ranking. These details must be specified and tested separately without contradicting this policy.
+
+This is an owner-approved documentation policy only. It does not authorise implementation, migration, test execution, closure of professional or independent assurance gates, or merging PR #132.
