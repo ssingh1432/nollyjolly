@@ -603,3 +603,21 @@ The Business Owner approved the following exact technical specification for camp
 10. Preserve target configuration and its typed reference in the order's promotion evidence, consistent with approved Technical Decision 3.
 
 The exact column data types must match the referenced primary keys. The design must be checked against the actual database engine and existing schema before implementation. This is documentation-level approval only; it does not authorise schema migration, triggers, application code or test execution and does not claim that these have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
+
+
+## DB-017 technical decision 5 — campaign priority range and validation — 23 December 2026
+
+The Business Owner approved the following exact technical specification for campaign priority values and validation:
+
+1. Store campaign `priority` as a signed 32-bit integer (`INTEGER`).
+2. Valid assigned priorities are positive integers from 1 to 2,147,483,647, inclusive.
+3. Do not assign an implicit default priority.
+4. Draft campaigns may have a `NULL` priority while being configured.
+5. A campaign cannot be approved or activated unless it has a valid assigned priority.
+6. Reject zero, negative values, decimals, values outside the supported range and non-integer inputs.
+7. Enforce the positive range at database level with a `CHECK` constraint for every non-null priority, and validate it in the API.
+8. Do not impose a uniqueness constraint on priority. Equal priorities are permitted as stored values, but if eligible campaigns tie at the highest priority, the approved conflict rule applies: flag the conflict and apply no promotion.
+9. Priority changes require Business Owner approval and an audit record. Historical order evidence retains the priority used at purchase time.
+10. API and database validation must not silently convert invalid values, assign defaults or choose an alternative priority.
+
+This settles the priority value and validation rules only. It does not settle migration details or the API error-response format, and it does not authorise implementation, migration or test execution. No validation or tests are claimed to have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
