@@ -211,7 +211,7 @@ Planned cases only; not executed. These supplement section 7 and do not approve 
 |---|---|---|---|
 | NJ-CAT-010-02 | DB-010 | Distinguish body and garment measurement subjects; preserve the selected chart version and measurements in the placed-order snapshot after a new version is published. | Chart and order snapshots; measurement field reconciliation |
 | NJ-CAT-011-02 | DB-011 | Change an additional category without changing the primary category, default chart or operational defaults. Preview primary changes without discarding values. | Before/after category assignments and preview |
-| NJ-CAT-011-03 | DB-011 | Exercise category hierarchy, inheritance and URL/SEO behaviour against the approved policy; reject invalid assignments. | Blocked pending hierarchy and inheritance policy |
+| NJ-CAT-011-03 | DB-011 | Exercise category hierarchy, explicit inheritance and URL/SEO behaviour against the approved policy; reject invalid assignments. | Explicit no-silent-inheritance rule approved; numeric depth bounds and URL/SEO policy remain blocked pending specification |
 | NJ-CAT-012-02 | DB-012 | Apply a conditional requirement and a controlled numeric unit; reject missing or invalid values when the condition applies. | Blocked pending conditional-rule representation and validation |
 | NJ-CAT-012-03 | DB-012 | Store a common attribute once at product level and a variant-defining value at variant level; reject mismatched definitions. | Product and variant records; approved linkage rules |
 | NJ-CAT-012-04 | DB-012 | Equivalent controlled values produce one filter option; customer display omits empty and internal fields and shows translated labels. | Normalisation and language fixtures; approved filtering rules |
@@ -257,3 +257,14 @@ These are additional planned acceptance cases, not executed tests or approved po
 | NJ-INV-018-08 | DB-018 | Reconcile accepted receipt quantities to the stock movement and API response; retries do not create a second movement. | Receipt, movement ledger and response; blocked pending approved receipt transition and stock projection |
 
 The cases do not establish implementation, provider, accounting or legal compliance. No case is passed; all unresolved prerequisites and owner decisions remain open.
+
+
+## Acceptance cases for owner-approved DB-011–013 decisions — planned, not executed
+
+| Test ID | Requirement | Planned acceptance case | Evidence required / status |
+|---|---|---|---|
+| NJ-CAT-011-04 | DB-011 | Configure the permitted category hierarchy depth; accept a hierarchy within the configured bound and reject a hierarchy beyond it without creating cycles or orphaning existing category assignments. | Configuration, boundary tests and before/after hierarchy evidence; numeric bounds and setting authority details remain to be specified; planned only. |
+| NJ-CAT-012-07 | DB-012 | Confirm that a child category does not silently inherit attribute definitions, required flags, values or defaults from its parent; explicitly assigned shared attributes apply only to their declared categories. | Category/attribute fixtures and explicit membership rules; shared-group storage and applicability design remain open; planned only. |
+| NJ-CAT-013-04 | DB-013 | Create a new attribute-definition version while preserving the prior definition and historical product/variant values; verify historical records remain interpretable after a later definition change. | Versioned definition and historical-value snapshots; conversion, invalid-value handling and activation evidence remain open; planned only. |
+
+These cases translate the owner's documentation decisions into planned verification. They do not approve a numeric depth limit, shared-group schema, conversion policy or implementation, and they have not been executed.
