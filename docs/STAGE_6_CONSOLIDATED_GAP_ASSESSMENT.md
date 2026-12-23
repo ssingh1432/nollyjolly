@@ -94,7 +94,7 @@ The following is a documentary crosswalk, not a change to the original classific
 | Original row | Documentary disposition | Remaining prerequisite |
 |---|---|---|
 | DB-010 A | Amendment §1 and order snapshot reconciliation; NJ-CAT-010-01–04 | Approve snapshot representation, retention, precision and concurrent placement behaviour. |
-| DB-011 A | Amendment §2; NJ-CAT-011-01–03 | Approve hierarchy depth, inheritance and URL policy. |
+| DB-011 A | Amendment §2; NJ-CAT-011-01–05 | Configurable depth and explicit no-silent-inheritance are owner-approved; numeric bounds, depth-count convention, safe limit reduction, URL/SEO and redirect policy remain open. |
 | DB-012 A | Amendment §3 and attribute reconciliation; NJ-CAT-012-01–06 | Approve conditional rules, units, filtering and product/variant applicability. |
 | DB-013 A | Amendment §4 and change-control reconciliation; NJ-CAT-013-01–03 | Approve conversion and activation rules and reconcile historical versions. |
 | DB-014 D | AI drafting deferred by owner decision | Separate future scope and approval; no launch implementation. |
@@ -133,3 +133,6 @@ The owner approved the approach of merging the documentation reconciliation whil
 ## Owner decision — DB-016 margin scope (23 December 2026)
 
 Both Business Owners approve configuring target and minimum profit margins at both category and product levels. Category-level settings are defaults; an explicitly configured product-level setting overrides the category default for that product. This decision does not approve any numeric percentage, global fallback, cost allocation method, rounding rule, or accounting treatment. Conflicting, missing or out-of-period rules must not be silently resolved by an invented default. Accountant advice remains required before the cost model is relied upon. This is a documentation decision only; no implementation, migration, or gate closure is authorised.
+
+
+DB-011 clarification: the owner-approved setting is configurable hierarchy depth, not a numeric maximum or URL structure. Proposed safe handling rejects a limit reduction that would strand deeper existing categories until an explicit restructuring plan is approved. No category is automatically reparented or deleted. URL/SEO and redirect behaviour remains a separate unresolved owner decision. These are documentation boundaries, not implementation approval.
