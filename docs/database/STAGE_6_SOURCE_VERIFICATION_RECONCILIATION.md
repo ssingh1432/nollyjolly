@@ -13,7 +13,7 @@ The first/current row for each unique decision was counted in `DB_DECISION_RELEA
 
 | Evidence label | Current row count | Meaning |
 |---|---:|---|
-| Source verified only | 24 | Both history and design/requirement cross-checks still require careful interpretation; the label is not independent external assurance. |
+| Source verified only | 24 | The current register carries only the `source verified` label for these rows; this label is not independent external assurance or external approval. |
 | Source verified + source unclear | 11 | A historical/source element is located, but a design/requirement mapping remains unclear. |
 | Source unclear only | 195 | Individual source/design mapping is not sufficiently evidenced in the register. |
 | Approval evidence missing | 221 | Required external or formal approval evidence is not present. |
