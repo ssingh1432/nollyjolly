@@ -153,6 +153,32 @@ A product page or generic claim is not sufficient evidence for a specific projec
 ### Business Owner disposition
 After legal and provider evidence is reviewed, record an explicit decision selecting the customer authentication method and accepting any residual risk. Update the LTI register, privacy design, domain model, API contracts, access-control design, threat model and test traceability together where required. No silent change to the approved Phase 3 baseline.
 
+### Public Supabase documentation review — 24 December 2026
+
+The following current public documentation was reviewed as preparation evidence. These statements describe published product behaviour and general controls only; they are not a project-specific contract, plan confirmation, legal opinion or approval.
+
+- **Available Auth methods:** Supabase documents password, magic-link, OTP, social sign-in and SSO. This does not establish Nepal-specific delivery availability, merchant eligibility, plan entitlement or suitability for NollyJolly.
+- **Authentication versus authorization:** Supabase Auth uses JWTs and integrates with RLS. NollyJolly must still enforce server-side authorization, RLS and least privilege; provider authentication alone does not grant business permissions.
+- **Session defaults:** Supabase's published session documentation says sessions are indefinite by default and users may have unlimited active sessions. Access tokens are short-lived (documented as usually 5 minutes to 1 hour), while refresh tokens do not expire but can be used only once. The final design must explicitly choose and test session lifetime, refresh, revocation, device limits and offboarding behaviour rather than inherit defaults without review.
+- **OTP and email/SMS limits:** the published rate-limit documentation lists 2 emails per hour with the built-in email provider and a default 30 SMS messages per hour; OTP/magic-link/recovery endpoints also have per-IP and per-user limits. These are published defaults, not approved NollyJolly settings. Confirm the actual project configuration, custom SMTP/SMS provider, Nepal delivery, quotas, costs and abuse controls before selecting OTP as the launch method.
+- **OTP/link expiry:** Supabase's production checklist recommends confirmation codes and links expire within one hour or less. This is a recommendation to assess, not an approved NollyJolly expiry value.
+- **MFA distinction:** Supabase documents application-user MFA factors including authenticator-app TOTP and phone messaging. Its platform-account MFA and organisation enforcement are separate from MFA for NollyJolly staff using the application. Verify exact plan support and decide the required staff/customer factors separately.
+- **Region and data transfers:** Supabase says the selected primary region hosts the project's primary database, Auth service and Storage. Backups, logs, exports, Edge Functions and subprocessors can affect the complete data-location picture. Do not treat region selection alone as proof of compliance.
+- **Support access:** Supabase's data-residency FAQ says support staff are globally distributed and may access project data when the customer requests help or during security incident response; access is logged and governed by the DPA. Obtain the exact DPA, support-access terms, incident notification terms and applicable subprocessors for the selected plan.
+- **Security assurance and contract:** Supabase publicly states SOC 2 Type 2 and ISO 27001 compliance/certification and publishes a DPA. Obtain the actual available report/certificate, current DPA, service terms, security documentation and plan-specific access rights. Public marketing/security pages alone are not sufficient contractual evidence.
+
+**Official sources reviewed (24 December 2026):**
+- [Supabase Security](https://supabase.com/security)
+- [Supabase Auth documentation](https://supabase.com/docs/guides/auth)
+- [User sessions](https://supabase.com/docs/guides/auth/sessions)
+- [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits)
+- [Production security checklist](https://supabase.com/docs/guides/security/production-checklist)
+- [Auth MFA](https://supabase.com/docs/guides/auth/auth-mfa)
+- [Data residency and transfers FAQ](https://supabase.com/legal/privacy-resources/data-residency-and-transfers-faq)
+- [Data Processing Addendum](https://supabase.com/legal/customer-resources/data-processing-addendum)
+
+**Disposition:** This public-document review identifies evidence to request and configuration risks to resolve. It does not verify a NollyJolly Supabase project, chosen region, plan, custom SMTP/SMS provider, contract, DPA execution, support-access configuration or actual security settings. LTI-002 remains open; no authentication method is selected.
+
 ## 5. Deliverables before Phase 4 implementation
 
 - approved customer authentication method and identity lifecycle;
