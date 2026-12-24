@@ -108,3 +108,11 @@ A row-level parse of the 182 decision entries in `STAGE_6_DB_049_230_SOURCE_RECO
 These are inventory-level counts, not new classifications and not proof that the underlying source material is absent. Do not infer a requirement link from a broad DB range. For each unresolved row, the next valid disposition is either (a) an exact, substantively supporting requirement/design/test cross-reference evidenced by the current documents, or (b) a reasoned DB-only/no-separate-requirement disposition approved by the Business Owners. Where a design reference is already present, verify the exact section and whether it fully covers the decision; do not treat a pointer as proof of coverage.
 
 External legal, tax/accounting, provider/bank, courier, security and owner-approval evidence remains a separate dependency. No evidence label, release class, gate, marketplace tag or decision wording is changed by this audit. No tests are claimed executed. Step 2 remains open.
+
+### Combined requirement-linkage result — DB-001–DB-230
+
+The existing DB-001–DB-048 row inventory contains 48 unique decision rows. **32/48** explicitly identify requirement IDs and supporting requirement-level planned tests. The remaining **16** rows — DB-001–DB-006, DB-008 and DB-010–DB-018 — retain grouped/indirect requirement references without an individual requirement ID. DB-010–DB-018 separately lists the 54 DB-specific planned cases; those cases remain planned and unexecuted.
+
+Combined with the DB-049–DB-230 audit above, **67/230** decisions currently have an individual requirement ID recorded in their row-level inventory, while **163/230** still lack an individual requirement ID or rely on grouped/indirect mapping. This is a traceability finding, not a judgment that all 163 decisions require a separate requirement row. Each requires either a demonstrably applicable existing requirement link or a Business Owner-approved DB-only/no-separate-requirement disposition. The 67 existing requirement links and their planned tests must still be checked for substantive coverage; a linked test is not automatically adequate coverage.
+
+No new requirement, test, classification or approval is created by this count. All 135 planned test cases remain unexecuted; no external evidence or gate is closed. Step 2 remains open.
