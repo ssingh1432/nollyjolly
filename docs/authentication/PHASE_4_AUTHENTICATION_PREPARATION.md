@@ -229,3 +229,14 @@ This addendum clarifies the relationship between this preparation document and t
 4. **Change control:** if written legal/security advice or project-specific provider evidence requires changing D-005, record the evidence and obtain explicit Business Owner approval before changing the canonical decision or dependent specifications.
 
 For interpretation, read Sections 1–4 of this document together with D-005. Where broad preparation wording could be read as reopening the approved channel baseline, D-005 remains controlling; this addendum identifies only the password/passwordless policy and detailed flow as unresolved.
+
+
+## Addendum — DB-028 and D-005 authentication decision reconciliation (24 December 2026)
+
+The historical DB-028 decision narrative in `docs/database/PHASE_3_DECISION_HISTORY.md` §7.28 records the Business Owner's selected direction as email/password, Google sign-in, phone-number OTP and additional supported providers where justified. D-005 in `DECISIONS.md` records the current approved platform/channel baseline as Supabase Auth with phone OTP and email, plus optional Google sign-in. These records must be read together; neither should be silently rewritten.
+
+LTI-002 leaves the legal interpretation of password handling and the final password/passwordless policy unresolved. Therefore:
+- the D-005 phone/email/optional-Google baseline remains the current platform/channel direction;
+- DB-028's historical email/password wording is preserved as decision history, but it does not by itself resolve the LTI-002 legal question or authorise a password field/storage implementation;
+- passwordless-first remains a proposal only, not an approved replacement; and
+- any final reconciliation that changes D-005 or DB-028 requires written legal/security/provider evidence and an explicit Business Owner decision recorded in the canonical decision register.
