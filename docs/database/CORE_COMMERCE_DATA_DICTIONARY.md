@@ -1939,3 +1939,27 @@ F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open. PR #132 remains open and u
 
 This additive reconciliation records the verified current position across the ten canonical documents. It preserves prior wording as historical evidence and does not create a new business-policy approval.
 
+
+
+## Current approved DB-011 and DB-017 dictionary rules — 24 December 2026
+
+This append-only clarification reconciles the earlier field-level draft wording above with the later Business Owner approvals and DB-017 Technical Decisions recorded in `DECISIONS.md`. Earlier text is retained as historical context and must not be used as the current launch rule where it conflicts with this section. This is a logical-documentation clarification, not executable DDL or implementation authorisation.
+
+### DB-011 — category hierarchy and product identity
+
+1. The maximum category hierarchy depth is **three levels**, counting the top-level category as level one. No category may be created or assigned below level three.
+2. The earlier statement that hierarchy depth is owner-configurable without a numeric bound is superseded.
+3. Product URLs use the permanent format `/products/product-name-ID`; the unique product ID is immutable and independent of product name or category. A changed product-name slug must permanently redirect to the current canonical product URL.
+4. Previously used category-page URLs must redirect to the current canonical category page. Exact route/slug normalisation, redirect status, chain handling and storage/validation mechanics remain technical specification items.
+5. The approved Share, Copy link, public-viewing, unavailable-product and alternative-ranking behaviours in the DB-011 owner decision remain controlling. Their remaining API, route and detailed acceptance specifications are not resolved by this dictionary note.
+
+### DB-017 — promotion stacking field
+
+1. `stacking_policy` remains a required text field, but the only valid launch value is `exclusive`; its launch default is `exclusive`.
+2. The earlier `CHECK stackable/exclusive` draft and statement that the default is undecided are superseded. `stackable` and all unknown or unsupported values must be rejected; no administrator action or API request may enable stacking at launch.
+3. At most one eligible promotion may be applied to an order line. Promotions must not combine sequentially or additively.
+4. Where multiple campaigns are eligible, the explicitly configured highest-priority campaign is selected only when priority is present and unambiguous. Missing or tied priorities must be flagged for resolution; no silent selection is permitted.
+5. Campaign eligibility is evaluated against the actual purchased product or variant; explicit exclusions override inclusions within the same campaign. The approved campaign-change review/suspension behaviour and immutable purchase-time promotion evidence remain controlling.
+6. The approved technical specification requires campaign priority to be a positive signed 32-bit integer, nullable only while the campaign is draft. Physical key/constraint representation, transaction and locking implementation, API schemas, evidence storage/retrieval and DB-016-dependent currency/accounting details remain open technical work.
+
+This clarification does not change DB release classes, gate flags, marketplace tags, source-evidence labels or test status. It does not close F-12, F-20 or any LTI, and does not authorise code, SQL, migrations, integrations, deployments or test execution.
