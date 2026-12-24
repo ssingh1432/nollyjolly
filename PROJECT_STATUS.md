@@ -1602,3 +1602,16 @@ These are documentation-only merges. They do not authorise implementation, test 
 - **Implementation and test boundary:** no application code, SQL, migrations, database objects, integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised or claimed by these merges.
 
 The six-step Stage 6 work order continues from evidence-level verification through full test crosswalk, marketplace impact/design reconciliation, repository-wide consistency validation and final evidence-package disposition. Do not declare Stage 6 complete until every completion criterion is supported and both Business Owners explicitly accept the close-out. Do not infer Phase 4 readiness from documentation merges.
+
+
+## Controlling main-status correction after PR #152 — 24 December 2026
+
+**Verified current `main` head:** `c50512591a97fdf81df62a7c92af752a7d211cfc` (PR #152 merge commit). The preceding “Controlling post-merge status — PRs #144–#151” section correctly records the eight merged PRs and their work products, but its stated current-head SHA of `2fb16c31ce0f83a7ce88170783d37a2171f480a1` is now historical: that was the main head immediately before PR #152 merged. This addendum supersedes only that current-head statement; the dated record and all prior wording remain preserved.
+
+- **PR #152:** merged and closed on 24 December 2026; merge commit `c50512591a97fdf81df62a7c92af752a7d211cfc`. It appends the consolidated Stage 6 status after PRs #144–#151.
+- **Current canonical status:** this file is now aligned to the verified branch head. The six-step Stage 6 work order remains controlling and continues in its agreed order.
+- **Stage 6:** remains in progress. DB source-reference inventories cover all 230 decisions but do not constitute evidence-level semantic verification. The 135 planned test definitions remain unexecuted. The 123-row M2 marketplace inventory still needs seller-aware impact mapping and owner resolution of zero M3 rows. Repository-wide consistency validation and final joint Business Owner close-out remain outstanding.
+- **Protected findings and external gates:** F-12 and F-20 remain open; LTI-001–LTI-007 remain open/conditional. No gate is closed by this reconciliation.
+- **Implementation boundary:** documentation only. No code, SQL, migrations, integrations, deployments, provider configuration, test execution or launch activity is authorised. Phase 4 implementation has not started and is not authorised.
+
+This is an additive status correction only. It does not alter approved business decisions, close findings or external gates, claim test execution, or authorise implementation.
