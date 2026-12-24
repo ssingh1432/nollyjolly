@@ -17,6 +17,16 @@ This file is the single current status summary. Detailed requirements, approved 
 - **Testing:** the canonical traceability register contains 135 planned test-row definitions. None is represented as executed or passed by this status update. PR #132 did not execute tests.
 - **Implementation boundary:** no application code, SQL, migrations, database objects, live integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised by this status update. Phase 4 implementation requires separate explicit written approval after its relevant gates are satisfied.
 
+## Documentation follow-up work — 24 December 2026
+
+The following documentation-only pull requests have been opened after the PR #132 merge. They remain unmerged and do not authorise implementation:
+
+- **PR #133 — post-merge status reconciliation:** updates this canonical status and records the owner-reported review/check evidence plus the unresolved repository-protection metadata discrepancy.
+- **PR #134 — documentation authority map and first normalisation batch:** establishes canonical source ownership and replaces 77 exact repeated DB-010–DB-018 decision passage forms in eight supporting documents with references to DECISIONS.md. The full canonical owner-approved text remains in DECISIONS.md. No files are deleted.
+- **PR #135 — Phase 4 authentication preparation:** documents requirements, workstreams and the LTI-002 legal/provider evidence checklist. It does not select an authentication method or authorise implementation.
+
+All three PRs are documentation-only and require their own review/merge decision. No tests were executed by these changes. Stage 6 remains in progress; Phase 4 implementation remains unauthorised.
+
 The dated PR #132 checkpoints and earlier statements below are retained as historical audit records. Where they say PR #132 is open/unmerged, independent review is outstanding, or earlier test counts apply, they are superseded for current status only by this 24 December 2026 reconciliation. Their historical wording is not silently deleted or rewritten.
 
 **As of:** 22 December 2026  
