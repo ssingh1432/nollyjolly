@@ -1500,3 +1500,13 @@ This additive reconciliation records the verified current position across the te
 4. **DB-017 stale campaign test drafts.** NJ-PRI-017-01 through NJ-PRI-017-05 remain preserved historical draft rows, not launch acceptance criteria. Their sequential discounts, stacking, multiple-campaign ordering and exception assumptions are superseded by the approved exclusive-campaign policy. Use the replacement coverage mapped in the DB-017 remaining-items closure review; do not execute the historical expectations as current acceptance criteria.
 5. **Current readiness boundary.** DB-010 through DB-018 owner-policy reconciliation is recorded only to the extent explicitly approved in their respective reviews. This does not close physical schema/API/concurrency specifications, actual database source verification, implementation, testing, F-12, F-20, LTI-001, LTI-004, LTI-005, professional advice or independent assurance. DB-018 remains owner-policy reconciliation complete, not fully closed or production-ready.
 6. **Change boundary.** This clarification is documentation-only and append-only. It authorises no code, schema change, migration, integration, test execution, security/RLS change, professional-gate closure or PR merge. PR #132 remains open and unmerged; mergeability is not merge authorisation.
+
+## DB decision evidence-label count reconciliation — 24 December 2026
+
+A fresh count of the first/current row for each of the 230 unique DB decisions in `docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md` gives:
+
+- **24 source verified only**;
+- **180 source unclear**, including 11 rows that also retain a partial `source verified` label; and
+- **26 rows with no evidence label**.
+
+The older 24 / 141 / 65 summary in the dated historical section below is stale against the current row-level register and is superseded by this count. PR #139 proposes adding the required `source unclear` and `approval evidence missing` labels to 18 of the 26 unlabelled rows; PR #140 proposes the same for the remaining eight. If both are merged, all 230 rows will carry evidence labels, with 24 verified-only and 206 unclear (including the 11 dual-labelled rows). This will complete label presence only; it will not complete source verification, close Stage 6 criterion 6, establish specialist assurance or permit the marketplace impact map.
