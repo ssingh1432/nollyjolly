@@ -79,9 +79,11 @@ This reconciles the no-code activation requirement with the need to avoid buildi
 2. Complete the single-pass DB-001–DB-230 combined release/marketplace-impact register in batches, preserving original decisions.
 3. Use that register to prepare the marketplace Phase 3 impact map and identify the precise design amendment required.
 4. COD advice is currently parked by the 20 December 2026 joint owner decision and carried forward under criteria 9 and 11. Do not draft a COD amendment or state/API/workflow change before written advice. When the owners are ready, send Sections 2–3 of the question pack to one Nepal lawyer and one accountant; hold customs Section 5 until the supplier chain is chosen and grievance Section 4 until the first two questions are answered. Under the joint owner decision dated 21 December 2026, written advice is required before the earlier of any payment-provider application or any COD implementation. Phase 4 start is not a COD-specific trigger.
-5. Reconcile all 41 requirement rows and 81 planned test IDs against owner scope and the combined decision register.
+5. Reconcile all 41 requirement rows and the current 135 unique planned test-row definitions against owner scope and the combined decision register. Confirm stable IDs, complete mappings and that planned cases remain distinct from executed evidence.
 6. Reconcile the remaining canonical documents and external-gate register; retain F-12/F-20 as open.
 7. Produce one Stage 6 close-out evidence summary and obtain the Business Owners' final disposition.
+
+**Traceability count clarification — 24 December 2026:** The canonical traceability register contains 135 unique planned test-row definitions (135 table rows; no duplicate IDs), superseding the earlier 81-test count in this work order. None is recorded as executed or passed. This count correction does not change the exit criteria or imply test completion.
 
 ## 6. Change-control rule after close-out
 
