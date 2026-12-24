@@ -217,3 +217,15 @@ F-12 and F-20 remain open under their existing evidence and approval rules. Thei
 - LTI-002: open; written legal/security advice and provider evidence required.
 - Authentication implementation: not authorised.
 - Phase 4 start/implementation approval: not granted by this document.
+
+
+## Addendum — D-005 authentication baseline clarification (24 December 2026)
+
+This addendum clarifies the relationship between this preparation document and the existing approved decision register; it does not change D-005 or create a new authentication decision.
+
+1. **Existing approved baseline:** D-005 in `DECISIONS.md` records Supabase Auth with phone OTP and email, plus optional Google sign-in, as the approved baseline. This preparation document does not withdraw or replace those approved channels.
+2. **Still unresolved under LTI-002:** the exact customer password/passwordless policy, whether password authentication is permitted or required, the legal interpretation of Directive 2082 chapter 4 section 5(1), and the encryption/security controls for authentication-sensitive personal data remain unresolved. Passwordless-first remains a proposal only.
+3. **Detailed flow still requires evidence-led specification:** primary identifier, email-versus-phone launch sequencing, provider delivery and country availability, challenge expiry/attempt/resend rules, recovery, session controls, and provider/plan-specific capabilities must be verified and specified. Do not infer that optional Google sign-in is a substitute for the approved phone/email baseline.
+4. **Change control:** if written legal/security advice or project-specific provider evidence requires changing D-005, record the evidence and obtain explicit Business Owner approval before changing the canonical decision or dependent specifications.
+
+For interpretation, read Sections 1–4 of this document together with D-005. Where broad preparation wording could be read as reopening the approved channel baseline, D-005 remains controlling; this addendum identifies only the password/passwordless policy and detailed flow as unresolved.
