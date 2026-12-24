@@ -1510,3 +1510,10 @@ A fresh count of the first/current row for each of the 230 unique DB decisions i
 - **26 rows with no evidence label**.
 
 The older 24 / 141 / 65 summary in the dated historical section below is stale against the current row-level register and is superseded by this count. PR #139 proposes adding the required `source unclear` and `approval evidence missing` labels to 18 of the 26 unlabelled rows; PR #140 proposes the same for the remaining eight. If both are merged, all 230 rows will carry evidence labels, with 24 verified-only and 206 unclear (including the 11 dual-labelled rows). This will complete label presence only; it will not complete source verification, close Stage 6 criterion 6, establish specialist assurance or permit the marketplace impact map.
+
+
+## DB evidence-label conflict resolution — 24 December 2026
+
+PR #139 merged successfully (merge commit `601e05aad979fc4124ecb580ad7babf850d852d4`), applying evidence-gap labels to 18 rows. PR #140 did **not** merge: GitHub reports it open with a merge conflict after PR #139 changed overlapping register content. Its intended eight-row label completion and DB-028 cross-reference are being reapplied against the current `main` in replacement PR #141. PR #140 is being closed as superseded to avoid parallel conflicting changes.
+
+After PR #139, the current row-level count is 24 source-verified-only, 198 source-unclear (including 11 dual-labelled rows), and 8 unlabelled rows. PR #141 proposes labelling those final eight as source unclear and approval evidence missing. If merged, label presence will cover 230/230 decisions; source verification remains incomplete and Stage 6 criterion 6 remains open.
