@@ -1568,3 +1568,37 @@ After PR #139, the current row-level count is 24 source-verified-only, 198 sourc
 ### Work-order control
 
 The remaining Stage 6 work is tracked in this order: (1) reconcile the canonical status to the actual merged main head; (2) perform evidence-level source verification against the cited source documents and authoritative external evidence; (3) reconcile all 41 requirement rows and 135 planned test rows; (4) complete the marketplace impact assessment and outstanding Stage 6 criteria; (5) conduct the cross-document consistency audit; and (6) prepare the close-out evidence summary for explicit Business Owner disposition. Any item that depends on unavailable external evidence or owner approval remains explicitly open; no completion claim may be inferred.
+
+
+## Controlling post-merge status — PRs #144–#151 — 24 December 2026
+
+**Current `main` head:** `2fb16c31ce0f83a7ce88170783d37a2171f480a1` (PR #148 merge commit). This is the controlling current-head statement and supersedes the earlier PR #143 head statement above. Earlier dated status snapshots remain preserved as historical records.
+
+### Merged documentation follow-ups
+
+All eight follow-up PRs were merged on 24 December 2026:
+
+- PR #144 — canonical main-status reconciliation; merge commit `e5a3e1523316f4949e8a0e87144eae81b2fee8b5`.
+- PR #145 — Stage 6 test ID crosswalk reconciliation; merge commit `f6bed9954c095044de209ef642a12aa357b06289`.
+- PR #146 — DB-001–DB-048 source-reference reconciliation; merge commit `c690d2946da4b447e05b148a72dfe9cd0ff557d5`.
+- PR #147 — row-level marketplace M2 impact inventory; merge commit `5f834b7b36c661a4df423093bd78e46686058ec8`.
+- PR #148 — Stage 6 canonical cross-document consistency reconciliation; merge commit `2fb16c31ce0f83a7ce88170783d37a2171f480a1`.
+- PR #149 — DB-049–DB-230 source-reference reconciliation; merge commit `122b5b1a42801864ca5b2a1ef0df6aaa8fd009e1`.
+- PR #150 — BIZ-007 Stage 6 traceability crosswalk; merge commit `9b26f583ff7d3cf6b0a10d5acfaea44ad7a67b15`.
+- PR #151 — Stage 6 finding and LTI disposition register; merge commit `333d02c2c9fb290914fc7253ea0a4cabbf06aaa9`.
+
+These are documentation-only merges. They do not authorise implementation, test execution, provider configuration, deployment or launch activity.
+
+### Reconciled work products and remaining status
+
+- **DB source references:** PRs #146 and #149 inventory all 230 DB decisions (48 + 182). These are source-reference inventories, not completed semantic verification or authoritative external-evidence checks. Stage 6 source-verification criterion remains open.
+- **Tests:** PR #145 reconciles 41 requirement-index rows, 81 requirement-level test references and 54 DB-specific planned cases, for 135 unique planned test definitions. Exact requirement-level associations for the DB-specific cases remain incomplete where not explicitly evidenced. No tests are recorded as executed or passed.
+- **Marketplace:** PR #147 enumerates all 123 M2 decisions. The full seller-impact source-section-to-design-section map, owner reconciliation of zero M3 rows, and any coordinated Phase 3 logical-design amendment remain outstanding. No marketplace tags or schema decisions were changed by the inventory.
+- **BIZ-007:** PR #150 adds a traceability crosswalk. Search-index/alias versioning, operational runbook, measurable acceptance thresholds and search-specific negative coverage remain open.
+- **Cross-document consistency:** PR #148 completes the targeted additive corrections listed in its reconciliation report. Repository-wide semantic, link/anchor and rendered-navigation validation remains outstanding.
+- **Findings and legal-to-technical impacts:** PR #151 consolidates F-01–F-21 and LTI-001–LTI-007. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 remain open/conditional. No external gate is closed by this register.
+- **Stage 6 close-out:** the evidence package is consolidated but not complete for sign-off. Criteria-level evidence verification, unresolved-item dispositions, explicit joint Business Owner acceptance and the final close-out decision remain outstanding.
+- **Phase 4:** implementation has not started and is not authorised. Existing authentication/provider/legal prerequisites remain applicable.
+- **Implementation and test boundary:** no application code, SQL, migrations, database objects, integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised or claimed by these merges.
+
+The six-step Stage 6 work order continues from evidence-level verification through full test crosswalk, marketplace impact/design reconciliation, repository-wide consistency validation and final evidence-package disposition. Do not declare Stage 6 complete until every completion criterion is supported and both Business Owners explicitly accept the close-out. Do not infer Phase 4 readiness from documentation merges.
