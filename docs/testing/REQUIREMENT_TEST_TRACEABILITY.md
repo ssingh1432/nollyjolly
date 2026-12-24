@@ -930,3 +930,14 @@ F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open. PR #132 remains open and u
 
 This additive reconciliation records the verified current position across the ten canonical documents. It preserves prior wording as historical evidence and does not create a new business-policy approval.
 
+
+
+## Current test inventory reconciliation checkpoint — 24 December 2026
+
+**Baseline:** PR #141 merge commit `3a957209cceacbc7be4c11cadf2aef08ed74b051`.
+
+A direct count of the current case-definition table confirms **135 unique planned test-case rows** and **zero duplicate case IDs**. The requirement-to-test index contains **41 rows**, matching the 41 requirement rows in the current requirements matrix. The index uses compact/range notation in places, while the detailed case-definition table includes both requirement-level and DB-specific cases. A full expanded ID-by-ID crosswalk between the index, individual DB decisions and all 135 case definitions remains an open reconciliation item; do not treat the historic 77-ID count as the current total test inventory.
+
+All 135 cases remain planned specifications. None is recorded as executed or passed. Cases blocked by unresolved policy or external evidence remain blocked; no test outcome may be inferred from a written test definition.
+
+This current checkpoint supersedes earlier dated test-count snapshots only for current inventory reporting. Historical test counts and PR baselines remain preserved as history.
