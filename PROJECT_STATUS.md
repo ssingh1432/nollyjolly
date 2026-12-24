@@ -1,3 +1,37 @@
+# Controlling post-PR #142 and #143 status — 24 December 2026
+
+**Current `main` head:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge commit). This controlling addendum supersedes earlier current-head statements below, including the PR #141 head reference, while preserving dated records as historical evidence.
+
+## Merged follow-ups
+
+- **PR #142 — canonical status reconciliation:** merged 24 December 2026; merge commit `f03734ff97e2255d94a3124124aaf6877af8901f`.
+- **PR #143 — Stage 6 evidence reconciliation:** merged 24 December 2026; merge commit `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`.
+
+PR #142 and PR #143 are documentation-only. Their merges do not complete Stage 6, resolve external gates, authorise implementation or establish executed test evidence.
+
+## Current Stage 6 position
+
+- **Stage 6:** remains in progress. Audit Areas 1–18 are completed focused documentary passes only. Final criteria-by-criteria evidence verification and explicit joint Business Owner close-out remain outstanding.
+- **DB evidence labels:** all 230 DB decision rows carry evidence labels: 24 source-verified-only and 206 source-unclear (including 11 dual-labelled rows); zero are unlabelled. Label presence is not source verification. 221 rows carry approval-evidence-missing.
+- **Requirements and tests:** 41 requirement rows and 41 requirement-to-test index rows are recorded. The current planned test register contains 135 unique test-case rows; none is recorded as executed or passed. The complete expanded ID-by-ID crosswalk remains open.
+- **Marketplace impact:** DB marketplace tags are M0=1, M1=106, M2=123, M3=0. The 123 M2 decisions still require seller-aware impact review. The full row-level impact map and coordinated Phase 3 logical-design amendment are not complete. Zero M3 rows is a question for the Business Owners, not permission to reclassify.
+- **External gates/findings:** F-12 and F-20 remain deliberately open. LTI-001–LTI-007 remain open/conditional as recorded. Do not close any legal, tax/accounting, customs, provider, bank, courier, privacy or security gate without authoritative evidence.
+- **Phase 4:** authentication preparation is documentation only; implementation has not started and is not authorised by these merges.
+- **Implementation boundary:** no code, SQL, migrations, database objects, integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised by these merges.
+
+## Remaining Stage 6 work order
+
+1. Keep this canonical status aligned to the actual merged `main` head. **This addendum completes that status reconciliation once merged.**
+2. Perform evidence-level source verification for each DB decision, recording the exact source/decision-history location, design section, requirement, test IDs, approval evidence, conflicts and next action. Do not infer verification from labels.
+3. Complete the expanded requirement-to-test-to-DB-decision crosswalk for all 41 requirements and 135 planned tests; preserve planned/unexecuted status.
+4. Complete the 123-row marketplace seller-impact map, reconcile M0–M3 classifications with evidence and owner decisions, and prepare any controlled Phase 3 design amendment without inventing schema or authorising implementation.
+5. Complete the repository-wide consistency audit across canonical documents, decisions, requirements, tests, findings and external gates; preserve historical records and resolve contradictions additively.
+6. Maintain the Stage 6 close-out evidence package against every completion criterion, listing evidence, unresolved items, owner, dependency and next action. Obtain explicit joint Business Owner disposition; do not self-certify closure.
+
+Items dependent on external evidence, qualified advice or Business Owner decisions remain open until those inputs exist. No Stage 6 completion or Phase 4 implementation readiness is inferred.
+
+---
+
 # Post-merge status reconciliation — 24 December 2026
 
 **Current main head:** `9c7c1ee8cac6727b01bd19f402ec79b7556d8494` (PR #135 merge commit). This section is the current controlling status snapshot and supersedes earlier statements below that PRs #133–#135 are open/unmerged or that PR #132 remains open.
