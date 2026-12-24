@@ -1,3 +1,19 @@
+# Additional source-reference inventory checkpoint — 24 December 2026
+
+PR #149 is now open and proposes the DB-049–DB-230 source-reference inventory (182 decisions), complementing PR #146's DB-001–DB-048 inventory (48 decisions). Together, these two proposed appendices enumerate source references across all 230 DB decisions. They do **not** establish semantic source verification, full requirement/test mapping, or external approval. PRs #144–#149 remain open/unmerged at this checkpoint.
+
+The current pending evidence set is:
+- PR #144 — canonical main-status correction.
+- PR #145 — 54 DB-specific planned test crosswalk.
+- PR #146 — DB-001–DB-048 source-reference inventory.
+- PR #147 — 123-row M2 rationale/reference inventory.
+- PR #148 — targeted cross-document consistency updates and report.
+- PR #149 — DB-049–DB-230 source-reference inventory.
+
+No PR in this list is treated as merged until GitHub confirms it. The Stage 6 close-out package remains prepared, not approved; criteria 6, 7, 4, 10 and 11 remain open or partial as described in the controlling evidence.
+
+---
+
 # Controlling close-out package update — 24 December 2026
 
 **Current main head:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge commit). PR #142 and PR #143 are merged. The earlier statement that PR #142 is open is superseded for current status only; historical wording below is retained. PR #144 remains open for canonical status reconciliation. PRs #145–#147 remain open/unmerged.
