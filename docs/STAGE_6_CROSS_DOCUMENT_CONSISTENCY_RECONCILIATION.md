@@ -1,3 +1,7 @@
+## Additional historical-status consistency finding — PR #132
+
+The following canonical design documents contain dated 23 December wording that PR #132 remains open/unmerged: `SCHEMA_CATALOG.md`, `CORE_COMMERCE_DATA_DICTIONARY.md`, `COMMERCE_WORKFLOWS.md`, `API_CONTRACTS.md`, `DOMAIN_MODEL.md` and `ACCESS_CONTROL_RLS.md`. PR #132 actually merged on 23 December 2026 (commit `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`). Additive current-status clarifications are included in this PR in all six documents. Historical text remains preserved; the merge does not close independent security assurance, F-12/F-20, external gates or implementation restrictions.
+
 # Stage 6 — Cross-document consistency reconciliation
 
 **Prepared:** 24 December 2026  
