@@ -711,3 +711,18 @@ No code, SQL, migrations, integrations, infrastructure, DNS changes or deploymen
 F-01–F-21 remain open as recorded; F-12 and F-20 remain deliberately open. LTI-001–LTI-007 and all external legal, accounting, customs, government, product, courier, bank and provider evidence gates remain open/conditional. No test has been executed or passed. No approved Phase 1–3 decision is reopened. Phase 4 remains not started. No application code, SQL, migrations, integrations, infrastructure, DNS, provider configuration, deployment or launch work is authorised. This is a focused documentary pass only and does not constitute final Stage 6 or Business Owner approval.
 
 **Disposition:** Audit Area 18 was merged in PR #42 (merge commit `12584d9a6432bf5f6afe393f31d567074e1e703c`) and is a completed focused documentary pass. It does not close F-12, F-20, F-01 or any LTI item and does not grant implementation authority.
+
+
+## Controlling Stage 6 reconciliation checkpoint — 24 December 2026
+
+**Baseline:** `main` after PR #141 merge, commit `3a957209cceacbc7be4c11cadf2aef08ed74b051`. This additive checkpoint supersedes earlier statements that cite older PR baselines as the current repository head; those statements remain historical records.
+
+- PR #141 merged and completed evidence-label presence for all 230 DB decision rows. Current counts: 24 source-verified-only; 206 source-unclear including 11 dual-labelled; zero unlabelled; 221 rows still carry approval-evidence-missing.
+- Classification and label presence are not substantive source verification. Criterion 6 remains open. See [DB source-verification reconciliation](database/STAGE_6_SOURCE_VERIFICATION_RECONCILIATION.md).
+- The current register classifies 123 decisions M2, 106 M1, one M0 and zero M3. The seller-specific capability is separately captured in BIZ-FUTURE-SELLER/LTI-007. The absence of M3 rows requires owner-level validation, not inferred reclassification. The row-by-row marketplace map and coordinated Phase 3 amendment remain incomplete. See [Marketplace impact gap assessment](STAGE_6_MARKETPLACE_IMPACT_GAP_ASSESSMENT.md).
+- Requirements traceability has 41 unique requirement rows and 41 corresponding test-index rows. The planned test register has 135 unique case rows with no duplicate case IDs. The explicit ID-by-ID crosswalk between the compact index, range shorthand and DB-specific test cases remains to be reconciled; no test has been executed or passed.
+- Release Priority Matrix remains a proposal pending Business Owner acceptance. BIZ-007 has a written conventional multilingual search specification, but its exact API/data/security/operations/test acceptance mapping and measurable thresholds remain to be closed.
+- Audit Areas 1–18 remain completed focused documentary passes only. F-12 and F-20 remain deliberately open; LTI-001–LTI-007 remain open/conditional. No external gate is closed by this checkpoint.
+- [Stage 6 close-out evidence summary](STAGE_6_CLOSEOUT_EVIDENCE_SUMMARY.md) records criterion-by-criterion disposition and the outstanding owner close-out.
+
+**Current disposition:** Stage 6 remains in progress. This checkpoint does not constitute final audit approval, external assurance, implementation authorisation, Phase 4 start or launch approval.
