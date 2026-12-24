@@ -1,3 +1,12 @@
+## Latest work-order reconciliation — 24 December 2026
+
+Further proposed appendices now cover:
+- PR #149: DB-049–DB-230 source-reference inventory, complementing PR #146 and bringing the reference inventory to all 230 decisions.
+- PR #150: BIZ-007 data/API/security/operations/test crosswalk; measurable thresholds and search-specific operational controls remain open.
+- PR #151: F-01–F-21 and LTI-001–LTI-007 accountable-role/evidence/dependency/next-action register; no finding or LTI is closed.
+
+The release-priority matrix remains a proposal pending Business Owner acceptance. Stage 6 criterion 11 remains not started pending explicit joint Business Owner disposition. All PRs #144–#151 are open/unmerged at this checkpoint.
+
 ## Additional DB-010–DB-018 source-batch precedence correction
 
 The DB-010–DB-018 source inventory contains an older 130-test count and earlier DB-011/DB-017 draft wording. A current controlling note is appended to `DB_010_018_SOURCE_VERIFICATION.md`: DB-011's three-level maximum and DB-017's exclusive promotion policy supersede earlier draft assumptions; DB-018 TD1–TD6 owner-policy reconciliation is complete but DB18-T01–T15 remain open/blocked; 135 planned test rows is the current count; and PR #132 is merged. No historical content is removed.
