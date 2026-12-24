@@ -95,3 +95,16 @@ This short status update supersedes the earlier batch schedule above where it de
 - **Stage 6 order:** Step 2 remains open until the evidence-level crosswalk and unresolved-evidence register are complete. Do not start Step 3 test traceability as a closure activity before Step 2 meets its criteria. No Phase 4 implementation is authorised.
 
 **Current disposition:** semantic review coverage is complete for 230/230 decisions; substantive source/evidence verification is not complete. The remaining blockers depend on specific source records, owner decisions and qualified external evidence, not on adding more lengthy narrative to this document.
+
+## Internal traceability audit — DB-049–DB-230 (24 December 2026)
+
+A row-level parse of the 182 decision entries in `STAGE_6_DB_049_230_SOURCE_RECONCILIATION.md` identified these remaining internal mapping gaps:
+
+- **35/182** rows state one or more individual requirement IDs; **147/182** still use grouped/indirect mapping or explicitly have no individual requirement ID.
+- **83/182** rows do not identify a precise current-design section, or explicitly say the individual current-design mapping is incomplete.
+- **182/182** rows have no DB-specific planned test ID recorded in this batch inventory. This does not mean no requirement-level tests exist: **35** rows list supporting requirement-level planned tests, while **147** do not identify an exact requirement-index test reference.
+- **176/182** rows retain `source unclear` in this batch inventory.
+
+These are inventory-level counts, not new classifications and not proof that the underlying source material is absent. Do not infer a requirement link from a broad DB range. For each unresolved row, the next valid disposition is either (a) an exact, substantively supporting requirement/design/test cross-reference evidenced by the current documents, or (b) a reasoned DB-only/no-separate-requirement disposition approved by the Business Owners. Where a design reference is already present, verify the exact section and whether it fully covers the decision; do not treat a pointer as proof of coverage.
+
+External legal, tax/accounting, provider/bank, courier, security and owner-approval evidence remains a separate dependency. No evidence label, release class, gate, marketplace tag or decision wording is changed by this audit. No tests are claimed executed. Step 2 remains open.
