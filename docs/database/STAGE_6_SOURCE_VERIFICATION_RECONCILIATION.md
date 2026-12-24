@@ -24,7 +24,7 @@ The first/current row for each unique decision was counted in `DB_DECISION_RELEA
 - Rows carrying `approval evidence missing`: **221**.
 - Rows without any evidence label: **0**.
 
-The correct operational summary is **24 verified-only; 206 source-unclear (including 11 dual-labelled); -11 unlabelled**. Approval evidence is separately missing for 221 rows. These labels must not be collapsed into a single completion percentage.
+The correct operational summary is **24 verified-only; 206 source-unclear (including 11 dual-labelled); 0 unlabelled**. Approval evidence is separately missing for 221 rows. These labels must not be collapsed into a single completion percentage.
 
 ## 2. Existing source-inventory coverage located
 
