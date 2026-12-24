@@ -1,3 +1,11 @@
+# Controlling post-PR #143 audit status — 24 December 2026
+
+**Current repository baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`. PR #142 and PR #143 are merged. PR #144 is the open canonical-status correction; PR #145–#147 are open/unmerged evidence and traceability appendices. Earlier baselines in the audit chronology remain preserved as historical records.
+
+Audit Areas 1–18 remain completed focused documentary passes only. The current remaining work is substantive source verification, exact requirement/test/DB crosswalk, 123-row marketplace seller-impact assessment and coordinated design amendment, release-plan acceptance, canonical consistency closure, current owner/evidence disposition for every finding and LTI, and explicit joint Business Owner close-out. F-12/F-20 remain deliberately open. No external gate, implementation, test execution or final Stage 6 approval is inferred.
+
+---
+
 # Stage 6 — Full Cross-Document Audit and Final Approval
 
 **Status:** In progress. Audit Areas 1–18 are completed focused documentary passes only. PR #42 completed Area 18; Stage 6 final audit and Business Owner approval remain pending. See [canonical project status](../PROJECT_STATUS.md) for current phase and protected-control status.
