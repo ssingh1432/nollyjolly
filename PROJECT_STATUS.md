@@ -1,3 +1,34 @@
+# Post-merge status reconciliation — 24 December 2026
+
+**Current main head:** `9c7c1ee8cac6727b01bd19f402ec79b7556d8494` (PR #135 merge commit). This section is the current controlling status snapshot and supersedes earlier statements below that PRs #133–#135 are open/unmerged or that PR #132 remains open.
+
+## Merged documentation follow-ups
+
+- **PR #133** — merged 24 December 2026; merge commit `de916583484aa4e84f30aa253088b71f06aec085`. Canonical status reconciliation.
+- **PR #134** — merged 24 December 2026; merge commit `01d914dcb2bbfabcd758ae17956a82111c438ae9`. Documentation authority map and first controlled normalisation batch.
+- **PR #135** — merged 24 December 2026; merge commit `9c7c1ee8cac6727b01bd19f402ec79b7556d8494`. Phase 4 authentication preparation and LTI-002 evidence checklist.
+
+The merged PRs are documentation-only. They do not close Stage 6, resolve an external gate, select an authentication method, authorise implementation or establish executed test evidence.
+
+## Current programme position
+
+- **Stage 6:** remains in progress. Audit Areas 1–18 are completed focused documentary passes only. The final Stage 6 criteria-by-criteria evidence reconciliation and explicit Business Owner close-out approval remain outstanding.
+- **Phase 4:** implementation has not started. The Phase 4 preparation document is present at `docs/authentication/PHASE_4_AUTHENTICATION_PREPARATION.md`; it organises requirements and evidence requests only. D-005 in `DECISIONS.md` records the approved baseline as Supabase Auth with phone OTP and email, plus optional Google sign-in. The preparation document does not supersede that baseline or decide the exact customer password/passwordless policy. Passwordless-first remains a proposal, not an approved decision. LTI-002 legal/security disposition, project-specific provider evidence and explicit Business Owner approval remain required before any final policy change or implementation.
+- **DB-010–DB-018:** owner-approved decision text remains canonical in `DECISIONS.md`; the first normalisation batch is merged. DB-018 owner-policy reconciliation is not full technical closure.
+- **Findings and external gates:** F-12 and F-20 remain deliberately open. LTI-001–LTI-007 remain open/conditional as recorded. COD/tax and supplier/import advice gates are not Phase 4 login prerequisites, but continue to block their own affected workflows.
+- **Testing:** the current canonical traceability register contains 135 planned test-row definitions. None is recorded as executed or passed.
+- **Implementation boundary:** no application code, SQL, migrations, database objects, live integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised by these documentation merges.
+
+## Repository protection verification — 24 December 2026
+
+The GitHub branch metadata response for `main` reports `protected: false` and `protection.enabled: false`. The repository rulesets collection returned an empty list. The direct branch-protection details endpoint returned HTTP 403 (permission restricted), so its complete configuration could not be inspected. On the evidence currently available, do not describe `main` as protected or required checks as enforced. A repository administrator must inspect Settings → Rules → Rulesets / Branch protection and confirm whether protection is configured through a mechanism not visible to this connection. This does not negate the Business Owner's report that required checks passed on the earlier PR #132 merge; a passed check result and an enforced branch rule are different facts.
+
+## Historical-record handling
+
+Earlier dated checkpoints below remain preserved as historical evidence. In particular, their references to PR #132 as unmerged, PRs #133–#135 as open, prior test counts, and Phase 4 preparation as not yet begun are superseded only for current status by this section. Do not delete or silently rewrite those historical records.
+
+---
+
 # NollyJolly — Canonical Project Status
 
 **As of:** 24 December 2026  
@@ -1469,3 +1500,13 @@ This additive reconciliation records the verified current position across the te
 4. **DB-017 stale campaign test drafts.** NJ-PRI-017-01 through NJ-PRI-017-05 remain preserved historical draft rows, not launch acceptance criteria. Their sequential discounts, stacking, multiple-campaign ordering and exception assumptions are superseded by the approved exclusive-campaign policy. Use the replacement coverage mapped in the DB-017 remaining-items closure review; do not execute the historical expectations as current acceptance criteria.
 5. **Current readiness boundary.** DB-010 through DB-018 owner-policy reconciliation is recorded only to the extent explicitly approved in their respective reviews. This does not close physical schema/API/concurrency specifications, actual database source verification, implementation, testing, F-12, F-20, LTI-001, LTI-004, LTI-005, professional advice or independent assurance. DB-018 remains owner-policy reconciliation complete, not fully closed or production-ready.
 6. **Change boundary.** This clarification is documentation-only and append-only. It authorises no code, schema change, migration, integration, test execution, security/RLS change, professional-gate closure or PR merge. PR #132 remains open and unmerged; mergeability is not merge authorisation.
+
+## DB decision evidence-label count reconciliation — 24 December 2026
+
+A fresh count of the first/current row for each of the 230 unique DB decisions in `docs/database/DB_DECISION_RELEASE_AND_MARKETPLACE_IMPACT_REGISTER.md` gives:
+
+- **24 source verified only**;
+- **180 source unclear**, including 11 rows that also retain a partial `source verified` label; and
+- **26 rows with no evidence label**.
+
+The older 24 / 141 / 65 summary in the dated historical section below is stale against the current row-level register and is superseded by this count. PR #139 proposes adding the required `source unclear` and `approval evidence missing` labels to 18 of the 26 unlabelled rows; PR #140 proposes the same for the remaining eight. If both are merged, all 230 rows will carry evidence labels, with 24 verified-only and 206 unclear (including the 11 dual-labelled rows). This will complete label presence only; it will not complete source verification, close Stage 6 criterion 6, establish specialist assurance or permit the marketplace impact map.
