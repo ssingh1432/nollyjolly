@@ -1,5 +1,7 @@
 # NollyJolly — Logical Schema Catalogue
 
+Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains its own domain-specific detail and local evidence/status.
+
 **Detailed launch-field dictionary:** [CORE_COMMERCE_DATA_DICTIONARY.md](CORE_COMMERCE_DATA_DICTIONARY.md). This catalogue provides the broader module/table inventory.
 
 **Phase:** 3 — Database and Backend Design  
@@ -269,7 +271,6 @@ The core relational model and launch-support field catalogue are specified. The 
 
 No dependency above authorises application code, SQL migrations, project creation, provider configuration or deployment during the documentation phase.
 
-
 ## Future conditional marketplace-seller, payment collection and settlement requirements (disabled at launch)
 
 No marketplace-seller-facing registration, marketplace-seller product management, marketplace-seller checkout or marketplace-seller payout endpoint/workflow/table is part of the launch implementation. NollyJolly launches as a single-vendor store. This section records future requirements only; it does not approve schema/API changes or implementation.
@@ -289,7 +290,6 @@ The future operating model may be legally classified as a marketplace or interme
 
 The promotion_campaigns table's stacking_policy column is included in the logical catalogue, but the owner approved only the existence of a field. The catalogue's generic references to stacking and margin rules do not approve a field default, enum values, campaign eligibility semantics, permission to combine campaigns, sequential discount application, campaign ordering, exclusions, rounding or exception authority. Those remain open and require a coordinated owner-approved amendment before the logical schema can be treated as settled for DB-017. This catalogue remains a logical design, not executable SQL.
 
-
 ## DB-011 final owner-policy approval and supersession — 23 December 2026
 
 The Business Owner approved the exact consolidated DB-011 policy now recorded in DECISIONS.md. This later decision supersedes earlier wording that category depth is configurable without a numeric maximum and earlier wording that product URL format, hierarchy bounds or alternative-ranking priority were still awaiting owner policy decisions.
@@ -298,38 +298,25 @@ Controlling policy: product URLs use `/products/product-name-ID`; the unique pro
 
 Still-open technical specification only: slug normalization/ID representation, redirect status and canonical/chain mechanics, discontinued/fault-withdrawn record retention, API availability-state mapping, multiple-category matching, exact price tolerance and tie-breaking. Do not describe the newly approved policy points as unresolved owner decisions. Tests remain planned/unexecuted. This note does not authorise implementation, migration, professional-gate closure, independent assurance or merge of PR #132.
 
-
 ## DB-010 owner-approved size-chart and purchase-time snapshot policy — 23 December 2026
 
 The Business Owner explicitly approved the exact consolidated DB-010 policy below. This entry controls over earlier descriptions that left the approved behaviour unresolved. It is a documentation policy; it does not authorise implementation, migration or test execution.
 
 ### 1. Product-specific size-chart overrides
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### 2. Published chart versions
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 3. Purchase-time snapshot
 
 When an order is placed, the system must save a self-contained snapshot of the exact size chart applicable to each ordered product. The snapshot must preserve:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 The snapshot is stored with the order item and remains independently interpretable even if the original chart is later changed, unpublished or removed from public use.
 
 ### 4. No applicable chart
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### 5. Checkout and publication concurrency
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### 6. Snapshot retention
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 7. Implementation and verification boundary
 
@@ -337,36 +324,25 @@ This policy defines required behaviour, not a specific database storage format, 
 
 Remaining technical specification and evidence work includes the concrete snapshot representation and serialization, precision/unit encoding, transaction/concurrency implementation and approved order-retention schedule. These are not grounds to weaken the approved customer/order-history behaviour. No tests are represented as executed or passed. No professional advice or independent assurance is claimed.
 
-
-
 ## DB-012 owner-policy approval — 23 December 2026
 
 The Business Owner explicitly approved the exact consolidated DB-012 policy proposed for review. This approval is recorded append-only and controls over any earlier conflicting or incomplete wording. The approved policy is:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 No implementation, migration, test execution/pass, professional-gate closure or independent assurance is authorised or claimed by this approval. All other open project gates and the instruction not to merge PR #132 without separate explicit owner instruction remain unchanged.
-
 
 ## DB-013 owner-policy approval — 23 December 2026
 
 The Business Owners approved the exact proposed DB-013 attribute-history and versioning policy. This approval is recorded append-only and controls over earlier conflicting or incomplete wording. The approved policy is:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 No implementation, migration, test execution/pass, professional-gate closure or independent assurance is authorised or claimed by this approval. All other open project gates and the instruction not to merge PR #132 without separate explicit owner instruction remain unchanged.
-
 
 ## DB-014 owner confirmation — 23 December 2026
 
 The Business Owners expressly approve retaining DB-014 (AI-generated product descriptions) as **deferred**. No launch implementation is authorised, and no AI provider is approved for launch. A human-reviewed AI-draft workflow may be considered only as a separate future scope and would require its own explicit owner approval before implementation. Automatic publication of AI-generated descriptions is not approved. This confirmation preserves the existing deferral; it does not approve a workflow, provider, schema, API, migration, implementation or test execution. All other open project gates remain unchanged, and PR #132 must not be merged without separate explicit owner instruction.
 
-
 ## DB-015 owner-policy approval — 23 December 2026
 
 The Business Owner approved the exact proposed DB-015 administrative-permissions policy. This approval is recorded append-only and controls over earlier incomplete or conflicting descriptions. The approved policy is:
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### D. Audit evidence
 Record the actor, action, affected records, scope, timestamp, previous and new permission assignments, approving owner, decision and outcome. Permission changes and consequential actions must be traceable.
@@ -374,20 +350,14 @@ Record the actor, action, affected records, scope, timestamp, previous and new p
 ### E. Security and implementation boundary
 This is a business-policy approval, not an access-control implementation or security assessment. No RLS/security file or policy has been inspected or changed as part of this approval. Independent qualified security/access-control review remains mandatory. F-12 remains open until the required permission bundles, grants/scopes, thresholds, delegation rules and supporting evidence are complete. Technical implementation and tests remain blocked/planned until policy and independent review requirements are satisfied. No implementation, migration, test execution/pass, professional-gate closure or independent assurance is claimed or authorised by this approval. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-016 owner-policy approval and delivery-area decision — 23 December 2026
 
 The Business Owner approves the exact DB-016 target/minimum margin policy presented for review. The approved policy is:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### F. Outstanding matters and limits
 Actual target/minimum percentages; total-cost composition (including landed and operating costs); cost allocation and accounting treatment; currency precision and suggested-price rounding; effective-period end/overlap rules; and written accountant advice remain open. The approval does not claim accountant validation and does not authorise implementation, migration or test execution.
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This delivery decision does not approve an NCM integration, API implementation, courier contract, production credentials or launch readiness. All other project gates remain unchanged. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 owner-policy approval — 23 December 2026
 
@@ -440,70 +410,49 @@ The following remain separate technical specifications:
 
 This is a documentation policy approval only. It does not authorise implementation, migration or test execution. No test is represented as executed or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-017 technical decision 1 — stacking_policy launch values — 23 December 2026
 
 The Business Owner approved the following exact technical specification for the existing `promotion_campaigns.stacking_policy` field:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This specification aligns the field with the approved DB-017 rule that only one promotion may apply per order line. It does not authorise implementation, migration or test execution; it does not claim that validation or tests have been implemented or passed. The remaining DB-017 technical specifications are still open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 2 — campaign priority — 23 December 2026
 
 The Business Owner approved the following exact technical specification for campaign priority:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 Draft campaigns may temporarily have no priority, but they cannot be approved or activated without one. Priority changes must not rewrite historical order records. No automatic fallback to lowest discount, newest campaign, oldest campaign or any other tie-break rule is permitted. Integer range and database/API validation details remain open for coordinated technical design.
 
 This is an approved documentation-level technical specification only. It does not authorise implementation, migration or test execution, and does not claim that validation or tests have been implemented or passed. DB-017 implementation details not expressly settled above remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 3 — campaign eligibility and target matching — 23 December 2026
 
 The Business Owner approved the following exact technical specification for campaign eligibility and target matching:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 No automatic category inheritance, cross-campaign exclusion effects or promotion stacking are introduced. The approved highest-priority campaign rule applies after eligibility evaluation. Exact database constraints and referential-integrity implementation for polymorphic target IDs; handling category reassignment or product deletion while campaigns are active; and API validation and checkout error details remain open for separate technical decisions.
 
 This is documentation-level technical approval only. It does not authorise implementation, migration or test execution and does not claim that validation or tests have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 4 — database constraints and referential integrity — 23 December 2026
 
 The Business Owner approved the following exact technical specification for campaign target integrity:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 The exact column data types must match the referenced primary keys. The design must be checked against the actual database engine and existing schema before implementation. This is documentation-level approval only; it does not authorise schema migration, triggers, application code or test execution and does not claim that these have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 5 — campaign priority range and validation — 23 December 2026
 
 The Business Owner approved the following exact technical specification for campaign priority values and validation:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This settles the priority value and validation rules only. It does not settle migration details or the API error-response format, and it does not authorise implementation, migration or test execution. No validation or tests are claimed to have been implemented or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 6 — immutable applied-promotion evidence per order line — 23 December 2026
 
 The Business Owner approved the following exact technical specification for preserving applied-promotion evidence:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This decision does not introduce promotion stacking or sequential discounts. DB-016 currency precision, rounding and accounting treatment remain open. This is documentation-level approval only; it does not authorise implementation, migration or test execution and does not claim that any tests have been executed or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 technical decision 7 — calculation precision and currency rounding — 23 December 2026
 
 The Business Owner approved the following exact technical specification for promotion calculation precision and currency rounding:
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 5. DB-016 boundary
 This decision does not approve actual target or minimum profit-margin percentages, total-cost composition or accounting treatment, suggested-price rounding rules, or currency precision or rounding rules for DB-016 pricing proposals. Those remain open under DB-016 pending the required accounting advice and separate decisions.
@@ -513,24 +462,18 @@ This is a documentation-level technical decision only. It does not approve a par
 
 This decision does not authorise implementation, migration or test execution. It does not close DB-016 accounting dependencies or professional-advice gates. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-017 technical decision 8 — campaign behaviour after catalogue changes — 23 December 2026
 
 The Business Owner approved the following exact technical specification for campaign behaviour when products, variants or category assignments change after a campaign is configured or activated:
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 6. Implementation boundary
 This decision defines required behaviour only. It does not approve database state values, transaction design, event handling, API implementation, migrations or tests. Those remain subject to separate technical specification.
 
 This is documentation-only approval. No implementation, migration or test execution is authorised or claimed complete. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-017 technical decision 9 — API validation and checkout error behaviour — 23 December 2026
 
 The Business Owner approved the following technical specification for administrative campaign validation, API errors and checkout behaviour:
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 6. Audit evidence
 Preserve sufficient evidence to reconstruct and audit the validation and checkout outcome, including campaign ID and configuration version; validation result and reason; affected product, variant and category references; selected campaign and priority where applicable; quote ID and version; discount and calculation evidence; final amount and currency; and request/correlation ID and timestamp. Historical order evidence remains immutable under Technical Decision 6.
@@ -538,15 +481,11 @@ Preserve sufficient evidence to reconstruct and audit the validation and checkou
 ### 7. Implementation boundary
 This decision specifies required behaviour and API error conventions only. It does not approve a final JSON schema, new database objects or constraints, transaction/locking implementation, routes, migrations, application code or tests. No implementation or tests are authorised or claimed complete or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-017 technical decision 10 — order-level rounding and line-level evidence — 23 December 2026
 
 The Business Owner approved the following technical specification for reconciling order-level currency rounding with immutable order-line promotion evidence:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This decision resolves the order-level versus line-level evidence reconciliation requirement only. It does not choose the currency minor-unit precision or rounding mode; those remain subject to the DB-016 pricing/accounting decision and appropriate professional advice. It does not authorise implementation, migrations or test execution, and no implementation or tests are claimed complete or passed. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-017 consolidated current status and historical-summary precedence — 23 December 2026
 
@@ -560,18 +499,13 @@ The controlling owner policy is: promotions do not automatically combine; only o
 
 The Business Owner has approved DB-017 Technical Decisions 1–10:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### Current DB-017 status and remaining boundaries
 
 **Owner policy and the ten separately approved DB-017 technical decisions are complete at the documentation-approval level.** No further DB-017 owner-policy or technical decision is presently awaiting approval within this ten-decision reconciliation.
 
 The following dependencies and implementation/verification work remain open and must not be described as completed:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 No implementation, migration, database trigger, application code, test execution/pass, independent assurance or professional-gate closure is claimed or authorised by these documentation approvals. F-12, F-20 and the applicable legal/independent assurance gates remain open. PR #132 remains open and unmerged; mergeability is not substantive readiness and no merge is authorised.
-
 
 ## DB-017 remaining-items closure review — 23 December 2026
 
@@ -603,15 +537,11 @@ This is an additive closure-review record. It does not delete or rewrite earlier
 
 This permits the documentation review to proceed to DB-018 without falsely closing DB-017's implementation, DB-016 or professional dependencies. Carry these dependencies forward in project-wide readiness tracking. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. No security/RLS review, implementation, migration, trigger, application code, test execution/pass or professional-gate closure is claimed or authorised. PR #132 remains open and unmerged; mergeability is not substantive readiness and no merge is authorised.
 
-
 ## DB-018 owner-approved low-stock alert lifecycle policy — 23 December 2026
 
 The Business Owner explicitly approved the following exact low-stock alert lifecycle policy:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This is an owner-approved behaviour policy, not a physical implementation specification. Durable event identity, deduplication/idempotency mechanics, threshold-version representation, reset/re-arm persistence and transaction/concurrency handling remain technical specification work. No database schema, migration, application code, alert delivery integration or tests are authorised or claimed complete or passed by this approval. Existing DB-018 stock-availability, receipt, ledger, discrepancy and replenishment requirements remain in force; unresolved DB-018 decisions and implementation dependencies remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-018 owner-approved stock control, discrepancy, replenishment and evidence policies — 23 December 2026
 
@@ -660,39 +590,27 @@ The approved policies provide expected outcomes for future coverage of ledger/pr
 
 This is documentation-level owner approval only. It does not authorise or claim database schema changes, migrations, application code, alert integrations, test execution, independent assurance or professional-gate closure. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
-
 ## DB-018 technical decision 1 — stock ledger, balance projection and stocktake reconciliation — approved 23 December 2026
 
 The Business Owner explicitly approved the following technical behaviour:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This decision defines required technical behaviour, not final SQL, table layout, database-specific locking syntax or migration design. These require verification against the actual database engine and schema. It does not authorise schema changes, migrations, application code or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-018 technical decision 2 — low-stock alert event identity and deduplication — approved 23 December 2026
 
 The Business Owner approved the following technical requirements:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This decision specifies technical behaviour only. It does not authorise schema changes, migrations, application code, alert integration or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-018 technical decision 3 — goods receipt lifecycle, quantity reconciliation and idempotent stock posting — approved 23 December 2026
 
 The Business Owner approved the following technical requirements:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, supplier integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. Nepal legal/accounting dependencies remain open, including importer-of-record, title transfer, customs, tax and landed-cost treatment. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
-
 
 ## DB-018 technical decision 4 — reservations and warehouse transfers — approved 23 December 2026
 
 The Business Owner approved the following technical requirements:
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 This decision specifies technical behaviour only. It does not authorise implementation, migrations, application code, fulfilment integrations or test execution. All canonical test rows remain planned or blocked; none is claimed executed or passed. F-12, F-20, LTI-001, LTI-004, LTI-005 and applicable legal/accounting/independent-assurance gates remain open. PR #132 remains open and unmerged; this approval is not merge authorisation.
 
@@ -701,8 +619,6 @@ This decision specifies technical behaviour only. It does not authorise implemen
 Approved by the Business Owner on 23 December 2026, all 71 points, as written.
 
 This decision connects the approved stock-balance, receipt, reservation and transfer controls to replenishment. A replenishment recommendation is advisory and cannot commit NollyJolly to a supplier purchase without explicit Business Owner approval.
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 #### Approval boundary
 This is a technical-behaviour decision only. It does not authorise automatic PO creation or supplier commitments, automatic supplier acceptance, automatic payments, supplier API integration, database migrations, application implementation, test execution or claims of passing tests. Existing Nepal legal, accounting, supplier-verification and import-related dependencies remain open. F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open.
@@ -917,39 +833,21 @@ This decision defines how NollyJolly preserves and retrieves evidence supporting
 
 ### A. Evidence identity and classification
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### B. Evidence provenance and verification
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### C. Document integrity, versions and preservation
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### D. Business relationship and traceability
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### E. Import, customs and landed-cost safeguards
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### F. Retention, legal holds and disposal
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### G. Retrieval, access and disclosure
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### H. Audit, reconciliation and operational safeguards
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 ### I. Technical boundaries
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### Approval boundary
 
@@ -973,13 +871,9 @@ No additional owner-policy decision is currently identified as necessary to defi
 
 The following items remain open or blocked and must not be represented as implemented or verified:
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
-
 The classifications above are tracking dispositions only. They do not authorise implementation or imply that a proposed design has been technically validated.
 
 ### 3. External and independent dependencies
-
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
 
 ### 4. Test and implementation status
 
@@ -995,10 +889,7 @@ Accordingly, DB-018 is **owner-policy reconciliation complete**, while technical
 
 F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open. PR #132 remains open and unmerged. This approval is not merge authorisation. No existing historical wording or files are removed by this clarification.
 
-
-
 ## Cross-document consistency and readiness review — 23 December 2026
 
 This additive reconciliation records the verified current position across the ten canonical documents. It preserves prior wording as historical evidence and does not create a new business-policy approval.
 
-Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains only its local status, source, schema, API, workflow or test detail.
