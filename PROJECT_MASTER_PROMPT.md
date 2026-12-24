@@ -1,3 +1,11 @@
+# Controlling Stage 6 status addendum — 24 December 2026
+
+**Current `main` baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge). PR #142 and PR #143 are merged. PR #144 is the open append-only correction to the canonical project status. PRs #145–#147 are open/unmerged documentation work products. Earlier status references to PR #42 as the current Stage 6 baseline remain historical audit chronology, not the current repository head.
+
+Stage 6 remains in progress. Areas 1–18 are completed focused documentary passes only. Source verification, complete requirement/test linkage, seller-aware marketplace design mapping, cross-document consistency closure and explicit joint Business Owner close-out remain outstanding. Phase 4 implementation remains not started and unauthorised. F-12/F-20 and LTI-001–LTI-007 remain open/conditional. No tests have been executed or passed.
+
+---
+
 # NollyJolly — Master Project Prompt and Operating Agreement
 
 Use this document as the controlling project instruction for all NollyJolly planning, engineering, testing, documentation and release work. It preserves the decisions already agreed for this project. Do not silently change them.
