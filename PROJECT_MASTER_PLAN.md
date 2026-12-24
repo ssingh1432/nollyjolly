@@ -1,3 +1,13 @@
+# Controlling programme-status addendum — 24 December 2026
+
+**Current main baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`, after PR #143. PRs #142 and #143 are merged; PR #144 is the append-only canonical status correction currently open. PRs #145–#147 are prepared Stage 6 traceability/source/marketplace inventories and remain open/unmerged. Earlier references to PR #136 or PRs #133–#135 as the latest status synchronization are historical and superseded for current status by this addendum.
+
+**Current disposition:** Stage 6 remains in progress; Audit Areas 1–18 are focused documentary passes only. Phase 4 preparation exists, but implementation has not started or been authorised. F-12/F-20 and LTI-001–LTI-007 retain their existing open/conditional status. The 135 test definitions remain planned; none is executed or passed.
+
+**New evidence work:** PR #145 records the 54 DB-specific test cases missing separate requirement-index links; PR #146 inventories DB-001–DB-048 source references without claiming substantive verification; PR #147 enumerates the 123 M2 decisions without claiming the complete marketplace impact map. None is merged or a completion declaration.
+
+---
+
 # NollyJolly — Master Delivery and Documentation Plan
 
 **Current status (24 December 2026):** See [canonical project status](PROJECT_STATUS.md) for the live phase, audit, finding and external-gate baseline. PRs #133–#135 are merged; PR #136 records the post-merge status reconciliation. Stage 6 final audit and Business Owner close-out approval remain pending. Phase 3 follow-up remains controlled. Phase 4 preparation documentation exists, but Phase 4 implementation has not started and is not authorised.
