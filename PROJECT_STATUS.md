@@ -1517,3 +1517,20 @@ The older 24 / 141 / 65 summary in the dated historical section below is stale a
 PR #139 merged successfully (merge commit `601e05aad979fc4124ecb580ad7babf850d852d4`), applying evidence-gap labels to 18 rows. PR #140 did **not** merge: GitHub reports it open with a merge conflict after PR #139 changed overlapping register content. Its intended eight-row label completion and DB-028 cross-reference are being reapplied against the current `main` in replacement PR #141. PR #140 is being closed as superseded to avoid parallel conflicting changes.
 
 After PR #139, the current row-level count is 24 source-verified-only, 198 source-unclear (including 11 dual-labelled rows), and 8 unlabelled rows. PR #141 proposes labelling those final eight as source unclear and approval evidence missing. If merged, label presence will cover 230/230 decisions; source verification remains incomplete and Stage 6 criterion 6 remains open.
+
+
+## Controlling post-PR #141 status — 24 December 2026
+
+**Current `main` head:** `3a957209cceacbc7be4c11cadf2aef08ed74b051` (merge commit for PR #141). This controlling addendum supersedes earlier current-head statements in this file, including the PR #135 head reference, while preserving those dated records as history.
+
+- **PR #141:** merged 24 December 2026; merge commit `3a957209cceacbc7be4c11cadf2aef08ed74b051`. It reapplies the final eight DB evidence-gap labels and the DB-028/D-005 clarification against the post-PR #139 baseline.
+- **PR #140:** closed as superseded; not merged. Its intended work is carried by PR #141.
+- **DB evidence-label presence:** 230/230 current DB decision rows carry evidence labels. The current count is 24 source-verified-only and 206 source-unclear (including 11 dual-labelled rows); zero rows remain unlabelled. Label presence is not source verification. Stage 6 criterion 6 remains open until each decision's underlying source and approval evidence has been checked.
+- **Stage 6:** remains in progress. The remaining work is evidence-level source verification, requirement/test traceability reconciliation, marketplace Phase 3 impact assessment, canonical-document consistency, external-gate disposition and final Business Owner close-out. Do not repeat the completed classification/label-presence exercise as if it were source verification.
+- **Traceability:** 41 requirement rows and 135 planned test-row definitions remain the current reconciliation baseline. None of the planned tests is recorded as executed or passed.
+- **External gates and findings:** F-12 and F-20 remain deliberately open. LTI-001–LTI-007 remain open/conditional as recorded. No legal, tax/accounting, customs, provider, bank, courier, privacy or security gate may be marked closed without the required authoritative evidence.
+- **Implementation boundary:** documentation work only. No application code, SQL, migrations, database objects, live integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised by PR #141 or this reconciliation.
+
+### Work-order control
+
+The remaining Stage 6 work is tracked in this order: (1) reconcile the canonical status to the actual merged main head; (2) perform evidence-level source verification against the cited source documents and authoritative external evidence; (3) reconcile all 41 requirement rows and 135 planned test rows; (4) complete the marketplace impact assessment and outstanding Stage 6 criteria; (5) conduct the cross-document consistency audit; and (6) prepare the close-out evidence summary for explicit Business Owner disposition. Any item that depends on unavailable external evidence or owner approval remains explicitly open; no completion claim may be inferred.
