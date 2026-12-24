@@ -1,3 +1,11 @@
+# Current marketplace assessment checkpoint — 24 December 2026
+
+**Current baseline:** `main` at `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (post-PR #143). PR #147 proposes the row-level inventory of all 123 current M2 decisions, including the rationale, source references, explicit requirement IDs and supporting test references carried by the current register. It remains open/unmerged and is an inventory, not the completed seller-impact map.
+
+The complete exact source-section-to-design-section comparison, affected-document change map, owner resolution of the zero-M3 question and coordinated Phase 3 logical design amendment remain outstanding. No DB marketplace tag, schema, table, column, API, RLS policy or workflow is changed by this checkpoint. The approved single-vendor initial launch and future marketplace-disabled boundary remain unchanged.
+
+---
+
 # Stage 6 — Marketplace Phase 3 impact assessment: evidence and gap register
 
 **Prepared:** 24 December 2026  
