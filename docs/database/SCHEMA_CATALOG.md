@@ -1,3 +1,11 @@
+# Current PR #132 merge-status clarification — 24 December 2026
+
+PR #132 **merged on 23 December 2026** (merge commit `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`). Earlier dated sentences in this document stating that PR #132 remains open/unmerged, must not be merged, or is pending merge authorisation are preserved as historical checkpoints and are superseded for current PR status by this addendum. They must not be read as a current instruction to keep PR #132 open.
+
+This clarification does not close F-12, F-20 or any LTI; it does not convert owner review into independent qualified security assurance; it does not authorise implementation, migrations, integrations, test execution or launch. The Business Owner's reported review of security/access-control found no correction to request, but the separately required independent qualified review remains open where specified.
+
+---
+
 # NollyJolly — Logical Schema Catalogue
 
 Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains its own domain-specific detail and local evidence/status.

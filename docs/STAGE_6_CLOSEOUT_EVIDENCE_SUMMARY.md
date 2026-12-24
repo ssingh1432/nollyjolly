@@ -1,3 +1,67 @@
+# Stage 6 work-order evidence update — 24 December 2026
+
+**Current main baseline remains:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`. The following documentation PRs are open/unmerged and must not be treated as merged main evidence:
+
+- PR #144 — canonical main-status correction.
+- PR #145 — requirement/test index reconciliation for 54 DB-specific cases.
+- PR #146 — DB-001–DB-048 source-reference inventory.
+- PR #147 — 123-row M2 marketplace rationale/reference inventory.
+- PR #148 — cross-document consistency corrections and report.
+- PR #149 — DB-049–DB-230 source-reference inventory.
+- PR #150 — BIZ-007 technical traceability crosswalk.
+- PR #151 — F-01–F-21 and LTI-001–LTI-007 owner/evidence/dependency disposition register.
+
+### Current six-step disposition
+
+| Work-order step | Current result | Still required |
+|---|---|---|
+| 1. Canonical main status | Corrective addendum prepared in PR #144; not yet on main. | Merge PR #144 and re-verify the resulting main head and status text. |
+| 2. DB source verification | Row-level source-reference inventories for all 230 decisions are proposed in PRs #146 and #149. | Semantic comparison of each original decision to exact current design sections, requirements, tests and authoritative approvals. Source-unclear labels remain. |
+| 3. Requirement/test crosswalk | 41 requirement rows and 41 index rows; 81 requirement-level test references; 135 unique planned tests. PR #145 maps 54 DB-specific cases to their DB decisions. | Independently assign each DB-specific case to exact requirement(s), or record an approved no-separate-requirement disposition. No tests executed. |
+| 4. Marketplace Phase 3 impact | PR #147 enumerates all 123 M2 decisions and their existing rationale/references. | Complete exact source-to-design impact mapping, surface-by-surface disposition, owner resolution of zero M3 rows, and coordinated Phase 3 logical design amendment. |
+| 5. Cross-document consistency | Targeted conflicts and stale baselines identified; additive corrections prepared in PR #148 and in the design-document addenda. | Merge and re-audit all current claims, validate links/anchors/rendered navigation, and reconcile the full repository. |
+| 6. Close-out package | This criterion-by-criterion package and PR #151 finding/LTI register are prepared. | Evidence every exit criterion, resolve owner-dependent decisions, obtain external evidence where required, and secure explicit joint Business Owner disposition. |
+
+### Additional criterion findings
+
+- **Criterion 2 — Release plan:** `RELEASE_PRIORITY_MATRIX.md` remains a proposal. The Business Owners have not yet accepted the release bands, minimum mixed-row feature set, initial payment enablement, operating capacity/budget or measurable L1 acceptance criteria.
+- **Criterion 3 — BIZ-007:** PR #150 maps data/API/security/operations/test surfaces. Search-index/alias versioning, search-specific operations and measurable language/performance/abuse acceptance thresholds remain open.
+- **Criterion 8/9 — findings and external gates:** PR #151 consolidates F-01–F-21 and LTI-001–LTI-007. All remain open/conditional; F-12/F-20 remain deliberately open; no LTI is legally closed.
+- **Criterion 11 — owner close-out:** not started. No approval is inferred from the prepared package or the current user instruction to continue work.
+
+---
+
+# Additional source-reference inventory checkpoint — 24 December 2026
+
+PR #149 is now open and proposes the DB-049–DB-230 source-reference inventory (182 decisions), complementing PR #146's DB-001–DB-048 inventory (48 decisions). Together, these two proposed appendices enumerate source references across all 230 DB decisions. They do **not** establish semantic source verification, full requirement/test mapping, or external approval. PRs #144–#149 remain open/unmerged at this checkpoint.
+
+The current pending evidence set is:
+- PR #144 — canonical main-status correction.
+- PR #145 — 54 DB-specific planned test crosswalk.
+- PR #146 — DB-001–DB-048 source-reference inventory.
+- PR #147 — 123-row M2 rationale/reference inventory.
+- PR #148 — targeted cross-document consistency updates and report.
+- PR #149 — DB-049–DB-230 source-reference inventory.
+
+No PR in this list is treated as merged until GitHub confirms it. The Stage 6 close-out package remains prepared, not approved; criteria 6, 7, 4, 10 and 11 remain open or partial as described in the controlling evidence.
+
+---
+
+# Controlling close-out package update — 24 December 2026
+
+**Current main head:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge commit). PR #142 and PR #143 are merged. The earlier statement that PR #142 is open is superseded for current status only; historical wording below is retained. PR #144 remains open for canonical status reconciliation. PRs #145–#147 remain open/unmerged.
+
+### New evidence checkpoints
+
+- DB source work: PR #146 provides a DB-001–DB-048 row-level source-reference inventory. It is not substantive verification; the source-unclear labels remain unchanged.
+- Requirement/test work: PR #145 records 41 requirement-index rows, 81 requirement-level test references, 135 unique planned test definitions and 54 DB-specific cases requiring explicit requirement linkage. No tests are executed or passed.
+- Marketplace work: PR #147 enumerates all 123 M2 decisions and their current rationale/references. It is not yet the complete source-section-to-design-section impact map or coordinated Phase 3 amendment.
+- Canonical status: PR #144 will reconcile the main status after PRs #142/#143 when merged.
+
+These appendices are pending merge and must not be treated as canonical main-branch evidence until merged. Stage 6 remains in progress; no owner close-out is implied.
+
+---
+
 # NollyJolly — Stage 6 close-out evidence summary
 
 **Prepared:** 24 December 2026  
