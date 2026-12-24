@@ -1,5 +1,34 @@
 # NollyJolly — Canonical Project Status
 
+**As of:** 24 December 2026  
+**Status last reconciled:** PR #132 was merged into `main` on 23 December 2026 (squash merge `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`). The current main branch head at this reconciliation is the same merge commit. This is a documentation-only merge; it does not close Stage 6, authorise implementation, or close project/legal/provider gates.
+
+This file is the single current status summary. Detailed requirements, approved decisions, audit evidence, and legal/provider records remain authoritative in their respective subject documents. Historical PR summaries and dated audit baselines must not be treated as the current status.
+
+## Current post-merge reconciliation — 24 December 2026
+
+- **PR #132:** merged and closed. Its final tree diff was 17 documentation files (1 added, 16 modified, 0 deleted), with 14,236 additions and 31 line-level replacements/deletions. The 31-line accounting found no deleted files or unexplained loss of approved decisions. Merge commit: `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`.
+- **Owner review:** the Business Owner reports completing the security/access-control review and being satisfied. The Business Owner also reports verifying the configured required checks and confirming that they passed before merge. This is recorded as owner review and owner-reported check verification, not as an independent qualified external security audit.
+- **Repository protection discrepancy:** the current GitHub branch metadata response for `main` reports `protected: false` and protection disabled. This conflicts with the Business Owner's earlier confirmation that branch protection and required checks had been verified. The discrepancy requires direct repository-administration verification; do not claim branch protection is currently enforced until resolved. This metadata discrepancy does not reverse the reported pre-merge check result or the completed merge.
+- **Stage 6:** remains in progress. Audit Areas 1–18 were focused documentary passes, not a Stage 6 completion declaration. The Stage 6 completion criteria and final evidence summary still require reconciliation and explicit Business Owner approval.
+- **Phase 4 — Authentication & Accounts:** not started. Preparation may proceed as documentation/planning only. Passwordless-first remains a proposal, not an approved authentication decision. LTI-002 written legal/security disposition, Auth-provider evidence and explicit Business Owner approval are required before finalising the authentication design or implementing authentication.
+- **Unrelated external gates:** LTI-001/LTI-004 COD and invoice/tax advice, and LTI-005 supplier/import/title/customs evidence, remain open for their affected payment, tax and procurement/launch scope. They are not Phase 4 login prerequisites. The existing earlier-of-provider-application-or-COD-implementation trigger for LTI-001/LTI-004 remains unchanged.
+- **Protected findings:** F-12 and F-20 remain open. DB-016 accounting/precision and DB-018-T01–T15 technical/source-verification work remain open. DB-018 owner-policy reconciliation (TD1–TD6) is not full DB-018 technical closure.
+- **Testing:** the canonical traceability register contains 135 planned test-row definitions. None is represented as executed or passed by this status update. PR #132 did not execute tests.
+- **Implementation boundary:** no application code, SQL, migrations, database objects, live integrations, infrastructure, provider configuration, deployments, test execution or launch work is authorised by this status update. Phase 4 implementation requires separate explicit written approval after its relevant gates are satisfied.
+
+## Documentation follow-up work — 24 December 2026
+
+The following documentation-only pull requests have been opened after the PR #132 merge. They remain unmerged and do not authorise implementation:
+
+- **PR #133 — post-merge status reconciliation:** updates this canonical status and records the owner-reported review/check evidence plus the unresolved repository-protection metadata discrepancy.
+- **PR #134 — documentation authority map and first normalisation batch:** establishes canonical source ownership and replaces 77 exact repeated DB-010–DB-018 decision passage forms in eight supporting documents with references to DECISIONS.md. The full canonical owner-approved text remains in DECISIONS.md. No files are deleted.
+- **PR #135 — Phase 4 authentication preparation:** documents requirements, workstreams and the LTI-002 legal/provider evidence checklist. It does not select an authentication method or authorise implementation.
+
+All three PRs are documentation-only and require their own review/merge decision. No tests were executed by these changes. Stage 6 remains in progress; Phase 4 implementation remains unauthorised.
+
+The dated PR #132 checkpoints and earlier statements below are retained as historical audit records. Where they say PR #132 is open/unmerged, independent review is outstanding, or earlier test counts apply, they are superseded for current status only by this 24 December 2026 reconciliation. Their historical wording is not silently deleted or rewritten.
+
 **As of:** 22 December 2026  
 **Status last reconciled:** PRs through #131 are merged; the numbered DB-001–DB-230 inventory is present, but individual source verification and closure remain incomplete. PR #131 adds a catalogue and inventory working gap list and records owner decisions; PR #132 documents the proposed design amendment and planned acceptance cases. Neither is a completion declaration. Stage 6 follow-up is governed by the [Stage 6 Documentation Completion Criteria](docs/STAGE_6_COMPLETION_CRITERIA.md).
 
