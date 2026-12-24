@@ -95,3 +95,26 @@ This short status update supersedes the earlier batch schedule above where it de
 - **Stage 6 order:** Step 2 remains open until the evidence-level crosswalk and unresolved-evidence register are complete. Do not start Step 3 test traceability as a closure activity before Step 2 meets its criteria. No Phase 4 implementation is authorised.
 
 **Current disposition:** semantic review coverage is complete for 230/230 decisions; substantive source/evidence verification is not complete. The remaining blockers depend on specific source records, owner decisions and qualified external evidence, not on adding more lengthy narrative to this document.
+
+## Internal traceability audit — DB-049–DB-230 (24 December 2026)
+
+A row-level parse of the 182 decision entries in `STAGE_6_DB_049_230_SOURCE_RECONCILIATION.md` identified these remaining internal mapping gaps:
+
+- **35/182** rows state one or more individual requirement IDs; **147/182** still use grouped/indirect mapping or explicitly have no individual requirement ID.
+- **83/182** rows do not identify a precise current-design section, or explicitly say the individual current-design mapping is incomplete.
+- **182/182** rows have no DB-specific planned test ID recorded in this batch inventory. This does not mean no requirement-level tests exist: **35** rows list supporting requirement-level planned tests, while **147** do not identify an exact requirement-index test reference.
+- **176/182** rows retain `source unclear` in this batch inventory.
+
+These are inventory-level counts, not new classifications and not proof that the underlying source material is absent. Do not infer a requirement link from a broad DB range. For each unresolved row, the next valid disposition is either (a) an exact, substantively supporting requirement/design/test cross-reference evidenced by the current documents, or (b) a reasoned DB-only/no-separate-requirement disposition approved by the Business Owners. Where a design reference is already present, verify the exact section and whether it fully covers the decision; do not treat a pointer as proof of coverage.
+
+External legal, tax/accounting, provider/bank, courier, security and owner-approval evidence remains a separate dependency. No evidence label, release class, gate, marketplace tag or decision wording is changed by this audit. No tests are claimed executed. Step 2 remains open.
+
+### Combined requirement-linkage result — DB-001–DB-230
+
+The existing DB-001–DB-048 row inventory contains 48 unique decision rows. **32/48** explicitly identify requirement IDs and supporting requirement-level planned tests. The remaining **16** rows — DB-001–DB-006, DB-008 and DB-010–DB-018 — retain grouped/indirect requirement references without an individual requirement ID. DB-010–DB-018 separately lists the 54 DB-specific planned cases; those cases remain planned and unexecuted.
+
+Combined with the DB-049–DB-230 audit above, **67/230** decisions currently have an individual requirement ID recorded in their row-level inventory, while **163/230** still lack an individual requirement ID or rely on grouped/indirect mapping. This is a traceability finding, not a judgment that all 163 decisions require a separate requirement row. Each requires either a demonstrably applicable existing requirement link or a Business Owner-approved DB-only/no-separate-requirement disposition. The 67 existing requirement links and their planned tests must still be checked for substantive coverage; a linked test is not automatically adequate coverage.
+
+No new requirement, test, classification or approval is created by this count. All 135 planned test cases remain unexecuted; no external evidence or gate is closed. Step 2 remains open.
+
+**Clarification on the 83 design-reference rows:** the count describes the original row-level inventory table only. The same DB-049–DB-230 reconciliation file now contains 182 individual semantic-review entries in its appended batch sections. Those entries examine current design evidence and record partial support and material gaps per decision. Therefore, the 83 count must not be read as 83 decisions lacking semantic review; all 182 have semantic review coverage. The remaining issue is to connect the row-level source/requirement/test inventory cleanly to that review evidence without duplicating the detailed findings.
