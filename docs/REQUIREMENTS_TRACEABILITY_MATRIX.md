@@ -219,3 +219,14 @@ See [Stage 6 Final Audit](STAGE_6_FINAL_AUDIT.md) §5O for scope, evidence bound
 **Non-negotiable:** No coding, SQL migration, database creation, integration setup, infrastructure provisioning, DNS change or deployment until the complete documentation programme is reconciled and explicitly approved. A row marked “mapped” is not implementation authorization.
 
 
+
+
+## Current traceability reconciliation checkpoint — 24 December 2026
+
+**Baseline:** PR #141 merge commit `3a957209cceacbc7be4c11cadf2aef08ed74b051`.
+
+A direct row count of the current matrix confirms **41 unique requirement rows**: 21 business (including BIZ-FUTURE-SELLER), two architecture, four security, one privacy, three operations, three quality and seven LTI rows. The current Requirement-to-Test Traceability Register also has **41 requirement-index rows**. This confirms row-count parity, not that every requirement is fully specified, accepted, implemented or tested.
+
+The detailed test register contains **135 unique planned test-case rows with no duplicate case IDs**. A complete explicit ID-by-ID reconciliation between the 41-row index, its compact range notation and all 135 case definitions remains outstanding. The additional DB-specific cases must remain linked to their individual DB decisions as well as any applicable business requirement. No test is recorded as executed or passed.
+
+The source-verification and marketplace impact work remains open as recorded in [Stage 6 source-verification reconciliation](database/STAGE_6_SOURCE_VERIFICATION_RECONCILIATION.md) and [Marketplace impact gap assessment](STAGE_6_MARKETPLACE_IMPACT_GAP_ASSESSMENT.md). This addendum preserves the existing requirement rows and does not change their scope or approval status.
