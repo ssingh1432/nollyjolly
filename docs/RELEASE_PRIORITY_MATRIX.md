@@ -69,7 +69,7 @@ The proposal accounts for all 41 current requirement rows:
 - Quality: QA-001–QA-003 (3 rows).
 - Legal/technical impact: LTI-001–LTI-007 (7 rows).
 
-This grouping is not a substitute for the row-level traceability matrix or the 81 planned test IDs. It does not imply every row is fully designed, accepted or release-ready.
+This grouping is not a substitute for the row-level traceability matrix or the 135 planned test-row definitions. It does not imply every row is fully designed, accepted or release-ready.
 
 ## 5. Owner review and release-plan disposition
 
@@ -87,7 +87,7 @@ The Business Owners have already issued the scope directions recorded in PR #47.
 ## 6. Non-negotiable boundaries
 
 - The approved Phase 1–3 decisions remain unchanged.
-- Phase 4 remains not started.
+- Phase 4 implementation remains not started; preparation documentation is available in [Phase 4 Authentication & Accounts Preparation](authentication/PHASE_4_AUTHENTICATION_PREPARATION.md). D-005's approved channel baseline remains Supabase Auth with phone OTP and email, plus optional Google sign-in; the password/passwordless policy remains subject to LTI-002.
 - F-01–F-21 remain open; F-12 and F-20 remain deliberately open.
 - LTI-001–LTI-007 and all external evidence gates remain open/conditional.
 - No test is represented as executed or passed.
