@@ -1,3 +1,17 @@
+# Controlling DB-010–DB-018 status clarification — 24 December 2026
+
+This batch document is retained as an evidence/source inventory, not a final verification certificate. The following later owner decisions and inventory facts control where earlier passages differ:
+
+- **DB-011:** category depth is a maximum of three hierarchy levels, counting the top-level category as level 1. Earlier configurable-depth wording and NJ-CAT-011-04/05 assumptions are historical drafts, not current acceptance criteria. The approved product URL, sharing, unavailable-state and alternative-ranking policies are recorded in the controlling DB-011 addenda.
+- **DB-017:** the approved launch policy is exclusive: no automatic combination; at most one eligible promotion per order line. NJ-PRI-017-01 through NJ-PRI-017-05 remain historical drafts and must not be executed as current acceptance criteria.
+- **DB-018:** owner-policy reconciliation for TD1–TD6 is complete, but DB18-T01–T15 technical/source/external specifications remain open or blocked as classified. This is not full DB-018 closure.
+- **Current test inventory:** 135 unique planned test-case rows; none is recorded as executed or passed. The 130-case count in the older DB-018 closure passage below is a historical snapshot and is superseded for current status.
+- **PR #132:** merged 23 December 2026 (commit `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`). Any older instruction below that PR #132 remains open/unmerged is historical and is superseded for current PR status. The merge does not close external gates, independent assurance or implementation restrictions.
+
+No DB classification, gate, marketplace tag, owner decision or implementation authority is changed by this clarification.
+
+---
+
 # DB-010–DB-018 source verification batch
 
 Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../../DECISIONS.md). This document retains its own domain-specific detail and local evidence/status.
