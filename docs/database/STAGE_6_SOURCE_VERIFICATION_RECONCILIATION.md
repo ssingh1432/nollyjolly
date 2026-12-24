@@ -80,3 +80,18 @@ A batch may be marked source-verified only after its exact row-level crosswalk i
 **Criterion 6 is not complete.** The classification axis and evidence-label presence are complete for 230/230 rows. The underlying source/design/requirement/test crosswalk is not complete, and 221 approval-evidence gaps remain. No marketplace impact map, Stage 6 completion declaration, legal/provider clearance or implementation readiness may be inferred from the labels.
 
 No original decision wording, classification, gate, marketplace tag or historical approval status is changed by this report.
+
+
+## Current coverage audit after PR #171 — 24 December 2026
+
+This short status update supersedes the earlier batch schedule above where it described semantic review as future work. It does not replace the detailed row inventories or change any decision.
+
+- **Semantic design review:** all 230 decisions now have a current semantic review recorded: DB-001–009 and DB-019–048 in the DB-001–048 reconciliation (including the PR #171 current-decision re-review), DB-010–018 in the dedicated DB-010–018 review, and DB-049–230 in the subsequent review batches.
+- **What that means:** the review checks whether the current repository design substantively covers each decision and identifies known gaps. It is not independent verification of external sources, legal/provider approvals, production configuration or implementation.
+- **Evidence labels remain unchanged:** 24 source-verified-only; 206 source-unclear (including 11 dual-labelled); zero unlabelled. Approval evidence remains missing for 221 decisions. No label is promoted by the semantic reviews.
+- **Remaining Step 2 work:** resolve the 206 source-unclear rows against the exact controlling source and current design section; complete individual requirement/test links where the register currently uses grouped or indirect references; and attach/review the required owner or external evidence for the 221 approval-evidence gaps. Where evidence does not exist yet, retain the gap and name its responsible owner/dependency.
+- **Inventory coverage gaps:** the dedicated-inventory gaps listed in §2 remain gaps in the inventory index only. Relevant source material may exist elsewhere; do not treat the absence of a dedicated inventory as proof that no source exists.
+- **Protected controls:** no release class, gate, marketplace tag, decision wording or owner approval is changed. F-12/F-20 and LTI-001–LTI-007 remain as recorded. COD remains blocked pending the required written Nepal lawyer/accountant advice. No tests are claimed executed or passed.
+- **Stage 6 order:** Step 2 remains open until the evidence-level crosswalk and unresolved-evidence register are complete. Do not start Step 3 test traceability as a closure activity before Step 2 meets its criteria. No Phase 4 implementation is authorised.
+
+**Current disposition:** semantic review coverage is complete for 230/230 decisions; substantive source/evidence verification is not complete. The remaining blockers depend on specific source records, owner decisions and qualified external evidence, not on adding more lengthy narrative to this document.
