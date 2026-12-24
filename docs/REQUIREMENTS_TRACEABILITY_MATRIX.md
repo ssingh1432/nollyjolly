@@ -1,3 +1,11 @@
+# Current Stage 6 traceability checkpoint — 24 December 2026
+
+**Baseline:** `main` at `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (post-PR #143). PR #142 and PR #143 are merged. PR #145 adds a separate appendix enumerating 54 DB-specific planned tests that were not independently listed in the 41-row requirement index; it remains open/unmerged.
+
+Current inventory: 41 requirement rows, 41 requirement-index rows, 81 distinct requirement-level test references, and 135 unique planned test definitions. The 54 DB-specific cases are mapped to DB decisions in the proposed appendix, but their exact requirement-level associations remain unverified. None of the 135 tests is recorded as executed or passed. This does not close F-20 or Stage 6 criterion 7.
+
+---
+
 # NollyJolly — Project Requirements Traceability Matrix
 
 **Current status note — 24 December 2026:** PRs #133–#135 are merged. Phase 4 preparation is now documented in [Phase 4 Authentication & Accounts Preparation](authentication/PHASE_4_AUTHENTICATION_PREPARATION.md); implementation has not started. D-005 remains the approved baseline (Supabase Auth with phone OTP and email, plus optional Google sign-in). The exact customer password/passwordless policy and detailed authentication flow remain subject to LTI-002, project-specific provider evidence and explicit Business Owner approval. The canonical test register currently contains 135 unique planned test-row definitions; none is recorded as executed or passed. The older PR #47 review-baseline paragraph immediately below is retained as a dated historical checkpoint; use [canonical project status](../PROJECT_STATUS.md) for current project-wide status.
