@@ -1,3 +1,18 @@
+# Controlling close-out package update — 24 December 2026
+
+**Current main head:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge commit). PR #142 and PR #143 are merged. The earlier statement that PR #142 is open is superseded for current status only; historical wording below is retained. PR #144 remains open for canonical status reconciliation. PRs #145–#147 remain open/unmerged.
+
+### New evidence checkpoints
+
+- DB source work: PR #146 provides a DB-001–DB-048 row-level source-reference inventory. It is not substantive verification; the source-unclear labels remain unchanged.
+- Requirement/test work: PR #145 records 41 requirement-index rows, 81 requirement-level test references, 135 unique planned test definitions and 54 DB-specific cases requiring explicit requirement linkage. No tests are executed or passed.
+- Marketplace work: PR #147 enumerates all 123 M2 decisions and their current rationale/references. It is not yet the complete source-section-to-design-section impact map or coordinated Phase 3 amendment.
+- Canonical status: PR #144 will reconcile the main status after PRs #142/#143 when merged.
+
+These appendices are pending merge and must not be treated as canonical main-branch evidence until merged. Stage 6 remains in progress; no owner close-out is implied.
+
+---
+
 # NollyJolly — Stage 6 close-out evidence summary
 
 **Prepared:** 24 December 2026  
