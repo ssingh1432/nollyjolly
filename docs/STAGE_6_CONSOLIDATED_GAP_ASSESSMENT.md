@@ -1,3 +1,11 @@
+# Current inventory-count correction — 24 December 2026
+
+**Current baseline:** `main` at `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (post-PR #143). The 130-test counts in the historical sections below are superseded for current inventory purposes by the canonical count of **135 unique planned test-case definitions**. None is recorded as executed or passed. PR #145 additionally identifies 54 DB-specific CAT/PRI/INV cases not separately enumerated in the 41-row requirement index; this does not make them executed or complete their requirement-level links. Preserve all older counts as dated historical snapshots.
+
+PR #142 and PR #143 are merged. PR #144–#147 are open/unmerged documentation follow-ups. Stage 6 remains in progress; F-12/F-20 and external gates remain open/conditional.
+
+---
+
 # Stage 6 — catalogue and inventory gap assessment (DB-010–018)
 
 Canonical approved DB-010–DB-018 decision text is maintained in [DECISIONS.md](../DECISIONS.md). This document retains its own domain-specific detail and local evidence/status.
