@@ -85,6 +85,8 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-012 | Human approval for sensitive business, financial, access and security actions | Approved |
 | D-013 | Separate non-production and production Supabase projects; no production customer data in development/test | Approved architecture decision |
 | D-014 | Mumbai, India region planning selection, subject to actual plan availability at project creation | Planning choice; verify before project creation |
+| D-015 | Extends D-005: add Sign in with Apple and Huawei ID; no customer passwords (preference pending LTI-002; DB-028 unchanged); customer sessions last until sign-out; optional customer second step; admin authenticator app, 12-hour and 30-minute idle limits. See [Phase 4 specification](docs/authentication/PHASE_4_AUTHENTICATION_SPEC.md) | Owner choices, 24 December 2026; LTI-002 and provider verification open |
+| D-016 | Installable web app (PWA) at launch; Apple, Google and Huawei store apps later | Agreed by Business Owners, 24 December 2026 |
 
 ## Database/backend decisions — Phase 3
 
