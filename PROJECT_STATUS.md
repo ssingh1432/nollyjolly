@@ -8,7 +8,8 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 5:** [storefront specification](docs/storefront/PHASE_5_STOREFRONT_SPEC.md) added with owner choices (D-017, D-018). Legal, provider and performance checks are pending.
 - **Phase 6:** [cart, checkout and orders specification](docs/orders/PHASE_6_CHECKOUT_ORDERS_SPEC.md) added (D-019). No payment method is usable until COD advice or provider approval is obtained.
 - **Phase 7:** [Nepal payments specification](docs/payments/PHASE_7_PAYMENTS_SPEC.md) added (D-020). Legal and accounting advice and provider approval are pending.
-- **Phase 8 (inventory, suppliers and logistics):** next to be documented.
+- **Phase 8:** [inventory, suppliers and logistics specification](docs/inventory/PHASE_8_INVENTORY_LOGISTICS_SPEC.md) added (D-021). Courier, storage and import checks are pending.
+- **Phase 9 (owner/admin dashboard):** next to be documented.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 
