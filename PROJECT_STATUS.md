@@ -5,7 +5,8 @@ This summary is the current position. Everything below it is historical record.
 - **Phases 1–2:** completed and approved.
 - **Phase 3:** logical design approved; follow-ups open.
 - **Phase 4:** [authentication specification](docs/authentication/PHASE_4_AUTHENTICATION_SPEC.md) merged (PR #174). LTI-002 legal advice and provider checks are pending.
-- **Phase 5 (storefront):** next to be documented. Owner choice for launch: product reviews, wishlist, product comparison and product Q&A (D-017).
+- **Phase 5:** [storefront specification](docs/storefront/PHASE_5_STOREFRONT_SPEC.md) added with owner choices (D-017, D-018). Legal, provider and performance checks are pending.
+- **Phase 6 (cart, checkout and orders):** next to be documented. COD stays blocked pending professional advice.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 

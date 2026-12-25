@@ -88,6 +88,7 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-015 | Extends D-005: add Sign in with Apple and Huawei ID; no customer passwords (preference pending LTI-002; DB-028 unchanged); customer sessions last until sign-out; optional customer second step; admin authenticator app, 12-hour and 30-minute idle limits. See [Phase 4 specification](docs/authentication/PHASE_4_AUTHENTICATION_SPEC.md) | Owner choices, 24 December 2026; LTI-002 and provider verification open |
 | D-016 | Installable web app (PWA) at launch; Apple, Google and Huawei store apps later | Agreed by Business Owners, 24 December 2026 |
 | D-017 | Storefront at launch includes product reviews, wishlist, product comparison and product Q&A answered by people. AI-generated answers, summaries and suggestions are not included by this choice | Owner choice, 25 December 2026; release matrix and Phase 5 design to be aligned |
+| D-018 | Storefront launch choices: one wishlist per person (amends DB-229's multiple named lists for launch only; several later); back-in-stock and price-drop alerts for signed-in customers, email first and SMS after a cost check, any price drop, at most one per item per day; reviews approved within 2 working days; best sellers hidden until sales history exists. See [Phase 5 specification](docs/storefront/PHASE_5_STOREFRONT_SPEC.md) | Accepted by Business Owner, 25 December 2026 |
 
 ## Database/backend decisions — Phase 3
 
