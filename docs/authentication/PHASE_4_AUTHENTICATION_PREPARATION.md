@@ -1,5 +1,7 @@
 # NollyJolly — Phase 4 Authentication & Accounts Preparation
 
+> The Phase 4 design is now in [PHASE_4_AUTHENTICATION_SPEC.md](PHASE_4_AUTHENTICATION_SPEC.md). This preparation record is preserved unchanged below.
+
 **Status:** Preparation specification only; Phase 4 implementation has not started.  
 **Date:** 24 December 2026  
 **Authority:** This document organises existing approved direction and open gates. It does not approve an authentication method, resolve LTI-002, amend Phase 3, or authorise implementation.
