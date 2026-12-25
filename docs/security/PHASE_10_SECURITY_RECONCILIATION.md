@@ -16,9 +16,9 @@
 | D-022 working days | None | No change |
 | D-023 second owner login | Two accounts with full authority; older documents said otherwise | TH-17; Access Control, Responsibility Matrix, Test Strategy and Data Governance amended |
 
-## 2. Open owner questions
+## 2. Owner answers, 25 December 2026 (D-024)
 
-| Question | Why it matters | Proposal (not accepted) |
+| Question | Why it matters | Accepted |
 |---|---|---|
 | Lost or stolen owner login | Phase 9 section 7 needs the other owner to approve access changes, so a locked-out owner cannot approve their own recovery | Either owner may disable the other's login at once; restoring it follows a documented recovery check |
 | Scope of D-023 outside the dashboard | Risk acceptance, restarting sales after an incident, production releases and legal decisions still name the Business Owner | Leave these with the Business Owner |
