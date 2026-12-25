@@ -87,6 +87,7 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-014 | Mumbai, India region planning selection, subject to actual plan availability at project creation | Planning choice; verify before project creation |
 | D-015 | Extends D-005: add Sign in with Apple and Huawei ID; no customer passwords (preference pending LTI-002; DB-028 unchanged); customer sessions last until sign-out; optional customer second step; admin authenticator app, 12-hour and 30-minute idle limits. See [Phase 4 specification](docs/authentication/PHASE_4_AUTHENTICATION_SPEC.md) | Owner choices, 24 December 2026; LTI-002 and provider verification open |
 | D-016 | Installable web app (PWA) at launch; Apple, Google and Huawei store apps later | Agreed by Business Owners, 24 December 2026 |
+| D-017 | Storefront at launch includes product reviews, wishlist, product comparison and product Q&A answered by people. AI-generated answers, summaries and suggestions are not included by this choice | Owner choice, 25 December 2026; release matrix and Phase 5 design to be aligned |
 
 ## Database/backend decisions — Phase 3
 

@@ -1,3 +1,16 @@
+# Current status — 25 December 2026
+
+This summary is the current position. Everything below it is historical record.
+
+- **Phases 1–2:** completed and approved.
+- **Phase 3:** logical design approved; follow-ups open.
+- **Phase 4:** [authentication specification](docs/authentication/PHASE_4_AUTHENTICATION_SPEC.md) merged (PR #174). LTI-002 legal advice and provider checks are pending.
+- **Phase 5 (storefront):** next to be documented. Owner choice for launch: product reviews, wishlist, product comparison and product Q&A (D-017).
+- **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
+- **Implementation:** not started and not authorised. No tests have been run.
+
+---
+
 # Controlling post-PR #142 and #143 status — 24 December 2026
 
 **Current `main` head:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge commit). This controlling addendum supersedes earlier current-head statements below, including the PR #141 head reference, while preserving dated records as historical evidence.
