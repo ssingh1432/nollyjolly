@@ -16,6 +16,7 @@
 ## 2. Access
 
 - Two separate logins. Never shared.
+- Either owner may disable the other's login at once; restoring it follows a documented recovery check (D-024).
 - Authenticator app required; signed out after 12 hours or 30 minutes idle (D-015).
 - Every action records who did it, when, and the value before and after.
 - The server checks permission on every action; hiding a button is not a control.
@@ -78,6 +79,5 @@
 
 | Item | Effect |
 |---|---|
-| Punam's confirmation of D-023 | Needed before the second login is given owner rights |
 | F-12 (role bundles, thresholds, interface approval) | Stays open until the owners approve this document |
 | Nepali wording review | Needed before launch |
