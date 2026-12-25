@@ -91,6 +91,12 @@ Assume:
 | TH-14 | DoS, bot abuse or OTP/cost exhaustion | Edge protections, rate limits, quotas, bounded pagination/uploads, spend alerts, graceful degradation | Load/abuse tests and cost-limit review |
 | TH-15 | Ransomware or destructive admin action | Independent encrypted backups, separate credentials, immutable/versioned backup where supported, restore drills | Successful isolated restore and reconciliation |
 | TH-16 | DNS/domain or provider account takeover | MFA, registrar lock where available, separate recovery contacts, least privilege, documented emergency access | Account security checklist and recovery exercise |
+| TH-17 | Either full-owner account is compromised (D-023) | Authenticator, admin session limits, code re-entry for money, price and access actions, alert to the other owner, fast disable | Takeover, alert and disable tests for both accounts |
+| TH-18 | Long-lived customer session on a lost phone, or a reassigned phone number (D-015) | Session list and remote sign-out, reauthentication for sensitive changes, new sign-in alerts | Revocation and reassigned-number tests |
+| TH-19 | Account takeover by linking a Google, Apple or Huawei identity (D-015) | No merge on unverified email, proof of control before linking, allow-listed return addresses | Linking and redirect negative tests |
+| TH-20 | Fake card or wallet success page, or forged transfer proof (D-020) | Server-verified status, hosted card page, owner checks the bank account; screenshots are never proof | Forged return and forged proof tests |
+| TH-21 | Malicious or spam review or question, or a leaked wishlist link (D-017, D-018) | Output escaping, rate limits, approval before display, unguessable and revocable share links with no personal data | Script injection, spam and link revocation tests |
+| TH-22 | Installed web app keeps private data on a shared device, or a notification reveals it (D-016, Phase 9) | No caching of private responses, clear on sign-out, no personal details in notifications | Offline cache and lock-screen inspection |
 
 ## 6. Security architecture rules
 

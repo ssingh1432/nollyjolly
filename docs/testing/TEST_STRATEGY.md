@@ -123,8 +123,8 @@ A green CI run is not legal approval, business acceptance or launch authorisatio
 
 ### Launch role and approval-authority negative tests (specification only)
 
-- A Developer / Technical Lead cannot approve a refund, supplier commitment, owner-required stock adjustment, customer remedy/policy exception or financial reconciliation resolution.
-- A Developer cannot grant, approve or extend their own privileged access; provisioning succeeds only against a recorded Business Owner approval with the approved identity, permission scope and expiry.
+- (Amended by D-023) The developer's owner login may approve refunds, supplier commitments, stock adjustments, remedies and reconciliations; it cannot approve its own refund, bank-detail or access change.
+- Neither owner can grant, approve or extend their own access; a change prepared by one owner succeeds only with the other's recorded approval.
 - An unappointed staff/manager/delegated-administrator identity receives no implicit permission from a generic role label; unassigned permission keys and out-of-scope records/actions are denied.
 - Refund execution, supplier dispatch/commitment, stock-ledger posting and other side effects cannot occur before the required owner approval is recorded and revalidated at execution time.
 - Approval records preserve requester, approver, reason, immutable request snapshot, decision, timestamp, step-up result and outcome; duplicate/replayed approval or execution requests do not create duplicate side effects.

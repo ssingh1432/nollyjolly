@@ -25,6 +25,8 @@
 | External professional advisers | Appointed per engagement | Nepal legal, tax, accounting, customs, product-compliance or security advice and independent review where commissioned | Advisory/review authority only within written engagement; not day-to-day business operators and not substitutes for owner approval. |
 | External service providers | Contracted provider contacts | Payment processing, bank services, import freight/clearance, courier, hosting, storage, messaging and other contracted services | Contracted service scope only; no authority to set NollyJolly policy or access unrelated business/customer data. |
 
+**D-023 (25 December 2026):** the developer's login has Business Owner approval authority in the dashboard. Statements below that the developer cannot approve refunds, reconciliations or similar actions are superseded to that extent. Own-request limits follow [Phase 9 section 7](../admin/PHASE_9_ADMIN_DASHBOARD_SPEC.md).
+
 ## 3. Responsibility assignment (two-person RACI)
 
 R = performs the work; A = accountable/approves; C = consulted; I = informed. “External” means a qualified adviser or contracted provider only where relevant.

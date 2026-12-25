@@ -38,6 +38,8 @@ The user interface is never an authorization boundary. Hiding a button does not 
 
 **Initial two-person role mapping:** The only internal core-team roles are the Business Owner and Developer / Technical Lead. Permission names and policy classes such as FIN, SEC, STAFF, procurement, support, marketing and operations describe restricted functional access scopes; they do not imply that separate employees or operators exist at launch. The Business Owner holds business, finance, procurement, support and commercial approval authority. The Developer / Technical Lead receives only approved technical/platform permissions and may prepare evidence or maintain exception records, but cannot approve their own privileged access, business refunds, supplier payments, financial reconciliations or legal/commercial decisions. Any future staff access requires explicit appointment, named identity, scoped delegation, expiry/review and audit under the Responsibility Matrix.
 
+**D-023 (25 December 2026):** the developer's login has Business Owner approval authority in the dashboard. Statements below that the developer cannot approve refunds, reconciliations or similar actions are superseded to that extent. Own-request limits follow [Phase 9 section 7](../admin/PHASE_9_ADMIN_DASHBOARD_SPEC.md).
+
 ## 3. Permission model
 
 Permissions use the form module.resource.action, for example:
@@ -114,7 +116,7 @@ A broad scope is not implied by a job title. Temporary grants require reason, ap
 
 ## 4. Approval and separation of duties
 
-**D-023 (25 December 2026, Punam's confirmation pending):** once confirmed, the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
+**D-023 (25 December 2026, confirmed):** the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
 
 The following actions require a recorded approval workflow:
 - Refund approval above the approved low-risk automated threshold, and any exception/dispute.

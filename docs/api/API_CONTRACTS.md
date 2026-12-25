@@ -139,7 +139,7 @@ Provider-specific callback schemas and signature algorithms are intentionally no
 
 ## 9. Admin endpoints
 
-**D-023 (25 December 2026, Punam's confirmation pending):** once confirmed, the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
+**D-023 (25 December 2026, confirmed):** the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
 
 Admin routes are protected by server-side permission checks and immutable audit events. Permission keys identify capabilities; they do not by themselves grant a role or establish who may approve an action.
 

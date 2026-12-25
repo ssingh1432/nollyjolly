@@ -78,6 +78,5 @@
 
 | Item | Effect |
 |---|---|
-| Punam's confirmation of D-023 | Needed before the second login is given owner rights |
 | F-12 (role bundles, thresholds, interface approval) | Stays open until the owners approve this document |
 | Nepali wording review | Needed before launch |

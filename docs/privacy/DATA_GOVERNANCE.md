@@ -27,6 +27,8 @@
 - **Service providers/processors:** Supabase, Cloudflare, VPS host, payment providers, couriers, messaging/email providers, analytics and AI providers may process data. Their roles, locations, subprocessors and contract terms must be reviewed.
 - **AI services:** Treat as a separate high-risk processing path. Do not send unnecessary customer identity, contact, address, payment or support data to AI services.
 
+**D-023 (25 December 2026):** the developer's login has Business Owner approval authority in the dashboard. Statements below that the developer cannot approve refunds, reconciliations or similar actions are superseded to that extent. Own-request limits follow [Phase 9 section 7](../admin/PHASE_9_ADMIN_DASHBOARD_SPEC.md).
+
 ## 3. Data inventory and purpose map
 
 | Data category | Examples | Permitted purpose | Default access |
