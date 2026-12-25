@@ -114,6 +114,8 @@ A broad scope is not implied by a job title. Temporary grants require reason, ap
 
 ## 4. Approval and separation of duties
 
+**D-023 (25 December 2026, Punam's confirmation pending):** once confirmed, the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
+
 The following actions require a recorded approval workflow:
 - Refund approval above the approved low-risk automated threshold, and any exception/dispute.
 - Supplier payment, payout destination or bank-detail change.

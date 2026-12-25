@@ -42,7 +42,7 @@
 
 **Reviews (DB-226)**
 - Verified buyers only: star rating, text, optional photos.
-- Approved by the owner before showing, within 2 working days.
+- Approved by the owner before showing, within 2 working days (all seven days, excluding public holidays; D-022).
 - Approval may reject spam, abuse, unlawful or private content. It must not reject a review because it is negative.
 - Keep the rejection reason; the customer can appeal. Editing a review sends it for approval again.
 

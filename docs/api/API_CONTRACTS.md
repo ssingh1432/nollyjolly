@@ -139,6 +139,8 @@ Provider-specific callback schemas and signature algorithms are intentionally no
 
 ## 9. Admin endpoints
 
+**D-023 (25 December 2026, Punam's confirmation pending):** once confirmed, the developer's login also holds Business Owner approval authority. This overrides statements below that the developer cannot approve.
+
 Admin routes are protected by server-side permission checks and immutable audit events. Permission keys identify capabilities; they do not by themselves grant a role or establish who may approve an action.
 
 **Launch authority overlay:** the only internal human roles at launch are the Business Owner and Developer / Technical Lead. The Business Owner is the human approver for reserved business, commercial, financial, supplier, customer-policy and privileged-access decisions. The Developer may prepare records, evidence and technical changes, provision access only after recorded owner approval, and execute approved technical/provider workflows; the Developer is not a business approver and cannot approve their own privileged access. No generic staff, manager or delegated security-administrator role is presumed to exist at launch. Any future delegation requires an explicitly appointed person, approved permission bundle and scope, expiry/review and audit. Until F-12 is closed, unassigned permission keys must be denied rather than inferred from a route name or UI role.
