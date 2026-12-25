@@ -55,7 +55,7 @@ Uses the approved values: unpaid, pending, partially_paid, paid, due_on_delivery
 |---|---|
 | Stock hold for bank transfer | 24 hours, then the unpaid order is cancelled. The 15-minute hold in Phase 6 applies to instant online payment only |
 | Refund route | Original method where possible, otherwise bank transfer |
-| Refund time | Started within 3 working days of approval |
+| Refund time | Started within 3 bank working days of approval (D-022) |
 | Extra fee to customers | None for any method |
 
 ## 7. Pending, outside this document
