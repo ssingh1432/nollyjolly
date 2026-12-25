@@ -1,6 +1,6 @@
 # NollyJolly: Phase 9 Owner and Admin Dashboard Specification
 
-**Status:** Draft for owner review. Documentation only; no implementation is authorised.
+**Status:** Owner choices and defaults accepted; external items pending. Documentation only; no implementation is authorised.
 **Date:** 25 December 2026
 **Builds on:** API Contracts 9, Access Control and RLS 3 and 4, D-012, D-015, D-018 to D-022, Phase 4 to 8 specifications.
 
@@ -66,9 +66,9 @@
 5. Every approval appears in history under the correct person.
 6. Every screen is usable on a phone and in both languages.
 
-## 7. Proposed defaults, not yet accepted
+## 7. Accepted defaults, 25 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Own requests | An owner may approve their own routine price, product and stock actions; refunds, bank-detail changes and access changes prepared by one owner need the other |
 | Home screen order | Money to check first, then orders, returns, stock, reviews |
