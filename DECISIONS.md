@@ -95,6 +95,7 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-022 | Meaning of working days: for delivery estimates (D-021) and review and question approval (D-018), all seven days excluding public holidays; for starting refunds (D-020), bank working days, since a refund may depend on a bank | Accepted by Business Owner, 25 December 2026 |
 | D-023 | The developer's dashboard login has full owner rights, including refund approval and bank-transfer confirmation, with a separate login and every action recorded by name. Amends the B-015 era role mapping in Access Control and API Contracts 9 for approval authority; document titles unchanged. See [Phase 9 specification](docs/admin/PHASE_9_ADMIN_DASHBOARD_SPEC.md) | Owner choice, 25 December 2026; confirmed by Punam (reported by the developer), 25 December 2026 |
 | D-024 | Either owner may disable the other's dashboard login at once; restoring it needs a documented recovery check. Restarting sales after an incident, production releases, legal decisions and risk acceptance stay with the Business Owner (limits D-023). See [Phase 10 reconciliation](docs/security/PHASE_10_SECURITY_RECONCILIATION.md) | Accepted by the owners (reported by the developer), 25 December 2026; recovery check steps not yet written |
+| D-025 | Owners and staff cannot review or rate products. Household members are not restricted. Whether the law restricts anyone further is an open adviser question | Owner choice, 26 December 2026 |
 
 ## Database/backend decisions — Phase 3
 

@@ -17,7 +17,7 @@ The official Act and Directive could not be opened during this check. Statements
 | G-04 | Bank transfer and QR (D-020) | The checklist records that the Directive requires Nepal Rastra Bank approved digital payment gateways. Direct transfer confirmed by an owner may not qualify | Keep the method off until confirmed | 10.4 |
 | G-05 | Cancellation (D-019) | A packed order not yet dispatched can only be cancelled if the owner agrees. Listings must state whether cancellation is possible before dispatch | Confirm; the alternative is free cancellation until dispatch | 10.5 |
 | G-06 | Returns (D-019) | Pickup fee deduction and excluded categories are not legally checked | Keep the existing carve-out for goods that do not match the listing | 10.6 |
-| G-07 | Reviews (D-017) | A secondary source says sellers must not review their own products and that fake reviews carry penalties. Phase 5 limits reviews to verified buyers but does not bar owners or staff | Add: owners, staff and their household do not review or rate products | 10.7 |
+| G-07 | Reviews (D-017) | A secondary source says sellers must not review their own products and that fake reviews carry penalties. Phase 5 limits reviews to verified buyers but does not bar owners or staff | Decided: owners and staff do not review or rate products; households are not restricted (D-025) | 10.7 |
 | G-08 | Sign-in providers (D-015) | Google, Apple and Huawei are not in the Data Governance provider list | Add them to that list and the privacy notice | 10.8 |
 | G-09 | Alerts (D-018) | Consent basis for price-drop and back-in-stock email is unconfirmed | Keep opt-in with one-step opt-out | 10.9 |
 | G-10 | Cards (D-020) | Card rules and foreign-issued cards are not covered | Keep cards off until confirmed | 10.10 |
@@ -26,7 +26,7 @@ The official Act and Directive could not be opened during this check. Statements
 
 ## 3. No change
 
-LTI-001 to LTI-007, F-12 and F-20 keep their status. No owner decision is changed by this document.
+LTI-001 to LTI-007, F-12 and F-20 keep their status. The review rule in G-07 is recorded separately as D-025. No other owner decision is changed.
 
 ## 4. Secondary sources (checked 26 December 2026)
 
