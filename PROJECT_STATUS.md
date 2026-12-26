@@ -19,6 +19,7 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 16:** [testing and QA plan](docs/testing/PHASE_16_TESTING_QA_PLAN.md) added with owner choices (D-030), defaults accepted. No tests have been run.
 - **Phase 17:** [launch and operations plan](docs/operations/PHASE_17_LAUNCH_OPERATIONS_PLAN.md) added with owner choices (D-031), defaults accepted. No launch or implementation is authorised.
 - **Design additions (A1):** [API, database and permission additions](docs/database/PHASE_5_14_DESIGN_ADDITIONS.md) for Phases 4 to 14 approved (D-033). Initial capital corrected to NPR 1,00,000 (D-034).
+- **Tests and targets (A2):** [added cases and targets](docs/testing/ADDED_TESTS_AND_TARGETS.md) approved (D-035). F-20 remains open.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 
