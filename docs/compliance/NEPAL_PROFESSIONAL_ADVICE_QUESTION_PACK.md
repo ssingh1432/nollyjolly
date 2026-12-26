@@ -191,3 +191,30 @@ Create one record for each adviser and each distinct written response. Do not co
 
 **Evidence rule:** An AI-generated answer is not professional advice and must never be entered as a received-advice record or represented as external evidence. If general research is undertaken later, label it **“unverified research, not advice”** and keep it outside the external evidence register. Do not infer an answer to customer payment discharge, courier remittance, receipt/invoice timing, or tax treatment.
 
+
+## 10. Questions added 26 December 2026
+
+These follow the owner choices in D-015 to D-024. See [Phase 11 reconciliation](PHASE_11_LEGAL_RECONCILIATION.md). The staged sequence in Section 1.1 is unchanged; the owners have not yet decided when to send these.
+
+### For the lawyer
+
+- **10.1** Which documents does the Department require for e-commerce listing today? Is a cybersecurity system audit report required from a single-vendor proprietorship? If so, against which standard, by whom, how often, and must the site be live first?
+- **10.2** May we take orders through social media or messaging apps before listing?
+- **10.3** What starts the seven-day refund period, which refunds does it cover, and must the money arrive or only be sent within it? We plan to start refunds within 3 bank working days of approving them, after inspecting returned goods.
+- **10.4** May customers pay by direct transfer or QR into our business bank account, confirmed by an owner, or must every digital payment go through an approved gateway?
+- **10.5** We let customers cancel until the order is packed. After that, the owner decides. Is this allowed, or may a customer cancel at any time before dispatch?
+- **10.6** For size or colour exchange and change of mind we allow 7 days, the customer pays pickup (deducted from the refund for change of mind), and we exclude innerwear, swimwear, opened personal-care items and opened earphones. Is this lawful?
+- **10.7** What rules and liability apply to customer reviews and questions that we approve before publishing? Who may not post reviews? May we remove or edit unlawful content?
+- **10.8** We plan phone code, email, Google, Apple and Huawei sign-in, with data hosted outside Nepal. What consent, notice and cross-border conditions apply?
+- **10.9** What consent is needed to email price-drop and back-in-stock alerts?
+- **10.12** What must our privacy policy, return and refund policy and terms of sale contain, and in which languages?
+
+### For the accountant
+
+- **10.3A** How and when must refunds and credit notes be recorded?
+- **10.10** What rules, fees and tax treatment apply to card payments, including cards issued outside Nepal?
+- **10.11** Does the reported 10% VAT refund on digital payments apply to our online sales? What must our invoices or checkout do?
+
+### Provider or bank to confirm
+
+- Eligibility of a sole proprietorship for card, eSewa and Khalti merchant accounts, and the documents needed.
