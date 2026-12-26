@@ -1,6 +1,6 @@
 # NollyJolly Roadmap: What To Build, In What Order
 
-**This is the only roadmap for coding.** Status: proposed, awaiting owner approval. Date: 26 December 2026.
+**This is the only roadmap for coding.** Status: approved (D-039). Date: 26 December 2026.
 
 ## 1. Where we are
 
