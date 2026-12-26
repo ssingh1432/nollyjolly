@@ -42,6 +42,7 @@
 
 **Reviews (DB-226)**
 - Verified buyers only: star rating, text, optional photos.
+- Owners and staff cannot review or rate products (D-025).
 - Approved by the owner before showing, within 2 working days (all seven days, excluding public holidays; D-022).
 - Approval may reject spam, abuse, unlawful or private content. It must not reject a review because it is negative.
 - Keep the rejection reason; the customer can appeal. Editing a review sends it for approval again.
@@ -84,7 +85,7 @@ Server-rendered pages, one canonical address per product, structured product dat
 1. A shared product link opens the exact product without login, including inside social apps.
 2. Each unavailable state shows its message and blocks ordering.
 3. Unpublished products and supplier or cost data never appear.
-4. A non-buyer cannot post a review.
+4. A non-buyer, an owner or a staff member cannot post a review or rating.
 5. Unapproved reviews and questions are not visible.
 6. A revoked wishlist link shows nothing.
 7. No alert is sent without opt-in.

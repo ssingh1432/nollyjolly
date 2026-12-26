@@ -1,4 +1,4 @@
-# Current status — 25 December 2026
+# Current status — 26 December 2026
 
 This summary is the current position. Everything below it is historical record.
 
@@ -11,6 +11,7 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 8:** [inventory, suppliers and logistics specification](docs/inventory/PHASE_8_INVENTORY_LOGISTICS_SPEC.md) added (D-021). Courier, storage and import checks are pending.
 - **Phase 9:** [owner and admin dashboard specification](docs/admin/PHASE_9_ADMIN_DASHBOARD_SPEC.md) added (D-023), defaults accepted. D-023 is confirmed.
 - **Phase 10:** [security reconciliation](docs/security/PHASE_10_SECURITY_RECONCILIATION.md) against D-015 to D-023 added. Owner answers recorded (D-024).
+- **Phase 11:** [legal reconciliation](docs/compliance/PHASE_11_LEGAL_RECONCILIATION.md) added with 12 gaps and new adviser questions. No professional advice has been received.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 
