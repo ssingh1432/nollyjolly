@@ -433,3 +433,7 @@ The reviewer must not infer that policies, grants, RLS, functions, storage rules
 ## Phase 5 to 14 additions (approved, D-033)
 
 Newer tables and columns are listed in [Design Additions](PHASE_5_14_DESIGN_ADDITIONS.md). Approved 26 December 2026.
+
+## Launch roles and permissions (approved, D-036)
+
+See [Launch Roles and Permissions](../admin/LAUNCH_ROLES_AND_PERMISSIONS.md). Approved 26 December 2026.

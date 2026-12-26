@@ -106,6 +106,7 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-033 | Approved the [design additions](docs/database/PHASE_5_14_DESIGN_ADDITIONS.md) for Phases 4 to 14, including: complaints need no order or account; no comparison table or review helpful votes at launch; item costs in a restricted table. Does not authorise coding | Owner approval, 26 December 2026 |
 | D-034 | Initial business capital is NPR 1,00,000, not NPR 2,00,000 (corrects the amount in B-011). Building the website and providing the VPS are done by the developer and are not counted in it. The NPR 2,00,000 monthly sales target is unchanged | Owner statement, 26 December 2026; which other running costs come from the capital is not stated |
 | D-035 | Approved the [added test cases and targets](docs/testing/ADDED_TESTS_AND_TARGETS.md), including: slow 4G, not 3G, as the pass or fail network (amends Phase 15); the developer does the accessibility review, with the outside tester where possible (amends NJ-QA-002-01); HarmonyOS device borrowed or the gap recorded. Does not close F-20 | Owner approval, 26 December 2026; no test run |
+| D-036 | Approved [launch roles and permissions](docs/admin/LAUNCH_ROLES_AND_PERMISSIONS.md): two owner logins, no staff roles; refunds, bank-detail and access changes, supplier payments and bulk customer export need the other owner; restarting sales, releases, legal decisions and risk acceptance stay with the Business Owner. Does not close F-12 | Owner approval, 26 December 2026 |
 
 ## Database/backend decisions — Phase 3
 
