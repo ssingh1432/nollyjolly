@@ -1,6 +1,6 @@
 # NollyJolly: Phase 13 Notifications and Customer Support Specification
 
-**Status:** Owner choices recorded; proposed defaults await acceptance. Documentation only. No provider account, message, spending or implementation is authorised.
+**Status:** Owner choices and defaults accepted. Documentation only. No provider account, message, spending or implementation is authorised.
 **Date:** 26 December 2026
 **Builds on:** DB-035, API Contracts (support cases, notification dispatch), Discovery sections 7 and 8, LTI-003, Phases 4 to 7, D-022.
 
@@ -57,9 +57,9 @@ Delivery area and time, payment methods, returns and exchange, cancellation, ref
 - A Department complaint has its own case and clock.
 - The written outcome and reasons are kept as evidence.
 
-## 6. Proposed defaults, not yet accepted
+## 6. Accepted defaults, 26 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Cost control | Customers who opted into WhatsApp get WhatsApp instead of SMS; SMS if it fails |
 | Saturdays and closed hours | Automatic reply with support hours. Safety, injury, fraud and account takeover reports alert both owners at once |
