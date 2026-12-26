@@ -1,6 +1,6 @@
 # NollyJolly: Phase 12 Marketing and Growth Specification
 
-**Status:** Owner choices recorded; proposed defaults await acceptance. Documentation only. No campaign, account, tracking, spending or implementation is authorised.
+**Status:** Owner choices and defaults accepted. Documentation only. No campaign, account, tracking, spending or implementation is authorised.
 **Date:** 26 December 2026
 **Builds on:** Discovery sections 6 and 9, BIZ-003, BIZ-016, DB-017, DB-018, Phase 5 storefront, Phase 11 reconciliation.
 
@@ -59,22 +59,36 @@ The minimum margin values are not set. No offer can be activated until they are,
 
 Referrals, abandoned-cart messages, automated campaigns and AI marketing (earlier owner decision).
 
-## 8. Proposed defaults, not yet accepted
+## 8. Accepted defaults, 26 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Coupon | One per verified phone number, first order only, expires 30 days after issue |
-| Coupon and bundle priority | Bundle ranks above coupon |
+| Coupon and bundle priority | An entered first-order coupon ranks above the bundle discount, so the customer can use the coupon first |
 | Discount size | Decide after product costs are known |
 | First ad platform | Facebook, then TikTok |
 | Content rhythm | Three posts or videos a week |
 
+## 8A. What the customer is told
+
+Shown with the offers, in the cart and at checkout, before ordering:
+
+> **Only one offer applies to each item.** Your first-order coupon and a bundle discount cannot be combined on the same item.
+>
+> **Tip:** use your coupon on your first order, and enjoy a bundle offer on a later order while it is available. The coupon works on your first order only.
+
+- Show the total with the coupon and with the bundle discount, so the customer sees which saves more today.
+- If the bundle saves more, say so. The customer chooses whether to enter the coupon.
+- Do not promise that a bundle offer will still be available later.
+- Provide the wording in English, Nepali and Hindi.
+
 ## 9. Planned checks (not run)
 
 1. No advertising tracker loads before consent.
-2. A coupon and bundle do not both reduce one line.
+2. A coupon and bundle do not both reduce one line, and an entered coupon takes priority.
 3. A second first-order coupon for the same verified phone number is refused.
 4. A price below the minimum margin cannot be activated.
+5. The one-offer notice, the tip and both totals appear before ordering.
 
 ## 10. Open
 
