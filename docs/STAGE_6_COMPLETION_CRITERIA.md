@@ -94,3 +94,7 @@ After Stage 6 close-out, documentation changes are limited to:
 - newly identified material safety, legal, privacy, security, financial or operational gaps.
 
 Any new feature or material scope expansion requires a separate owner decision and impact assessment. Do not create a new Audit Area simply to accommodate ordinary follow-up documentation.
+
+## Amendment, 26 December 2026 (D-037)
+
+Criterion 4 and the source-verification part of criterion 6 are carried forward and no longer block Stage 6. Each decision's source is checked when its feature is built. The marketplace design amendment must be completed and approved before any seller work. Marketplace stays off. See the [sign-off page](STAGE_6_SIGN_OFF.md).
