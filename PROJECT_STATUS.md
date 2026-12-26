@@ -18,7 +18,7 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 15:** [performance and reliability specification](docs/performance/PHASE_15_PERFORMANCE_RELIABILITY_SPEC.md) added with owner choices (D-029). Documentation only; no implementation, tests or provider activation. Data-loss and recovery choices recorded in D-032; both are unproven.
 - **Phase 16:** [testing and QA plan](docs/testing/PHASE_16_TESTING_QA_PLAN.md) added with owner choices (D-030), defaults accepted. No tests have been run.
 - **Phase 17:** [launch and operations plan](docs/operations/PHASE_17_LAUNCH_OPERATIONS_PLAN.md) added with owner choices (D-031), defaults accepted. No launch or implementation is authorised.
-- **Design additions (A1):** proposed [API, database and permission additions](docs/database/PHASE_5_14_DESIGN_ADDITIONS.md) for Phases 4 to 14; awaiting approval.
+- **Design additions (A1):** [API, database and permission additions](docs/database/PHASE_5_14_DESIGN_ADDITIONS.md) for Phases 4 to 14 approved (D-033). Initial capital corrected to NPR 1,00,000 (D-034).
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 

@@ -1,10 +1,10 @@
 # NollyJolly: Design Additions for Phases 4 to 14 (API, Database, Permissions)
 
-**Status:** Proposed, awaiting Business Owner approval. Documentation only. No SQL, migration, code or configuration is authorised.
+**Status:** Approved by the Business Owner, 26 December 2026 (D-033). Documentation only. No SQL, migration, code or configuration is authorised.
 **Date:** 26 December 2026
 **Adds to:** [API Contracts](../api/API_CONTRACTS.md), [Schema Catalogue](SCHEMA_CATALOG.md), [Access Control and RLS](ACCESS_CONTROL_RLS.md).
 
-This document covers what the phase specifications require and the three Phase 3 designs do not yet define. It does not repeat what they already cover. When approved, the rows here count as part of those three documents.
+This document covers what the phase specifications require and the three Phase 3 designs do not yet define. It does not repeat what they already cover. The rows here count as part of those three documents.
 
 ## 1. Changes to approved designs (please note these)
 
