@@ -1,6 +1,6 @@
 # NollyJolly: Phase 16 Testing and QA Plan
 
-**Status:** Owner choices recorded; proposed defaults await acceptance. Plan only. No application exists and no test has been run.
+**Status:** Owner choices and defaults accepted. Plan only. No application exists and no test has been run.
 **Date:** 26 December 2026
 **Builds on:** [Test Strategy](TEST_STRATEGY.md), [Requirement-to-Test Register](REQUIREMENT_TEST_TRACEABILITY.md), Release Readiness, Phase 4 to 15 specifications. Where this plan is silent, those apply.
 
@@ -60,9 +60,9 @@ Independent tester with written scope and permission, on staging with synthetic 
 
 Real orders are trading. The pilot starts only after registration, e-commerce listing, payment and courier approvals and every release gate.
 
-## 8. Proposed defaults, not yet accepted
+## 8. Accepted defaults, 26 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Pilot group | 10 to 30 invited people |
 | Pilot exit | At least 20 delivered orders; no open Critical or High defect; all money reconciled; no complaint past its due date |

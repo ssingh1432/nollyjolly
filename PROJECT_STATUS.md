@@ -16,7 +16,7 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 13:** [notifications and support specification](docs/support/PHASE_13_NOTIFICATIONS_SUPPORT_SPEC.md) added with owner choices (D-027). Defaults accepted; provider and legal checks are open.
 - **Phase 14:** [analytics and reporting specification](docs/analytics/PHASE_14_ANALYTICS_REPORTING_SPEC.md) added with owner choices (D-028). Defaults accepted; accountant and consent questions are open.
 - **Phase 15:** [performance and reliability specification](docs/performance/PHASE_15_PERFORMANCE_RELIABILITY_SPEC.md) added with owner choices (D-029). Documentation only; no implementation, tests or provider activation. Open: affordability of the data-loss target and the recovery-time conflict.
-- **Phase 16:** [testing and QA plan](docs/testing/PHASE_16_TESTING_QA_PLAN.md) added with owner choices (D-030). No tests have been run.
+- **Phase 16:** [testing and QA plan](docs/testing/PHASE_16_TESTING_QA_PLAN.md) added with owner choices (D-030), defaults accepted. No tests have been run.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 
