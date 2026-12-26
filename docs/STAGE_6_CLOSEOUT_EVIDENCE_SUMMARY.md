@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Stage 6 work-order evidence update — 24 December 2026
 
 **Current main baseline remains:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`. The following documentation PRs are open/unmerged and must not be treated as merged main evidence:

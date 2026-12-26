@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # NollyJolly — DB-019–DB-025 Source-Reference Inventory
 
 **Status:** Interim source-discovery inventory only; not a classification decision or approval.  

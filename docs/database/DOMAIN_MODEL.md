@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Current PR #132 merge-status clarification — 24 December 2026
 
 PR #132 **merged on 23 December 2026** (merge commit `4a9241ce5eff5f0a421beb5e02bcf6687e21f3d4`). Earlier dated sentences in this document stating that PR #132 remains open/unmerged, must not be merged, or is pending merge authorisation are preserved as historical checkpoints and are superseded for current PR status by this addendum. They must not be read as a current instruction to keep PR #132 open.

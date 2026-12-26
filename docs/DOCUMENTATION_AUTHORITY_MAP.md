@@ -18,6 +18,7 @@
 
 | Information type | Canonical source | Supporting documents and permitted use |
 |---|---|---|
+| Coding order and precedence between documents | `ROADMAP.md` | Older phase lists are history or documentation subjects. |
 | Current project phase, overall status, open gates and next actions | `PROJECT_STATUS.md` | Other files may state local status but must not present an older checkpoint as current. |
 | Business Owner decisions and decision history | `DECISIONS.md` | Domain documents may restate only the operational consequence and link to the decision. Preserve dated approvals and superseded wording. |
 | Business scope decisions and their cross-phase impact | `docs/business/OWNER_SCOPE_DECISIONS_AND_IMPACT_ASSESSMENT.md` | Project status may summarise current scope; detailed rationale and impact stay in this source. |

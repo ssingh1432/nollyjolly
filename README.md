@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Current status:** See the [canonical project status](PROJECT_STATUS.md). Documentation and audit only; Phase 1–2 remain approved, Phase 3 follow-up remains controlled, Phase 4 has not started, Stage 6 remains pending final Business Owner approval, and no implementation or test execution is authorised or claimed.
+**Start here:** [ROADMAP.md](ROADMAP.md) (what to build and in what order) and the top section of [PROJECT_STATUS.md](PROJECT_STATUS.md). Documentation is closed (D-038); coding is not yet authorised.
 
 ## Business baseline
 

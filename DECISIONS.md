@@ -109,6 +109,7 @@ These are owner-approved documentation decisions only. They do not approve imple
 | D-036 | Approved [launch roles and permissions](docs/admin/LAUNCH_ROLES_AND_PERMISSIONS.md): two owner logins, no staff roles; refunds, bank-detail and access changes, supplier payments and bulk customer export need the other owner; restarting sales, releases, legal decisions and risk acceptance stay with the Business Owner. Does not close F-12 | Owner approval, 26 December 2026 |
 | D-037 | Stage 6 short route: source verification of decisions and the marketplace design amendment are carried forward, not exit criteria. Sources are checked as features are built; marketplace design is approved before any seller work | Owner choice, 26 December 2026; risk of database rework accepted |
 | D-038 | Both owners approved the [Stage 6 sign-off](docs/STAGE_6_SIGN_OFF.md), the updated release plan and D-032. Stage 6 documentation is closed. F-12, F-20 and LTI-001 to LTI-007 stay open. Coding is not authorised | Approved 26 December 2026; Punam's approval reported by Markush |
+| D-039 | Approved [ROADMAP.md](ROADMAP.md) as the only coding roadmap: build order and precedence between documents. Does not authorise coding | Owner approval, 26 December 2026 |
 
 ## Database/backend decisions — Phase 3
 
