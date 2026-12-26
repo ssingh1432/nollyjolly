@@ -1,6 +1,6 @@
 # NollyJolly: Phase 14 Analytics and Reporting Specification
 
-**Status:** Owner choices recorded; proposed defaults await acceptance. Documentation only. No tracking, tool, export or implementation is authorised.
+**Status:** Owner choices and defaults accepted. Documentation only. No tracking, tool, export or implementation is authorised.
 **Date:** 26 December 2026
 **Builds on:** DB-068, DB-071, DB-018, Phase 9 dashboard, Phase 12 marketing, Data Governance.
 
@@ -67,9 +67,9 @@ The first reports screen answers "how is it all going?" in plain words, on one p
 - Each download is recorded. A correction after download shows as an adjustment; history is not rewritten.
 - Not a tax filing or statutory account.
 
-## 6. Proposed defaults, not yet accepted
+## 6. Accepted defaults, 26 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Estimated margin | Sales after discount, less tax collected, item landed cost, payment fee, delivery cost and packaging; returns shown in the month they happen; ads shown separately |
 | Missing cost | Show "cost missing", never treat as zero |
