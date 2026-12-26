@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # DB-226–230: Customer experience extensions
 
 ## Scope and evidence

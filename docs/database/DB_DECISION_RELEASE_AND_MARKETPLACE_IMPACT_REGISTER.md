@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # DB Decision Release and Marketplace Impact Register
 
 **Status:** Working classification register — all 230 decisions present; source reconciliation and classification refinement in progress  

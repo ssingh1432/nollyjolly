@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Controlling programme-status addendum — 24 December 2026
 
 **Current main baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`, after PR #143. PRs #142 and #143 are merged; PR #144 is the append-only canonical status correction currently open. PRs #145–#147 are prepared Stage 6 traceability/source/marketplace inventories and remain open/unmerged. Earlier references to PR #136 or PRs #133–#135 as the latest status synchronization are historical and superseded for current status by this addendum.

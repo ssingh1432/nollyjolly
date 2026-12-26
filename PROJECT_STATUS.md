@@ -22,6 +22,7 @@ This summary is the current position. Everything below it is historical record.
 - **Tests and targets (A2):** [added cases and targets](docs/testing/ADDED_TESTS_AND_TARGETS.md) approved (D-035). F-20 remains open.
 - **Roles (A3):** [launch roles and permissions](docs/admin/LAUNCH_ROLES_AND_PERMISSIONS.md) approved (D-036). F-12 open.
 - **Stage 6:** documentation closed ([sign-off](docs/STAGE_6_SIGN_OFF.md), D-038). F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
+- **Build order:** [ROADMAP.md](ROADMAP.md).
 - **Implementation:** not started and not authorised. No tests have been run.
 
 ---

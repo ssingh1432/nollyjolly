@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Current marketplace assessment checkpoint — 24 December 2026
 
 **Current baseline:** `main` at `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (post-PR #143). PR #147 proposes the row-level inventory of all 123 current M2 decisions, including the rationale, source references, explicit requirement IDs and supporting test references carried by the current register. It remains open/unmerged and is an inventory, not the completed seller-impact map.

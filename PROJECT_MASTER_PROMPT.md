@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Controlling Stage 6 status addendum — 24 December 2026
 
 **Current `main` baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (PR #143 merge). PR #142 and PR #143 are merged. PR #144 is the open append-only correction to the canonical project status. PRs #145–#147 are open/unmerged documentation work products. Earlier status references to PR #42 as the current Stage 6 baseline remain historical audit chronology, not the current repository head.

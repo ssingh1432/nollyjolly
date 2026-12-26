@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Stage 6 — Privacy documentation follow-up (DB-138–140)
 
 Status: proposed documentation follow-up only; not a completed PR #61 classification batch. Historical Phase 3 decisions remain unchanged.

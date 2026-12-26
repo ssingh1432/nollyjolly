@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Controlling post-PR #143 audit status — 24 December 2026
 
 **Current repository baseline:** `646f7300d3cc5574f75fcc30a31f4fb02c5e0421`. PR #142 and PR #143 are merged. PR #144 is the open canonical-status correction; PR #145–#147 are open/unmerged evidence and traceability appendices. Earlier baselines in the audit chronology remain preserved as historical records.

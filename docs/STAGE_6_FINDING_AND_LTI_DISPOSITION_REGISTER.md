@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Stage 6 — Finding and legal-to-technical disposition register
 
 **Prepared:** 24 December 2026  

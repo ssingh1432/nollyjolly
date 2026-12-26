@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 ## Latest work-order reconciliation — 24 December 2026
 
 Further proposed appendices now cover:

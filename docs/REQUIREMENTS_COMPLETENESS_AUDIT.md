@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # NollyJolly — Requirements Completeness Audit
 
 **Status:** Initial row-by-row review completed; findings require reconciliation and approval.  

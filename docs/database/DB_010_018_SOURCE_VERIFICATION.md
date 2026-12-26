@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Controlling DB-010–DB-018 status clarification — 24 December 2026
 
 This batch document is retained as an evidence/source inventory, not a final verification certificate. The following later owner decisions and inventory facts control where earlier passages differ:

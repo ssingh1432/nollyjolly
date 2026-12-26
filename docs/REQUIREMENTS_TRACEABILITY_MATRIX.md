@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # Current Stage 6 traceability checkpoint — 24 December 2026
 
 **Baseline:** `main` at `646f7300d3cc5574f75fcc30a31f4fb02c5e0421` (post-PR #143). PR #142 and PR #143 are merged. PR #145 adds a separate appendix enumerating 54 DB-specific planned tests that were not independently listed in the 41-row requirement index; it remains open/unmerged.

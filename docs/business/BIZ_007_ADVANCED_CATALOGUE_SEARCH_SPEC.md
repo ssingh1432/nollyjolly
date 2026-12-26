@@ -1,3 +1,5 @@
+> **Read [ROADMAP.md](../../ROADMAP.md) first.** Status, roadmap and pull request statements below are dated history. They do not control coding.
+
 # NollyJolly — BIZ-007 Advanced Catalogue Search Specification
 
 **Status:** Proposed initial-release functional and technical supplement; documentation only  
