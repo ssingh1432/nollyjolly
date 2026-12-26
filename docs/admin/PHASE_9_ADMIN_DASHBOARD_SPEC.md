@@ -81,3 +81,7 @@
 |---|---|
 | F-12 (role bundles, thresholds, interface approval) | Stays open until the owners approve this document |
 | Nepali wording review | Needed before launch |
+
+## Launch roles and permissions (proposed)
+
+See [Launch Roles and Permissions](LAUNCH_ROLES_AND_PERMISSIONS.md). Applies only after Business Owner approval.
