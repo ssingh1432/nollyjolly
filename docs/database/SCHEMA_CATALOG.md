@@ -901,3 +901,7 @@ F-12, F-20, LTI-001, LTI-004 and LTI-005 remain open. PR #132 remains open and u
 
 This additive reconciliation records the verified current position across the ten canonical documents. It preserves prior wording as historical evidence and does not create a new business-policy approval.
 
+
+## Phase 5 to 14 additions (proposed)
+
+Newer tables and columns are listed in [Design Additions](PHASE_5_14_DESIGN_ADDITIONS.md). They apply only after Business Owner approval.

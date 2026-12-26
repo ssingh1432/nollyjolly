@@ -429,3 +429,7 @@ Any unresolved high/critical finding blocks merge. Any material change after rev
 ### Review boundary and outstanding gates
 
 The reviewer must not infer that policies, grants, RLS, functions, storage rules or negative tests have been deployed or executed. The actual database project/schema and implementation security tests remain separate verification gates. F-12 remains open until its permission bundles, grants, scopes, thresholds, delegation, audit evidence and required independent review are all evidenced and reconciled. No security review is claimed by this handoff. No security/RLS implementation, migration, grant change, policy change, integration, test execution or PR merge is authorised by this document.
+
+## Phase 5 to 14 additions (proposed)
+
+Newer tables and columns are listed in [Design Additions](PHASE_5_14_DESIGN_ADDITIONS.md). They apply only after Business Owner approval.
