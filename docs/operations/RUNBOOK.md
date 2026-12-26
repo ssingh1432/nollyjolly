@@ -6,6 +6,8 @@
 
 ## 1. Roles and authority
 
+**Amended by D-023 and D-024:** the developer's owner login has approval authority within those limits. Statements below that the developer cannot approve business actions are superseded to that extent. See the [Phase 17 plan](PHASE_17_LAUNCH_OPERATIONS_PLAN.md).
+
 - **Business Owner (Punam Kumari Chaudhary):** owns daily business operations, customer/support decisions, order and fulfilment oversight, inventory/procurement decisions, invoices and financial records, COD/payment reconciliation review, refunds/settlements and all reserved commercial/legal approvals.
 - **Developer / Technical Lead:** operates and monitors the technical platform, access controls, integrations, backups and technical incident response; prepares system-generated order/payment/COD reports and preserves supporting evidence. The developer may assist with routine operational administration only within explicit least-privilege permissions and cannot approve their own privileged access, business refunds, supplier payments, pricing or financial corrections.
 - **External accountant/adviser (when engaged):** provides independent periodic or material-variance review and qualified accounting/tax advice; this is an external assurance role, not an internal finance-operator position.
