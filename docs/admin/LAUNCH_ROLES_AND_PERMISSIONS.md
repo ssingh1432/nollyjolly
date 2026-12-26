@@ -1,6 +1,6 @@
 # NollyJolly: Launch Roles, Permissions and Owner Screens
 
-**Status:** Proposed, awaiting Business Owner approval. Documentation only. Nothing is configured.
+**Status:** Approved by the Business Owner, 26 December 2026 (D-036). Documentation only. Nothing is configured.
 **Date:** 26 December 2026
 **Builds on:** D-023, D-024, D-031, [Phase 9](PHASE_9_ADMIN_DASHBOARD_SPEC.md), [Access Control and RLS](../database/ACCESS_CONTROL_RLS.md), [API Contracts](../api/API_CONTRACTS.md), [Design Additions](../database/PHASE_5_14_DESIGN_ADDITIONS.md).
 **For:** F-12, which stays open until the grants are built and tested and the owners close it.
@@ -45,8 +45,8 @@ One owner prepares, the other approves. Nobody approves their own.
 | Refunds | Phase 9 |
 | Changing business bank details or the payment QR | Phase 9 |
 | Giving or changing access, and restoring a disabled login (in person with ID) | Phase 9, D-024, D-031 |
-| Supplier payments | Proposed here |
-| Bulk export of customer data | Proposed here |
+| Supplier payments | D-036 |
+| Bulk export of customer data | D-036 |
 
 - For a refund, the owner who prepared it cannot approve it. The approval covers running it; the system may then send it.
 - If the other owner is unavailable, the action waits. Refunds must still start within 3 bank working days (D-022), so both check the Today screen.
