@@ -1,6 +1,6 @@
 # NollyJolly: Phase 17 Launch and Operations Plan
 
-**Status:** Owner choices recorded; proposed defaults await acceptance. Plan only. No launch, deployment or implementation is authorised.
+**Status:** Owner choices and defaults accepted. Plan only. No launch, deployment or implementation is authorised.
 **Date:** 26 December 2026
 **Builds on:** [Runbook](RUNBOOK.md), [Release Readiness](RELEASE_READINESS.md), [Incident Response](INCIDENT_RESPONSE.md), Phase 15 and 16. Their checklists still apply and are not repeated here.
 
@@ -47,9 +47,9 @@ A phone call, message or video call is not enough. If both owners are locked out
 
 Public holidays follow D-021 and D-022. Saturday packing and courier pickup must be confirmed with the courier.
 
-## 5. Proposed defaults, not yet accepted
+## 5. Accepted defaults, 26 December 2026
 
-| Topic | Proposal |
+| Topic | Choice |
 |---|---|
 | Festival window | No public launch from 4 weeks before Dashain to 2 weeks after Tihar |
 | Freeze | No planned releases in that window; urgent fixes only |
