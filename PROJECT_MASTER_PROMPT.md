@@ -43,7 +43,7 @@ These reflect the approved Phase 1 business baseline. Use `docs/business/DISCOVE
 - Customer behaviour: mobile-first; Cash on Delivery (COD) is important.
 - Business model: single-vendor retail operation at launch; a future verified-business marketplace-seller facility is conditional, disabled at launch and subject to separate legal authorisation and explicit activation approval.
 - Owner/admin operator is non-technical. Admin screens and operational workflows must therefore be simple, clear and safe.
-- Initial business capital is NPR 200,000. Confirm cash availability, whether this is paid-in/registered capital or the total startup budget, and its allocation before commitments. Avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
+- Initial business capital is NPR 100,000 (D-034; excludes the website build and VPS). Confirm cash availability, whether this is paid-in/registered capital or the total startup budget, and its allocation before commitments. Avoid unnecessary subscriptions, oversized infrastructure and premature complexity.
 
 The Phase 1 business discovery baseline has been completed and approved. Treat the canonical `docs/business/DISCOVERY.md` as the source of truth for the current agreed baseline, assumptions and unresolved verification items. Do not reopen an approved discovery decision without new evidence or a clearly identified gap. Legal setup, pricing, suppliers, logistics, payment options and budget items explicitly marked for verification remain open until supported by current evidence.
 
@@ -66,7 +66,7 @@ Responsibilities:
 
 Reserved authority:
 - Final business scope and commercial decisions.
-- Supplier commitments and use of the NPR 200,000 initial capital.
+- Supplier commitments and use of the NPR 100,000 initial capital.
 - Pricing, discount and promotion approval.
 - Refund, settlement, payout, transfer and financial-correction approval.
 - Bank, payment, merchant, freight and other material provider/account changes.

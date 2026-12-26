@@ -14,7 +14,7 @@ Custom-built, Nepal-focused, single-vendor e-commerce platform.
 - Initial product direction: clothing/fashion, electronics/mobile accessories, household/daily-use goods.
 - Catalogue planning range: approximately 100–300 SKUs; working estimate approximately 200.
 - Languages: English, Nepali and Hindi; saved customer preference takes priority over browser detection.
-- Initial business capital: NPR 200,000. Currency: NPR. Payment methods: COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer; QR support is required for each, subject to provider/bank verification.
+- Initial business capital: NPR 100,000 (D-034; excludes the website build and VPS). Currency: NPR. Payment methods: COD, eSewa, Khalti, IME Pay, ConnectIPS and bank transfer; QR support is required for each, subject to provider/bank verification.
 - Customer experience: mobile-first, clear and usable on slower connections.
 - Operating principle: customer-friendly, legally compliant, fair to the business and simple to operate.
 
