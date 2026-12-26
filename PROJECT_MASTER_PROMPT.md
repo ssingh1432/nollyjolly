@@ -220,7 +220,7 @@ Document the allocation method used to distribute shared expenses across product
 
 ## 8. Nepal payments and delivery
 
-- Supported payment methods are Cash on Delivery (COD), eSewa, Khalti, IME Pay, ConnectIPS and bank transfer. QR support is required for each method.
+- Supported payment methods are Cash on Delivery (COD), eSewa, Khalti, IME Pay, ConnectIPS and bank transfer, plus credit card (D-020). QR support is required for each method except cards.
 - Define the exact QR presentation, initiation, collection and verification flow for each method. Do not assume that a provider offers a particular QR product or that a COD-at-delivery QR flow is available.
 - Verify each provider/bank's official merchant eligibility, approved QR capability, API/version, fees, settlement, refund, security and reconciliation requirements before activation.
 - Do not invent gateway APIs, callback signatures, credentials or onboarding requirements.

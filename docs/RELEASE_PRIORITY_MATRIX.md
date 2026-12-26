@@ -93,3 +93,12 @@ The Business Owners have already issued the scope directions recorded in PR #47.
 - No test is represented as executed or passed.
 - No requirement is removed, waived or downgraded by inference.
 - No application code, SQL, migrations, integrations, infrastructure, provider configuration, deployment or launch work is authorised.
+
+## Update, 26 December 2026 (proposed for acceptance at Stage 6 sign-off)
+
+This update controls over the rows above where they differ.
+
+- **First release:** product reviews, product questions, wishlist, comparison (D-017, D-018); first-order coupon and bundles (D-026); card payment added to the approved methods (D-020); order messages by email, SMS and WhatsApp (D-027); the reports in Phase 14 (D-028).
+- **Payment methods:** each is switched on only after approval. COD stays blocked pending advice.
+- **Later:** community features, AI assistance, referrals, abandoned-cart messages, enterprise modules.
+- **Separately gated:** marketplace sellers.
