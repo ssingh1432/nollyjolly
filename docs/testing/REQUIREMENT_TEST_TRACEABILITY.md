@@ -941,3 +941,7 @@ A direct count of the current case-definition table confirms **135 unique planne
 All 135 cases remain planned specifications. None is recorded as executed or passed. Cases blocked by unresolved policy or external evidence remain blocked; no test outcome may be inferred from a written test definition.
 
 This current checkpoint supersedes earlier dated test-count snapshots only for current inventory reporting. Historical test counts and PR baselines remain preserved as history.
+
+## Added cases and targets (proposed)
+
+See [Added Test Cases and Measurable Targets](ADDED_TESTS_AND_TARGETS.md). Applies only after Business Owner approval.
