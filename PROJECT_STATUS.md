@@ -14,6 +14,7 @@ This summary is the current position. Everything below it is historical record.
 - **Phase 11:** [legal reconciliation](docs/compliance/PHASE_11_LEGAL_RECONCILIATION.md) added with 12 gaps and new adviser questions. No professional advice has been received.
 - **Phase 12:** [marketing and growth specification](docs/marketing/PHASE_12_MARKETING_GROWTH_SPEC.md) added with owner choices (D-026). Defaults accepted; margin floors are open.
 - **Phase 13:** [notifications and support specification](docs/support/PHASE_13_NOTIFICATIONS_SUPPORT_SPEC.md) added with owner choices (D-027). Defaults accepted; provider and legal checks are open.
+- **Phase 14:** [analytics and reporting specification](docs/analytics/PHASE_14_ANALYTICS_REPORTING_SPEC.md) added with owner choices (D-028). Defaults accepted; accountant and consent questions are open.
 - **Stage 6:** not closed. F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Implementation:** not started and not authorised. No tests have been run.
 
