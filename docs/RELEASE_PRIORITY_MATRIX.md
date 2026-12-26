@@ -94,7 +94,7 @@ The Business Owners have already issued the scope directions recorded in PR #47.
 - No requirement is removed, waived or downgraded by inference.
 - No application code, SQL, migrations, integrations, infrastructure, provider configuration, deployment or launch work is authorised.
 
-## Update, 26 December 2026 (proposed for acceptance at Stage 6 sign-off)
+## Update, 26 December 2026 (accepted at Stage 6 sign-off, D-038)
 
 This update controls over the rows above where they differ.
 

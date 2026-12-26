@@ -1,6 +1,6 @@
 # Stage 6 Sign-off Page
 
-**Status:** Waiting for both Business Owners. Stage 6 is not closed.
+**Status:** Signed. Stage 6 documentation closed on 26 December 2026 (D-038), with open items carried forward.
 **Date:** 26 December 2026
 **Controls:** [Completion Criteria](STAGE_6_COMPLETION_CRITERIA.md) as amended by D-037.
 
@@ -17,7 +17,7 @@
 | 8 | Findings have owners | Met | All findings stay open, including F-12 and F-20 |
 | 9 | External gates visible | Met | No gate is closed |
 | 10 | No contradictory current claims | Met for the items below | Not a line-by-line check of the whole repository; older dated text is history |
-| 11 | Owner close-out | Waiting | |
+| 11 | Owner close-out | Met | |
 
 ## Contradictions fixed with this page
 
@@ -30,5 +30,5 @@ It closes the documentation stage only. It does not authorise coding, provider a
 
 ## Signatures
 
-- Markush: pending
-- Punam: pending
+- Markush: approved, 26 December 2026
+- Punam: approved, 26 December 2026 (reported by Markush)
