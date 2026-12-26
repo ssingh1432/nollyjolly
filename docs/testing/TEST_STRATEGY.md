@@ -185,6 +185,7 @@ Production deployment remains a separate approval gate. CI must never deploy to 
 
 - **Critical:** payment/security/data loss, cross-customer access, unauthorised privileged action, severe legal/customer-rights failure. Blocks release.
 - **High:** core checkout, inventory, order, refund, privacy or accessibility failure with material impact. Blocks release unless Business Owner explicitly accepts a time-limited mitigation after advice.
+  - *Amended by D-030:* no launch with a known High defect; the temporary-mitigation exception does not apply to launch.
 - **Medium:** limited workflow or usability defect with safe workaround. Requires owner, due date and documented acceptance.
 - **Low:** cosmetic or low-impact issue. May be scheduled after launch if it does not undermine trust or accessibility.
 
