@@ -39,7 +39,7 @@ Existing rules (DB-017) still apply:
 - A price below the minimum margin is blocked.
 - Every promotion needs Business Owner approval.
 
-The minimum margin values are not set. No offer can be activated until they are, using actual costs.
+The minimum margin values are not set. No offer can be activated until they are, using actual costs (D-032).
 
 ## 5. Tracking and measurement
 

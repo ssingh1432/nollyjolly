@@ -118,7 +118,7 @@ This document sets planning targets and operating rules for a small single-vendo
 1. **Data-loss target against budget.** Supabase lists point-in-time recovery at about USD 100 a month for 7 days, before the plan itself ([usage page](https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery)). This is likely above the NPR 10,000–15,000 ceiling. Daily backups alone could lose up to a day of data. An option to check, not yet accepted: an own database copy every 30 minutes, stored separately and encrypted, with tested restores.
 2. **Recovery time against downtime.** An 8-hour recovery target can exceed the 4-hour monthly downtime limit after one serious failure.
 
-Both need an owner decision before implementation.
+**Decided 26 December 2026 (D-032):** keep the 15–30 minute data-loss target using an own frequent database copy, which is still to be proven; keep the 8-hour recovery target, accepting that a major failure may break the monthly downtime limit, until a restore drill shows 4 hours is achievable.
 
 No production backup is claimed until configured and a restore test has passed. Secrets stay out of ordinary backups.
 
