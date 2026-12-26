@@ -942,6 +942,6 @@ All 135 cases remain planned specifications. None is recorded as executed or pas
 
 This current checkpoint supersedes earlier dated test-count snapshots only for current inventory reporting. Historical test counts and PR baselines remain preserved as history.
 
-## Added cases and targets (proposed)
+## Added cases and targets (approved, D-035)
 
-See [Added Test Cases and Measurable Targets](ADDED_TESTS_AND_TARGETS.md). Applies only after Business Owner approval.
+See [Added Test Cases and Measurable Targets](ADDED_TESTS_AND_TARGETS.md). Approved 26 December 2026.

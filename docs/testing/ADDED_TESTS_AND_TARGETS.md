@@ -1,6 +1,6 @@
 # NollyJolly: Added Test Cases and Measurable Targets
 
-**Status:** Proposed, awaiting Business Owner approval. Documentation only. No test has been run.
+**Status:** Approved by the Business Owner, 26 December 2026 (D-035). Documentation only. No test has been run.
 **Date:** 26 December 2026
 **Adds to:** [Traceability Register](REQUIREMENT_TEST_TRACEABILITY.md), [Test Strategy](TEST_STRATEGY.md), [Phase 15](../performance/PHASE_15_PERFORMANCE_RELIABILITY_SPEC.md).
 
@@ -133,7 +133,7 @@ Starting values, to be adjusted after the pilot.
 | Pass rule | WCAG 2.2 AA on these journeys; no High or Critical fault (D-030) |
 | Reviewer | Developer, with the outside tester where possible |
 
-The register asks for a qualified accessibility reviewer (NJ-QA-002-01). Using the developer instead is a change and needs your agreement.
+D-035 changes NJ-QA-002-01: the developer reviews instead of a qualified accessibility reviewer.
 
 ## 6. Still open
 

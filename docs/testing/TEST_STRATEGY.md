@@ -249,6 +249,6 @@ The test strategy and planned test IDs are specifications only until a release-s
 
 No application or tests currently exist. F-20 remains deliberately open pending measurable non-functional criteria, coverage review, Business Owner acceptance and actual execution evidence. F-12 remains deliberately open; test execution cannot substitute for an approved permission catalogue.
 
-## Added cases and targets (proposed)
+## Added cases and targets (approved, D-035)
 
-See [Added Test Cases and Measurable Targets](ADDED_TESTS_AND_TARGETS.md). Applies only after Business Owner approval.
+See [Added Test Cases and Measurable Targets](ADDED_TESTS_AND_TARGETS.md). Approved 26 December 2026.
