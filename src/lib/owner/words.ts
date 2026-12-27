@@ -1,0 +1,42 @@
+import 'server-only';
+import { requestLang } from '../request-lang';
+
+// Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
+const NE: Record<string, string> = {
+  Today: 'आज', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
+  Search: 'खोज्नुहोस्', Save: 'सुरक्षित गर्नुहोस्', Add: 'थप्नुहोस्', Approve: 'स्वीकृत', Reject: 'अस्वीकार', Open: 'खोल्नुहोस्',
+  'New product': 'नयाँ सामान', 'Name (English)': 'नाम (अंग्रेजी)', 'Name (Nepali)': 'नाम (नेपाली)', 'Name (Hindi)': 'नाम (हिन्दी)',
+  Category: 'वर्ग', Type: 'प्रकार', Colour: 'रङ', 'Short description (English)': 'छोटो विवरण (अंग्रेजी)', Featured: 'विशेष',
+  Variants: 'भेरियन्ट', 'Variant name': 'भेरियन्टको नाम', 'Not yet priced': 'मूल्य तोकिएको छैन', All: 'सबै',
+  draft: 'मस्यौदा', published: 'प्रकाशित', discontinued: 'बन्द गरिएको', withdrawn: 'फिर्ता लिइएको', archived: 'संग्रहित',
+  approved: 'स्वीकृत', sent: 'पठाइएको', accepted: 'आपूर्तिकर्ताले स्वीकारेको', received: 'प्राप्त', cancelled: 'रद्द',
+  'New price (NPR)': 'नयाँ मूल्य (रु)', Reason: 'कारण', 'Propose price': 'मूल्य प्रस्ताव', 'Waiting for approval': 'स्वीकृति बाँकी',
+  'Estimated margin': 'अनुमानित नाफा', 'On hand': 'हातमा', Reserved: 'आरक्षित', Damaged: 'बिग्रेको', Available: 'उपलब्ध',
+  'Low stock': 'कम स्टक', 'Low-stock level': 'कम स्टक सीमा', 'Request adjustment': 'स्टक मिलान अनुरोध', Quantity: 'संख्या',
+  count: 'गन्ती (कुल संख्या)', damage: 'बिग्रेको', loss: 'हराएको', found: 'भेटिएको', 'Recent movements': 'हालका स्टक परिवर्तन',
+  'Price approvals': 'मूल्य स्वीकृति', 'Stock approvals': 'स्टक स्वीकृति', 'Orders to approve': 'स्वीकृत गर्नुपर्ने खरिद आदेश',
+  'Nothing waiting': 'केही बाँकी छैन', Suppliers: 'आपूर्तिकर्ता', 'Purchase orders': 'खरिद आदेश', 'New order': 'नयाँ आदेश',
+  'Supplier name': 'आपूर्तिकर्ताको नाम', Country: 'देश', 'Verification evidence': 'प्रमाणीकरणको आधार', Verify: 'प्रमाणित गर्नुहोस्',
+  verified: 'प्रमाणित', unverified: 'अप्रमाणित', 'Unit cost (NPR)': 'प्रति इकाई लागत (रु)', 'Add line': 'सामान थप्नुहोस्',
+  Accepted: 'स्वीकार', Rejected: 'फिर्ता', 'Record delivery': 'सामान प्राप्ति दर्ता', Next: 'अर्को', Previous: 'अघिल्लो',
+  Saved: 'सुरक्षित भयो', invalid: 'प्रविष्टि जाँच गर्नुहोस्।', changed: 'अरू कसैले पहिले नै परिवर्तन गरेको छ। नयाँ विवरण हेर्नुहोस्।',
+  missing: 'भेटिएन।', not_allowed: 'यो अवस्थामा गर्न मिल्दैन।', needs_price: 'प्रकाशन गर्नु अघि मूल्य स्वीकृत गर्नुहोस्।',
+  pending_exists: 'यसको एउटा मूल्य प्रस्ताव पहिले नै बाँकी छ।', stock_moved: 'गन्तीपछि स्टक बदलिएको छ। फेरि गन्नुहोस्।',
+  not_enough_stock: 'पर्याप्त स्टक छैन।', supplier_unverified: 'पहिले आपूर्तिकर्ता प्रमाणित गर्नुहोस्।',
+  import_blocked: 'आयात नियम पुष्टि नभएसम्म विदेशी आदेश स्वीकृत हुँदैन।', empty_order: 'आदेशमा सामान थप्नुहोस्।',
+  over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
+};
+const EN: Record<string, string> = {
+  invalid: 'Check what you entered.', changed: 'Someone else changed this first. The new values are shown.',
+  missing: 'Not found.', not_allowed: 'Not possible in this state.', needs_price: 'Approve a price before publishing.',
+  pending_exists: 'A price is already waiting for approval for this item.',
+  stock_moved: 'Stock changed after the count. Count again.', not_enough_stock: 'Not enough stock.',
+  supplier_unverified: 'Verify the supplier first.', import_blocked: 'Import orders stay blocked until the import rules are verified.',
+  empty_order: 'Add an item to the order.', over_received: 'You cannot record more than was ordered.',
+  failed: 'That could not be saved.', count: 'count (total on shelf)',
+};
+
+export async function words() {
+  const { lang } = await requestLang();
+  return (key: string) => (lang === 'ne' ? NE[key] : undefined) ?? EN[key] ?? key;
+}

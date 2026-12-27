@@ -1524,3 +1524,7 @@ This additive reconciliation records the verified current position across the te
 ## D-040: Build step 1 authorised (27 December 2026)
 
 The owner authorised build step 1 of [ROADMAP.md](ROADMAP.md) ("start building"): project skeleton, catalogue, search, product pages and sample data. It covers local development only. No live site, paid service or real customer data is authorised. Steps 2 to 7 still need a written yes.
+
+## D-041: Build step 2 authorised (27 December 2026)
+
+The owner authorised build step 2 ("Start build step 2"): owner screens for products, prices, stock and purchasing, with a local test login. Local development only. Steps 3 to 7 still need a written yes.
