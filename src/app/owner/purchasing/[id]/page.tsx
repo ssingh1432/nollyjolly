@@ -5,6 +5,7 @@ import { priceList } from '@/lib/owner/prices';
 import { getOrder, STEPS } from '@/lib/owner/purchasing';
 import { words } from '@/lib/owner/words';
 import { addLine, moveOrder, receive } from '../../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Search }) {
   const [{ id }, search] = await Promise.all([params, searchParams]);
@@ -21,7 +22,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       <h1 className="text-xl font-semibold">PO-{order.number} · {order.supplier} · {tr(order.status)}</h1>
       <form action={moveOrder} className="flex gap-2">
         {hidden}
-        {STEPS[order.status]?.map((to) => <button key={to} name="to" value={to} className={secondary}>→ {tr(to)}</button>)}
+        {STEPS[order.status]?.map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}
       </form>
       <ul className={panel}>
         {order.lines.map((l) => <li key={l.id}>{l.sku} · {l.quantity} × रु {Number(l.cost).toLocaleString('en-IN')}</li>)}
@@ -34,7 +35,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             <Choice label={tr('Products')} name="variant" options={data.items.map((v) => [v.id, `${v.sku} · ${v.name}`])} />
             <Field label={tr('Quantity')} name="quantity" type="number" min={1} max={100000} required />
             <Field label={tr('Unit cost (NPR)')} name="cost" inputMode="decimal" required pattern="\d{1,9}(\.\d{1,2})?" />
-            <button className={primary}>{tr('Add line')}</button>
+            <SubmitButton className={primary}>{tr('Add line')}</SubmitButton>
           </form>
         </>
       )}
@@ -51,7 +52,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
               <Field label={tr('Rejected')} name={`rejected.${l.id}`} type="number" min={0} defaultValue={0} required />
             </fieldset>
           ))}
-          <button className={primary}>{tr('Record delivery')}</button>
+          <SubmitButton className={primary}>{tr('Record delivery')}</SubmitButton>
         </form>
       )}
     </>

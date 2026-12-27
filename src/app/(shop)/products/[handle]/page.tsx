@@ -11,6 +11,7 @@ import { Notice } from '@/components/shop';
 import { testShop } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
 import { addToCart, toggleCompare, toggleWishlist } from '../../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 type Props = { params: Promise<{ handle: string }>; searchParams?: Promise<Record<string, string | undefined>> };
 
@@ -71,12 +72,12 @@ export default async function ProductPage({ params, searchParams }: Props) {
               {buyable.length === 1 ? <input type="hidden" name="sku" value={buyable[0]!.sku} />
                 : <select name="sku" aria-label={p.name} className="field w-auto">{buyable.map((v) => <option key={v.sku} value={v.sku}>{v.label}</option>)}</select>}
               <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={1} className="field w-24" /></label>
-              <button className="btn">{w('add')}</button>
+              <SubmitButton className="btn">{w('add')}</SubmitButton>
             </form>
           )}
           <div className="flex flex-wrap gap-2">
-            <form action={toggleWishlist}>{here}<input type="hidden" name="code" value={p.id} /><button className="btn-secondary">♡ {w('wishlist')}</button></form>
-            <form action={toggleCompare}>{here}<input type="hidden" name="code" value={p.id} /><button className="btn-secondary">⇄ {w('compare')}</button></form>
+            <form action={toggleWishlist}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className="btn-secondary">♡ {w('wishlist')}</SubmitButton></form>
+            <form action={toggleCompare}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className="btn-secondary">⇄ {w('compare')}</SubmitButton></form>
           </div>
           <ShareActions url={url} title={p.name} share={t.share} copy={t.copy} copied={t.copied} />
         </div>

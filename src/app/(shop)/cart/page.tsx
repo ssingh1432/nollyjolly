@@ -6,6 +6,7 @@ import { cart } from '@/lib/shop/orders';
 import { readGuest } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
 import { setQuantity } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function CartPage({ searchParams }: { searchParams: Search }) {
   const [{ lines, total }, w, { lang }, search] = await Promise.all([readGuest((tx) => cart(tx)), shopWords(), requestLang(), searchParams]);
@@ -23,11 +24,11 @@ export default async function CartPage({ searchParams }: { searchParams: Search 
                 <form action={setQuantity} className="flex items-end gap-2">
                   <input type="hidden" name="variant" value={l.variant} />
                   <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={l.quantity} className="field w-24" /></label>
-                  <button className="btn-secondary">{w('update')}</button>
+                  <SubmitButton className="btn-secondary">{w('update')}</SubmitButton>
                 </form>
                 <form action={setQuantity}>
                   <input type="hidden" name="variant" value={l.variant} /><input type="hidden" name="quantity" value="0" />
-                  <button className="btn-danger">{w('remove')}</button>
+                  <SubmitButton className="btn-danger">{w('remove')}</SubmitButton>
                 </form>
               </div>
             </div>

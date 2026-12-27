@@ -6,6 +6,7 @@ import { testLoginEnabled } from '@/lib/owner/session';
 import { words } from '@/lib/owner/words';
 import { requestLang } from '@/lib/request-lang';
 import { signOut } from './actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function OwnerLayout({ children }: { children: React.ReactNode }) {
   if (!testLoginEnabled()) notFound();
@@ -21,7 +22,7 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
           </nav>
           <div className="flex gap-2">
             <LanguageSwitcher current={lang} />
-            <form action={signOut}><button className={secondary}>{tr('Sign out')}</button></form>
+            <form action={signOut}><SubmitButton className={secondary}>{tr('Sign out')}</SubmitButton></form>
           </div>
         </header>
         <main className="space-y-4">{children}</main>

@@ -162,7 +162,7 @@ export async function product(handle: string, lang: Lang) {
   const sql = db();
   const [row] = await sql`select * from (${cards(lang)} where p.product_code = ${code}) c`;
   if (!row) return null;
-  const [[text], attributes, variants, media] = await Promise.all([
+  const [[text], attributes, variants, media, [kind]] = await Promise.all([
     sql`select coalesce(tr.short_description, en.short_description) as summary,
         coalesce(tr.description, en.description) as description,
         tr.short_description is null and en.short_description is not null as fallback
@@ -180,9 +180,9 @@ export async function product(handle: string, lang: Lang) {
     sql<{ key: string; type: 'image' | 'video'; alt: string }[]>`
       select m.object_key as key, m.media_type as type, m.alt_text as alt from product_media m
       join products p on p.id = m.product_id where p.product_code = ${code} order by m.sort_order`,
+    sql`select product_type from products where product_code = ${code}`,
   ]);
   const card = toCard(row);
-  const [kind] = await sql`select product_type from products where product_code = ${code}`;
   return {
     ...card, returnable: kind?.product_type !== 'earphone', summary: text!.summary as string | null, description: text!.description as string | null,
     fallback: card.fallback || Boolean(lang !== 'en' && text!.fallback), attributes: [...attributes],

@@ -3,6 +3,7 @@ import { ProductFields } from '@/components/product-fields';
 import { requireOwner } from '@/lib/owner/guard';
 import { words } from '@/lib/owner/words';
 import { createProduct } from '../../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function NewProductPage({ searchParams }: { searchParams: Search }) {
   await requireOwner();
@@ -13,7 +14,7 @@ export default async function NewProductPage({ searchParams }: { searchParams: S
       <h1 className="text-xl font-semibold">{tr('New product')}</h1>
       <form action={createProduct} className={panel}>
         <ProductFields />
-        <button className={primary}>{tr('Save')}</button>
+        <SubmitButton className={primary}>{tr('Save')}</SubmitButton>
       </form>
     </>
   );

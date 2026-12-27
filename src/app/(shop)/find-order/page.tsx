@@ -4,6 +4,7 @@ import { isVerified } from '@/lib/shop/orders';
 import { readGuest } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
 import { claimOrder } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function FindOrderPage({ searchParams }: { searchParams: Search }) {
   const jar = await cookies();
@@ -18,7 +19,7 @@ export default async function FindOrderPage({ searchParams }: { searchParams: Se
         <form action={claimOrder} className="panel">
           <p>✓ {contact}</p>
           <label className="label">{w('orderNumber')}<input name="number" required inputMode="numeric" pattern="\d{1,9}" className="field" /></label>
-          <button className="btn">{w('open')}</button>
+          <SubmitButton className="btn">{w('open')}</SubmitButton>
         </form>
       )}
     </>

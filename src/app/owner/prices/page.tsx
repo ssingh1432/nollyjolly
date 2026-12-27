@@ -3,6 +3,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { estimatedMargin, pendingPrices, priceList } from '@/lib/owner/prices';
 import { words } from '@/lib/owner/words';
 import { decidePrice, proposePrice } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function PricesPage({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
@@ -35,7 +36,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
               <input type="hidden" name="variant" value={v.id} />
               <Field label={tr('New price (NPR)')} name="price" inputMode="decimal" required pattern="\d{1,9}(\.\d{1,2})?" />
               <Field label={tr('Reason')} name="reason" required minLength={3} maxLength={500} />
-              <button className={primary}>{tr('Propose price')}</button>
+              <SubmitButton className={primary}>{tr('Propose price')}</SubmitButton>
             </form>
           </details>
         );

@@ -7,6 +7,7 @@ import { readGuest } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
 import { siteUrl } from '@/lib/site';
 import { shareList, stopSharing } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function WishlistPage({ searchParams }: { searchParams: Search }) {
   const [codes, w, { lang, t }, search] = await Promise.all([readGuest(wishlistCodes), shopWords(), requestLang(), searchParams]);
@@ -20,8 +21,8 @@ export default async function WishlistPage({ searchParams }: { searchParams: Sea
       {link && <p className="notice-success break-all">{w('shareLink')} {link}</p>}
       {items.length > 0 && (
         <div className="flex flex-wrap gap-2">
-          <form action={shareList}><button className="btn-secondary">{w('share')}</button></form>
-          <form action={stopSharing}><button className="btn-danger">{w('stopShare')}</button></form>
+          <form action={shareList}><SubmitButton className="btn-secondary">{w('share')}</SubmitButton></form>
+          <form action={stopSharing}><SubmitButton className="btn-danger">{w('stopShare')}</SubmitButton></form>
         </div>
       )}
     </>

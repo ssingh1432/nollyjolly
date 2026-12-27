@@ -13,7 +13,7 @@ export function SearchBox({ label, button }: { label: string; button: string }) 
     if (q.trim().length < 2) return setItems([]);
     const abort = new AbortController();
     const timer = setTimeout(() => {
-      fetch(`/api/catalog/search?suggest=1&q=${encodeURIComponent(q)}`, { signal: abort.signal })
+      fetch(`/api/catalog/search?suggest=1&q=${encodeURIComponent(q)}`, { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(5000)]) })
         .then((r) => (r.ok ? r.json() : { suggestions: [] }))
         .then((d: { suggestions: Suggestion[] }) => setItems(d.suggestions))
         .catch(() => {});
