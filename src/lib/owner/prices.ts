@@ -1,0 +1,44 @@
+import 'server-only';
+import { Refused, type Actor, type Tx } from './db';
+
+export async function proposePrice(tx: Tx, actor: Actor, variant: string, price: string, reason: string) {
+  const [current] = await tx`select selling_price from variant_prices where variant_id = ${variant} and effective_until is null`;
+  const [made] = await tx`insert into price_proposals (variant_id, new_price, old_price, reason, proposed_by)
+    values (${variant}, ${price}, ${current?.selling_price ?? null}, ${reason}, ${actor})
+    on conflict (variant_id) where status = 'pending' do nothing returning id`;
+  if (!made) throw new Refused('pending_exists');
+  return made.id as string;
+}
+
+/** Either owner may approve a price, including their own (Phase 9 accepted default). */
+export async function decidePrice(tx: Tx, actor: Actor, id: string, approve: boolean) {
+  const [p] = await tx`update price_proposals set status = ${approve ? 'approved' : 'rejected'},
+      decided_by = ${actor}, decided_at = now() where id = ${id} and status = 'pending' returning *`;
+  if (!p) throw new Refused('changed');
+  if (!approve) return;
+  // The old price period closes exactly where the new one starts; history is kept.
+  await tx`update variant_prices set effective_until = now() where variant_id = ${p.variant_id} and effective_until is null`;
+  await tx`insert into variant_prices (variant_id, selling_price, effective_from) values (${p.variant_id}, ${p.new_price}, now())`;
+  await tx`update product_variants set is_active = true where id = ${p.variant_id} and not is_active`;
+}
+
+/** Variant list with current price and the latest purchase cost, for an estimated margin. */
+export const priceList = (tx: Tx, q: string) => tx`
+  select v.id, v.sku, t.name, vp.selling_price as price,
+    (select i.unit_cost from purchase_order_items i join purchase_orders o on o.id = i.purchase_order_id
+      where i.variant_id = v.id and o.status = 'received' order by o.created_at desc limit 1) as cost
+  from product_variants v
+  join products p on p.id = v.product_id and p.publication_state <> 'archived'
+  join product_translations t on t.product_id = p.id and t.language_code = 'en'
+  left join variant_prices vp on vp.variant_id = v.id and vp.effective_until is null
+  where ${q} = '' or strpos(lower(t.name || ' ' || v.sku), lower(${q})) > 0
+  order by (vp.selling_price is null) desc, v.sku limit 50`;
+
+export const pendingPrices = (tx: Tx) => tx`
+  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by
+  from price_proposals pp join product_variants v on v.id = pp.variant_id
+  join staff_accounts s on s.role_key = pp.proposed_by
+  where pp.status = 'pending' order by pp.proposed_at`;
+
+export const estimatedMargin = (price: string | null, cost: string | null) =>
+  price && cost ? Math.round((1 - Number(cost) / Number(price)) * 1000) / 10 : null;

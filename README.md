@@ -87,3 +87,5 @@ npm run db:reset          # rebuilds the LOCAL database with invented sample dat
 npm run dev               # http://localhost:3000
 npm test && npm run typecheck && npm run build
 ```
+
+Owner screens: http://localhost:3000/owner. The test login needs `OWNER_TEST_LOGIN=true` and has no password. It works only when the database and site are on your own computer. Never enable it on a shared or live server. Run `npm run db:reset` again after `npm test`, which leaves test records behind.

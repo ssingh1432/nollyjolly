@@ -42,7 +42,7 @@ const aliases = [
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 await sql.begin(async (tx) => {
-  await tx`truncate categories, brands, warehouses, products, search_aliases cascade`;
+  await tx`truncate categories, brands, warehouses, products, search_aliases, suppliers cascade`;
   const cat = {};
   for (const [i, [key, parent, names]] of categories.entries()) {
     const [row] = await tx`insert into categories (category_key, parent_id, sort_order)
@@ -69,7 +69,8 @@ await sql.begin(async (tx) => {
     const [v] = await tx`insert into product_variants (product_id, sku, variant_label)
       values (${p.id}, ${code + '-STD'}, 'Standard') returning id`;
     await tx`insert into variant_prices (variant_id, selling_price, effective_from) values (${v.id}, ${price}, '2026-01-01')`;
-    await tx`insert into inventory_balances (variant_id, warehouse_id, on_hand) values (${v.id}, ${wh.id}, ${stock})`;
+    if (stock > 0) await tx`insert into inventory_movements (variant_id, warehouse_id, movement_type, on_hand_delta, idempotency_key, reason)
+      values (${v.id}, ${wh.id}, 'opening', ${stock}, ${'seed-' + code}, 'Sample opening stock')`;
     return p.id;
   };
   for (const [n, item] of items.entries()) {
@@ -80,6 +81,8 @@ await sql.begin(async (tx) => {
   await add(['household','lamp','Old Model Night Lamp','पुरानो बत्ती','पुराना लैंप',500,0,'White'], 100, 'discontinued');
   await add(['electronics','charger','Recalled Car Charger','कार चार्जर','कार चार्जर',400,5,'Black'], 101, 'withdrawn');
   await add(['mens','shirt','Unreleased Draft Shirt','मस्यौदा','मसौदा',999,5,'Black'], 102, 'draft');
+  await tx`insert into suppliers (supplier_code, legal_name, country_code, supplier_state, verification_note)
+    values ('SAMPLE-KTM', 'Sample Wholesaler', 'NP', 'verified', 'Invented sample record')`;
   for (const [alias, term] of aliases) await tx`insert into search_aliases values (${alias}, ${term})`;
 });
 console.log('Sample data loaded.');

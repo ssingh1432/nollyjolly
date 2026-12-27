@@ -5,7 +5,7 @@
 ## 1. Where we are
 
 - Documentation is closed (D-038).
-- **Build step 1 is authorised (D-040)** and in review. Each later step needs the owner's written yes.
+- **Build step 1 is merged (D-040). Build step 2 is authorised (D-041)** and in review. Each later step needs the owner's written yes.
 - Current status: [PROJECT_STATUS.md](PROJECT_STATUS.md), top section only.
 
 ## 2. Words that mean different things
