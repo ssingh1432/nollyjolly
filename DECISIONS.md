@@ -1532,3 +1532,7 @@ The owner authorised build step 2 ("Start build step 2"): owner screens for prod
 ## D-042: Build step 3 authorised (27 December 2026)
 
 The owner authorised build step 3 ("Start build step 3"): cart, checkout, orders, wishlist and comparison, with test payments only. Local development only; no payment method exists outside test mode. Steps 4 to 7 still need a written yes.
+
+## D-043: Build step 4 started as a local test version (27 December 2026)
+
+The owner authorised step 4 ("Ok now start step 4") and chose a local test version before the LTI-002 legal advice: an exception to the Phase 4 rule that no sign-in code is written first. Limits: no passwords, no messages or identity providers, local computer only, no real customers. LTI-002 stays open and blocks real sign-in; this code may need rework after the advice. The owner asked to be reminded about the lawyer's advice.

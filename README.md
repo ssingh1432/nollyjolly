@@ -90,4 +90,6 @@ npm test && npm run typecheck && npm run build
 
 Owner screens: http://localhost:3000/owner. The test login needs `OWNER_TEST_LOGIN=true` and has no password. It works only when the database and site are on your own computer. Never enable it on a shared or live server. Run `npm run db:reset` again after `npm test`, which leaves test records behind.
 
+Customer sign-in at /sign-in also uses `SHOP_TEST_MODE`. Staff add the setup key shown at first sign-in to an authenticator app; `npm run db:reset` clears it.
+
 Test checkout needs `SHOP_TEST_MODE=true`: one-time codes show on screen and payment is a button. Like the owner login it works only on your own computer; without it nobody can order.

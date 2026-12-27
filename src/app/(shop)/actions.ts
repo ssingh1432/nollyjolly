@@ -2,8 +2,9 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { Refused } from '@/lib/shop/db';
+import * as accounts from '@/lib/account/accounts';
 import * as shop from '@/lib/shop/orders';
-import { testShop, writeGuest } from '@/lib/shop/session';
+import { endSession, sessionToken, startSession, testShop, writeGuest } from '@/lib/shop/session';
 
 const read = (f: FormData, key: string, max = 500) => String(f.get(key) ?? '').trim().slice(0, max);
 const num = (f: FormData, key: string) => {
@@ -21,6 +22,12 @@ const back = (f: FormData, fallback: string) => {
   const path = read(f, 'back', 200);
   return /^\/(?![/\\])[\w\-/]*$/.test(path) ? path : fallback;
 };
+
+async function requireSession() {
+  const token = await sessionToken();
+  if (!token) throw new Refused('sign_in_again');
+  return token;
+}
 
 async function run(to: string, work: () => Promise<string | void>) {
   let target: string;
@@ -64,7 +71,7 @@ export async function stopSharing() {
   await run('/wishlist', () => writeGuest((tx) => shop.revokeShares(tx)));
 }
 
-/** `back` is /checkout or /find-order; the verified contact travels in a short-lived cookie. */
+/** `back` is /checkout, /find-order, /sign-in or /account; the verified contact travels in a short-lived cookie. */
 export async function sendCode(f: FormData) {
   const to = back(f, '/checkout');
   await run(to, async () => {
@@ -85,7 +92,17 @@ export async function verifyCode(f: FormData) {
     const contact = jar.get('contact')?.value ?? '';
     if (!(await writeGuest((tx, g) => shop.verifyCode(tx, g, contact, read(f, 'code', 6))))) throw new Refused('wrong_code');
     jar.delete('test_code');
-    return to;
+    // On the sign-in page a correct code signs in; on the account page it adds the contact.
+    if (to === '/sign-in') {
+      await startSession(contact);
+      return '/account?done=1';
+    }
+    if (to === '/account') {
+      const token = await requireSession();
+      await writeGuest((tx) => accounts.addContact(tx, contact, token));
+      jar.delete('contact');
+    }
+    return to === '/account' ? '/account?done=1' : to;
   });
 }
 export async function placeOrder(f: FormData) {
@@ -95,9 +112,12 @@ export async function placeOrder(f: FormData) {
     const name = read(f, 'name', 100);
     const address = read(f, 'address', 200);
     if (!(shop.DISTRICTS as readonly string[]).includes(district) || name.length < 2 || address.length < 5) throw new Refused('invalid');
-    const contact = (await cookies()).get('contact')?.value ?? '';
-    const number = await writeGuest((tx) =>
-      shop.placeOrder(tx, id(f, 'key'), { contact, name, district, address }, read(f, 'total', 20)));
+    const typed = (await cookies()).get('contact')?.value;
+    const number = await writeGuest(async (tx) => {
+      const contact = typed ?? (await accounts.myContact(tx)) ?? '';
+      await accounts.useMyContact(tx, contact);
+      return shop.placeOrder(tx, id(f, 'key'), { contact, name, district, address }, read(f, 'total', 20));
+    });
     return `/orders/${number}`;
   });
 }
@@ -123,5 +143,49 @@ export async function claimOrder(f: FormData) {
     const number = num(f, 'number');
     await writeGuest((tx) => shop.claimOrders(tx, number, contact));
     return `/orders/${number}`;
+  });
+}
+
+export async function saveProfile(f: FormData) {
+  await run('/account', async () => {
+    await requireSession();
+    const language = read(f, 'language', 2);
+    if (!['en', 'ne', 'hi'].includes(language)) throw new Refused('invalid');
+    await writeGuest((tx) => accounts.saveProfile(tx, read(f, 'name', 100), language));
+    (await cookies()).set('lang', language, { path: '/', maxAge: 31536000, sameSite: 'lax' });
+  });
+}
+export async function signOut() {
+  await run('/sign-in', async () => {
+    const token = await requireSession();
+    await writeGuest((tx) => accounts.signOut(tx, token));
+    await endSession();
+  });
+}
+export async function revokeSession(f: FormData) {
+  await run('/account', async () => {
+    await requireSession();
+    await writeGuest((tx) => accounts.revoke(tx, id(f, 'id')));
+  });
+}
+export async function revokeOtherSessions() {
+  await run('/account', async () => {
+    const token = await requireSession();
+    await writeGuest((tx) => accounts.revokeOthers(tx, token));
+  });
+}
+export async function removeContact(f: FormData) {
+  await run('/account', async () => {
+    const token = await requireSession();
+    await writeGuest((tx) => accounts.removeContact(tx, read(f, 'contact', 120), token));
+  });
+}
+export async function closeAccount(f: FormData) {
+  await run('/account', async () => {
+    const token = await requireSession();
+    if (read(f, 'confirm') !== 'on') throw new Refused('invalid');
+    await writeGuest((tx) => accounts.closeAccount(tx, token));
+    await endSession();
+    return '/sign-in?done=1';
   });
 }

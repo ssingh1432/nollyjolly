@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { Notice, VerifyContact, type Search } from '@/components/shop';
+import { myContact } from '@/lib/account/accounts';
 import { formatPrice } from '@/lib/i18n';
 import { requestLang } from '@/lib/request-lang';
 import { cart, DISTRICTS, isVerified } from '@/lib/shop/orders';
@@ -11,8 +12,14 @@ import { SubmitButton } from '@/components/submit-button';
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Search }) {
   const jar = await cookies();
-  const contact = jar.get('contact')?.value;
-  const data = await readGuest(async (tx) => ({ ...(await cart(tx)), verified: contact ? await isVerified(tx, contact) : false }));
+  const typed = jar.get('contact')?.value;
+  const data = await readGuest(async (tx) => {
+    // Signed-in customers already proved their contact.
+    const own = await myContact(tx);
+    return { ...(await cart(tx)), contact: typed ?? own,
+      verified: typed ? await isVerified(tx, typed) : Boolean(own) };
+  });
+  const contact = data.contact;
   const [w, { lang }, search] = await Promise.all([shopWords(), requestLang(), searchParams]);
   return (
     <>
