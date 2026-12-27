@@ -1,23 +1,41 @@
 'use server';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
-import { COOKIE, ownerAction } from '@/lib/owner/guard';
+import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
 import * as prices from '@/lib/owner/prices';
 import * as products from '@/lib/owner/products';
 import * as purchasing from '@/lib/owner/purchasing';
-import { issue, testLoginEnabled } from '@/lib/owner/session';
+import { issue, read, testLoginEnabled } from '@/lib/owner/session';
+import * as staff from '@/lib/owner/staff';
 import * as stock from '@/lib/owner/stock';
 
+const cookie = (maxAge: number) => ({ httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge });
+
+/** Step one: choose the test login. It opens nothing until the authenticator code is right. */
 export async function signIn(f: FormData) {
   if (!testLoginEnabled()) notFound();
   const actor = oneOf(f, 'actor', ['business_owner', 'developer'] as const);
-  (await cookies()).set(COOKIE, issue(actor), { httpOnly: true, sameSite: 'strict', path: '/', maxAge: 43200 });
+  (await cookies()).set(PENDING, issue(actor), cookie(600));
+  redirect('/owner/login/code');
+}
+export async function checkCode(f: FormData) {
+  if (!testLoginEnabled()) notFound();
+  const jar = await cookies();
+  const actor = read(jar.get(PENDING)?.value);
+  if (!actor) redirect('/owner/login');
+  const token = await staff.confirm(actor, String(f.get('code') ?? '').slice(0, 6));
+  if (!token) redirect('/owner/login/code?error=1');
+  jar.delete(PENDING);
+  jar.set(COOKIE, token, cookie(43200));
   redirect('/owner');
 }
 export async function signOut() {
-  (await cookies()).delete(COOKIE);
+  const jar = await cookies();
+  const token = jar.get(COOKIE)?.value;
+  if (token) await staff.end(token);
+  jar.delete(COOKIE);
   redirect('/owner/login');
 }
 

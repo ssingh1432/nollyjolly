@@ -2,14 +2,17 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { asOwner, Refused, type Actor, type Tx } from './db';
-import { read, testLoginEnabled } from './session';
+import { testLoginEnabled } from './session';
+import * as staff from './staff';
 
-export const COOKIE = 'owner_test';
+export const COOKIE = 'owner_session';
+export const PENDING = 'owner_pending';
 
 /** Called by every owner page and every owner action. Hiding a link is not a control. */
 export async function requireOwner(): Promise<Actor> {
   if (!testLoginEnabled()) notFound();
-  const actor = read((await cookies()).get(COOKIE)?.value);
+  const token = (await cookies()).get(COOKIE)?.value;
+  const actor = token ? await staff.who(token) : null;
   if (!actor) redirect('/owner/login');
   return actor;
 }
