@@ -26,7 +26,7 @@ export function ProductGrid({ items, lang, t, q = '' }: { items: Card[]; lang: L
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {items.map((p) => (
         <li key={p.id}>
-          <Link href={`/products/${p.handle}`} className="block h-full rounded-xl border border-purple-100 bg-white p-2 hover:border-plum">
+          <Link href={`/products/${p.handle}`} className="block h-full rounded-xl border border-divider bg-white p-2 hover:shadow-[0_1px_3px_rgba(69,32,79,0.12)]">
             <Placeholder label={p.name} />
             <h3 className="mt-2 text-sm font-medium">{highlight(p.name, q)}</h3>
             <p className="font-semibold">{formatPrice(p.price, lang)}</p>

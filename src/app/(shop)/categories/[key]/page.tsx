@@ -17,7 +17,7 @@ export default async function CategoryPage({ params, searchParams }: {
       <h1 className="text-2xl font-semibold">{current.name}</h1>
       <nav className="flex flex-wrap gap-2">
         {tree.filter((c) => c.parentId === current.id).map((c) => (
-          <Link key={c.key} href={`/categories/${c.key}`} className="rounded-full bg-purple-100 px-4 py-2 text-sm">{c.name}</Link>
+          <Link key={c.key} href={`/categories/${c.key}`} className="chip">{c.name}</Link>
         ))}
       </nav>
       <Listing path={`/categories/${key}`} query={query} category={key} />

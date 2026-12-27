@@ -1,10 +1,10 @@
 import { words } from '@/lib/owner/words';
 
 export type Search = Promise<Record<string, string | undefined>>;
-export const field = 'w-full rounded-lg border border-purple-200 bg-white px-3 py-2';
-export const primary = 'rounded-lg bg-plum px-4 py-2 text-white';
-export const secondary = 'rounded-lg border border-plum px-3 py-2';
-export const panel = 'space-y-3 rounded-xl border border-purple-100 bg-white p-4';
+export const field = 'field';
+export const primary = 'btn';
+export const secondary = 'btn-secondary';
+export const panel = 'panel';
 
 export async function Message({ search }: { search: Record<string, string | undefined> }) {
   const tr = await words();

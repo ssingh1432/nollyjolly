@@ -3,7 +3,8 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
-  Today: 'आज', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
+  Today: 'आज', Orders: 'अर्डर', 'New orders': 'नयाँ अर्डर', 'Customer requests': 'ग्राहकका अनुरोध',
+  packed: 'प्याक भयो', handed_to_courier: 'कुरियरलाई दिइयो', delivered: 'डेलिभर भयो', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
   Search: 'खोज्नुहोस्', Save: 'सुरक्षित गर्नुहोस्', Add: 'थप्नुहोस्', Approve: 'स्वीकृत', Reject: 'अस्वीकार', Open: 'खोल्नुहोस्',
   'New product': 'नयाँ सामान', 'Name (English)': 'नाम (अंग्रेजी)', 'Name (Nepali)': 'नाम (नेपाली)', 'Name (Hindi)': 'नाम (हिन्दी)',
   Category: 'वर्ग', Type: 'प्रकार', Colour: 'रङ', 'Short description (English)': 'छोटो विवरण (अंग्रेजी)', Featured: 'विशेष',
@@ -33,6 +34,8 @@ const EN: Record<string, string> = {
   stock_moved: 'Stock changed after the count. Count again.', not_enough_stock: 'Not enough stock.',
   supplier_unverified: 'Verify the supplier first.', import_blocked: 'Import orders stay blocked until the import rules are verified.',
   empty_order: 'Add an item to the order.', over_received: 'You cannot record more than was ordered.',
+  paid_test: 'paid (test)', unpacked: 'not packed', handed_to_courier: 'handed to courier',
+  address_change: 'address change', return_faulty: 'faulty item', change_of_mind: 'change of mind',
   failed: 'That could not be saved.', count: 'count (total on shelf)',
 };
 

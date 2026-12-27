@@ -182,11 +182,20 @@ export async function product(handle: string, lang: Lang) {
       join products p on p.id = m.product_id where p.product_code = ${code} order by m.sort_order`,
   ]);
   const card = toCard(row);
+  const [kind] = await sql`select product_type from products where product_code = ${code}`;
   return {
-    ...card, summary: text!.summary as string | null, description: text!.description as string | null,
+    ...card, returnable: kind?.product_type !== 'earphone', summary: text!.summary as string | null, description: text!.description as string | null,
     fallback: card.fallback || Boolean(lang !== 'en' && text!.fallback), attributes: [...attributes],
     variants: [...variants], media: [...media],
   };
+}
+
+/** Cards for a saved list, in the list's order. Unavailable products stay, with their status. */
+export async function byCodes(codes: string[], lang: Lang) {
+  if (!codes.length) return [];
+  const sql = db();
+  const rows = await sql`select * from (${cards(lang)} where p.product_code in ${sql(codes)}) c`;
+  return codes.flatMap((code) => rows.filter((r) => r.id === code).map(toCard));
 }
 
 /** DB-011: up to eight in-stock alternatives by category, then type or brand, then closest price. */

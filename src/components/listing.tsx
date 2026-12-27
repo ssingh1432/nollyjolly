@@ -47,11 +47,11 @@ export async function Listing({ path, query, category }: { path: string; query: 
         ))}
         <div className="flex flex-wrap items-center gap-3">
           <label>{t.sort}{' '}
-            <select name="sort" defaultValue={input.sort} className="rounded border border-purple-200 bg-white p-1">
+            <select name="sort" defaultValue={input.sort} className="field inline-block w-auto">
               {SORTS.map((s) => <option key={s} value={s}>{sortNames[s]}</option>)}
             </select>
           </label>
-          <button className="rounded-lg bg-plum px-4 py-1 text-white">{t.apply}</button>
+          <button className="btn">{t.apply}</button>
           <Link className="underline" href={input.q ? `${path}?q=${encodeURIComponent(input.q)}` : path}>{t.clear}</Link>
         </div>
       </form>

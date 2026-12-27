@@ -1,7 +1,37 @@
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans/700.css";
+@import "@fontsource/noto-sans-devanagari/400.css";
+@import "@fontsource/noto-sans-devanagari/600.css";
+@import "@fontsource/noto-sans-devanagari/700.css";
 @import "tailwindcss";
 
-/* Working colour from the brand guidelines; to be sampled from the master logo. */
-@theme { --color-plum: #45204f; }
+/* Values from docs/brand/INTERFACE_STYLE_GUIDE.md */
+@theme {
+  --color-plum: #45204f; --color-plum-hover: #5c2d69; --color-plum-active: #331739;
+  --color-muted: #6b5673; --color-link: #5b2a86; --color-focus: #7c4dbe; --color-edge: #8a7a91; --color-divider: #e6deea;
+  --color-lavender: #f3ecfa; --color-success: #0f6b5c; --color-success-bg: #e3f5f1; --color-error: #b3261e;
+  --color-error-bg: #fce9e7; --color-warning: #7a4f00; --color-warning-bg: #fff2d6;
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+}
 
-body { background: #fbf9fc; color: var(--color-plum); }
-:focus-visible { outline: 3px solid #7c4dbe; outline-offset: 2px; }
+body { background: #fbf9fc; color: var(--color-plum); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+@layer components {
+  .btn, .btn-secondary, .btn-danger { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 font-semibold; }
+  .btn { @apply border-plum bg-plum text-white hover:bg-plum-hover active:bg-plum-active; }
+  .btn-secondary { @apply border-plum bg-white text-plum hover:bg-lavender; }
+  .btn-danger { @apply border-error bg-white text-error hover:bg-error-bg; }
+  .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-edge bg-white px-3 text-base; }
+  .label { @apply block text-sm font-semibold; }
+  .chip { @apply inline-flex min-h-11 items-center rounded-full bg-lavender px-4 text-sm; }
+  .panel { @apply space-y-3 rounded-xl border border-divider bg-white p-4; }
+  .title { @apply text-2xl font-semibold; }
+  .muted { @apply text-sm text-muted; }
+  .link { @apply text-link underline; }
+  .notice-error { @apply rounded-lg bg-error-bg p-3 text-error; }
+  .notice-success { @apply rounded-lg bg-success-bg p-3 text-success; }
+  .notice-warning { @apply rounded-lg bg-warning-bg p-3 text-warning; }
+}

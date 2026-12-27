@@ -1528,3 +1528,7 @@ The owner authorised build step 1 of [ROADMAP.md](ROADMAP.md) ("start building")
 ## D-041: Build step 2 authorised (27 December 2026)
 
 The owner authorised build step 2 ("Start build step 2"): owner screens for products, prices, stock and purchasing, with a local test login. Local development only. Steps 3 to 7 still need a written yes.
+
+## D-042: Build step 3 authorised (27 December 2026)
+
+The owner authorised build step 3 ("Start build step 3"): cart, checkout, orders, wishlist and comparison, with test payments only. Local development only; no payment method exists outside test mode. Steps 4 to 7 still need a written yes.

@@ -23,7 +23,8 @@ This summary is the current position. Everything below it is historical record.
 - **Roles (A3):** [launch roles and permissions](docs/admin/LAUNCH_ROLES_AND_PERMISSIONS.md) approved (D-036). F-12 open.
 - **Stage 6:** documentation closed ([sign-off](docs/STAGE_6_SIGN_OFF.md), D-038). F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Build order:** [ROADMAP.md](ROADMAP.md).
-- **Build step 2:** authorised (D-041) and submitted for review: owner screens for products, prices, stock and purchasing, with a local test login. 28 automated tests pass. Real sign-in comes in step 4.
+- **Build step 2:** merged (D-041): owner screens for products, prices, stock and purchasing, with a local test login. 28 automated tests pass. Real sign-in comes in step 4.
+- **Build step 3:** authorised (D-042) and submitted for review: cart, guest checkout, test payment, orders, wishlist, comparison, and owner order handling. 38 automated tests pass. No real payment or message sending exists.
   - Not built yet: photo upload; editing categories, attributes and size charts; asking the authenticator code again and the 30-minute idle limit; low-stock alerts by email or app; a second delivery or extra quantity on one purchase order; supplier payments; access screen.
   - Nepali owner wording needs review.
 - **Implementation:** build step 1 authorised on 27 December 2026 (D-040) and submitted for review. It runs locally with sample data: 21 automated tests pass and the production build succeeds. These tests do not close the planned test cases. Steps 2 to 7 are not authorised. Nothing is deployed.
