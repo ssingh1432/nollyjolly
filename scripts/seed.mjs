@@ -42,7 +42,7 @@ const aliases = [
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 await sql.begin(async (tx) => {
-  await tx`truncate categories, brands, warehouses, products, search_aliases, suppliers cascade`;
+  await tx`truncate categories, brands, warehouses, products, search_aliases, suppliers, orders, cart_items, wishlist_items, wishlist_shares, guest_verifications cascade`;
   const cat = {};
   for (const [i, [key, parent, names]] of categories.entries()) {
     const [row] = await tx`insert into categories (category_key, parent_id, sort_order)

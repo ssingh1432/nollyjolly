@@ -80,7 +80,7 @@ A user can always alter code in their own browser. Section 1 is the defence.
 - **Phone numbers:** a text message alone never restores an owner login or changes payment details (SIM swap, reassigned numbers).
 - **Scams:** tell customers NollyJolly never asks for a PIN, password or OTP.
 
-## 7. Where the code stands today (steps 1 and 2)
+## 7. Where the code stands today (steps 1 to 3)
 
 | Item | State |
 |---|---|
@@ -88,9 +88,9 @@ A user can always alter code in their own browser. Section 1 is the defence.
 | Row level security; restricted database roles | Done, local only |
 | No `NEXT_PUBLIC_` variables or browser storage of tokens | Done |
 | Known package faults (`npm audit`, 27 December 2026) | None reported |
-| Content-Security-Policy, HSTS | **Missing** |
-| Rate limit | **Partial:** public API only, one process; pages and owner actions not limited |
-| GitHub Actions pinned to commit ID; package scan in CI | **Missing** |
+| Content-Security-Policy, HSTS | Done in code (`src/proxy.ts`); inline styles still allowed |
+| Rate limit | **Partial:** pages, actions and API, but one process only and trusts `x-real-ip` |
+| GitHub Actions pinned to commit ID; package scan in CI | Done |
 | Branch protection on `main` | **Not checked** |
 | Real owner sign-in | **Missing** (step 4); test login is local only |
 | Edge protection, server hardening | Not started; nothing is deployed |

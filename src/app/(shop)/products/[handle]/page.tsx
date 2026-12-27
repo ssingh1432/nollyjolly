@@ -7,8 +7,12 @@ import { alternativesTo, product } from '@/lib/catalog';
 import { formatPrice } from '@/lib/i18n';
 import { requestLang } from '@/lib/request-lang';
 import { siteUrl } from '@/lib/site';
+import { Notice } from '@/components/shop';
+import { testShop } from '@/lib/shop/session';
+import { shopWords } from '@/lib/shop/words';
+import { addToCart, toggleCompare, toggleWishlist } from '../../actions';
 
-type Props = { params: Promise<{ handle: string }> };
+type Props = { params: Promise<{ handle: string }>; searchParams?: Promise<Record<string, string | undefined>> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await requestLang();
@@ -21,9 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: { title: `${p.name} · ${formatPrice(p.price, lang)}`, description, url, type: 'website' } };
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductPage({ params, searchParams }: Props) {
   const { handle } = await params;
-  const { lang, t } = await requestLang();
+  const [{ lang, t }, w, search] = await Promise.all([requestLang(), shopWords(), searchParams]);
   const p = await product(handle, lang);
   if (!p) notFound();
   if (handle !== p.handle) permanentRedirect(`/products/${p.handle}`);
@@ -32,6 +36,8 @@ export default async function ProductPage({ params }: Props) {
   const alternatives = orderable ? [] : await alternativesTo(p.id, lang);
   const status = availabilityText(p.availability, t);
   const url = `${siteUrl()}/products/${p.handle}`;
+  const here = <input type="hidden" name="back" value={`/products/${p.handle}`} />;
+  const buyable = p.variants.filter((v) => v.inStock);
   const structured = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.id, url,
     offers: { '@type': 'Offer', price: p.price, priceCurrency: p.currency,
@@ -57,6 +63,21 @@ export default async function ProductPage({ params }: Props) {
               </div>
             ))}
           </dl>
+          <Notice search={search ?? {}} />
+          <p className="muted">{p.returnable ? w('returnable') : w('notReturnable')}</p>
+          {orderable && testShop() && (
+            <form action={addToCart} className="flex flex-wrap items-end gap-2">
+              {here}
+              {buyable.length === 1 ? <input type="hidden" name="sku" value={buyable[0]!.sku} />
+                : <select name="sku" aria-label={p.name} className="field w-auto">{buyable.map((v) => <option key={v.sku} value={v.sku}>{v.label}</option>)}</select>}
+              <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={1} className="field w-24" /></label>
+              <button className="btn">{w('add')}</button>
+            </form>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <form action={toggleWishlist}>{here}<input type="hidden" name="code" value={p.id} /><button className="btn-secondary">♡ {w('wishlist')}</button></form>
+            <form action={toggleCompare}>{here}<input type="hidden" name="code" value={p.id} /><button className="btn-secondary">⇄ {w('compare')}</button></form>
+          </div>
           <ShareActions url={url} title={p.name} share={t.share} copy={t.copy} copied={t.copied} />
         </div>
       </article>

@@ -2,6 +2,7 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { COOKIE, ownerAction } from '@/lib/owner/guard';
+import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
 import * as prices from '@/lib/owner/prices';
 import * as products from '@/lib/owner/products';
@@ -102,4 +103,11 @@ export async function receive(f: FormData) {
     }));
     return purchasing.receive(tx, actor, id, lines);
   });
+}
+
+export async function advanceOrder(f: FormData) {
+  await ownerAction('/owner/orders', (tx) => ownerOrders.advance(tx, uuid(f, 'id'), oneOf(f, 'to', ['packed', 'handed_to_courier', 'delivered', 'failed'] as const)));
+}
+export async function decideRequest(f: FormData) {
+  await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { panel } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
+import { openOrders } from '@/lib/owner/orders';
 import { pendingPrices } from '@/lib/owner/prices';
 import { orders } from '@/lib/owner/purchasing';
 import { balances, pendingAdjustments } from '@/lib/owner/stock';
@@ -8,12 +9,14 @@ import { words } from '@/lib/owner/words';
 
 export default async function TodayPage() {
   const data = await ownerRead(async (tx) => ({
-    prices: await pendingPrices(tx), adjustments: await pendingAdjustments(tx),
+    sales: await openOrders(tx), prices: await pendingPrices(tx), adjustments: await pendingAdjustments(tx),
     drafts: (await orders(tx)).filter((o) => o.status === 'draft'), low: await balances(tx, '', true, 1),
   }));
   const tr = await words();
-  // Order and payment items join this list when those screens exist.
+  // Payment items join this list in step 5. Orders first, as money and parcels come before stock.
   const cards = [
+    ['New orders', data.sales.orders.filter((o) => o.fulfilment === 'unpacked').length, '/owner/orders'],
+    ['Customer requests', data.sales.requests.length, '/owner/orders'],
     ['Price approvals', data.prices.length, '/owner/prices'],
     ['Stock approvals', data.adjustments.length, '/owner/stock'],
     ['Orders to approve', data.drafts.length, '/owner/purchasing'],

@@ -1,0 +1,42 @@
+import Link from 'next/link';
+import { Notice, type Search } from '@/components/shop';
+import { formatPrice } from '@/lib/i18n';
+import { requestLang } from '@/lib/request-lang';
+import { cart } from '@/lib/shop/orders';
+import { readGuest } from '@/lib/shop/session';
+import { shopWords } from '@/lib/shop/words';
+import { setQuantity } from '../actions';
+
+export default async function CartPage({ searchParams }: { searchParams: Search }) {
+  const [{ lines, total }, w, { lang }, search] = await Promise.all([readGuest((tx) => cart(tx)), shopWords(), requestLang(), searchParams]);
+  return (
+    <>
+      <h1 className="title">{w('cart')}</h1>
+      <Notice search={search} />
+      {lines.length === 0 ? <p>{w('empty')}</p> : (
+        <>
+          {lines.map((l) => (
+            <div key={l.variant} className="panel">
+              <p className="font-semibold">{l.name} · {l.price ? formatPrice(l.price, lang) : '—'}</p>
+              {!l.available && <p className="notice-error">{w('e_unavailable')}</p>}
+              <div className="flex items-end gap-2">
+                <form action={setQuantity} className="flex items-end gap-2">
+                  <input type="hidden" name="variant" value={l.variant} />
+                  <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={l.quantity} className="field w-24" /></label>
+                  <button className="btn-secondary">{w('update')}</button>
+                </form>
+                <form action={setQuantity}>
+                  <input type="hidden" name="variant" value={l.variant} /><input type="hidden" name="quantity" value="0" />
+                  <button className="btn-danger">{w('remove')}</button>
+                </form>
+              </div>
+            </div>
+          ))}
+          <p className="text-xl font-bold">{w('total')}: {formatPrice(total, lang)}</p>
+          <p className="muted">{w('freeDelivery')}</p>
+          <Link href="/checkout" className="btn">{w('checkout')}</Link>
+        </>
+      )}
+    </>
+  );
+}

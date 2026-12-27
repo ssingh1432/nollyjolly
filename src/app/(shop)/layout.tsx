@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { SearchBox } from '@/components/search-box';
 import { requestLang } from '@/lib/request-lang';
+import { shopWords } from '@/lib/shop/words';
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const { lang, t } = await requestLang();
+  const [{ lang, t }, w] = await Promise.all([requestLang(), shopWords()]);
   return (
     <>
         <p className="bg-amber-100 px-4 py-1 text-center text-xs">{t.sample}</p>
@@ -15,6 +16,9 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
             <LanguageSwitcher current={lang} />
           </div>
           <SearchBox label={t.search} button={t.go} />
+          <nav className="flex flex-wrap gap-2">
+            {(['cart', 'wishlist', 'compare', 'orders'] as const).map((k) => <Link key={k} href={`/${k}`} className="chip">{w(k)}</Link>)}
+          </nav>
         </header>
         <main className="mx-auto max-w-5xl space-y-8 px-4 pb-12">{children}</main>
     </>

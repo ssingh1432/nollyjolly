@@ -14,6 +14,8 @@
     "db:reset": "bash scripts/db-reset.sh"
   },
   "dependencies": {
+    "@fontsource/noto-sans": "^6.0.1",
+    "@fontsource/noto-sans-devanagari": "^6.0.0",
     "next": "^16.5.3",
     "postgres": "^4.4.0",
     "react": "^19.3.1",
