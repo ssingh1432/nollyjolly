@@ -4,6 +4,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { balances, KINDS, movements, pendingAdjustments } from '@/lib/owner/stock';
 import { words } from '@/lib/owner/words';
 import { decideAdjustment, requestAdjustment, setThreshold } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
@@ -51,12 +52,12 @@ export default async function StockPage({ searchParams }: { searchParams: Search
             <Choice label={tr('Request adjustment')} name="kind" options={KINDS.map((k) => [k, tr(k)])} />
             <Field label={tr('Quantity')} name="quantity" type="number" min={0} max={100000} required />
             <Field label={tr('Reason')} name="reason" required minLength={3} maxLength={500} />
-            <button className={primary}>{tr('Save')}</button>
+            <SubmitButton className={primary}>{tr('Save')}</SubmitButton>
           </form>
           <form action={setThreshold} className="flex items-end gap-2">
             <input type="hidden" name="variant" value={v.id} />
             <Field label={tr('Low-stock level')} name="quantity" type="number" min={0} max={100000} defaultValue={v.threshold} required />
-            <button className={secondary}>{tr('Save')}</button>
+            <SubmitButton className={secondary}>{tr('Save')}</SubmitButton>
           </form>
         </details>
       ))}

@@ -5,6 +5,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { getProduct, movesFrom, type State } from '@/lib/owner/products';
 import { words } from '@/lib/owner/words';
 import { addVariant, setFeatured, setState, updateProduct } from '../../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function EditProductPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Search }) {
   const { code } = await params;
@@ -18,11 +19,11 @@ export default async function EditProductPage({ params, searchParams }: { params
       <h1 className="text-xl font-semibold">{p.code} · {p.en} · {tr(p.state)}</h1>
       <form action={setState} className="flex flex-wrap gap-2">
         {hidden}
-        {movesFrom(p.state as State).map((to) => <button key={to} name="to" value={to} className={secondary}>→ {tr(to)}</button>)}
+        {movesFrom(p.state as State).map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}
       </form>
       <form action={setFeatured}>
         {hidden}<input type="hidden" name="featured" value={p.featured ? 'no' : 'yes'} />
-        <button className={secondary}>{p.featured ? '★' : '☆'} {tr('Featured')}</button>
+        <SubmitButton className={secondary}>{p.featured ? '★' : '☆'} {tr('Featured')}</SubmitButton>
       </form>
       {/* key resets the fields after a save or a refused save */}
       <form key={p.version} action={updateProduct} className={panel}>
@@ -34,7 +35,7 @@ export default async function EditProductPage({ params, searchParams }: { params
         <ul>{p.variants.map((v) => <li key={v.sku}>{v.sku} · {v.label}{!v.active && ` (${tr('Not yet priced')})`}</li>)}</ul>
         <form action={addVariant} className="flex items-end gap-2">
           {hidden}<Field label={tr('Variant name')} name="label" required maxLength={60} />
-          <button className={secondary}>{tr('Add')}</button>
+          <SubmitButton className={secondary}>{tr('Add')}</SubmitButton>
         </form>
       </section>
     </>

@@ -7,6 +7,7 @@ import { cart, DISTRICTS, isVerified } from '@/lib/shop/orders';
 import { readGuest, testShop } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
 import { placeOrder } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Search }) {
   const jar = await cookies();
@@ -36,7 +37,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Sea
                 <select name="district" className="field">{DISTRICTS.map((d) => <option key={d}>{d}</option>)}</select>
               </label>
               <label className="label">{w('address')}<input name="address" required minLength={5} maxLength={200} autoComplete="street-address" className="field" /></label>
-              <button className="btn">{w('place')}</button>
+              <SubmitButton className="btn">{w('place')}</SubmitButton>
             </form>
           )}
         </>

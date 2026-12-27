@@ -24,6 +24,8 @@ body { background: #fbf9fc; color: var(--color-plum); line-height: 1.5; }
   .btn { @apply border-plum bg-plum text-white hover:bg-plum-hover active:bg-plum-active; }
   .btn-secondary { @apply border-plum bg-white text-plum hover:bg-lavender; }
   .btn-danger { @apply border-error bg-white text-error hover:bg-error-bg; }
+  .btn:active, .btn-secondary:active, .btn-danger:active, .chip:active { transform: scale(0.97); }
+  .btn:disabled, .btn-secondary:disabled, .btn-danger:disabled { @apply cursor-wait opacity-60; }
   .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-edge bg-white px-3 text-base; }
   .label { @apply block text-sm font-semibold; }
   .chip { @apply inline-flex min-h-11 items-center rounded-full bg-lavender px-4 text-sm; }

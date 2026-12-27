@@ -4,6 +4,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { COUNTRIES, orders, suppliers } from '@/lib/owner/purchasing';
 import { words } from '@/lib/owner/words';
 import { addSupplier, createOrder, verifySupplier } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function PurchasingPage({ searchParams }: { searchParams: Search }) {
   const data = await ownerRead(async (tx) => ({ suppliers: await suppliers(tx), orders: await orders(tx) }));
@@ -16,7 +17,7 @@ export default async function PurchasingPage({ searchParams }: { searchParams: S
         {data.suppliers.length > 0 && (
           <form action={createOrder} className="flex items-end gap-2">
             <Choice label={tr('New order')} name="supplier" options={data.suppliers.map((s) => [s.id, `${s.name} (${s.country})`])} />
-            <button className={primary}>{tr('Add')}</button>
+            <SubmitButton className={primary}>{tr('Add')}</SubmitButton>
           </form>
         )}
         {data.orders.map((o) => (
@@ -34,7 +35,7 @@ export default async function PurchasingPage({ searchParams }: { searchParams: S
               <form action={verifySupplier} className="flex items-end gap-2">
                 <input type="hidden" name="id" value={s.id} />
                 <Field label={tr('Verification evidence')} name="evidence" required minLength={3} />
-                <button className={secondary}>{tr('Verify')}</button>
+                <SubmitButton className={secondary}>{tr('Verify')}</SubmitButton>
               </form>
             )}
           </div>
@@ -43,7 +44,7 @@ export default async function PurchasingPage({ searchParams }: { searchParams: S
           <Field label={tr('Supplier name')} name="name" required maxLength={120} />
           <Choice label={tr('Country')} name="country" options={COUNTRIES.map((c) => [c, c])} />
           <Field label={tr('Verification evidence')} name="evidence" maxLength={500} />
-          <button className={secondary}>{tr('Add')}</button>
+          <SubmitButton className={secondary}>{tr('Add')}</SubmitButton>
         </form>
       </section>
     </>

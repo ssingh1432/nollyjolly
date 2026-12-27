@@ -7,6 +7,7 @@ import { formatPrice } from '@/lib/i18n';
 import { requestLang } from '@/lib/request-lang';
 import { shopWords } from '@/lib/shop/words';
 import { toggleCompare } from '../actions';
+import { SubmitButton } from '@/components/submit-button';
 
 export default async function ComparePage({ searchParams }: { searchParams: Search }) {
   const codes = ((await cookies()).get('compare')?.value ?? '').split('.').filter(Boolean).slice(0, 3);
@@ -30,7 +31,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
               ))}
               <tr><th />{items.map((p) => (
                 <td key={p.id} className="p-2">
-                  <form action={toggleCompare}><input type="hidden" name="code" value={p.id} /><button className="btn-danger">{w('remove')}</button></form>
+                  <form action={toggleCompare}><input type="hidden" name="code" value={p.id} /><SubmitButton className="btn-danger">{w('remove')}</SubmitButton></form>
                 </td>
               ))}</tr>
             </tbody>
