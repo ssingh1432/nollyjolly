@@ -5,7 +5,7 @@
 ## 1. Where we are
 
 - Documentation is closed (D-038).
-- **Coding has not started and is not authorised.** Each build step below needs the owner's written yes.
+- **Build step 1 is authorised (D-040)** and in review. Each later step needs the owner's written yes.
 - Current status: [PROJECT_STATUS.md](PROJECT_STATUS.md), top section only.
 
 ## 2. Words that mean different things

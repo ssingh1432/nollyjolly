@@ -24,3 +24,5 @@ Thumbs.db
 *.dump
 *.sql.gz
 backups/
+next-env.d.ts
+*.tsbuildinfo

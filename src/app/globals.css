@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Working colour from the brand guidelines; to be sampled from the master logo. */
+@theme { --color-plum: #45204f; }
+
+body { background: #fbf9fc; color: var(--color-plum); }
+:focus-visible { outline: 3px solid #7c4dbe; outline-offset: 2px; }
