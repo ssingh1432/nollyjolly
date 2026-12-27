@@ -75,3 +75,15 @@ The detailed subject document is the source of truth. Short summaries elsewhere 
 ## Future marketplace-seller capability (disabled at launch)
 
 NollyJolly launches as a single-vendor store. A future marketplace-seller facility for verified Nepal-registered businesses is planned conditionally and remains disabled until required government registration/authorisation, legal and tax review, payment-provider approval, seller agreements and explicit Business Owner activation approval. If activated, marketplace sellers will propose products and prices for NollyJolly approval; customers will pay through NollyJolly's authorised checkout; NollyJolly will deduct an agreed, disclosed commission and permitted adjustments and settle the net amount to the marketplace seller's verified bank account under documented delivery, refund, dispute and reconciliation rules. The six open decisions must not be inferred: commission percentage; whether commission is calculated before or after discounts; who funds promotional discounts; marketplace-seller payout schedule; refund, chargeback and reserve rules; and legal classification plus the exact required government registration, listing, licence or authorisation. See the canonical future-state requirements in [Business Discovery](docs/business/DISCOVERY.md), [Architecture Design](docs/architecture/ARCHITECTURE_DESIGN.md) and [LTI Resolution Design](docs/compliance/LTI_RESOLUTION_DESIGN.md).
+
+## Run it locally (build step 1)
+
+Needs Node 22 and PostgreSQL 16.
+
+```bash
+npm ci
+cp .env.example .env      # adjust the local database password if needed
+npm run db:reset          # rebuilds the LOCAL database with invented sample data
+npm run dev               # http://localhost:3000
+npm test && npm run typecheck && npm run build
+```

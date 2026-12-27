@@ -23,7 +23,9 @@ This summary is the current position. Everything below it is historical record.
 - **Roles (A3):** [launch roles and permissions](docs/admin/LAUNCH_ROLES_AND_PERMISSIONS.md) approved (D-036). F-12 open.
 - **Stage 6:** documentation closed ([sign-off](docs/STAGE_6_SIGN_OFF.md), D-038). F-12, F-20 and LTI-001–LTI-007 keep their open or conditional status.
 - **Build order:** [ROADMAP.md](ROADMAP.md).
-- **Implementation:** not started and not authorised. No tests have been run.
+- **Implementation:** build step 1 authorised on 27 December 2026 (D-040) and submitted for review. It runs locally with sample data: 21 automated tests pass and the production build succeeds. These tests do not close the planned test cases. Steps 2 to 7 are not authorised. Nothing is deployed.
+  - Not in step 1: real photos and logo, offers, best sellers, reviews, questions, wishlist, comparison, information pages, installable app, sitemap.
+  - To confirm: Nepali and Hindi wording; product address ID format (`NJ1001`); similar products have no price cut-off, only closest price first.
 
 ---
 
