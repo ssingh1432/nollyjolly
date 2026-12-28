@@ -1544,3 +1544,7 @@ The owner authorised step 6 without offers ("Start build step 6 without offers")
 ## D-045: One unpaid order at a time (28 December 2026)
 
 After simulated-user testing the owner asked to "Fix all", including the suggested rule: one unpaid order per phone number or email, and per browser or account, so ordering again cannot lock stock. Someone using many numbers can still do it; real payment limits and edge protection are needed before launch.
+
+## D-046: Security test fixes (28 December 2026)
+
+The owner asked for a security test of the local build, then said "Yes" to fixing findings 1 to 5. The website now connects with three limited logins, never the administrator. The visitor address is read only from a header the host is configured to overwrite, with a ceiling for all visitors together. Sign-in codes are limited per address and number (3 an hour), per address (20), per number (10) and in total (300). A hash of the address is kept for one hour; the lawyer's privacy advice should cover it. Before launch the host must set `CLIENT_IP_HEADER`, the database logins need strong passwords kept outside the repository, and edge protection is still required. Without a trusted address the per-address limits do not apply.

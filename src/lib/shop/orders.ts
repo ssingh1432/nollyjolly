@@ -51,16 +51,16 @@ export async function cart(tx: Tx, lang = 'en') {
 }
 
 /** Returns the code so that TEST mode can show it; a real provider would send it instead. */
-export async function requestCode(tx: Tx, guest: string, to: string) {
+export async function requestCode(tx: Tx, guest: string, to: string, source: string | null = null) {
   const [last] = await tx`select 1 from guest_verifications
     where contact = ${to} and code_hash <> '' and created_at > now() - interval '60 seconds'`;
   if (last) throw new Refused('wait_minute');
   const [recent] = await tx`select count(*)::int as n from guest_verifications where created_at > now() - interval '1 hour'`;
-  const [limit] = await tx`select code_allowed(${to}) as ok`;
+  const [limit] = await tx`select code_allowed(${to}, ${source}) as ok`;
   if (recent!.n >= 5 || !limit!.ok) throw new Refused('too_many');
   const code = String(randomInt(0, 1_000_000)).padStart(6, '0');
-  await tx`insert into guest_verifications (guest_hash, contact, code_hash, expires_at)
-    values (${guest}, ${to}, ${sha(guest + code)}, now() + interval '10 minutes')`;
+  await tx`insert into guest_verifications (guest_hash, contact, code_hash, expires_at, source)
+    values (${guest}, ${to}, ${sha(guest + code)}, now() + interval '10 minutes', ${source})`;
   return code;
 }
 

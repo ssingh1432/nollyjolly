@@ -9,7 +9,8 @@ export function testLoginEnabled(env: Record<string, string | undefined> = proce
   const local = (url = '') => {
     try { return ['localhost', '127.0.0.1'].includes(new URL(url).hostname); } catch { return false; }
   };
-  return env.OWNER_TEST_LOGIN === 'true' && local(env.DATABASE_URL) && local(env.SITE_URL);
+  return env.OWNER_TEST_LOGIN === 'true' && local(env.OWNER_DATABASE_URL) && local(env.SITE_URL)
+    && [env.DATABASE_URL, env.SHOP_DATABASE_URL, env.PUBLIC_DATABASE_URL].every((url) => !url || local(url));
 }
 
 const globalForKey = globalThis as unknown as { ownerKey?: Buffer };

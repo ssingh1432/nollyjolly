@@ -12,7 +12,8 @@ const globalForDb = globalThis as unknown as { shopSql?: ReturnType<typeof postg
 
 /** One transaction as one guest: row level security limits it to that guest's rows. */
 export async function asGuest<T>(guestHash: string, work: (tx: Tx) => Promise<T>): Promise<T> {
-  globalForDb.shopSql ??= postgres(process.env.DATABASE_URL!, { max: 5, connection: { role: 'shop_app', statement_timeout: 5000 } });
+  if (!process.env.SHOP_DATABASE_URL) throw new Error('SHOP_DATABASE_URL is not set');
+  globalForDb.shopSql ??= postgres(process.env.SHOP_DATABASE_URL, { max: 5, connection: { role: 'shop_app', statement_timeout: 5000 } });
   try {
     return (await globalForDb.shopSql.begin(async (tx) => {
       await tx`select set_config('app.guest', ${guestHash}, true)`;
