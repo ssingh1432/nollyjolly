@@ -2,6 +2,8 @@
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { clientAddress } from '@/lib/client-address';
+import { secureCookies } from '@/lib/cookie-security';
+import { allow } from '@/lib/rate-limit';
 import { Refused, sha } from '@/lib/shop/db';
 import * as accounts from '@/lib/account/accounts';
 import * as shop from '@/lib/shop/orders';
@@ -29,6 +31,12 @@ async function requireSession() {
   const token = await sessionToken();
   if (!token) throw new Refused('sign_in_again');
   return token;
+}
+
+/** Posts per hour from one trusted address. Kept in memory only; the database caps hold without it. */
+async function limitPosts(kind: 'question' | 'reply', limit: number) {
+  const address = clientAddress(await headers());
+  if (address && !allow(`${kind}:${address}`, limit, 3_600_000)) throw new Refused('too_many_cases');
 }
 
 async function run(to: string, work: () => Promise<string | void>) {
@@ -62,7 +70,7 @@ export async function toggleCompare(f: FormData) {
     const list = (jar.get('compare')?.value ?? '').split('.').filter(Boolean);
     const next = list.includes(code) ? list.filter((c) => c !== code) : [...list, code];
     if (next.length > 3) throw new Refused('compare_full');
-    jar.set('compare', next.join('.'), { sameSite: 'lax', path: '/', httpOnly: true });
+    jar.set('compare', next.join('.'), { sameSite: 'lax', path: '/', httpOnly: true, secure: secureCookies() });
   });
 }
 export async function shareList() {
@@ -82,7 +90,7 @@ export async function sendCode(f: FormData) {
     const address = clientAddress(await headers());
     const code = await writeGuest((tx, g) => shop.requestCode(tx, g, contact, address && sha(address)));
     const jar = await cookies();
-    const options = { httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge: 1800 };
+    const options = { httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge: 1800, secure: secureCookies() };
     jar.set('contact', contact, options);
     jar.set('test_code', code, { ...options, maxAge: 600 });
     return to;
@@ -157,7 +165,7 @@ export async function saveProfile(f: FormData) {
     const language = read(f, 'language', 2);
     if (!['en', 'ne', 'hi'].includes(language)) throw new Refused('invalid');
     await writeGuest((tx) => accounts.saveProfile(tx, read(f, 'name', 100), language));
-    (await cookies()).set('lang', language, { path: '/', maxAge: 31536000, sameSite: 'lax' });
+    (await cookies()).set('lang', language, { path: '/', maxAge: 31536000, sameSite: 'lax', secure: secureCookies() });
   });
 }
 export async function signOut() {
@@ -199,6 +207,7 @@ export async function askQuestion(f: FormData) {
   await run(back(f, '/'), async () => {
     const body = read(f, 'body');
     if (body.length < 5) throw new Refused('invalid');
+    await limitPosts('question', 5);
     await writeGuest((tx, g) => support.ask(tx, g, read(f, 'code', 12), body));
   });
 }
@@ -239,6 +248,7 @@ export async function replyCase(f: FormData) {
   await run(`/support/${reference}`, async () => {
     const body = read(f, 'body', 2000);
     if (!body) throw new Refused('invalid');
+    await limitPosts('reply', 20);
     await writeGuest((tx) => support.replyCase(tx, num(f, 'reference'), body));
   });
 }
