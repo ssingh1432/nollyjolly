@@ -1,7 +1,8 @@
 'use server';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { Refused } from '@/lib/shop/db';
+import { clientAddress } from '@/lib/client-address';
+import { Refused, sha } from '@/lib/shop/db';
 import * as accounts from '@/lib/account/accounts';
 import * as shop from '@/lib/shop/orders';
 import * as support from '@/lib/support/cases';
@@ -78,7 +79,8 @@ export async function sendCode(f: FormData) {
   await run(to, async () => {
     if (!testShop()) throw new Refused('not_allowed');
     const contact = shop.contact(read(f, 'contact', 120));
-    const code = await writeGuest((tx, g) => shop.requestCode(tx, g, contact));
+    const address = clientAddress(await headers());
+    const code = await writeGuest((tx, g) => shop.requestCode(tx, g, contact, address && sha(address)));
     const jar = await cookies();
     const options = { httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge: 1800 };
     jar.set('contact', contact, options);

@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { allow } from '@/lib/api';
+import { allow } from '@/lib/rate-limit';
 import { alternativesTo, categories, product, search, suggest } from '@/lib/catalog';
 import { db } from '@/lib/db';
 import { BadRequest, parseSearch, type SearchInput } from '@/lib/search-params';

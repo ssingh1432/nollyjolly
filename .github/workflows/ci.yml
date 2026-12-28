@@ -12,6 +12,9 @@ jobs:
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
     env:
       DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/nollyjolly
+      PUBLIC_DATABASE_URL: postgres://web_public:local_only@127.0.0.1:5432/nollyjolly
+      SHOP_DATABASE_URL: postgres://web_shop:local_only@127.0.0.1:5432/nollyjolly
+      OWNER_DATABASE_URL: postgres://web_owner:local_only@127.0.0.1:5432/nollyjolly
       SITE_URL: http://localhost:3000
       SHOP_TEST_MODE: 'true'
     steps:

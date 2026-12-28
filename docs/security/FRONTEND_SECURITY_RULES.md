@@ -89,7 +89,7 @@ A user can always alter code in their own browser. Section 1 is the defence.
 | No `NEXT_PUBLIC_` variables or browser storage of tokens | Done |
 | Known package faults (`npm audit`, 27 December 2026) | None reported |
 | Content-Security-Policy, HSTS | Done in code (`src/proxy.ts`); inline styles still allowed |
-| Rate limit | **Partial:** pages, actions and API, but one process only and trusts `x-real-ip` |
+| Rate limit | **Partial:** pages, actions and API, but one process only and trusts only the header named in `CLIENT_IP_HEADER` (D-046) |
 | GitHub Actions pinned to commit ID; package scan in CI | Done |
 | Branch protection on `main` | **Not checked** |
 | Real owner sign-in | **Missing** (step 4); test login is local only |

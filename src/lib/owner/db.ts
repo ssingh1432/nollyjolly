@@ -11,8 +11,8 @@ const globalForDb = globalThis as unknown as { ownerSql?: ReturnType<typeof post
 
 function ownerDb() {
   if (!globalForDb.ownerSql) {
-    const url = process.env.DATABASE_URL;
-    if (!url) throw new Error('DATABASE_URL is not set');
+    const url = process.env.OWNER_DATABASE_URL;
+    if (!url) throw new Error('OWNER_DATABASE_URL is not set');
     globalForDb.ownerSql = postgres(url, { max: 5, connection: { role: 'owner_app', statement_timeout: 5000 } });
   }
   return globalForDb.ownerSql;

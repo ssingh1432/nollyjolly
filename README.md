@@ -82,7 +82,7 @@ Needs Node 22 and PostgreSQL 16.
 
 ```bash
 npm ci
-cp .env.example .env      # adjust the local database password if needed
+cp .env.example .env      # if you already have .env, add its three *_DATABASE_URL lines and empty CLIENT_IP_HEADER
 npm run db:reset          # rebuilds the LOCAL database with invented sample data
 npm run dev               # http://localhost:3000
 npm test && npm run typecheck && npm run build

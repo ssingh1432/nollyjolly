@@ -1,25 +1,29 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { clientAddress } from './lib/client-address';
 import { allow } from './lib/rate-limit';
 
 /**
- * The host must set CLIENT_IP_HEADER (default x-real-ip) and overwrite what visitors send.
- * Without an address, one shared low limit would let one visitor block everyone, so visitors are
- * told apart by cookie and only a high overall ceiling is shared. Edge limits are still needed.
+ * One limit per visitor, then a ceiling for everyone together. With no trusted address, visitors are
+ * told apart by cookie; cookies can be discarded, so only the ceiling holds then. Edge limits are
+ * still needed.
  */
 function allowed(request: NextRequest, write: boolean) {
   const kind = write ? 'w' : 'r';
   const limit = write ? 60 : 600;
-  const ip = request.headers.get(process.env.CLIENT_IP_HEADER ?? 'x-real-ip');
-  if (ip) return allow(`${kind}:ip:${ip}`, limit);
-  const visitor = request.cookies.get('session')?.value ?? request.cookies.get('guest')?.value;
-  if (visitor && !allow(`${kind}:c:${visitor}`, limit)) return false;
+  const ip = clientAddress(request.headers);
+  const visitor = ip ?? request.cookies.get('session')?.value ?? request.cookies.get('guest')?.value;
+  if (visitor && !allow(`${kind}:${ip ? 'ip' : 'c'}:${visitor}`, limit)) return false;
   return allow(`${kind}:all`, limit * 20);
 }
 
 /** Frontend Security Rules sections 4 and 5: rate limit, Content-Security-Policy, HTTPS only. */
 export function proxy(request: NextRequest) {
   const write = request.method !== 'GET' && request.method !== 'HEAD';
-  if (!allowed(request, write)) return new NextResponse('Too many requests', { status: 429 });
+  if (!allowed(request, write)) {
+    return request.nextUrl.pathname.startsWith('/api/')
+      ? NextResponse.json({ error: { code: 'rate_limited' } }, { status: 429 })
+      : new NextResponse('Too many requests', { status: 429 });
+  }
 
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === 'development';

@@ -99,12 +99,13 @@ describe('purchasing and stock', () => {
 });
 
 describe('test login', () => {
-  const env = { OWNER_TEST_LOGIN: 'true', DATABASE_URL: 'postgres://u:p@127.0.0.1/x', SITE_URL: 'http://localhost:3000' };
+  const env = { OWNER_TEST_LOGIN: 'true', OWNER_DATABASE_URL: 'postgres://u:p@127.0.0.1/x', SITE_URL: 'http://localhost:3000' };
   it('works only locally and when switched on', () => {
     expect(testLoginEnabled(env)).toBe(true);
     expect(testLoginEnabled({ ...env, OWNER_TEST_LOGIN: undefined })).toBe(false);
     expect(testLoginEnabled({ ...env, SITE_URL: 'https://shop.example' })).toBe(false);
-    expect(testLoginEnabled({ ...env, DATABASE_URL: 'postgres://u:p@db.example/x' })).toBe(false);
+    expect(testLoginEnabled({ ...env, OWNER_DATABASE_URL: 'postgres://u:p@db.example/x' })).toBe(false);
+    expect(testLoginEnabled({ ...env, SHOP_DATABASE_URL: 'postgres://u:p@db.example/x' })).toBe(false);
   });
   it('rejects forged and expired sessions', () => {
     const token = issue('developer', 0);
