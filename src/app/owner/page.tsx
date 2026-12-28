@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { panel } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
+import { moderationQueue, openCases } from '@/lib/owner/support';
 import { openOrders } from '@/lib/owner/orders';
 import { pendingPrices } from '@/lib/owner/prices';
 import { orders } from '@/lib/owner/purchasing';
@@ -9,7 +10,7 @@ import { words } from '@/lib/owner/words';
 
 export default async function TodayPage() {
   const data = await ownerRead(async (tx) => ({
-    sales: await openOrders(tx), prices: await pendingPrices(tx), adjustments: await pendingAdjustments(tx),
+    sales: await openOrders(tx), queue: await moderationQueue(tx), cases: await openCases(tx), prices: await pendingPrices(tx), adjustments: await pendingAdjustments(tx),
     drafts: (await orders(tx)).filter((o) => o.status === 'draft'), low: await balances(tx, '', true, 1),
   }));
   const tr = await words();
@@ -17,6 +18,8 @@ export default async function TodayPage() {
   const cards = [
     ['New orders', data.sales.orders.filter((o) => o.fulfilment === 'unpacked').length, '/owner/orders'],
     ['Customer requests', data.sales.requests.length, '/owner/orders'],
+    ['Support cases', data.cases.length, '/owner/support'],
+    ['Reviews and questions', data.queue.reviews.length + data.queue.questions.length, '/owner/reviews'],
     ['Price approvals', data.prices.length, '/owner/prices'],
     ['Stock approvals', data.adjustments.length, '/owner/stock'],
     ['Orders to approve', data.drafts.length, '/owner/purchasing'],

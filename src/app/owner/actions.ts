@@ -9,6 +9,8 @@ import * as products from '@/lib/owner/products';
 import * as purchasing from '@/lib/owner/purchasing';
 import { issue, read, testLoginEnabled } from '@/lib/owner/session';
 import * as staff from '@/lib/owner/staff';
+import * as ownerSupport from '@/lib/owner/support';
+import { CATEGORIES } from '@/lib/support/cases';
 import * as stock from '@/lib/owner/stock';
 
 const cookie = (maxAge: number) => ({ httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge });
@@ -128,4 +130,28 @@ export async function advanceOrder(f: FormData) {
 }
 export async function decideRequest(f: FormData) {
   await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
+}
+
+export async function decideReview(f: FormData) {
+  await ownerAction('/owner/reviews', (tx, actor) =>
+    ownerSupport.decideReview(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve', optional(f, 'reason', 300)));
+}
+export async function answerQuestion(f: FormData) {
+  await ownerAction('/owner/reviews', (tx, actor) =>
+    ownerSupport.answerQuestion(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve' ? text(f, 'answer', { max: 1000 }) : null));
+}
+export async function replySupport(f: FormData) {
+  const reference = String(f.get('reference')).replace(/\D/g, '').slice(0, 9);
+  await ownerAction(`/owner/support/${reference}`, (tx) =>
+    ownerSupport.reply(tx, reference, optional(f, 'body'), oneOf(f, 'status', ownerSupport.STATUSES)));
+}
+export async function recordSupport(f: FormData) {
+  await ownerAction('/owner/support', async (tx) => {
+    await ownerSupport.recordCase(tx, {
+      contact: text(f, 'contact', { min: 3, max: 120 }),
+      channel: oneOf(f, 'channel', ['phone', 'whatsapp', 'email', 'messenger', 'instagram'] as const),
+      category: oneOf(f, 'category', CATEGORIES), subject: text(f, 'subject', { min: 3, max: 120 }),
+      body: text(f, 'body', { max: 2000 }),
+    });
+  });
 }
