@@ -2,6 +2,7 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
+import { secureCookies } from '@/lib/cookie-security';
 import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
 import * as prices from '@/lib/owner/prices';
@@ -13,7 +14,7 @@ import * as ownerSupport from '@/lib/owner/support';
 import { CATEGORIES } from '@/lib/support/cases';
 import * as stock from '@/lib/owner/stock';
 
-const cookie = (maxAge: number) => ({ httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge });
+const cookie = (maxAge: number) => ({ httpOnly: true, sameSite: 'strict' as const, path: '/', maxAge, secure: secureCookies() });
 
 /** Step one: choose the test login. It opens nothing until the authenticator code is right. */
 export async function signIn(f: FormData) {

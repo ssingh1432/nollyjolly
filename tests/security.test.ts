@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { describe, expect, it } from 'vitest';
 import { clientAddress } from '@/lib/client-address';
+import { secureCookies } from '@/lib/cookie-security';
 import { asGuest, sha } from '@/lib/shop/db';
 import * as shop from '@/lib/shop/orders';
 
@@ -37,6 +38,35 @@ describe('sign-in code limits', () => {
     const source = sha(randomUUID());
     for (let i = 0; i < 20; i++) await ask(phone(), source);
     await expect(ask(phone(), source)).rejects.toThrow('too_many');
+  });
+});
+
+describe('spam limits', () => {
+  it('caps waiting questions and replies per case, whatever cookie is used', async () => {
+    const admin = postgres(process.env.DATABASE_URL!, { max: 1 });
+    const rollback = new Error('rollback');
+    try {
+      await expect(admin.begin(async (tx) => {
+        const [c] = await tx`insert into support_cases (contact, channel, category, subject)
+          values ('a@example.com', 'website', 'other', 'Test case') returning id`;
+        for (let i = 0; i < 10; i++) await tx`insert into support_messages (case_id, from_staff, body) values (${c!.id}, false, 'hello')`;
+        await expect(tx.savepoint((sp) => sp`insert into support_messages (case_id, from_staff, body)
+          values (${c!.id}, false, 'one more')`)).rejects.toThrow('too_many_cases');
+        await tx`insert into support_messages (case_id, from_staff, body) values (${c!.id}, true, 'staff may reply')`;
+        await expect(tx.savepoint(async (sp) => {
+          for (let i = 0; i <= 100; i++) await sp`insert into product_questions (product_id, guest_hash, body)
+            select id, ${`g${i}`}, 'Is this cotton?' from products limit 1`;
+        })).rejects.toThrow('too_many_cases');
+        throw rollback;
+      })).rejects.toBe(rollback);
+    } finally { await admin.end(); }
+  });
+});
+
+describe('cookies', () => {
+  it('are secure-only when the site uses HTTPS', () => {
+    expect(secureCookies('https://shop.example')).toBe(true);
+    expect(secureCookies('http://localhost:3000')).toBe(false);
   });
 });
 

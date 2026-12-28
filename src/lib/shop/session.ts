@@ -2,6 +2,7 @@ import 'server-only';
 import { randomBytes } from 'node:crypto';
 import { cookies, headers } from 'next/headers';
 import * as accounts from '../account/accounts';
+import { secureCookies } from '../cookie-security';
 import { testLoginEnabled } from '../owner/session';
 import { asGuest, sha, type Tx } from './db';
 
@@ -14,7 +15,7 @@ const SESSION = 'session';
 const YEAR = 60 * 60 * 24 * 365;
 const valid = (v?: string) => (v && /^[\w-]{43}$/.test(v) ? v : null);
 const options = (maxAge: number) => ({ httpOnly: true, sameSite: 'lax' as const, path: '/', maxAge,
-  secure: (process.env.SITE_URL ?? '').startsWith('https:') });
+  secure: secureCookies() });
 
 export const sessionToken = async () => valid((await cookies()).get(SESSION)?.value);
 
