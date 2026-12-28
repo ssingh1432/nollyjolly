@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { Refused } from '@/lib/shop/db';
 import * as accounts from '@/lib/account/accounts';
 import * as shop from '@/lib/shop/orders';
+import * as support from '@/lib/support/cases';
 import { endSession, sessionToken, startSession, testShop, writeGuest } from '@/lib/shop/session';
 
 const read = (f: FormData, key: string, max = 500) => String(f.get(key) ?? '').trim().slice(0, max);
@@ -187,5 +188,53 @@ export async function closeAccount(f: FormData) {
     await writeGuest((tx) => accounts.closeAccount(tx, token));
     await endSession();
     return '/sign-in?done=1';
+  });
+}
+
+export async function askQuestion(f: FormData) {
+  await run(back(f, '/'), async () => {
+    const body = read(f, 'body');
+    if (body.length < 5) throw new Refused('invalid');
+    await writeGuest((tx, g) => support.ask(tx, g, read(f, 'code', 12), body));
+  });
+}
+export async function submitReview(f: FormData) {
+  const number = String(f.get('number')).replace(/\D/g, '').slice(0, 12);
+  await run(`/orders/${number}`, async () => {
+    const rating = +num(f, 'rating');
+    const body = read(f, 'body', 1000);
+    if (rating < 1 || rating > 5 || body.length < 3) throw new Refused('invalid');
+    await writeGuest((tx) => support.submitReview(tx, id(f, 'item'), rating, body));
+  });
+}
+export async function appealReview(f: FormData) {
+  const number = String(f.get('number')).replace(/\D/g, '').slice(0, 12);
+  await run(`/orders/${number}`, async () => {
+    const text = read(f, 'body');
+    if (text.length < 3) throw new Refused('invalid');
+    await writeGuest((tx) => support.appealReview(tx, id(f, 'item'), text));
+  });
+}
+export async function openCase(f: FormData) {
+  await run('/support', async () => {
+    const category = support.CATEGORIES.find((c) => c === read(f, 'category', 20));
+    const subject = read(f, 'subject', 120);
+    const body = read(f, 'body', 2000);
+    if (!category || subject.length < 3 || !body) throw new Refused('invalid');
+    const typed = (await cookies()).get('contact')?.value;
+    const reference = await writeGuest(async (tx) => {
+      const contact = typed ?? (await accounts.myContact(tx)) ?? '';
+      await accounts.useMyContact(tx, contact);
+      return support.openCase(tx, contact, category, subject, body);
+    });
+    return `/support/${reference}?done=1`;
+  });
+}
+export async function replyCase(f: FormData) {
+  const reference = String(f.get('reference')).replace(/\D/g, '').slice(0, 12);
+  await run(`/support/${reference}`, async () => {
+    const body = read(f, 'body', 2000);
+    if (!body) throw new Refused('invalid');
+    await writeGuest((tx) => support.replyCase(tx, num(f, 'reference'), body));
   });
 }

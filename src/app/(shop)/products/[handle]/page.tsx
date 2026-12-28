@@ -7,6 +7,7 @@ import { alternativesTo, product } from '@/lib/catalog';
 import { formatPrice } from '@/lib/i18n';
 import { requestLang } from '@/lib/request-lang';
 import { siteUrl } from '@/lib/site';
+import { Feedback } from '@/components/feedback';
 import { Notice } from '@/components/shop';
 import { testShop } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
@@ -93,6 +94,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <p className="mt-3"><Link href="/" className="underline">{t.shop}</Link></p>
         </section>
       )}
+      <Feedback code={p.id} handle={p.handle} />
     </>
   );
 }

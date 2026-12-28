@@ -3,7 +3,8 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
-  Today: 'आज', Orders: 'अर्डर', 'New orders': 'नयाँ अर्डर', 'Customer requests': 'ग्राहकका अनुरोध',
+  Today: 'आज', Reviews: 'समीक्षा', Support: 'सहायता', Reports: 'रिपोर्ट', 'Support cases': 'सहायता अनुरोध', 'Reviews and questions': 'समीक्षा र प्रश्न',
+  Orders: 'अर्डर', 'New orders': 'नयाँ अर्डर', 'Customer requests': 'ग्राहकका अनुरोध',
   packed: 'प्याक भयो', handed_to_courier: 'कुरियरलाई दिइयो', delivered: 'डेलिभर भयो', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
   Search: 'खोज्नुहोस्', Save: 'सुरक्षित गर्नुहोस्', Add: 'थप्नुहोस्', Approve: 'स्वीकृत', Reject: 'अस्वीकार', Open: 'खोल्नुहोस्',
   'New product': 'नयाँ सामान', 'Name (English)': 'नाम (अंग्रेजी)', 'Name (Nepali)': 'नाम (नेपाली)', 'Name (Hindi)': 'नाम (हिन्दी)',

@@ -5,7 +5,7 @@
 ## 1. Where we are
 
 - Documentation is closed (D-038).
-- **Build steps 1 to 3 are merged (D-040 to D-042). Step 4 is a local test version (D-043)**; real sign-in waits for LTI-002 advice and providers. Each later step needs the owner's written yes.
+- **Build steps 1 to 4 are merged (step 4 as a local test version, D-043). Step 6 without offers is authorised (D-044)** and in review. Step 5 and real sign-in wait for advice and providers. Each later step needs the owner's written yes.
 - Current status: [PROJECT_STATUS.md](PROJECT_STATUS.md), top section only.
 
 ## 2. Words that mean different things

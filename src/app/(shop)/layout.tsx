@@ -18,7 +18,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           </div>
           <SearchBox label={t.search} button={t.go} />
           <nav className="flex flex-wrap gap-2">
-            {(['cart', 'wishlist', 'compare', 'orders'] as const).map((k) => <Link key={k} href={`/${k}`} className="chip">{w(k)}</Link>)}
+            {(['cart', 'wishlist', 'compare', 'orders', 'support'] as const).map((k) => <Link key={k} href={`/${k}`} className="chip">{w(k)}</Link>)}
             {account ? <Link href="/account" className="chip">{w('account')}</Link> : testShop() && <Link href="/sign-in" className="chip">{w('signIn')}</Link>}
           </nav>
         </header>

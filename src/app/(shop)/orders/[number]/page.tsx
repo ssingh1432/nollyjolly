@@ -5,7 +5,8 @@ import { requestLang } from '@/lib/request-lang';
 import { getOrder, REQUEST_TYPES } from '@/lib/shop/orders';
 import { readGuest, testShop } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
-import { payTest, requestChange } from '../../actions';
+import { myReviews } from '@/lib/support/cases';
+import { appealReview, payTest, requestChange, submitReview } from '../../actions';
 import { SubmitButton } from '@/components/submit-button';
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Search }) {
@@ -18,7 +19,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     address: string; hold_until: string | null; items: { id: string; name: string; quantity: number; price: string }[];
     requests: { id: string; type: string; status: string }[];
   };
-  const [w, { lang }, search] = await Promise.all([shopWords(), requestLang(), searchParams]);
+  const [w, { lang }, search, reviews] = await Promise.all([shopWords(), requestLang(), searchParams, readGuest((tx) => myReviews(tx, number))]);
   const open = o.status !== 'cancelled';
   const delivered = o.fulfilment === 'delivered';
   const types = REQUEST_TYPES.filter((t) => t !== 'cancel' && (delivered ? t !== 'address_change'
@@ -57,6 +58,28 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           <SubmitButton className="btn-secondary">{w('request')}</SubmitButton>
         </form>
       )}
+      {delivered && o.items.map((i) => {
+        const r = reviews.find((x) => x.item === i.id);
+        return (
+          <div key={i.id} className="panel">
+            <h2 className="font-semibold">{w('yourReview')}: {i.name}</h2>
+            {r && <p>{w(r.status)}{r.reason && ` · ${r.reason}`}</p>}
+            <form action={submitReview} className="space-y-2">
+              {hidden}<input type="hidden" name="item" value={i.id} />
+              <label className="label">{w('rating')}<select name="rating" defaultValue={r?.rating ?? 5} className="field">{[5, 4, 3, 2, 1].map((n) => <option key={n}>{n}</option>)}</select></label>
+              <label className="label">{w('message')}<textarea name="body" required minLength={3} maxLength={1000} rows={3} defaultValue={r?.body} className="field py-2" /></label>
+              <SubmitButton className="btn-secondary">{w('sendReview')}</SubmitButton>
+            </form>
+            {r?.status === 'rejected' && !r.appeal && (
+              <form action={appealReview} className="space-y-2">
+                {hidden}<input type="hidden" name="item" value={i.id} />
+                <label className="label">{w('appeal')}<input name="body" required minLength={3} maxLength={500} className="field" /></label>
+                <SubmitButton className="btn-secondary">{w('send')}</SubmitButton>
+              </form>
+            )}
+          </div>
+        );
+      })}
       <p className="muted">{w('conditions')}</p>
     </>
   );

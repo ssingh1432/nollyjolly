@@ -11,7 +11,7 @@ import { SubmitButton } from '@/components/submit-button';
 export default async function OwnerLayout({ children }: { children: React.ReactNode }) {
   if (!testLoginEnabled()) notFound();
   const [tr, { lang }] = await Promise.all([words(), requestLang()]);
-  const links = [['', 'Today'], ['/orders', 'Orders'], ['/products', 'Products'], ['/prices', 'Prices'], ['/stock', 'Stock'], ['/purchasing', 'Purchasing'], ['/history', 'History']];
+  const links = [['', 'Today'], ['/orders', 'Orders'], ['/reviews', 'Reviews'], ['/support', 'Support'], ['/reports', 'Reports'], ['/products', 'Products'], ['/prices', 'Prices'], ['/stock', 'Stock'], ['/purchasing', 'Purchasing'], ['/history', 'History']];
   return (
     <>
       <p className="bg-red-100 px-4 py-1 text-center text-xs">Local test login. Not real sign-in.</p>
