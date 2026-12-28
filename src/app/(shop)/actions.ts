@@ -126,7 +126,9 @@ export async function payTest(f: FormData) {
   const number = String(f.get('number')).replace(/\D/g, '').slice(0, 12);
   await run(`/orders/${number}`, async () => {
     if (!testShop()) throw new Refused('not_allowed');
-    await writeGuest((tx) => shop.payTest(tx, num(f, 'number'), f.get('outcome') === 'success'));
+    const success = f.get('outcome') === 'success';
+    await writeGuest((tx) => shop.payTest(tx, num(f, 'number'), success));
+    if (!success) return `/orders/${number}?error=pay_failed`;
   });
 }
 export async function requestChange(f: FormData) {
@@ -236,5 +238,15 @@ export async function replyCase(f: FormData) {
     const body = read(f, 'body', 2000);
     if (!body) throw new Refused('invalid');
     await writeGuest((tx) => support.replyCase(tx, num(f, 'reference'), body));
+  });
+}
+
+/** For someone who proved their contact moments ago, for example at checkout. */
+export async function signInVerified() {
+  await run('/sign-in', async () => {
+    const contact = (await cookies()).get('contact')?.value ?? '';
+    if (!testShop()) throw new Refused('not_allowed');
+    await startSession(contact);
+    return '/account?done=1';
   });
 }

@@ -9,7 +9,9 @@ import { requestLang } from '@/lib/request-lang';
 import { siteUrl } from '@/lib/site';
 import { Feedback } from '@/components/feedback';
 import { Notice } from '@/components/shop';
-import { testShop } from '@/lib/shop/session';
+import { wishlistCodes } from '@/lib/shop/orders';
+import { readGuest, testShop } from '@/lib/shop/session';
+import { cookies } from 'next/headers';
 import { shopWords } from '@/lib/shop/words';
 import { addToCart, toggleCompare, toggleWishlist } from '../../actions';
 import { SubmitButton } from '@/components/submit-button';
@@ -38,6 +40,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const alternatives = orderable ? [] : await alternativesTo(p.id, lang);
   const status = availabilityText(p.availability, t);
   const url = `${siteUrl()}/products/${p.handle}`;
+  const saved = (await readGuest(wishlistCodes)).includes(p.id);
+  const compared = ((await cookies()).get('compare')?.value ?? '').split('.').includes(p.id);
   const here = <input type="hidden" name="back" value={`/products/${p.handle}`} />;
   const buyable = p.variants.filter((v) => v.inStock);
   const structured = {
@@ -77,8 +81,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
             </form>
           )}
           <div className="flex flex-wrap gap-2">
-            <form action={toggleWishlist}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className="btn-secondary">♡ {w('wishlist')}</SubmitButton></form>
-            <form action={toggleCompare}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className="btn-secondary">⇄ {w('compare')}</SubmitButton></form>
+            <form action={toggleWishlist}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className={saved ? 'btn' : 'btn-secondary'} aria-pressed={saved}>{saved ? '♥' : '♡'} {w('wishlist')}</SubmitButton></form>
+            <form action={toggleCompare}>{here}<input type="hidden" name="code" value={p.id} /><SubmitButton className={compared ? 'btn' : 'btn-secondary'} aria-pressed={compared}>{compared ? '✓' : '⇄'} {w('compare')}</SubmitButton></form>
           </div>
           <ShareActions url={url} title={p.name} share={t.share} copy={t.copy} copied={t.copied} />
         </div>

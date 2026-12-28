@@ -9,7 +9,8 @@ import { setQuantity } from '../actions';
 import { SubmitButton } from '@/components/submit-button';
 
 export default async function CartPage({ searchParams }: { searchParams: Search }) {
-  const [{ lines, total }, w, { lang }, search] = await Promise.all([readGuest((tx) => cart(tx)), shopWords(), requestLang(), searchParams]);
+  const { lang } = await requestLang();
+  const [{ lines, total }, w, search] = await Promise.all([readGuest((tx) => cart(tx, lang)), shopWords(), searchParams]);
   return (
     <>
       <h1 className="title">{w('cart')}</h1>
@@ -19,7 +20,7 @@ export default async function CartPage({ searchParams }: { searchParams: Search 
           {lines.map((l) => (
             <div key={l.variant} className="panel">
               <p className="font-semibold">{l.name} · {l.price ? formatPrice(l.price, lang) : '—'}</p>
-              {!l.available && <p className="notice-error">{w('e_unavailable')}</p>}
+              {!l.available && <p className="notice-error">{w('short')}</p>}
               <div className="flex items-end gap-2">
                 <form action={setQuantity} className="flex items-end gap-2">
                   <input type="hidden" name="variant" value={l.variant} />
@@ -35,7 +36,7 @@ export default async function CartPage({ searchParams }: { searchParams: Search 
           ))}
           <p className="text-xl font-bold">{w('total')}: {formatPrice(total, lang)}</p>
           <p className="muted">{w('freeDelivery')}</p>
-          <Link href="/checkout" className="btn">{w('checkout')}</Link>
+          {lines.every((l) => l.available) && <Link href="/checkout" className="btn">{w('checkout')}</Link>}
         </>
       )}
     </>
