@@ -52,6 +52,7 @@ describe('customer accounts', () => {
     await as(g, (tx) => shop.addToCart(tx, g, 'NJ1005-STD', 1));
     const delivery = { contact, name: 'Test Buyer', district: 'Kathmandu', address: 'Test Marg 1' };
     const first = await as(g, async (tx) => shop.placeOrder(tx, randomUUID(), delivery, (await shop.cart(tx)).total));
+    await as(g, (tx) => shop.payTest(tx, first, true));
     // A different browser signs in with the same contact.
     const me = await login(contact);
     expect(await as(me.key, (tx) => shop.getOrder(tx, first))).not.toBeNull();

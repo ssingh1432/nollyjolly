@@ -151,3 +151,14 @@ describe('wishlist', () => {
     expect(await asGuest(guest(), (tx) => shop.sharedCodes(tx, token))).toEqual([]);
   });
 });
+
+describe('unpaid orders', () => {
+  it('allows one at a time, so stock cannot be locked by ordering again', async () => {
+    const a = await order('NJ1011-STD');
+    await a.place();
+    await asGuest(a.g, (tx) => shop.addToCart(tx, a.g, 'NJ1011-STD', 1));
+    const delivery = { contact: a.contact, name: 'Test Buyer', district: 'Kathmandu', address: 'Test Marg 1' };
+    await expect(asGuest(a.g, async (tx) => shop.placeOrder(tx, randomUUID(), delivery, (await shop.cart(tx)).total)))
+      .rejects.toThrow('unpaid_order');
+  });
+});

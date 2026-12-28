@@ -1,3 +1,4 @@
+import { KeepInput } from '@/components/form-memory';
 import { notFound } from 'next/navigation';
 import { Notice, type Search } from '@/components/shop';
 import { SubmitButton } from '@/components/submit-button';
@@ -18,6 +19,7 @@ export default async function CasePage({ params, searchParams }: { params: Promi
       <p><span className="chip">{w(`case_${c.status}`)}</span></p>
       {c.messages.map((m) => <div key={m.id} className="panel"><p className="muted">{m.staff ? 'NollyJolly' : w('you')}</p><p className="whitespace-pre-wrap">{m.body}</p></div>)}
       <form action={replyCase} className="panel">
+          <KeepInput id="reply" />
         <input type="hidden" name="reference" value={c.reference} />
         <label className="label">{w('message')}<textarea name="body" required maxLength={2000} rows={3} className="field py-2" /></label>
         <SubmitButton className="btn">{w('send')}</SubmitButton>

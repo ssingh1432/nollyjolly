@@ -1,3 +1,4 @@
+import { KeepInput } from '@/components/form-memory';
 import { cookies } from 'next/headers';
 import Link from 'next/link';
 import { Notice, VerifyContact, type Search } from '@/components/shop';
@@ -27,6 +28,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
       {!testShop() ? <p>{w('noPayment')}</p> : !data.verified
         ? <VerifyContact back="/support" contact={data.contact} testCode={jar.get('test_code')?.value} /> : (
         <form action={openCase} className="panel">
+          <KeepInput id="case" />
           <p>✓ {data.contact}</p>
           <label className="label">{w('topic')}
             <select name="category" className="field">{CATEGORIES.map((c) => <option key={c} value={c}>{w(`cat_${c}`)}</option>)}</select>

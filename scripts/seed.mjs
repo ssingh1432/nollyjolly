@@ -38,6 +38,7 @@ const aliases = [
   ['jyaket','jacket'],['jaket','jacket'],['kurti','kurta'],['sari','saree'],['shal','shawl'],['bottal','bottle'],
   ['tshirt','t-shirt'],['chhata','umbrella'],['chata','umbrella'],['chaata','umbrella'],['batti','lamp'],
   ['kamij','shirt'],['kamiz','shirt'],['chargar','charger'],['taulia','towel'],['tauliya','towel'],['dabba','container'],
+  ['tshrt','t-shirt'],['phone','mobile'],['कमिज','shirt'],
 ];
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 

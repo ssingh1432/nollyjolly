@@ -35,13 +35,14 @@ export async function setQuantity(tx: Tx, variant: string, quantity: number) {
 }
 
 /** Cart prices are indicative: place_order calculates them again. */
-export async function cart(tx: Tx) {
+export async function cart(tx: Tx, lang = 'en') {
   const rows = await tx<{ variant: string; code: string; name: string; quantity: number; price: string | null; line: string | null; available: boolean }[]>`
-    select c.variant_id as variant, p.product_code as code, t.name, c.quantity, vp.selling_price as price,
+    select c.variant_id as variant, p.product_code as code, coalesce(tr.name, t.name) as name, c.quantity, vp.selling_price as price,
       vp.selling_price * c.quantity as line,
-      (vp.selling_price is not null and p.publication_state = 'published' and variant_in_stock(v.id)) as available
+      (vp.selling_price is not null and p.publication_state = 'published' and can_supply(v.id, c.quantity)) as available
     from cart_items c join product_variants v on v.id = c.variant_id join products p on p.id = v.product_id
     join product_translations t on t.product_id = p.id and t.language_code = 'en'
+    left join product_translations tr on tr.product_id = p.id and tr.language_code = ${lang}
     left join variant_prices vp on vp.variant_id = v.id
     order by c.added_at`;
   const [sum] = await tx`select coalesce(sum(vp.selling_price * c.quantity), 0)::numeric(18,4) as total
@@ -51,6 +52,9 @@ export async function cart(tx: Tx) {
 
 /** Returns the code so that TEST mode can show it; a real provider would send it instead. */
 export async function requestCode(tx: Tx, guest: string, to: string) {
+  const [last] = await tx`select 1 from guest_verifications
+    where contact = ${to} and code_hash <> '' and created_at > now() - interval '60 seconds'`;
+  if (last) throw new Refused('wait_minute');
   const [recent] = await tx`select count(*)::int as n from guest_verifications where created_at > now() - interval '1 hour'`;
   const [limit] = await tx`select code_allowed(${to}) as ok`;
   if (recent!.n >= 5 || !limit!.ok) throw new Refused('too_many');
@@ -74,6 +78,15 @@ export async function isVerified(tx: Tx, to: string) {
   const [v] = await tx`select 1 from guest_verifications where contact = ${to} and verified_at > now() - interval '30 minutes'`;
   return Boolean(v);
 }
+
+/** Proven in this browser recently enough to sign in without another code. */
+export async function justVerified(tx: Tx, to: string) {
+  const [v] = await tx`select 1 from guest_verifications where contact = ${to} and code_hash <> ''
+    and verified_at > now() - interval '10 minutes'`;
+  return Boolean(v);
+}
+export const cartCount = async (tx: Tx) =>
+  (await tx`select coalesce(sum(quantity), 0)::int as n from cart_items`)[0]!.n as number;
 
 export interface Delivery { contact: string; name: string; district: string; address: string }
 
