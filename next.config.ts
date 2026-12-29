@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Room for one product photo (8 MB) and the form around it.
+  experimental: { serverActions: { bodySizeLimit: '9mb' }, proxyClientMaxBodySize: '9mb' },
   async headers() {
     return [{
       source: '/:path*',

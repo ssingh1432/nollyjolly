@@ -1552,3 +1552,7 @@ The owner asked for a security test of the local build, then said "Yes" to fixin
 ## D-047: Spam limits and secure cookies (28 December 2026)
 
 The owner said "Yes" to fixing security findings 6 and 9. At most 100 product questions wait for approval at once, and 10 customer messages per support case per hour. With a trusted visitor address: 5 questions and 20 replies per hour. All cookies are secure-only when the site uses HTTPS. A determined spammer can still fill the question queue until the owner clears it; bot protection is needed at launch.
+
+## D-048: Product photo upload (29 December 2026)
+
+The owner said "Yes" to building product photo upload while legal advice stays pending. Owners add up to 8 photos per product (JPG, PNG or WebP, up to 8 MB). Each photo is decoded and saved again as WebP, which removes location and camera data. In this local test build the files are kept in the database; they move to object storage before launch. Photos are published with their product, without a separate approval.

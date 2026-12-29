@@ -26,6 +26,8 @@ const NE: Record<string, string> = {
   pending_exists: 'यसको एउटा मूल्य प्रस्ताव पहिले नै बाँकी छ।', stock_moved: 'गन्तीपछि स्टक बदलिएको छ। फेरि गन्नुहोस्।',
   not_enough_stock: 'पर्याप्त स्टक छैन।', supplier_unverified: 'पहिले आपूर्तिकर्ता प्रमाणित गर्नुहोस्।',
   import_blocked: 'आयात नियम पुष्टि नभएसम्म विदेशी आदेश स्वीकृत हुँदैन।', empty_order: 'आदेशमा सामान थप्नुहोस्।',
+  Photos: 'तस्बिर', 'Make first': 'पहिलो बनाउनुहोस्', Remove: 'हटाउनुहोस्', 'Add photo': 'तस्बिर थप्नुहोस्', 'What the photo shows': 'तस्बिरमा के छ',
+  photo_too_big: 'तस्बिर ८ MB भन्दा सानो हुनुपर्छ।', bad_photo: 'कम्तीमा २०० पिक्सेलको JPG, PNG वा WebP तस्बिर राख्नुहोस्।', too_many_photos: 'एउटा सामानमा ८ वटासम्म तस्बिर।',
   over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
 };
 const EN: Record<string, string> = {
@@ -34,6 +36,8 @@ const EN: Record<string, string> = {
   pending_exists: 'A price is already waiting for approval for this item.',
   stock_moved: 'Stock changed after the count. Count again.', not_enough_stock: 'Not enough stock.',
   supplier_unverified: 'Verify the supplier first.', import_blocked: 'Import orders stay blocked until the import rules are verified.',
+  photo_too_big: 'The photo must be under 8 MB.', bad_photo: 'Use a JPG, PNG or WebP photo at least 200 pixels wide and tall.',
+  too_many_photos: 'At most 8 photos for one product.',
   empty_order: 'Add an item to the order.', over_received: 'You cannot record more than was ordered.',
   paid_test: 'paid (test)', unpacked: 'not packed', handed_to_courier: 'handed to courier',
   address_change: 'address change', return_faulty: 'faulty item', change_of_mind: 'change of mind',
