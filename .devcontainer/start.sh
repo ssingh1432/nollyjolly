@@ -12,6 +12,9 @@ if [ ! -x /usr/lib/postgresql/16/bin/postgres ]; then
 fi
 sudo pg_ctlcluster 16 main start 2>/dev/null || true
 for _ in $(seq 30); do pg_isready -q -h 127.0.0.1 && break; sleep 1; done
+# Local sample database inside this private Codespace only. The image lets this user sudo to root only,
+# so "sudo -u postgres" asks for a password that does not exist: become root first, then postgres.
+sudo su postgres -c "psql -qc \"alter user postgres password 'postgres'\""
 version=$(git rev-parse HEAD)
 if [ "$(cat .next/built-commit 2>/dev/null)" != "$version" ]; then
   echo "Preparing the store. This takes a few minutes."
