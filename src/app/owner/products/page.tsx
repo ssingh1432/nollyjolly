@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Choice, Field, panel, primary, secondary, type Search } from '@/components/owner';
+import { field, primary, secondary, type Search } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
 import { listProducts, STATES } from '@/lib/owner/products';
 import { words } from '@/lib/owner/words';
@@ -12,19 +12,27 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const link = (to: number) => `?${new URLSearchParams({ q, state, page: String(to) })}`;
   return (
     <>
-      <Link href="/owner/products/new" className={`${primary} inline-block`}>{tr('New product')}</Link>
-      <form className="flex flex-wrap items-end gap-2">
-        <Field label={tr('Search')} name="q" defaultValue={q} />
-        <Choice label="" name="state" value={state} options={[['', tr('All')], ...STATES.map((s) => [s, tr(s)] as [string, string])]} />
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="title">{tr('Products')}</h1>
+        <Link href="/owner/products/new" className={primary}>+ {tr('New product')}</Link>
+      </div>
+      <form className="flex gap-2">
+        <input name="q" defaultValue={q} aria-label={tr('Search')} placeholder={tr('Search')} className={`${field} !mt-0 min-w-0 flex-1`} />
+        <select name="state" defaultValue={state} aria-label={tr('State')} className={`${field} !mt-0 !w-28`}>
+          <option value="">{tr('All')}</option>{STATES.map((s) => <option key={s} value={s}>{tr(s)}</option>)}
+        </select>
         <button className={secondary}>{tr('Search')}</button>
       </form>
-      <ul className={panel}>
-        {rows.map((p) => (
-          <li key={p.code}><Link href={`/owner/products/${p.code}`} className="flex justify-between gap-3">
-            <span>{p.code} · {p.name}</span><span className="text-sm">{tr(p.state)}</span>
-          </Link></li>
-        ))}
-      </ul>
+      {rows.length === 0 ? <p>{tr('Nothing found')}</p> : (
+        <ul className="divide-y divide-divider rounded-xl border border-divider bg-surface">
+          {rows.map((p) => (
+            <li key={p.code}><Link href={`/owner/products/${p.code}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-tint">
+              <span className="flex-1"><span className="block font-semibold">{p.name}</span><span className="muted">{p.code}</span></span>
+              <span className="rounded-full bg-tint px-2 py-1 text-xs">{tr(p.state)}</span>
+            </Link></li>
+          ))}
+        </ul>
+      )}
       <nav className="flex justify-between">
         {n > 1 ? <Link href={link(n - 1)}>← {tr('Previous')}</Link> : <span />}
         {n * 20 < (rows[0]?.total ?? 0) && <Link href={link(n + 1)}>{tr('Next')} →</Link>}

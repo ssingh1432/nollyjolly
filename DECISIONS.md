@@ -1564,3 +1564,7 @@ The owner works only from an Android phone and said to set up Codespaces. It run
 ## D-050: Three colour themes (29 December 2026)
 
 The owner asked for three visitor-selectable themes (Warm as default, Premium, Bold) with given palettes and a 60-30-10 rule. They replace the plum interface colours; the logo and packaging colours are not changed. Darker shades are added where a given colour was too light for readable text. The choice is kept in a `theme` cookie.
+
+## D-051: Easier owner screens (29 December 2026)
+
+First part of the owner's dashboard brief: a five-button bottom bar, a home screen listing only what needs action by priority, larger lists, and navy, gold and smoke-white colours for owner screens. Secondary grey is darkened for readability. No new data, roles or permissions. The rest of the brief (business numbers, admin dashboard and staff permissions, money control, marketing, AI employees, integrations, marketplace switch) is not yet approved for building.

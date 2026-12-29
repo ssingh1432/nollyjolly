@@ -27,6 +27,14 @@ test.each(['warm', 'premium', 'bold'])('%s theme text meets WCAG AA', (name) => 
   for (const edge of [t.edge!, t.focus!]) expect(ratio(edge, t.bg!)).toBeGreaterThanOrEqual(3);
 });
 
+test('owner colours meet WCAG AA', () => {
+  const t = block(':root:has([data-owner])');
+  for (const [fg, bg] of [[t.text!, t.bg!], [t.muted!, t.bg!], [t.muted!, t.surface!], [t.text!, t.tint!], ['#ffffff', t['brand-ink']!], ['#d6a84f', t['brand-ink']!]]) {
+    expect(ratio(fg!, bg!), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+  }
+  expect(ratio(t.edge!, t.bg!)).toBeGreaterThanOrEqual(3);
+});
+
 test('an unknown theme falls back to the default', () => {
   expect([pickTheme(undefined), pickTheme('dark'), pickTheme('toString'), pickTheme('bold')]).toEqual(['warm', 'warm', 'warm', 'bold']);
 });
