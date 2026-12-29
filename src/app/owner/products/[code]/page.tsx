@@ -4,13 +4,17 @@ import { ProductFields } from '@/components/product-fields';
 import { ownerRead } from '@/lib/owner/guard';
 import { getProduct, movesFrom, type State } from '@/lib/owner/products';
 import { words } from '@/lib/owner/words';
-import { addVariant, setFeatured, setState, updateProduct } from '../../actions';
+import { listPhotos } from '@/lib/owner/photos';
+import { PhotoInput } from '@/components/photo-input';
+import { MAX_PHOTOS } from '@/lib/photo-limits';
+import { addPhoto, addVariant, makeFirstPhoto, removePhoto, setFeatured, setState, updateProduct } from '../../actions';
 import { SubmitButton } from '@/components/submit-button';
 
 export default async function EditProductPage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Search }) {
   const { code } = await params;
   const p = await ownerRead((tx) => getProduct(tx, code));
   if (!p) notFound();
+  const photos = await ownerRead((tx) => listPhotos(tx, p.code));
   const tr = await words();
   const hidden = <><input type="hidden" name="code" value={p.code} /><input type="hidden" name="version" value={p.version} /></>;
   return (
@@ -30,6 +34,29 @@ export default async function EditProductPage({ params, searchParams }: { params
         {hidden}<ProductFields values={p as unknown as Record<string, string | null>} />
         <button className={primary}>{tr('Save')}</button>
       </form>
+      <section className={panel}>
+        <h2 className="font-semibold">{tr('Photos')} ({photos.length}/{MAX_PHOTOS})</h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {photos.map((photo, i) => (
+            <li key={photo.id} className="space-y-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/media/${photo.id}?s=thumb`} alt={photo.alt} className="aspect-square w-full rounded-lg bg-white object-contain" />
+              <div className="flex flex-wrap gap-2">
+                {i > 0 && <form action={makeFirstPhoto}>{hidden}<input type="hidden" name="photoId" value={photo.id} /><SubmitButton className={secondary}>{tr('Make first')}</SubmitButton></form>}
+                <form action={removePhoto}>{hidden}<input type="hidden" name="photoId" value={photo.id} /><SubmitButton className={secondary}>{tr('Remove')}</SubmitButton></form>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {photos.length < MAX_PHOTOS && (
+          <form action={addPhoto} className="space-y-2">
+            {hidden}
+            <PhotoInput tooBig={tr('photo_too_big')} />
+            <Field label={tr('What the photo shows')} name="alt" required maxLength={160} defaultValue={p.en} />
+            <SubmitButton className={secondary}>{tr('Add photo')}</SubmitButton>
+          </form>
+        )}
+      </section>
       <section className={panel}>
         <h2 className="font-semibold">{tr('Variants')}</h2>
         <ul>{p.variants.map((v) => <li key={v.sku}>{v.sku} · {v.label}{!v.active && ` (${tr('Not yet priced')})`}</li>)}</ul>

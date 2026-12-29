@@ -3,6 +3,8 @@ import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import { secureCookies } from '@/lib/cookie-security';
+import { Refused } from '@/lib/owner/db';
+import * as photos from '@/lib/owner/photos';
 import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
 import * as prices from '@/lib/owner/prices';
@@ -155,4 +157,21 @@ export async function recordSupport(f: FormData) {
       body: text(f, 'body', { max: 2000 }),
     });
   });
+}
+
+export async function addPhoto(f: FormData) {
+  const code = productCode(f);
+  await ownerAction(`/owner/products/${code}`, async (tx) => {
+    const file = f.get('photo');
+    if (!(file instanceof File)) throw new Refused('bad_photo');
+    await photos.addPhoto(tx, code, Buffer.from(await file.arrayBuffer()), text(f, 'alt', { max: 160 }));
+  });
+}
+export async function makeFirstPhoto(f: FormData) {
+  const code = productCode(f);
+  await ownerAction(`/owner/products/${code}`, (tx) => photos.makeFirst(tx, code, uuid(f, 'photoId')));
+}
+export async function removePhoto(f: FormData) {
+  const code = productCode(f);
+  await ownerAction(`/owner/products/${code}`, (tx) => photos.removePhoto(tx, code, uuid(f, 'photoId')));
 }

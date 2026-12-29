@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const description = p.summary ?? `${p.name} · ${formatPrice(p.price, lang)}`;
   const url = `/products/${p.handle}`;
-  // No preview image until real product photos exist.
+  const images = p.media.slice(0, 1).map((m) => ({ url: `${siteUrl()}/media/${m.key}`, alt: m.alt }));
   return { title: p.name, description, alternates: { canonical: url },
-    openGraph: { title: `${p.name} · ${formatPrice(p.price, lang)}`, description, url, type: 'website' } };
+    openGraph: { title: `${p.name} · ${formatPrice(p.price, lang)}`, description, url, type: 'website', images } };
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -54,7 +54,16 @@ export default async function ProductPage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
       {!orderable && <UnavailableDialog key={p.id} message={status} close={t.close} />}
       <article className="grid gap-6 sm:grid-cols-2">
-        <Placeholder label={p.name} />
+        {p.media.length ? (
+          <ul aria-label={p.name} className="flex snap-x snap-mandatory gap-2 self-start overflow-x-auto">
+            {p.media.map((m, i) => (
+              <li key={m.key} className="w-full shrink-0 snap-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/media/${m.key}`} alt={m.alt} loading={i ? 'lazy' : 'eager'} className="aspect-square w-full rounded-lg bg-white object-contain" />
+              </li>
+            ))}
+          </ul>
+        ) : <Placeholder label={p.name} />}
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold">{p.name}</h1>
           <p className="text-xl font-bold">{formatPrice(p.price, lang)}</p>
