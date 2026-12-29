@@ -22,11 +22,12 @@ export function Placeholder({ label }: { label: string }) {
 }
 
 export function ProductGrid({ items, lang, t, q = '' }: { items: Card[]; lang: Lang; t: Strings; q?: string }) {
+  // No gaps: products are separated by 1 pixel lines only.
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+    <ul className="-mx-4 grid grid-cols-2 border-l border-t border-divider sm:mx-0 sm:grid-cols-3 lg:grid-cols-4">
       {items.map((p) => (
-        <li key={p.id}>
-          <Link href={`/products/${p.handle}`} className="block h-full rounded-xl border border-divider bg-surface p-2 hover:shadow-[0_1px_3px_rgba(0,0,0,0.12)]">
+        <li key={p.id} className="border-b border-r border-divider">
+          <Link href={`/products/${p.handle}`} className="block h-full bg-surface p-2 hover:bg-tint">
             {p.image
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={`/media/${p.image}?s=thumb`} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-white object-contain" />

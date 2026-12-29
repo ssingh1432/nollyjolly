@@ -15,7 +15,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   return (
     <>
         <p className="bg-warning-bg text-warning px-4 py-1 text-center text-xs">{t.sample}</p>
-        <header className="mx-auto flex max-w-5xl flex-col gap-3 p-4">
+        <header className="mx-auto flex max-w-5xl flex-col gap-2 px-4 pb-1 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Text stand-in until the approved logo file is supplied. */}
             <Link href="/" className="text-2xl font-bold text-brand-ink">NollyJolly</Link>
@@ -25,12 +25,13 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
             </div>
           </div>
           <SearchBox label={t.search} button={t.go} />
-          <nav className="flex flex-wrap gap-2">
+          <nav className="scroll-row">
+            {account && <Link href="/account" className="chip font-semibold">{w('account')}</Link>}
             {(['cart', 'wishlist', 'compare', 'orders', 'support'] as const).map((k) => <Link key={k} href={`/${k}`} className="chip">{w(k)}{k === 'cart' && items > 0 && ` (${items})`}</Link>)}
-            {account ? <Link href="/account" className="chip">{w('account')}</Link> : testShop() && <Link href="/sign-in" className="chip">{w('signIn')}</Link>}
+            {!account && testShop() && <Link href="/sign-in" className="chip">{w('signIn')}</Link>}
           </nav>
         </header>
-        <main className="mx-auto max-w-5xl space-y-8 px-4 pb-12">{children}</main>
+        <main className="mx-auto max-w-5xl space-y-4 px-4 pb-8">{children}</main>
         <footer className="bg-brand-ink text-white">
           <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 p-4 text-sm">
             <span className="font-semibold">NollyJolly</span>

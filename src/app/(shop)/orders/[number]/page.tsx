@@ -29,7 +29,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     <>
       <h1 className="title">{w('order')} {number}</h1>
       <Notice search={search} />
-      <p><span className="chip">{w(o.status)}</span> <span className="chip">{w(o.payment)}</span> <span className="chip">{w(o.fulfilment)}</span></p>
+      <p className="flex flex-wrap gap-2"><span className="chip">{w(o.status)}</span> <span className="chip">{w(o.payment)}</span> <span className="chip">{w(o.fulfilment)}</span></p>
       <ul className="panel">
         {o.items.map((i) => <li key={i.id}>{i.quantity} × {i.name}: {formatPrice(Number(i.price) * i.quantity, lang)}</li>)}
         <li className="font-bold">{w('total')}: {formatPrice(o.total, lang)}</li>

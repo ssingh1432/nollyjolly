@@ -89,6 +89,7 @@ Pink `#F28DBB`, lavender `#C69BE7`, periwinkle `#91A4E8`, mint `#79D9C2` and tur
 
 - Corners: 8 px controls, 12 px cards and dialogs, fully round chips.
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48 px. Phone side margin 16 px.
+- Keep pages compact: menu and category chips sit in one line that scrolls sideways; products are separated by 1 px lines, with no gaps or rounded cards.
 - No shadow on text or on the logo.
 
 ## 5. Clickable areas

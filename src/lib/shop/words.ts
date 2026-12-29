@@ -31,6 +31,7 @@ const W: Record<string, [string, string, string]> = {
   saveChanges: ['Save changes', 'परिवर्तन सुरक्षित गर्नुहोस्', 'बदलाव सहेजें'], language: ['Language', 'भाषा', 'भाषा'],
   contacts: ['Ways to sign in', 'साइन इन गर्ने तरिका', 'साइन इन के तरीके'], addContact: ['Add another number or email', 'अर्को नम्बर वा इमेल थप्नुहोस्', 'दूसरा नंबर या ईमेल जोड़ें'],
   devices: ['Where you are signed in', 'साइन इन भएका उपकरण', 'साइन इन वाले डिवाइस'], thisDevice: ['This device', 'यो उपकरण', 'यह डिवाइस'],
+  profile: ['Profile', 'प्रोफाइल', 'प्रोफ़ाइल'],
   signOut: ['Sign out', 'साइन आउट', 'साइन आउट'], signOutOthers: ['Sign out all other devices', 'अरू सबै उपकरणबाट साइन आउट', 'बाकी सभी डिवाइस से साइन आउट'],
   closeAccount: ['Close my account', 'मेरो खाता बन्द गर्नुहोस्', 'मेरा खाता बंद करें'],
   closeHelp: ['Your profile, cart and wishlist are deleted. Order records are kept. This cannot be undone.', 'प्रोफाइल, कार्ट र सूची मेटिन्छ। अर्डर अभिलेख राखिन्छ। यो फिर्ता हुँदैन।', 'प्रोफ़ाइल, कार्ट और सूची हट जाएगी। ऑर्डर रिकॉर्ड रखे जाएँगे। यह वापस नहीं होगा।'],

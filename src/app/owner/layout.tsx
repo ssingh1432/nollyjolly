@@ -17,7 +17,7 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
       <p className="bg-error-bg text-error px-4 py-1 text-center text-xs">Local test login. Not real sign-in.</p>
       <div className="mx-auto max-w-4xl space-y-4 p-4 pb-12">
         <header className="flex flex-wrap items-center justify-between gap-2">
-          <nav className="flex flex-wrap gap-2">
+          <nav className="scroll-row w-full">
             {links.map(([path, name]) => <Link key={name} href={`/owner${path}`} className="chip">{tr(name!)}</Link>)}
           </nav>
           <div className="flex gap-2">
