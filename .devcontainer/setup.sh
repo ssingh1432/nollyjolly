@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Runs once when a Codespace is created: installs PostgreSQL 16, the same major version as CI.
+# Run by start.sh until PostgreSQL 16 (the same major version as CI) is installed.
 set -euo pipefail
+# The base image lists a Yarn package source whose expired key can stop every install. Yarn is not used.
+sudo rm -f /etc/apt/sources.list.d/yarn.list
 sudo apt-get update -qq
 sudo apt-get install -y -qq postgresql-common
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null

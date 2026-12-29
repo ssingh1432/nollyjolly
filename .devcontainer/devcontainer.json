@@ -1,7 +1,6 @@
 {
   "name": "NollyJolly test store",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
-  "postCreateCommand": "bash .devcontainer/setup.sh",
   "postAttachCommand": "bash .devcontainer/start.sh",
   "forwardPorts": [3000],
   "portsAttributes": { "3000": { "label": "NollyJolly", "onAutoForward": "openBrowser" } }
