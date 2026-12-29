@@ -93,3 +93,12 @@ Owner screens: http://localhost:3000/owner. The test login needs `OWNER_TEST_LOG
 Customer sign-in at /sign-in also uses `SHOP_TEST_MODE`. Staff add the setup key shown at first sign-in to an authenticator app; `npm run db:reset` clears it.
 
 Test checkout needs `SHOP_TEST_MODE=true`: one-time codes show on screen and payment is a button. Like the owner login it works only on your own computer; without it nobody can order.
+
+## Try it from a phone (GitHub Codespaces)
+
+1. In the phone browser open the repository on github.com, tap **Code**, then **Codespaces**, then **Create codespace on main**.
+2. Wait for the terminal to say the store is starting (the first time takes several minutes).
+3. Open the **Ports** tab and tap the link for port 3000. Keep it **Private**.
+4. Stop the codespace when done (github.com/codespaces) so it does not use up free hours.
+
+Sample data only. The data is reset after a code update.

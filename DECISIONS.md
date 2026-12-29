@@ -1556,3 +1556,7 @@ The owner said "Yes" to fixing security findings 6 and 9. At most 100 product qu
 ## D-048: Product photo upload (29 December 2026)
 
 The owner said "Yes" to building product photo upload while legal advice stays pending. Owners add up to 8 photos per product (JPG, PNG or WebP, up to 8 MB). Each photo is decoded and saved again as WebP, which removes location and camera data. In this local test build the files are kept in the database; they move to object storage before launch. Photos are published with their product, without a separate approval.
+
+## D-049: Test store in GitHub Codespaces (29 December 2026)
+
+The owner works only from an Android phone and said to set up Codespaces. It runs the test build with sample data, test payments and the test owner login. The forwarded port must stay private: anyone who can open it can sign in as owner. No real customer data goes into it. It is not a live site.

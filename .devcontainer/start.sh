@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Starts the test store. After a code update it reinstalls, rebuilds and RESETS the sample data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if curl -s -o /dev/null http://127.0.0.1:3000/robots.txt; then echo "The store is already running."; exit 0; fi
+sudo pg_ctlcluster 16 main start 2>/dev/null || true
+for _ in $(seq 30); do pg_isready -q -h 127.0.0.1 && break; sleep 1; done
+version=$(git rev-parse HEAD)
+if [ "$(cat .next/built-commit 2>/dev/null)" != "$version" ]; then
+  echo "Preparing the store. This takes a few minutes."
+  cp .env.example .env
+  npm ci
+  npm run db:reset
+  npm run build
+  echo "$version" > .next/built-commit
+fi
+echo "Store starting. Open the PORTS tab and tap the link for port 3000. Keep the port PRIVATE."
+exec npm start
