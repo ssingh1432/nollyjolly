@@ -31,10 +31,10 @@ export function SearchBox({ label, button }: { label: string; button: string }) 
         <button className="btn">{button}</button>
       </form>
       {items.length > 0 && (
-        <ul className="absolute z-10 mt-1 w-full rounded-lg border border-divider bg-white shadow-[0_4px_12px_rgba(69,32,79,0.16)]">
+        <ul className="absolute z-10 mt-1 w-full rounded-lg border border-divider bg-surface shadow-[0_4px_12px_rgba(0,0,0,0.16)]">
           {items.map((s) => (
             <li key={s.handle}>
-              <a href={`/products/${s.handle}`} className="block min-h-11 px-3 py-2 hover:bg-lavender">{s.name}</a>
+              <a href={`/products/${s.handle}`} className="block min-h-11 px-3 py-2 hover:bg-tint">{s.name}</a>
             </li>
           ))}
         </ul>

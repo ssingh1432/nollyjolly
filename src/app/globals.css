@@ -6,31 +6,64 @@
 @import "@fontsource/noto-sans-devanagari/700.css";
 @import "tailwindcss";
 
-/* Values from docs/brand/INTERFACE_STYLE_GUIDE.md */
+/*
+ * Three themes, see docs/brand/INTERFACE_STYLE_GUIDE.md. :root is the default (Warm).
+ * --nj-brand, --nj-secondary and --nj-cta are the palette. The -ink values are darker shades for text
+ * and filled controls, because some palette colours are too light to read (tests/theme.test.ts).
+ * --nj-cta is only for .btn-cta: add to cart, buy now, checkout, place order, shop now.
+ */
+:root {
+  --nj-bg: #fff8f0; --nj-surface: #ffffff; --nj-text: #1a1a1a; --nj-muted: #6b7280; --nj-border: #e5e0d8;
+  --nj-brand: #ff6b4a; --nj-brand-ink: #b23a1f; --nj-brand-hover: #942f18;
+  --nj-secondary: #2a9d8f; --nj-secondary-ink: #1b6f65; --nj-tint: #e6f4f2;
+  --nj-cta: #ffb800; --nj-cta-hover: #eba900;
+  --nj-edge: #857f76; --nj-focus: #1b6f65;
+}
+[data-theme="premium"] {
+  --nj-bg: #fafaf7; --nj-border: #e5e5e0;
+  --nj-brand: #0f172a; --nj-brand-ink: #0f172a; --nj-brand-hover: #1e293b;
+  --nj-secondary: #f8e1e7; --nj-secondary-ink: #7a3b4e; --nj-tint: #f8e1e7;
+  --nj-cta: #d4a017; --nj-cta-hover: #c29214;
+  --nj-edge: #84847e; --nj-focus: #1d4ed8;
+}
+[data-theme="bold"] {
+  --nj-bg: #ffffff; --nj-border: #e5e7eb;
+  --nj-brand: #e11d48; --nj-brand-ink: #be123c; --nj-brand-hover: #9f1239;
+  --nj-secondary: #e0e7ff; --nj-secondary-ink: #3730a3; --nj-tint: #e0e7ff;
+  --nj-cta: #84cc16; --nj-cta-hover: #76b813;
+  --nj-edge: #7d828c; --nj-focus: #3730a3;
+}
+
+@theme inline {
+  --color-page: var(--nj-bg); --color-surface: var(--nj-surface); --color-ink: var(--nj-text);
+  --color-muted: var(--nj-muted); --color-divider: var(--nj-border); --color-edge: var(--nj-edge);
+  --color-brand: var(--nj-brand); --color-brand-ink: var(--nj-brand-ink); --color-brand-hover: var(--nj-brand-hover);
+  --color-secondary: var(--nj-secondary); --color-link: var(--nj-secondary-ink); --color-tint: var(--nj-tint);
+  --color-cta: var(--nj-cta); --color-cta-hover: var(--nj-cta-hover); --color-focus: var(--nj-focus);
+}
 @theme {
-  --color-plum: #45204f; --color-plum-hover: #5c2d69; --color-plum-active: #331739;
-  --color-muted: #6b5673; --color-link: #5b2a86; --color-focus: #7c4dbe; --color-edge: #8a7a91; --color-divider: #e6deea;
-  --color-lavender: #f3ecfa; --color-success: #0f6b5c; --color-success-bg: #e3f5f1; --color-error: #b3261e;
+  --color-success: #0f6b5c; --color-success-bg: #e3f5f1; --color-error: #b3261e;
   --color-error-bg: #fce9e7; --color-warning: #7a4f00; --color-warning-bg: #fff2d6;
   --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
-body { background: #fbf9fc; color: var(--color-plum); line-height: 1.5; }
-:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+body { background: var(--nj-bg); color: var(--nj-text); line-height: 1.5; }
+:focus-visible { outline: 3px solid var(--nj-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 @layer components {
-  .btn, .btn-secondary, .btn-danger { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 font-semibold; }
-  .btn { @apply border-plum bg-plum text-white hover:bg-plum-hover active:bg-plum-active; }
-  .btn-secondary { @apply border-plum bg-white text-plum hover:bg-lavender; }
-  .btn-danger { @apply border-error bg-white text-error hover:bg-error-bg; }
-  .btn:active, .btn-secondary:active, .btn-danger:active, .chip:active { transform: scale(0.97); }
-  .btn:disabled, .btn-secondary:disabled, .btn-danger:disabled { @apply cursor-wait opacity-60; }
-  .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-edge bg-white px-3 text-base; }
+  .btn, .btn-secondary, .btn-danger, .btn-cta { @apply inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border px-4 font-semibold; }
+  .btn { @apply border-brand-ink bg-brand-ink text-white hover:bg-brand-hover active:bg-brand-hover; }
+  .btn-cta { @apply border-cta bg-cta text-ink hover:bg-cta-hover active:bg-cta-hover; }
+  .btn-secondary { @apply border-brand-ink bg-surface text-brand-ink hover:bg-tint; }
+  .btn-danger { @apply border-error bg-surface text-error hover:bg-error-bg; }
+  .btn:active, .btn-secondary:active, .btn-danger:active, .btn-cta:active, .chip:active { transform: scale(0.97); }
+  .btn:disabled, .btn-secondary:disabled, .btn-danger:disabled, .btn-cta:disabled { @apply cursor-wait opacity-60; }
+  .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-edge bg-surface px-3 text-base; }
   .label { @apply block text-sm font-semibold; }
-  .chip { @apply inline-flex min-h-11 items-center rounded-full bg-lavender px-4 text-sm; }
-  .panel { @apply space-y-3 rounded-xl border border-divider bg-white p-4; }
-  .title { @apply text-2xl font-semibold; }
+  .chip { @apply inline-flex min-h-11 items-center rounded-full bg-tint px-4 text-sm text-ink; }
+  .panel { @apply space-y-3 rounded-xl border border-divider bg-surface p-4; }
+  .title { @apply text-2xl font-semibold text-brand-ink; }
   .muted { @apply text-sm text-muted; }
   .link { @apply text-link underline; }
   .notice-error { @apply rounded-lg bg-error-bg p-3 text-error; }

@@ -20,7 +20,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Sear
       <Notice search={search} />
       {items.length === 0 ? <p>{w('empty')}</p> : (
         <div className="overflow-x-auto">
-          <table className="w-full bg-white text-left text-sm">
+          <table className="w-full bg-surface text-left text-sm">
             <thead><tr><th />{items.map((p) => <th key={p.id} className="p-2"><Link href={`/products/${p.handle}`} className="link">{p.name}</Link></th>)}</tr></thead>
             <tbody>
               <tr><th className="p-2">{w('price')}</th>{items.map((p) => <td key={p.id} className="p-2">{formatPrice(p.price, lang)}</td>)}</tr>

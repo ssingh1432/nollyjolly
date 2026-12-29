@@ -67,7 +67,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold">{p.name}</h1>
           <p className="text-xl font-bold">{formatPrice(p.price, lang)}</p>
-          <p className={orderable ? 'text-teal-800' : 'font-semibold text-red-700'}>{status}</p>
+          <p className={orderable ? 'text-success' : 'font-semibold text-error'}>{status}</p>
           {p.fallback && <p className="text-xs">{t.fallback}</p>}
           {p.summary && <p lang={p.fallback ? 'en' : lang}>{p.summary}</p>}
           {p.description && <p className="whitespace-pre-line">{p.description}</p>}
@@ -86,7 +86,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
               {buyable.length === 1 ? <input type="hidden" name="sku" value={buyable[0]!.sku} />
                 : <select name="sku" aria-label={p.name} className="field w-auto">{buyable.map((v) => <option key={v.sku} value={v.sku}>{v.label}</option>)}</select>}
               <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={1} className="field w-24" /></label>
-              <SubmitButton className="btn">{w('add')}</SubmitButton>
+              <SubmitButton className="btn-cta">{w('add')}</SubmitButton>
             </form>
           )}
           <div className="flex flex-wrap gap-2">

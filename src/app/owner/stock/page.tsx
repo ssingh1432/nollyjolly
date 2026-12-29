@@ -44,7 +44,7 @@ export default async function StockPage({ searchParams }: { searchParams: Search
         <details key={v.id} className={panel}>
           <summary>
             {v.sku} · {v.name} · {tr('Available')} <b>{v.available}</b>
-            {v.available <= v.threshold && <span className="ml-2 text-red-700">{tr('Low stock')}</span>}
+            {v.available <= v.threshold && <span className="ml-2 text-error">{tr('Low stock')}</span>}
           </summary>
           <p className="text-sm">{tr('On hand')} {v.on_hand} · {tr('Reserved')} {v.reserved} · {tr('Damaged')} {v.damaged}</p>
           <form action={requestAdjustment} className="space-y-2">

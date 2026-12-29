@@ -8,8 +8,8 @@ export const panel = 'panel';
 
 export async function Message({ search }: { search: Record<string, string | undefined> }) {
   const tr = await words();
-  if (search.error) return <p role="alert" className="rounded-lg bg-red-100 p-3 text-red-800">{tr(search.error)}</p>;
-  return search.done ? <p role="status" className="rounded-lg bg-teal-100 p-3">{tr('Saved')}</p> : null;
+  if (search.error) return <p role="alert" className="notice-error">{tr(search.error)}</p>;
+  return search.done ? <p role="status" className="notice-success">{tr('Saved')}</p> : null;
 }
 
 export function Field({ label, name, ...props }: { label: string; name: string } & React.InputHTMLAttributes<HTMLInputElement>) {
