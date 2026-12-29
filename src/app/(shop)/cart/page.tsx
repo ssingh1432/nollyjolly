@@ -36,7 +36,7 @@ export default async function CartPage({ searchParams }: { searchParams: Search 
           ))}
           <p className="text-xl font-bold">{w('total')}: {formatPrice(total, lang)}</p>
           <p className="muted">{w('freeDelivery')}</p>
-          {lines.every((l) => l.available) && <Link href="/checkout" className="btn">{w('checkout')}</Link>}
+          {lines.every((l) => l.available) && <Link href="/checkout" className="btn-cta">{w('checkout')}</Link>}
         </>
       )}
     </>

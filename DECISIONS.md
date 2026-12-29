@@ -1560,3 +1560,7 @@ The owner said "Yes" to building product photo upload while legal advice stays p
 ## D-049: Test store in GitHub Codespaces (29 December 2026)
 
 The owner works only from an Android phone and said to set up Codespaces. It runs the test build with sample data, test payments and the test owner login. The forwarded port must stay private: anyone who can open it can sign in as owner. No real customer data goes into it. It is not a live site.
+
+## D-050: Three colour themes (29 December 2026)
+
+The owner asked for three visitor-selectable themes (Warm as default, Premium, Bold) with given palettes and a 60-30-10 rule. They replace the plum interface colours; the logo and packaging colours are not changed. Darker shades are added where a given colour was too light for readable text. The choice is kept in a `theme` cookie.

@@ -14,7 +14,7 @@ export default async function OwnerLayout({ children }: { children: React.ReactN
   const links = [['', 'Today'], ['/orders', 'Orders'], ['/reviews', 'Reviews'], ['/support', 'Support'], ['/reports', 'Reports'], ['/products', 'Products'], ['/prices', 'Prices'], ['/stock', 'Stock'], ['/purchasing', 'Purchasing'], ['/history', 'History']];
   return (
     <>
-      <p className="bg-red-100 px-4 py-1 text-center text-xs">Local test login. Not real sign-in.</p>
+      <p className="bg-error-bg text-error px-4 py-1 text-center text-xs">Local test login. Not real sign-in.</p>
       <div className="mx-auto max-w-4xl space-y-4 p-4 pb-12">
         <header className="flex flex-wrap items-center justify-between gap-2">
           <nav className="flex flex-wrap gap-2">

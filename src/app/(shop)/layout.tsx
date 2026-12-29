@@ -1,21 +1,28 @@
 import Link from 'next/link';
+import { cookies } from 'next/headers';
 import { LanguageSwitcher } from '@/components/language-switcher';
 import { SearchBox } from '@/components/search-box';
+import { ThemeSwitcher } from '@/components/theme-switcher';
 import { requestLang } from '@/lib/request-lang';
 import { cartCount } from '@/lib/shop/orders';
 import { readGuest, signedIn, testShop } from '@/lib/shop/session';
 import { shopWords } from '@/lib/shop/words';
+import { pickTheme } from '@/lib/theme';
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
   const [{ lang, t }, w, account, items] = await Promise.all([requestLang(), shopWords(), signedIn(), readGuest(cartCount)]);
+  const theme = pickTheme((await cookies()).get('theme')?.value);
   return (
     <>
-        <p className="bg-amber-100 px-4 py-1 text-center text-xs">{t.sample}</p>
+        <p className="bg-warning-bg text-warning px-4 py-1 text-center text-xs">{t.sample}</p>
         <header className="mx-auto flex max-w-5xl flex-col gap-3 p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Text stand-in until the approved logo file is supplied. */}
-            <Link href="/" className="text-2xl font-bold">NollyJolly</Link>
-            <LanguageSwitcher current={lang} />
+            <Link href="/" className="text-2xl font-bold text-brand-ink">NollyJolly</Link>
+            <div className="flex gap-2">
+              <ThemeSwitcher current={theme} lang={lang} />
+              <LanguageSwitcher current={lang} />
+            </div>
           </div>
           <SearchBox label={t.search} button={t.go} />
           <nav className="flex flex-wrap gap-2">
@@ -24,6 +31,12 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           </nav>
         </header>
         <main className="mx-auto max-w-5xl space-y-8 px-4 pb-12">{children}</main>
+        <footer className="bg-brand-ink text-white">
+          <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 p-4 text-sm">
+            <span className="font-semibold">NollyJolly</span>
+            {(['help', 'support', 'orders'] as const).map((k) => <Link key={k} href={`/${k}`} className="inline-flex min-h-11 items-center underline">{w(k)}</Link>)}
+          </nav>
+        </footer>
     </>
   );
 }

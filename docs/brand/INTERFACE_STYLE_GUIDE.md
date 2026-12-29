@@ -10,28 +10,44 @@ Calm and readable first; phone first; one obvious main action per screen; colour
 
 ## 2. Colours
 
-Contrast is shown against white, calculated by the WCAG formula. Aim: 4.5 or more for text, 3 or more for control edges and large text.
+Three themes, chosen by the visitor in the header (decision D-050). Warm is the default. The values live in `src/app/globals.css`.
 
-| Name | Value | Use | On white |
+| Role | Variable | Warm | Premium | Bold |
+|---|---|---|---|---|
+| Background | `--nj-bg` | `#FFF8F0` | `#FAFAF7` | `#FFFFFF` |
+| Cards | `--nj-surface` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` |
+| Brand | `--nj-brand` | `#FF6B4A` | `#0F172A` | `#E11D48` |
+| Secondary or supporting | `--nj-secondary` | `#2A9D8F` | `#F8E1E7` | `#E0E7FF` |
+| Action only | `--nj-cta` | `#FFB800` | `#D4A017` | `#84CC16` |
+| Text | `--nj-text` | `#1A1A1A` | `#1A1A1A` | `#1A1A1A` |
+| Muted text | `--nj-muted` | `#6B7280` | `#6B7280` | `#6B7280` |
+| Decorative border | `--nj-border` | `#E5E0D8` | `#E5E5E0` | `#E5E7EB` |
+| Brand text and filled buttons | `--nj-brand-ink` | `#B23A1F` | `#0F172A` | `#BE123C` |
+| Links | `--nj-secondary-ink` | `#1B6F65` | `#7A3B4E` | `#3730A3` |
+| Chips and hover | `--nj-tint` | `#E6F4F2` | `#F8E1E7` | `#E0E7FF` |
+
+White text on the warm brand or secondary colour is too faint to read (below 4.5), so text and filled buttons use the darker "ink" shades. `tests/theme.test.ts` checks the contrast of every theme.
+
+### The 60-30-10 rule by page
+
+The shares are a guide to visual weight, not a pixel count.
+
+| Page | 60%: background and cards | 30%: brand and secondary | 10%: action colour |
 |---|---|---|---|
-| Plum | `#45204F` | Headings, body text, main button | 13.35 |
-| Plum hover | `#5C2D69` | Main button hover | 10.32 |
-| Plum pressed | `#331739` | Main button pressed | 15.88 |
-| Muted | `#6B5673` | Secondary text, hints | 6.55 |
-| Link | `#5B2A86` | Links, always underlined inside text | 9.90 |
-| Focus | `#7C4DBE` | Focus ring | 5.73 |
-| Input edge | `#8A7A91` | Borders of fields and outline controls | 3.98 |
-| Divider | `#E6DEEA` | Decorative lines only | decorative |
-| Disabled | `#8F8593` on `#EEEAF0` | Unavailable controls, with a reason shown nearby | exempt |
+| Header | Page background | Name, search button, menu chips | None |
+| Footer | None | Brand-ink band | None |
+| Home | Page, product cards | Category chips, headings | A "Shop now" button, if a banner is added |
+| Category and search | Page, product cards | Filters, Apply button | None |
+| Product | Page, photo | Wishlist and compare buttons | Add to cart |
+| Cart | Line panels | Headings, links | Checkout |
+| Checkout | White panels, nothing promotional | Verify button | Place order |
+| Support, account, blog | Page, panels | Buttons, links, headings | None (a blog may use "Shop now") |
+| Owner screens | Page, panels | All buttons | None |
 
-### Backgrounds
-
-| Name | Value | Use |
-|---|---|---|
-| Page | `#FBF9FC` | Page background |
-| Surface | `#FFFFFF` | Cards, fields, dialogs, checkout |
-| Smoky white | `#F4F0EC` | Quiet sections, footer |
-| Lavender tint | `#F3ECFA` | Chips, selected state |
+- The action colour is used only by `.btn-cta`. Never for text, icons, borders, badges or backgrounds.
+- Its label is always dark text.
+- Product cards always use the surface colour.
+- Status colours (below) stay the same in every theme.
 
 ### Status (text on its tint, always with words or an icon)
 
@@ -67,9 +83,9 @@ Pink `#F28DBB`, lavender `#C69BE7`, periwinkle `#91A4E8`, mint `#79D9C2` and tur
 | Level | Shadow | Use |
 |---|---|---|
 | 0 | none, 1 px divider | Cards, sections |
-| 1 | `0 1px 3px rgba(69,32,79,0.12)` | Card on hover |
-| 2 | `0 4px 12px rgba(69,32,79,0.16)` | Menus, suggestions, sticky bars |
-| 3 | `0 12px 32px rgba(69,32,79,0.24)` | Dialogs, over a 40% black backdrop |
+| 1 | `0 1px 3px rgba(0,0,0,0.12)` | Card on hover |
+| 2 | `0 4px 12px rgba(0,0,0,0.16)` | Menus, suggestions, sticky bars |
+| 3 | `0 12px 32px rgba(0,0,0,0.24)` | Dialogs, over a 40% black backdrop |
 
 - Corners: 8 px controls, 12 px cards and dialogs, fully round chips.
 - Spacing steps: 4, 8, 12, 16, 24, 32, 48 px. Phone side margin 16 px.
@@ -83,21 +99,22 @@ Pink `#F28DBB`, lavender `#C69BE7`, periwinkle `#91A4E8`, mint `#79D9C2` and tur
 
 | Control | Look |
 |---|---|
-| Main button | Plum fill, white text. One per screen |
-| Second button | White, 1 px plum edge, plum text |
+| Action button | Action colour, dark text. One per screen |
+| Main button | Brand-ink fill, white text |
+| Second button | White, 1 px brand-ink edge and text |
 | Destructive button | White, 1 px error edge and text; asks for confirmation |
 | Link | Link colour, underlined in text |
-| Chip | Lavender tint, plum text |
+| Chip | Theme tint, dark text |
 | Field | White, 1 px input edge, label always visible above |
 
 | State | Rule |
 |---|---|
-| Hover | Darker fill or lavender tint; never the only signal, phones have no hover |
+| Hover | Darker fill or theme tint; never the only signal, phones have no hover |
 | Focus | 3 px focus ring, 2 px gap, on every control; never removed |
-| Pressed | Plum pressed |
+| Pressed | Darker fill, slightly smaller |
 | Disabled | Disabled colours, with the reason shown |
 | Loading | Keep the size, show progress, block a second tap |
-| Selected | Lavender tint plus a tick or bold text |
+| Selected | Theme tint plus a tick or bold text |
 | Error | Error edge plus a message under the field saying how to fix it |
 
 ## 6. Images, motion and layout

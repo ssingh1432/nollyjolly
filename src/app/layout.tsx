@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
 import { requestLang } from '@/lib/request-lang';
 import { siteUrl } from '@/lib/site';
+import { pickTheme } from '@/lib/theme';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -12,5 +14,6 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { lang } = await requestLang();
-  return <html lang={lang}><body>{children}</body></html>;
+  const theme = pickTheme((await cookies()).get('theme')?.value);
+  return <html lang={lang} data-theme={theme}><body>{children}</body></html>;
 }

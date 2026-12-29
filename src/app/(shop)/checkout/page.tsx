@@ -49,7 +49,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Sea
                 <select name="district" className="field">{DISTRICTS.map((d) => <option key={d}>{d}</option>)}</select>
               </label>
               <label className="label">{w('address')}<input name="address" required minLength={5} maxLength={200} autoComplete="street-address" className="field" /></label>
-              <SubmitButton className="btn">{w('place')}</SubmitButton>
+              <SubmitButton className="btn-cta">{w('place')}</SubmitButton>
             </form>
           )}
         </>
