@@ -34,7 +34,17 @@
   --nj-edge: #7d828c; --nj-focus: #3730a3;
 }
 
+/* Owner screens have their own colours, whatever theme the shop uses. Gold is for highlights only:
+   it is too light for text on white. */
+:root:has([data-owner]) {
+  --nj-bg: #f7f5f0; --nj-surface: #ffffff; --nj-text: #252b35; --nj-muted: #626a76; --nj-border: #e5e1d8;
+  --nj-brand: #172b4d; --nj-brand-ink: #172b4d; --nj-brand-hover: #243b5a;
+  --nj-secondary: #d6a84f; --nj-secondary-ink: #243b5a; --nj-tint: #eceef3;
+  --nj-edge: #857f74; --nj-focus: #3478b8;
+}
+
 @theme inline {
+  --color-gold: #d6a84f;
   --color-page: var(--nj-bg); --color-surface: var(--nj-surface); --color-ink: var(--nj-text);
   --color-muted: var(--nj-muted); --color-divider: var(--nj-border); --color-edge: var(--nj-edge);
   --color-brand: var(--nj-brand); --color-brand-ink: var(--nj-brand-ink); --color-brand-hover: var(--nj-brand-hover);

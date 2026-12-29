@@ -3,6 +3,11 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  Home: 'गृह', More: 'थप', Owner: 'मालिक', State: 'अवस्था', 'Needs your action': 'तपाईंले गर्नुपर्ने काम', 'All clear. Nothing needs you now.': 'सबै ठीक छ। अहिले केही गर्नु पर्दैन।',
+  Critical: 'अति जरुरी', High: 'जरुरी', Medium: 'मध्यम', Low: 'सामान्य', 'Urgent support cases': 'अति जरुरी सहायता अनुरोध', 'Nothing found': 'केही भेटिएन',
+  'Mark packed': 'प्याक भयो भनी राख्नुहोस्', 'Hand to courier': 'कुरियरलाई दिनुहोस्', 'Mark delivered': 'डेलिभर भयो भनी राख्नुहोस्', 'Delivery failed': 'डेलिभरी असफल',
+  'Counts, damage and low stock': 'गन्ती, बिग्रेको र कम स्टक', 'Propose and approve prices': 'मूल्य प्रस्ताव र स्वीकृति', 'Suppliers and purchase orders': 'आपूर्तिकर्ता र खरिद आदेश',
+  'Sales and stock figures': 'बिक्री र स्टक विवरण', 'Who changed what': 'कसले के परिवर्तन गर्‍यो',
   Today: 'आज', Reviews: 'समीक्षा', Support: 'सहायता', Reports: 'रिपोर्ट', 'Support cases': 'सहायता अनुरोध', 'Reviews and questions': 'समीक्षा र प्रश्न',
   Orders: 'अर्डर', 'New orders': 'नयाँ अर्डर', 'Customer requests': 'ग्राहकका अनुरोध',
   packed: 'प्याक भयो', handed_to_courier: 'कुरियरलाई दिइयो', delivered: 'डेलिभर भयो', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
