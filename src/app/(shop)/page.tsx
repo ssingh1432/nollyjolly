@@ -8,7 +8,7 @@ export default async function HomePage() {
   const [tree, sections] = await Promise.all([categories(lang), home(lang)]);
   return (
     <>
-      <nav aria-label={t.categories} className="flex flex-wrap gap-2">
+      <nav aria-label={t.categories} className="scroll-row">
         {tree.filter((c) => !c.parentId).map((c) => (
           <Link key={c.key} href={`/categories/${c.key}`} className="chip">{c.name}</Link>
         ))}
@@ -16,7 +16,7 @@ export default async function HomePage() {
       {([[t.newArrivals, sections.newArrivals], [t.featured, sections.featured]] as const).map(([title, items]) =>
         items.length > 0 && (
           <section key={title}>
-            <h2 className="mb-3 text-xl font-semibold">{title}</h2>
+            <h2 className="mb-2 text-xl font-semibold">{title}</h2>
             <ProductGrid items={items} lang={lang} t={t} />
           </section>
         ))}

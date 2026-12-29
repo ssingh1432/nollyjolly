@@ -61,7 +61,9 @@ body { background: var(--nj-bg); color: var(--nj-text); line-height: 1.5; }
   .btn:disabled, .btn-secondary:disabled, .btn-danger:disabled, .btn-cta:disabled { @apply cursor-wait opacity-60; }
   .field { @apply mt-1 block min-h-11 w-full rounded-lg border border-edge bg-surface px-3 text-base; }
   .label { @apply block text-sm font-semibold; }
-  .chip { @apply inline-flex min-h-11 items-center rounded-full bg-tint px-4 text-sm text-ink; }
+  /* One line of chips that scrolls sideways; the padding keeps focus rings from being cut off. */
+  .scroll-row { @apply -mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none]; }
+  .chip { @apply inline-flex shrink-0 whitespace-nowrap min-h-11 items-center rounded-full bg-tint px-4 text-sm text-ink; }
   .panel { @apply space-y-3 rounded-xl border border-divider bg-surface p-4; }
   .title { @apply text-2xl font-semibold text-brand-ink; }
   .muted { @apply text-sm text-muted; }
