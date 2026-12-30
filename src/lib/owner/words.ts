@@ -12,7 +12,9 @@ const NE: Record<string, string> = {
   'Put new products in the shop now': 'नयाँ सामान अहिले नै पसलमा राख्नुहोस्', 'Publish shipment': 'प्रकाशन गर्नुहोस्',
   'Recent shipments': 'हालका आगमन', 'Total cost': 'जम्मा लागत', 'Add photos on the product page.': 'तस्बिर सामानको पृष्ठमा थप्नुहोस्।',
   'Size / colour': 'साइज / रङ', Pieces: 'गोटा', 'Add size / colour': 'साइज / रङ थप्नुहोस्', 'Photos ready': 'तयार तस्बिर',
-  'Too many photos for one shipment': 'एउटै आगमनमा धेरै तस्बिर भयो', same_size_twice: 'एउटै साइज दुई पटक छ।',
+  'Too many photos for one shipment': 'एउटै आगमनमा धेरै तस्बिर भयो', 'Bought from': 'कहाँबाट किनेको', 'New supplier…': 'नयाँ आपूर्तिकर्ता…', 'Bill number (if any)': 'बिल नम्बर (भए)', Bill: 'बिल',
+  need_supplier: 'कसबाट किनेको भर्नुहोस्।', supplier_blocked: 'यो आपूर्तिकर्ता रोकिएको छ।',
+  same_size_twice: 'एउटै साइज दुई पटक छ।',
   same_item_twice: 'एउटै सामान दुई पटक छ।', already_saved: 'यो पहिले नै सुरक्षित भइसकेको छ।',
   Home: 'गृह', More: 'थप', Owner: 'मालिक', State: 'अवस्था', 'Needs your action': 'तपाईंले गर्नुपर्ने काम', 'All clear. Nothing needs you now.': 'सबै ठीक छ। अहिले केही गर्नु पर्दैन।',
   Critical: 'अति जरुरी', High: 'जरुरी', Medium: 'मध्यम', Low: 'सामान्य', 'Urgent support cases': 'अति जरुरी सहायता अनुरोध', 'Nothing found': 'केही भेटिएन',
@@ -47,6 +49,7 @@ const NE: Record<string, string> = {
   over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
 };
 const EN: Record<string, string> = {
+  need_supplier: 'Say who you bought this from.', supplier_blocked: 'This supplier is blocked.',
   same_size_twice: 'The same size or colour is listed twice.',
   same_item_twice: 'The same item is listed twice.', already_saved: 'This shipment was already saved.',
   invalid: 'Check what you entered.', changed: 'Someone else changed this first. The new values are shown.',
