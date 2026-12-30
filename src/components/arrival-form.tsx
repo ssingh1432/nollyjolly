@@ -5,10 +5,13 @@ import { MAX_PHOTOS, PHOTO_TYPES } from '@/lib/photo-limits';
 import { cost, importTax, marginOf, paisa, rupees } from '@/lib/pricing';
 
 type Choice = { id: string; name: string };
-const STORE = 'arrival-draft-4';
+type Product = Choice & { sizes: { variant: string; label: string; price: string | null }[] };
+type Size = { variant: string; label: string; quantity: string; goods: string; price: string; was?: string | null };
+const newSize = (): Size => ({ variant: '', label: '', quantity: '', goods: '', price: '' });
+const STORE = 'arrival-draft-5';
 const line = () => ({
-  key: Math.random().toString(36).slice(2), variant: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '',
-  sizes: [] as { label: string; quantity: string }[],
+  key: Math.random().toString(36).slice(2), product: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '',
+  sizes: [] as Size[], separate: false,
 });
 // Photos cannot be saved in the tab's storage. Held in memory so a refused form keeps them until a reload.
 const chosen = new Map<string, File[]>();
@@ -35,9 +38,9 @@ const start = () => ({
   publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '',
 });
 
-export function ArrivalForm({ id, action, saved, categories, variants, suppliers, labels }: {
+export function ArrivalForm({ id, action, saved, categories, products, suppliers, labels }: {
   id: string; action: (f: FormData) => void; saved: boolean;
-  categories: Choice[]; variants: Choice[]; suppliers: Choice[]; labels: Record<string, string>;
+  categories: Choice[]; products: Product[]; suppliers: Choice[]; labels: Record<string, string>;
 }) {
   const t = (k: string) => labels[k] ?? k;
   const [s, setS] = useState(start);
@@ -67,19 +70,28 @@ export function ArrivalForm({ id, action, saved, categories, variants, suppliers
   const num = (v: string) => (v.trim() === '' ? 0n : paisa(v) ?? 0n);
   const count = (v: string) => (/^\d{1,6}$/.test(v) ? Number(v) : 0);
   const pieces = (l: ReturnType<typeof line>) =>
-    !l.variant && l.sizes.length ? l.sizes.reduce((sum, z) => sum + count(z.quantity), 0) : count(l.quantity);
-  const photoBytes = s.lines.reduce((sum, l) => sum + (l.variant ? 0 : (chosen.get(l.key) ?? []).reduce((n, x) => n + x.size, 0)), 0);
-  const priced = s.lines.map((l) => ({ quantity: pieces(l), goods: num(l.goods), marginBp: paisa(l.margin) ?? -1n }));
+    l.sizes.length ? l.sizes.reduce((sum, z) => sum + count(z.quantity), 0) : count(l.quantity);
+  const separate = (l: ReturnType<typeof line>) => l.separate && l.sizes.length > 0;
+  const photoBytes = s.lines.reduce((sum, l) => sum + (l.product ? 0 : (chosen.get(l.key) ?? []).reduce((n, x) => n + x.size, 0)), 0);
+  // One costing row per item, or per size when the sizes cost different amounts.
+  const rows = s.lines.flatMap((l, i) => {
+    const marginBp = paisa(l.margin) ?? -1n;
+    return separate(l)
+      ? l.sizes.map((z, n) => ({ id: `${i}.${n}`, quantity: count(z.quantity), goods: num(z.goods), marginBp }))
+      : [{ id: `${i}`, quantity: pieces(l), goods: num(l.goods), marginBp }];
+  }).filter((r) => r.quantity > 0 && r.goods > 0n);
   // Costs are shared once counts and totals are in; each price appears when that item has its own margin.
-  const counted = (l: (typeof priced)[number]) => l.quantity > 0 && l.goods > 0n;
-  const hasMargin = (l: (typeof priced)[number]) => l.marginBp >= 0n && l.marginBp < 10000n;
-  const whole = priced.filter(counted).map((l) => ({ ...l, marginBp: hasMargin(l) ? l.marginBp : 0n }));
-  const goods = whole.reduce((sum, l) => sum + l.goods, 0n);
+  const hasMargin = (bp: bigint) => bp >= 0n && bp < 10000n;
+  const goods = rows.reduce((sum, r) => sum + r.goods, 0n);
   const tax = s.tax.trim() === '' ? importTax(goods, num(s.customs), num(s.freight)) : num(s.tax);
-  const result = whole.length ? cost(whole, {
+  const result = rows.length ? cost(rows.map((r) => ({ ...r, marginBp: hasMargin(r.marginBp) ? r.marginBp : 0n })), {
     tax: s.taxClaimable ? 0n : tax, customs: num(s.customs), freight: num(s.freight),
     extraPerPiece: num(s.delivery) + num(s.packaging) + num(s.store),
   }) : null;
+  const costed = (id: string) => {
+    const at = rows.findIndex((r) => r.id === id);
+    return at < 0 ? undefined : { ...result!.lines[at]!, hasMargin: hasMargin(rows[at]!.marginBp) };
+  };
 
   const input = (label: string, value: string, change: (v: string) => void, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className="block text-sm font-medium">{t(label)}
@@ -90,7 +102,7 @@ export function ArrivalForm({ id, action, saved, categories, variants, suppliers
   let next = 0;
   return (
     <form className="space-y-3" action={(f) => {
-      s.lines.forEach((l, i) => { if (!l.variant) for (const photo of chosen.get(l.key) ?? []) f.append(`photo.${i}`, photo); });
+      s.lines.forEach((l, i) => { if (!l.product) for (const photo of chosen.get(l.key) ?? []) f.append(`photo.${i}`, photo); });
       return action(f);
     }}>
       <input type="hidden" name="payload" value={JSON.stringify({ id, ...s })} />
@@ -117,18 +129,30 @@ export function ArrivalForm({ id, action, saved, categories, variants, suppliers
       </section>
 
       {s.lines.map((l, i) => {
-        const p = priced[i]!;
-        const r = counted(p) ? result?.lines[next++] : undefined;
-        const price = l.price.trim() !== '' ? paisa(l.price) ?? undefined : hasMargin(p) ? r?.suggested : undefined;
+        const shared = separate(l) ? undefined : costed(`${i}`);
+        const typed = (v: string) => (v.trim() === '' ? undefined : paisa(v) ?? undefined);
+        const common = typed(l.price) ?? (shared?.hasMargin ? shared.suggested : undefined);
+        const summary = (r: NonNullable<ReturnType<typeof costed>>, price: bigint) => (
+          <p className="rounded-lg bg-tint p-2 text-sm">
+            {t('Cost per piece')} रु {Number(r.unitCost).toFixed(2)} · {t('With extras')} रु {rupees(r.fullCost)}
+            <br />
+            <b className="text-base">{t('Selling price (Rs)')}: {rupees(price)}</b> · {t('Estimated margin')} {marginOf(price, r.fullCost)}%
+            {price < r.fullCost && <b className="text-error"> · {t('Below cost')}</b>}
+          </p>
+        );
         return (
           <section key={l.key} className="panel">
             <label className="block text-sm font-medium">{t('Item')} {i + 1}
-              <select className="field" value={l.variant} onChange={(e) => setLine(i, { variant: e.target.value })}>
+              <select className="field" value={l.product} onChange={(e) => {
+                const found = products.find((x) => x.id === e.target.value);
+                setLine(i, { product: e.target.value, separate: false,
+                  sizes: (found?.sizes ?? []).map((z) => ({ ...newSize(), variant: z.variant, label: z.label, was: z.price })) });
+              }}>
                 <option value="">{t('New product…')}</option>
-                {variants.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+                {products.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
               </select>
             </label>
-            {!l.variant && <>
+            {!l.product && <>
               <label className="block text-sm font-medium">{t('Name (English)')}
                 <input className="field" required maxLength={120} value={l.name} onChange={(e) => setLine(i, { name: e.target.value })} />
               </label>
@@ -139,33 +163,51 @@ export function ArrivalForm({ id, action, saved, categories, variants, suppliers
                 </select>
               </label>
             </>}
-            {!l.variant && l.sizes.map((z, n) => {
-              const change = (c: Partial<typeof z>) => setLine(i, { sizes: l.sizes.map((x, m) => (m === n ? { ...x, ...c } : x)) });
+            {l.sizes.length > 0 && (
+              <label className="flex min-h-11 items-center gap-2 text-sm">
+                <input type="checkbox" className="size-5" checked={l.separate} onChange={(e) => setLine(i, { separate: e.target.checked })} />
+                {t('Different cost per size / colour')}
+              </label>
+            )}
+            {l.sizes.map((z, n) => {
+              const change = (c: Partial<Size>) => setLine(i, { sizes: l.sizes.map((x, m) => (m === n ? { ...x, ...c } : x)) });
+              const r = separate(l) ? costed(`${i}.${n}`) : shared;
+              const price = typed(z.price) ?? (separate(l) ? (r?.hasMargin ? r.suggested : undefined) : common);
               return (
-                <div key={n} className="flex items-end gap-2">
-                  <label className="block flex-1 text-sm font-medium">{t('Size / colour')}
-                    <input className="field" required maxLength={60} value={z.label} onChange={(e) => change({ label: e.target.value })} />
-                  </label>
-                  <label className="block w-24 text-sm font-medium">{t('Pieces')}
-                    <input className="field" required inputMode="numeric" pattern="\d{1,6}" value={z.quantity} onChange={(e) => change({ quantity: e.target.value })} />
-                  </label>
-                  <button type="button" className="btn-danger" aria-label={t('Remove')}
-                    onClick={() => setLine(i, { sizes: l.sizes.filter((_, m) => m !== n) })}>✕</button>
+                <div key={n} className="space-y-2 border-t border-divider pt-2">
+                  <div className="flex items-end gap-2">
+                    <label className="block flex-1 text-sm font-medium">{t('Size / colour')}
+                      <input className="field" required maxLength={60} readOnly={Boolean(z.variant)} value={z.label} onChange={(e) => change({ label: e.target.value })} />
+                    </label>
+                    <label className="block w-24 text-sm font-medium">{t('Pieces')}
+                      <input className="field" required={!z.variant} inputMode="numeric" pattern="\d{1,6}" placeholder="0" value={z.quantity} onChange={(e) => change({ quantity: e.target.value })} />
+                    </label>
+                    {!z.variant && <button type="button" className="btn-danger" aria-label={t('Remove')}
+                      onClick={() => setLine(i, { sizes: l.sizes.filter((_, m) => m !== n) })}>✕</button>}
+                  </div>
+                  <div className="grid grid-cols-2 items-end gap-2">
+                    {separate(l) && input('Total paid for these (Rs)', z.goods, (v) => change({ goods: v }), { required: count(z.quantity) > 0 })}
+                    {input('Own price (Rs)', z.price, (v) => change({ price: v }), { placeholder: price === undefined ? '' : rupees(price) })}
+                  </div>
+                  {z.was && <p className="muted">{t('Price now')}: रु {Number(z.was)}{price !== undefined && ` → रु ${rupees(price)}`}</p>}
+                  {separate(l) && r && price !== undefined && summary(r, price)}
                 </div>
               );
             })}
-            {!l.variant && l.sizes.length < 12 && (
-              <button type="button" className="btn-secondary" onClick={() => setLine(i, { sizes: [...l.sizes, { label: '', quantity: '' }] })}>
+            {l.sizes.length < 30 && (
+              <button type="button" className="btn-secondary" onClick={() => setLine(i, { sizes: [...l.sizes, newSize()] })}>
                 + {t('Add size / colour')}
               </button>
             )}
-            <div className="grid grid-cols-2 items-end gap-2">
-              {!l.variant && l.sizes.length
-                ? <p className="text-sm font-medium">{t('Good pieces counted')}<span className="field flex items-center">{pieces(l)}</span></p>
-                : input('Good pieces counted', l.quantity, (v) => setLine(i, { quantity: v }), { required: true, inputMode: 'numeric', pattern: '\\d{1,6}' })}
-              {input('Total paid for these (Rs)', l.goods, (v) => setLine(i, { goods: v }), { required: true })}
-            </div>
-            {!l.variant && (
+            {!separate(l) && (
+              <div className="grid grid-cols-2 items-end gap-2">
+                {l.sizes.length
+                  ? <p className="text-sm font-medium">{t('Good pieces counted')}<span className="field flex items-center">{pieces(l)}</span></p>
+                  : input('Good pieces counted', l.quantity, (v) => setLine(i, { quantity: v }), { required: true, inputMode: 'numeric', pattern: '\\d{1,6}' })}
+                {input('Total paid for these (Rs)', l.goods, (v) => setLine(i, { goods: v }), { required: true })}
+              </div>
+            )}
+            {!l.product && (
               <label className="block text-sm font-medium">{t('Photos')}
                 <input className="field py-2" type="file" multiple accept={PHOTO_TYPES.join(',')}
                   onChange={(e) => pick(l.key, [...(e.target.files ?? [])])} />
@@ -173,15 +215,11 @@ export function ArrivalForm({ id, action, saved, categories, variants, suppliers
               </label>
             )}
             {input('Margin % of selling price', l.margin, (v) => setLine(i, { margin: v }), { required: true, pattern: '\\d{1,2}(\\.\\d{1,2})?' })}
-            {r && price !== undefined && (
-              <p className="rounded-lg bg-tint p-2 text-sm">
-                {t('Cost per piece')} रु {Number(r.unitCost).toFixed(2)} · {t('With extras')} रु {rupees(r.fullCost)}
-                <br />
-                <b className="text-base">{t('Selling price (Rs)')}: {rupees(price)}</b> · {t('Estimated margin')} {marginOf(price, r.fullCost)}%
-                {price < r.fullCost && <b className="text-error"> · {t('Below cost')}</b>}
-              </p>
-            )}
-            {input('Selling price (Rs)', l.price, (v) => setLine(i, { price: v }), { placeholder: r && hasMargin(p) ? rupees(r.suggested) : '' })}
+            {!separate(l) && <>
+              {shared && common !== undefined && summary(shared, common)}
+              {input(l.sizes.length ? 'Price for all sizes (Rs)' : 'Selling price (Rs)', l.price, (v) => setLine(i, { price: v }),
+                { placeholder: shared?.hasMargin ? rupees(shared.suggested) : '' })}
+            </>}
             {s.lines.length > 1 && (
               <button type="button" className="btn-danger" onClick={() => set({ lines: s.lines.filter((_, n) => n !== i) })}>{t('Remove')}</button>
             )}
