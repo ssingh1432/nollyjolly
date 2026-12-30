@@ -6,10 +6,19 @@ import { addPhoto } from './photos';
 import { decidePrice, proposePrice } from './prices';
 import { addVariant, createProduct, setState } from './products';
 
+export interface ArrivalSize {
+  /** Empty for a size or colour that does not exist yet. */
+  variant: string; label: string; quantity: string;
+  /** Used only when sizes cost different amounts. */
+  goods: string;
+  /** Empty: the price worked out from the cost and margin. */
+  price: string;
+}
 export interface ArrivalLine {
-  variant: string; name: string; category: string; quantity: string; goods: string; margin: string; price: string;
-  /** Sizes or colours of a new product. Empty: one standard item counted by `quantity`. */
-  sizes?: { label: string; quantity: string }[];
+  /** Empty for a new product. */
+  product: string; name: string; category: string; quantity: string; goods: string; margin: string; price: string;
+  /** Empty: a new product with one standard item counted by `quantity`. */
+  sizes: ArrivalSize[]; separate: boolean;
 }
 export interface ArrivalInput {
   id: string; tax: string; taxClaimable: boolean; customs: string; freight: string;
@@ -26,22 +35,39 @@ const amount = (v: string) => (String(v).trim() === '' ? 0n : need(paisa(String(
 function read(input: ArrivalInput) {
   if (!UUID.test(input.id) || !Array.isArray(input.lines) || input.lines.length < 1 || input.lines.length > 30)
     throw new Refused('invalid');
+  const count = (v: unknown) => {
+    const t = String(v ?? '').trim();
+    if (t !== '' && !/^\d{1,6}$/.test(t)) throw new Refused('invalid');
+    return Number(t);
+  };
+  const price = (v: unknown) => {
+    const t = String(v ?? '').trim();
+    if (t === '') return null;
+    const p = need(paisa(t));
+    if (p <= 0n) throw new Refused('invalid');
+    return p;
+  };
   const lines = input.lines.map((l) => {
-    const count = (v: string) => (/^\d{1,6}$/.test(v) ? Number(v) : 0);
-    const sizes = (l.variant || !Array.isArray(l.sizes) ? [] : l.sizes)
-      .map((z) => ({ label: String(z.label).normalize('NFC').trim(), quantity: count(z.quantity) }));
-    if (sizes.length > 12 || sizes.some((z) => !z.label || z.label.length > 60 || z.quantity < 1)) throw new Refused('invalid');
-    if (new Set(sizes.map((z) => z.label.toLowerCase())).size !== sizes.length) throw new Refused('same_size_twice');
-    const quantity = sizes.length ? sizes.reduce((sum, z) => sum + z.quantity, 0) : count(l.quantity);
-    const goods = need(paisa(l.goods));
     const name = String(l.name).normalize('NFC').trim();
-    if (quantity < 1 || quantity > 100_000 || goods <= 0n) throw new Refused('invalid');
-    if (l.variant ? !UUID.test(l.variant) : !name || name.length > 120 || !UUID.test(l.category)) throw new Refused('invalid');
+    if (l.product ? !UUID.test(l.product) : !name || name.length > 120 || !UUID.test(l.category)) throw new Refused('invalid');
+    const sizes = (Array.isArray(l.sizes) ? l.sizes : []).map((z) => ({
+      variant: l.product ? String(z.variant ?? '') : '', label: String(z.label).normalize('NFC').trim(),
+      quantity: count(z.quantity), goodsTyped: String(z.goods ?? '').trim(), price: price(z.price),
+    }));
+    if (sizes.length > 30 || sizes.some((z) => (z.variant ? !UUID.test(z.variant) : !z.label || z.label.length > 60 || z.quantity < 1)))
+      throw new Refused('invalid');
+    if (new Set(sizes.map((z) => z.label.toLowerCase())).size !== sizes.length) throw new Refused('same_size_twice');
+    if (l.product && !sizes.length) throw new Refused('invalid');
+    const separate = l.separate === true && sizes.length > 0;
+    const quantity = sizes.length ? sizes.reduce((sum, z) => sum + z.quantity, 0) : count(l.quantity);
     const marginBp = need(paisa(l.margin));
-    if (marginBp >= 10000n) throw new Refused('invalid');
-    return { variant: l.variant, name, category: l.category, quantity, sizes, goods, marginBp, typed: String(l.price).trim() };
+    const parts = sizes.map((z) => ({ ...z, goods: separate && z.quantity ? need(paisa(z.goodsTyped)) : 0n }));
+    const goods = separate ? parts.reduce((sum, z) => sum + z.goods, 0n) : need(paisa(l.goods));
+    if (quantity < 1 || quantity > 100_000 || goods <= 0n || marginBp >= 10000n) throw new Refused('invalid');
+    if (separate && parts.some((z) => z.quantity && z.goods <= 0n)) throw new Refused('invalid');
+    return { product: l.product, name, category: l.category, quantity, goods, marginBp, price: price(l.price), separate, sizes: parts };
   });
-  const chosen = lines.filter((l) => l.variant).map((l) => l.variant);
+  const chosen = lines.filter((l) => l.product).map((l) => l.product);
   if (new Set(chosen).size !== chosen.length) throw new Refused('same_item_twice');
   const supplier = {
     id: String(input.supplier ?? ''), name: String(input.supplierName ?? '').normalize('NFC').trim(),
@@ -60,7 +86,9 @@ function read(input: ArrivalInput) {
     tax: input.taxClaimable ? 0n : tax, customs, freight,
     extraPerPiece: extras.delivery + extras.packaging + extras.store,
   };
-  return { supplier, lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(lines, shipment) };
+  const costRows = lines.flatMap((l) => (l.separate ? l.sizes.filter((z) => z.quantity) : [l])
+    .map((z) => ({ quantity: z.quantity, goods: z.goods, marginBp: l.marginBp })));
+  return { supplier, lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(costRows, shipment) };
 }
 
 /** A name already on file is reused. A new one is saved as unverified, to be checked under Purchasing. */
@@ -90,58 +118,80 @@ export async function publishArrival(
   const [warehouse] = await tx`select id from warehouses where is_active order by created_at limit 1`;
   if (!warehouse) throw new Refused('missing');
 
+  let row = 0;
   for (const [i, line] of a.lines.entries()) {
-    const costed = a.result.lines[i]!;
-    const price = line.typed === '' ? costed.suggested : need(paisa(line.typed));
-    if (price <= 0n) throw new Refused('invalid');
-    // One entry per size: the item's goods cost is split by pieces, and the last size takes the remainder.
-    const parts: { variant: string; quantity: number; goods: bigint }[] = [];
-    let newCode = '';
-    if (line.variant) parts.push({ variant: line.variant, quantity: line.quantity, goods: line.goods });
-    else {
-      newCode = await createProduct(tx, {
+    let code: string;
+    if (line.product) {
+      const [p] = await tx`select product_code as code, publication_state as state from products where id = ${line.product} for update`;
+      if (!p || p.state === 'archived') throw new Refused('missing');
+      code = p.code;
+    } else {
+      code = await createProduct(tx, {
         category: line.category, type: null, colour: null, summary: null, names: { en: line.name, ne: null, hi: null },
       });
-      const sizes = line.sizes.length ? line.sizes : [{ label: 'Standard', quantity: line.quantity }];
-      let left = line.goods;
-      for (const [n, size] of sizes.entries()) {
-        const sku = `${newCode}-${String(n + 1).padStart(2, '0')}`;
-        if (n === 0) await tx`update product_variants set variant_label = ${size.label} where sku = ${sku}`;
-        else await addVariant(tx, newCode, size.label);
-        const [v] = await tx`select id from product_variants where sku = ${sku}`;
-        const goods = n === sizes.length - 1 ? left : (line.goods * BigInt(size.quantity)) / BigInt(line.quantity);
-        left -= goods;
-        parts.push({ variant: v!.id as string, quantity: size.quantity, goods });
-      }
-      for (const photo of photos.get(i) ?? []) await addPhoto(tx, newCode, photo, line.name);
+      for (const photo of photos.get(i) ?? []) await addPhoto(tx, code, photo, line.name);
     }
 
-    for (const part of parts) {
-      const [product] = await tx`select p.publication_state as state, vp.selling_price as price
-        from product_variants v join products p on p.id = v.product_id
-        left join variant_prices vp on vp.variant_id = v.id and vp.effective_until is null
-        where v.id = ${part.variant} for update of p`;
-      if (!product || product.state === 'archived') throw new Refused('missing');
+    const sizes = line.sizes.length ? line.sizes
+      : [{ variant: '', label: 'Standard', quantity: line.quantity, goods: line.goods, price: null }];
+    // A new product starts with one variant already; the first new size takes it.
+    let unused = !line.product;
+    const shared = line.separate ? null : a.result.lines[row++]!;
+    const arrived = sizes.filter((z) => z.quantity);
+    let left = line.goods;
 
-      const [row] = await tx`insert into arrival_lines (arrival_id, variant_id, quantity, goods_cost, unit_cost, margin_percent, selling_price)
-        values (${input.id}, ${part.variant}, ${part.quantity}, ${rupees(part.goods)}, ${costed.unitCost}, ${rupees(line.marginBp)}, ${rupees(price)}) returning id`;
-      await tx`insert into inventory_movements
-          (variant_id, warehouse_id, movement_type, on_hand_delta, reference_id, idempotency_key, actor, reason)
-        values (${part.variant}, ${warehouse.id}, 'receipt', ${part.quantity}, ${input.id}, ${'arrival-' + row!.id}, ${actor}, 'Shipment arrived')`;
+    for (const size of sizes) {
+      const own = line.separate && size.quantity ? a.result.lines[row++]! : null;
+      let variant = size.variant;
+      if (variant) {
+        const [v] = await tx`select 1 from product_variants v join products p on p.id = v.product_id
+          where v.id = ${variant} and p.product_code = ${code}`;
+        if (!v) throw new Refused('missing');
+      } else {
+        if (unused) await tx`update product_variants set variant_label = ${size.label} where sku = ${code + '-01'}`;
+        else {
+          const [clash] = await tx`select 1 from product_variants v join products p on p.id = v.product_id
+            where p.product_code = ${code} and lower(v.variant_label) = lower(${size.label})`;
+          if (clash) throw new Refused('same_size_twice');
+          await addVariant(tx, code, size.label);
+        }
+        const [v] = await tx`select v.id from product_variants v join products p on p.id = v.product_id
+          where p.product_code = ${code} and v.variant_label = ${size.label}`;
+        unused = false;
+        variant = v!.id as string;
+      }
+      const [current] = await tx`select selling_price as price from variant_prices where variant_id = ${variant} and effective_until is null`;
+      // A size with nothing new keeps its price when sizes cost differently and no price is typed.
+      const selling = size.price ?? (line.separate ? own?.suggested : line.price ?? shared!.suggested);
+      if (selling === undefined) continue;
+      if (selling <= 0n) throw new Refused('invalid');
 
-      if (product.price === null || paisa(Number(product.price).toFixed(2)) !== price) {
+      if (size.quantity) {
+        // One total for all sizes is split by pieces; the last size takes the remainder.
+        let goods = size.goods;
+        if (!line.separate) {
+          goods = size === arrived.at(-1) ? left : (line.goods * BigInt(size.quantity)) / BigInt(line.quantity);
+          left -= goods;
+        }
+        const [saved] = await tx`insert into arrival_lines (arrival_id, variant_id, quantity, goods_cost, unit_cost, margin_percent, selling_price)
+          values (${input.id}, ${variant}, ${size.quantity}, ${rupees(goods)}, ${(own ?? shared!).unitCost}, ${rupees(line.marginBp)}, ${rupees(selling)}) returning id`;
+        await tx`insert into inventory_movements
+            (variant_id, warehouse_id, movement_type, on_hand_delta, reference_id, idempotency_key, actor, reason)
+          values (${variant}, ${warehouse.id}, 'receipt', ${size.quantity}, ${input.id}, ${'arrival-' + saved!.id}, ${actor}, 'Shipment arrived')`;
+      }
+
+      if (!current || paisa(Number(current.price).toFixed(2)) !== selling) {
         // A price someone else proposed is not silently replaced: proposePrice refuses it.
-        const proposal = await proposePrice(tx, actor, part.variant, rupees(price), 'Shipment arrival');
+        const proposal = await proposePrice(tx, actor, variant, rupees(selling), 'Shipment arrival');
         await decidePrice(tx, actor, proposal, true);
       } else {
-        await tx`update product_variants set is_active = true where id = ${part.variant} and not is_active`;
+        await tx`update product_variants set is_active = true where id = ${variant} and not is_active`;
       }
     }
 
     // Only drafts. A withdrawn or discontinued listing is republished deliberately, on its own page.
-    const [listing] = await tx`select p.product_code as code, p.publication_state as state, p.version
-      from products p join product_variants v on v.product_id = p.id where v.id = ${parts[0]!.variant}`;
-    if (input.publish && listing!.state === 'draft') await setState(tx, listing!.code, listing!.version, 'published');
+    const [listing] = await tx`select publication_state as state, version from products where product_code = ${code}`;
+    if (input.publish && listing!.state === 'draft') await setState(tx, code, listing!.version, 'published');
   }
 }
 
@@ -151,10 +201,14 @@ export const arrivalChoices = async (tx: Tx) => ({
   categories: await tx<{ id: string; name: string }[]>`select c.id, t.name from categories c
     join category_translations t on t.category_id = c.id and t.language_code = 'en'
     where c.is_active order by c.sort_order, t.name`,
-  variants: await tx<{ id: string; name: string }[]>`select v.id, v.sku || ' · ' || t.name || ' · ' || v.variant_label as name
-    from product_variants v join products p on p.id = v.product_id and p.publication_state <> 'archived'
-    join product_translations t on t.product_id = p.id and t.language_code = 'en'
-    order by v.sku desc limit 500`,
+  products: await tx<{ id: string; name: string; sizes: { variant: string; label: string; price: string | null }[] }[]>`
+    select p.id, p.product_code || ' · ' || t.name as name,
+      json_agg(json_build_object('variant', v.id, 'label', v.variant_label, 'price', vp.selling_price::text) order by v.sku) as sizes
+    from products p join product_translations t on t.product_id = p.id and t.language_code = 'en'
+    join product_variants v on v.product_id = p.id
+    left join variant_prices vp on vp.variant_id = v.id and vp.effective_until is null
+    where p.publication_state <> 'archived'
+    group by p.id, t.name order by p.product_code desc limit 300`,
 });
 
 export const recentArrivals = (tx: Tx) => tx`

@@ -32,14 +32,14 @@ describe('publishing a shipment', () => {
     const name = `Arrival Mug ${randomUUID().slice(0, 8)}`;
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ variant: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '' }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '', sizes: [], separate: false }],
     };
     await run((tx) => publishArrival(tx, 'business_owner', input));
     await expect(run((tx) => publishArrival(tx, 'business_owner', input))).rejects.toThrow('already_saved');
     await expect(run((tx) => publishArrival(tx, 'business_owner', { ...input, id: randomUUID(), supplierName: ' ' })))
       .rejects.toThrow('need_supplier');
 
-    const [row] = await run((tx) => tx`select p.product_code as code, v.sku, v.id from products p
+    const [row] = await run((tx) => tx`select p.id as product, p.product_code as code, v.sku, v.id from products p
       join product_variants v on v.product_id = p.id join product_translations t on t.product_id = p.id and t.language_code = 'en'
       where t.name = ${name}`);
     // 1000 + 13% = 1130; 113 + 40 = 153; 153 / 0.7 = 218.57, rounded up.
@@ -51,8 +51,9 @@ describe('publishing a shipment', () => {
       { ...input, id: randomUUID(), lines: [{ ...input.lines[0]!, margin: '' }] }))).rejects.toThrow('invalid');
 
     const bad = { ...input, id: randomUUID(), lines: [
-      { variant: row!.id as string, name: '', category: '', quantity: '5', goods: '500', margin: '20', price: '250' },
-      { variant: randomUUID(), name: '', category: '', quantity: '1', goods: '1', margin: '20', price: '' },
+      { ...input.lines[0]!, product: row!.product as string, quantity: '', goods: '500', margin: '20', price: '250',
+        sizes: [{ variant: row!.id as string, label: 'Standard', quantity: '5', goods: '', price: '' }] },
+      { ...input.lines[0]!, product: randomUUID(), sizes: [{ variant: randomUUID(), label: 'x', quantity: '1', goods: '', price: '' }] },
     ] };
     await expect(run((tx) => publishArrival(tx, 'business_owner', bad))).rejects.toThrow('missing');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });
@@ -61,10 +62,11 @@ describe('publishing a shipment', () => {
   it('makes one variant for each size, with its own stock and the same price, and adds photos', async () => {
     const [c] = await run((tx) => tx`select id from categories where category_key = 'household'`);
     const name = `Sized Mug ${randomUUID().slice(0, 8)}`;
-    const sizes = [{ label: 'S', quantity: '3' }, { label: 'M', quantity: '7' }];
+    const size = (label: string, quantity: string) => ({ variant: '', label, quantity, goods: '', price: '' });
+    const sizes = [size('S', '3'), size('M', '7')];
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ variant: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes, separate: false }],
     };
     const photo = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#246' } }).jpeg().toBuffer();
     await expect(run((tx) => publishArrival(tx, 'business_owner',
@@ -80,5 +82,41 @@ describe('publishing a shipment', () => {
       where t.name = ${name} and t.language_code = 'en' order by v.sku`);
     expect(rows.map((r) => [r.size, r.on_hand, r.goods, r.price, r.photos])).toEqual(
       [['S', 3, '300.0000', '219.0000', 1], ['M', 7, '700.0000', '219.0000', 1]]);
+  });
+
+  it('restocks every size together, with one price unless a size has its own price or cost', async () => {
+    const [c] = await run((tx) => tx`select id from categories where category_key = 'household'`);
+    const name = `Restock Mug ${randomUUID().slice(0, 8)}`;
+    const size = (label: string, quantity: string, more = {}) => ({ variant: '', label, quantity, goods: '', price: '', ...more });
+    const base = {
+      tax: '0', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '', store: '',
+      publish: true, supplier: '', supplierName: 'Restock Supplier', supplierCountry: 'NP', bill: '',
+    };
+    const item = { product: '', name, category: c!.id as string, quantity: '', goods: '1000', margin: '50', price: '', separate: false };
+    const send = (line: ArrivalInput['lines'][number]) =>
+      run((tx) => publishArrival(tx, 'business_owner', { ...base, id: randomUUID(), lines: [line] }));
+    const state = () => run((tx) => tx`select p.id as product, v.id as variant, v.variant_label as label, vp.selling_price as price, b.on_hand
+      from product_translations t join products p on p.id = t.product_id join product_variants v on v.product_id = p.id
+      join variant_prices vp on vp.variant_id = v.id and vp.effective_until is null
+      join inventory_balances b on b.variant_id = v.id
+      where t.name = ${name} and t.language_code = 'en' order by v.sku`);
+    const view = async () => (await state()).map((r) => [r.label, r.on_hand, Number(r.price)]);
+
+    // XL sells higher from the start.
+    await send({ ...item, sizes: [size('M', '5'), size('XL', '5', { price: '300' })] });
+    expect(await view()).toEqual([['M', 5, 200], ['XL', 5, 300]]);
+    const rows = await state();
+    const existing = (i: number, quantity: string, more = {}) => size(rows[i]!.label as string, quantity, { variant: rows[i]!.variant, ...more });
+    const restock = { ...item, product: rows[0]!.product as string };
+
+    // Only M arrived, at a higher cost: the new price applies to XL too.
+    await send({ ...restock, goods: '600', sizes: [existing(0, '4'), existing(1, '')] });
+    expect(await view()).toEqual([['M', 9, 300], ['XL', 5, 300]]);
+
+    // Different cost per size: each gets its own price, and a new size can be added.
+    await send({ ...restock, goods: '', separate: true, sizes: [
+      existing(0, '2', { goods: '200' }), existing(1, '2', { goods: '400' }), size('XXL', '1', { goods: '250' }),
+    ] });
+    expect(await view()).toEqual([['M', 11, 200], ['XL', 7, 400], ['XXL', 1, 500]]);
   });
 });

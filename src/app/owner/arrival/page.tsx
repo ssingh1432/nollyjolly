@@ -17,7 +17,7 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
       <h1 className="title">{tr('New shipment')}</h1>
       <Message search={search} />
       <ArrivalForm key={randomUUID()} id={randomUUID()} action={publishArrival} saved={search.done === '1'}
-        categories={[...choices.categories]} variants={[...choices.variants]} suppliers={[...choices.suppliers]}
+        categories={[...choices.categories]} products={[...choices.products]} suppliers={[...choices.suppliers]}
         labels={Object.fromEntries(LABELS.map((k) => [k, tr(k)]))} />
       {recent.length > 0 && (
         <section className={panel}>
