@@ -1,11 +1,35 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
+import { MAX_PHOTOS, PHOTO_TYPES } from '@/lib/photo-limits';
 import { cost, importTax, marginOf, paisa, rupees } from '@/lib/pricing';
 
 type Choice = { id: string; name: string };
-const STORE = 'arrival-draft-2';
-const line = () => ({ variant: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '' });
+const STORE = 'arrival-draft-3';
+const line = () => ({
+  key: Math.random().toString(36).slice(2), variant: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '',
+  sizes: [] as { label: string; quantity: string }[],
+});
+// Photos cannot be saved in the tab's storage. Held in memory so a refused form keeps them until a reload.
+const chosen = new Map<string, File[]>();
+/** The size the whole request may be, under the server's 9 MB limit. */
+const MAX_REQUEST_PHOTOS = 8 * 1024 * 1024;
+
+/** Phone photos are several MB each, so they are made smaller before sending. The server checks them again. */
+async function shrink(file: File) {
+  try {
+    const image = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.82));
+    return blob ? new File([blob], 'photo.jpg', { type: 'image/jpeg' }) : file;
+  } catch {
+    return file;
+  }
+}
 const start = () => ({
   tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
   publish: true, lines: [line()],
@@ -18,11 +42,19 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
   const t = (k: string) => labels[k] ?? k;
   const [s, setS] = useState(start);
   const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(0);
+  const [, redraw] = useState(0);
+  const pick = async (key: string, files: File[]) => {
+    setBusy((n) => n + 1);
+    chosen.set(key, await Promise.all(files.slice(0, MAX_PHOTOS).map(shrink)));
+    setBusy((n) => n - 1);
+  };
   // What was typed survives a refusal or a reload, in this tab only, and is cleared once saved.
   useEffect(() => {
     try {
-      if (saved) sessionStorage.removeItem(STORE);
+      if (saved) { sessionStorage.removeItem(STORE); chosen.clear(); }
       else { const kept = sessionStorage.getItem(STORE); if (kept) setS(JSON.parse(kept)); }
+      redraw((n) => n + 1);
     } catch {}
     setReady(true);
   }, [saved]);
@@ -33,7 +65,11 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
     setS((old) => ({ ...old, lines: old.lines.map((l, n) => (n === i ? { ...l, ...change } : l)) }));
 
   const num = (v: string) => (v.trim() === '' ? 0n : paisa(v) ?? 0n);
-  const priced = s.lines.map((l) => ({ quantity: /^\d{1,6}$/.test(l.quantity) ? Number(l.quantity) : 0, goods: num(l.goods), marginBp: paisa(l.margin) ?? -1n }));
+  const count = (v: string) => (/^\d{1,6}$/.test(v) ? Number(v) : 0);
+  const pieces = (l: ReturnType<typeof line>) =>
+    !l.variant && l.sizes.length ? l.sizes.reduce((sum, z) => sum + count(z.quantity), 0) : count(l.quantity);
+  const photoBytes = s.lines.reduce((sum, l) => sum + (l.variant ? 0 : (chosen.get(l.key) ?? []).reduce((n, x) => n + x.size, 0)), 0);
+  const priced = s.lines.map((l) => ({ quantity: pieces(l), goods: num(l.goods), marginBp: paisa(l.margin) ?? -1n }));
   // Costs are shared once counts and totals are in; each price appears when that item has its own margin.
   const counted = (l: (typeof priced)[number]) => l.quantity > 0 && l.goods > 0n;
   const hasMargin = (l: (typeof priced)[number]) => l.marginBp >= 0n && l.marginBp < 10000n;
@@ -53,14 +89,17 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
   );
   let next = 0;
   return (
-    <form action={action} className="space-y-3">
+    <form className="space-y-3" action={(f) => {
+      s.lines.forEach((l, i) => { if (!l.variant) for (const photo of chosen.get(l.key) ?? []) f.append(`photo.${i}`, photo); });
+      return action(f);
+    }}>
       <input type="hidden" name="payload" value={JSON.stringify({ id, ...s })} />
       {s.lines.map((l, i) => {
         const p = priced[i]!;
         const r = counted(p) ? result?.lines[next++] : undefined;
         const price = l.price.trim() !== '' ? paisa(l.price) ?? undefined : hasMargin(p) ? r?.suggested : undefined;
         return (
-          <section key={i} className="panel">
+          <section key={l.key} className="panel">
             <label className="block text-sm font-medium">{t('Item')} {i + 1}
               <select className="field" value={l.variant} onChange={(e) => setLine(i, { variant: e.target.value })}>
                 <option value="">{t('New product…')}</option>
@@ -78,10 +117,39 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
                 </select>
               </label>
             </>}
+            {!l.variant && l.sizes.map((z, n) => {
+              const change = (c: Partial<typeof z>) => setLine(i, { sizes: l.sizes.map((x, m) => (m === n ? { ...x, ...c } : x)) });
+              return (
+                <div key={n} className="flex items-end gap-2">
+                  <label className="block flex-1 text-sm font-medium">{t('Size / colour')}
+                    <input className="field" required maxLength={60} value={z.label} onChange={(e) => change({ label: e.target.value })} />
+                  </label>
+                  <label className="block w-24 text-sm font-medium">{t('Pieces')}
+                    <input className="field" required inputMode="numeric" pattern="\d{1,6}" value={z.quantity} onChange={(e) => change({ quantity: e.target.value })} />
+                  </label>
+                  <button type="button" className="btn-danger" aria-label={t('Remove')}
+                    onClick={() => setLine(i, { sizes: l.sizes.filter((_, m) => m !== n) })}>✕</button>
+                </div>
+              );
+            })}
+            {!l.variant && l.sizes.length < 12 && (
+              <button type="button" className="btn-secondary" onClick={() => setLine(i, { sizes: [...l.sizes, { label: '', quantity: '' }] })}>
+                + {t('Add size / colour')}
+              </button>
+            )}
             <div className="grid grid-cols-2 items-end gap-2">
-              {input('Good pieces counted', l.quantity, (v) => setLine(i, { quantity: v }), { required: true, inputMode: 'numeric', pattern: '\\d{1,6}' })}
+              {!l.variant && l.sizes.length
+                ? <p className="text-sm font-medium">{t('Good pieces counted')}<span className="field flex items-center">{pieces(l)}</span></p>
+                : input('Good pieces counted', l.quantity, (v) => setLine(i, { quantity: v }), { required: true, inputMode: 'numeric', pattern: '\\d{1,6}' })}
               {input('Total paid for these (Rs)', l.goods, (v) => setLine(i, { goods: v }), { required: true })}
             </div>
+            {!l.variant && (
+              <label className="block text-sm font-medium">{t('Photos')}
+                <input className="field py-2" type="file" multiple accept={PHOTO_TYPES.join(',')}
+                  onChange={(e) => pick(l.key, [...(e.target.files ?? [])])} />
+                {chosen.has(l.key) && <span className="muted">{t('Photos ready')}: {chosen.get(l.key)!.length}</span>}
+              </label>
+            )}
             {input('Margin % of selling price', l.margin, (v) => setLine(i, { margin: v }), { required: true, pattern: '\\d{1,2}(\\.\\d{1,2})?' })}
             {r && price !== undefined && (
               <p className="rounded-lg bg-tint p-2 text-sm">
@@ -124,7 +192,8 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
         <input type="checkbox" className="size-5" checked={s.publish} onChange={(e) => set({ publish: e.target.checked })} />
         {t('Put new products in the shop now')}
       </label>
-      <SubmitButton className="btn w-full" disabled={!ready}>{t('Publish shipment')}</SubmitButton>
+      {photoBytes > MAX_REQUEST_PHOTOS && <p role="alert" className="notice-error">{t('Too many photos for one shipment')}</p>}
+      <SubmitButton className="btn w-full" disabled={!ready || busy > 0 || photoBytes > MAX_REQUEST_PHOTOS}>{t('Publish shipment')}</SubmitButton>
     </form>
   );
 }

@@ -24,8 +24,8 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
           <h2 className="font-semibold">{tr('Recent shipments')}</h2>
           <p className="muted">{tr('Add photos on the product page.')}</p>
           {recent.map((r) => (
-            <p key={`${r.id}-${r.code}-${r.name}-${r.unit_cost}`} className="border-t pt-2 text-sm">
-              <Link className="link" href={`/owner/products/${r.code}`}>{r.code} · {r.name}</Link>
+            <p key={`${r.id}-${r.sku}`} className="border-t pt-2 text-sm">
+              <Link className="link" href={`/owner/products/${r.code}`}>{r.code} · {r.name}{r.size !== 'Standard' && ` · ${r.size}`}</Link>
               {' '}· {r.quantity} × रु {Number(r.selling_price)} · {tr('Cost per piece')} रु {Number(r.unit_cost).toFixed(2)} · {tr(r.state)}
             </p>
           ))}
