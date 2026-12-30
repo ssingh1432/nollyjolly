@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { SubmitButton } from '@/components/submit-button';
 import { MAX_PHOTOS, PHOTO_TYPES } from '@/lib/photo-limits';
@@ -162,6 +163,7 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
                   {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </label>
+              <Link className="link" href="/owner/categories">+ {t('New category')}</Link>
             </>}
             {l.sizes.length > 0 && (
               <label className="flex min-h-11 items-center gap-2 text-sm">

@@ -17,6 +17,10 @@ const NE: Record<string, string> = {
   'Insurance (Rs)': 'बीमा (रु)', 'Handling (Rs)': 'ओसारपसार (रु)', 'Other (Rs)': 'अन्य (रु)', Received: 'प्राप्त सामान', '7 days': '७ दिन',
   shipments: 'आगमन', pieces: 'गोटा', 'Visible to customers': 'ग्राहकले देख्ने', 'Cost breakdown': 'लागत विवरण', Goods: 'सामान', Tax: 'कर', Margin: 'नाफा',
   'Sales today': 'आजको बिक्री', 'Received today': 'आज आएको',
+  Categories: 'वर्गहरू', 'Add, rename and hide': 'थप्नुहोस्, नाम फेर्नुहोस्, लुकाउनुहोस्', 'New category': 'नयाँ वर्ग',
+  'Add category': 'वर्ग थप्नुहोस्', 'Name (Nepali), if you want': 'नाम (नेपाली), चाहे', Inside: 'कुन वर्गभित्र', products: 'सामान',
+  Hidden: 'लुकाइएको', 'Save name': 'नाम सुरक्षित गर्नुहोस्', Hide: 'लुकाउनुहोस्', 'Show again': 'फेरि देखाउनुहोस्', 'Back to New shipment': 'नयाँ सामान आगमनमा फर्कनुहोस्',
+  category_exists: 'यो नामको वर्ग पहिले नै छ।', category_in_use: 'सामान वा उपवर्ग भएको वर्ग लुकाउन मिल्दैन।', show_parent_first: 'पहिले माथिल्लो वर्ग देखाउनुहोस्।',
   'Bought from': 'कहाँबाट किनेको', 'New supplier…': 'नयाँ आपूर्तिकर्ता…', 'Bill number (if any)': 'बिल नम्बर (भए)', Bill: 'बिल',
   need_supplier: 'कसबाट किनेको भर्नुहोस्।', supplier_blocked: 'यो आपूर्तिकर्ता रोकिएको छ।',
   same_size_twice: 'एउटै साइज दुई पटक छ।',
@@ -54,6 +58,8 @@ const NE: Record<string, string> = {
   over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
 };
 const EN: Record<string, string> = {
+  category_exists: 'A category with this name already exists.', category_in_use: 'A category with products or sub-categories cannot be hidden.',
+  show_parent_first: 'Show the category above it first.',
   need_supplier: 'Say who you bought this from.', supplier_blocked: 'This supplier is blocked.',
   same_size_twice: 'The same size or colour is listed twice.',
   same_item_twice: 'The same item is listed twice.', already_saved: 'This shipment was already saved.',
