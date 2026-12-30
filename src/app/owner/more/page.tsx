@@ -4,6 +4,7 @@ import { words } from '@/lib/owner/words';
 
 const LINKS = [
   ['arrival', 'New shipment', 'Cost, price and publish'], ['stock', 'Stock', 'Counts, damage and low stock'], ['prices', 'Prices', 'Propose and approve prices'],
+  ['categories', 'Categories', 'Add, rename and hide'],
   ['purchasing', 'Purchasing', 'Suppliers and purchase orders'], ['reviews', 'Reviews', 'Reviews and questions'],
   ['reports', 'Reports', 'Sales and stock figures'], ['history', 'History', 'Who changed what'],
 ] as const;

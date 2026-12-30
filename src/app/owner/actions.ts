@@ -1,6 +1,7 @@
 'use server';
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
+import * as categories from '@/lib/owner/categories';
 import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import { secureCookies } from '@/lib/cookie-security';
 import { Refused } from '@/lib/owner/db';
@@ -44,6 +45,20 @@ export async function signOut() {
   if (token) await staff.end(token);
   jar.delete(COOKIE);
   redirect('/owner/login');
+}
+
+const categoryNames = (f: FormData) => ({ en: text(f, 'en', { max: 60 }), ne: optional(f, 'ne', 60) });
+export async function addCategory(f: FormData) {
+  await ownerAction('/owner/categories', async (tx) => {
+    await categories.addCategory(tx, categoryNames(f), f.get('parent') ? uuid(f, 'parent') : null);
+  });
+}
+export async function renameCategory(f: FormData) {
+  await ownerAction('/owner/categories', (tx) => categories.renameCategory(tx, uuid(f, 'id'), categoryNames(f)));
+}
+export async function showCategory(f: FormData) {
+  await ownerAction('/owner/categories', (tx) =>
+    categories.showCategory(tx, uuid(f, 'id'), oneOf(f, 'to', ['shown', 'hidden'] as const) === 'shown'));
 }
 
 const productInput = (f: FormData) => ({
