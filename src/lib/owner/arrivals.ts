@@ -1,6 +1,7 @@
 import 'server-only';
 import { cost, importTax, paisa, rupees } from '../pricing';
 import { Refused, type Actor, type Tx } from './db';
+import { addSupplier, COUNTRIES } from './purchasing';
 import { addPhoto } from './photos';
 import { decidePrice, proposePrice } from './prices';
 import { addVariant, createProduct, setState } from './products';
@@ -13,6 +14,8 @@ export interface ArrivalLine {
 export interface ArrivalInput {
   id: string; tax: string; taxClaimable: boolean; customs: string; freight: string;
   delivery: string; packaging: string; store: string; publish: boolean; lines: ArrivalLine[];
+  /** An existing supplier's id, or empty with a name and country for a new one. */
+  supplier: string; supplierName: string; supplierCountry: string; bill: string;
 }
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -40,6 +43,14 @@ function read(input: ArrivalInput) {
   });
   const chosen = lines.filter((l) => l.variant).map((l) => l.variant);
   if (new Set(chosen).size !== chosen.length) throw new Refused('same_item_twice');
+  const supplier = {
+    id: String(input.supplier ?? ''), name: String(input.supplierName ?? '').normalize('NFC').trim(),
+    country: String(input.supplierCountry ?? ''), bill: String(input.bill ?? '').normalize('NFC').trim(),
+  };
+  if (supplier.bill.length > 60) throw new Refused('invalid');
+  if (supplier.id ? !UUID.test(supplier.id)
+    : !supplier.name || supplier.name.length > 120 || !(COUNTRIES as readonly string[]).includes(supplier.country))
+    throw new Refused('need_supplier');
   const customs = amount(input.customs);
   const freight = amount(input.freight);
   const goods = lines.reduce((sum, l) => sum + l.goods, 0n);
@@ -49,7 +60,19 @@ function read(input: ArrivalInput) {
     tax: input.taxClaimable ? 0n : tax, customs, freight,
     extraPerPiece: extras.delivery + extras.packaging + extras.store,
   };
-  return { lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(lines, shipment) };
+  return { supplier, lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(lines, shipment) };
+}
+
+/** A name already on file is reused. A new one is saved as unverified, to be checked under Purchasing. */
+async function supplierFor(tx: Tx, chosen: { id: string; name: string; country: string }) {
+  const [found] = chosen.id
+    ? await tx`select id, supplier_state as state from suppliers where id = ${chosen.id}`
+    : await tx`select id, supplier_state as state from suppliers
+        where lower(legal_name) = lower(${chosen.name}) and country_code = ${chosen.country} limit 1`;
+  if (found?.state === 'blocked') throw new Refused('supplier_blocked');
+  if (found) return found.id as string;
+  if (chosen.id) throw new Refused('missing');
+  return addSupplier(tx, chosen.name, chosen.country, null);
 }
 
 /** One push: adds counted stock, sets each price and, if chosen, puts new products in the shop. */
@@ -57,10 +80,11 @@ export async function publishArrival(
   tx: Tx, actor: Actor, input: ArrivalInput, photos: ReadonlyMap<number, Buffer[]> = new Map(),
 ) {
   const a = read(input);
+  const supplier = await supplierFor(tx, a.supplier);
   const [made] = await tx`insert into arrivals (id, tax, tax_claimable, customs, freight,
-      delivery_per_piece, packaging_per_piece, store_per_piece, received_by)
+      delivery_per_piece, packaging_per_piece, store_per_piece, received_by, bill_number, supplier_id)
     values (${input.id}, ${rupees(a.tax)}, ${a.taxClaimable}, ${rupees(a.customs)}, ${rupees(a.freight)},
-      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${actor})
+      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${actor}, ${a.supplier.bill || null}, ${supplier})
     on conflict (id) do nothing returning id`;
   if (!made) throw new Refused('already_saved');
   const [warehouse] = await tx`select id from warehouses where is_active order by created_at limit 1`;
@@ -122,6 +146,8 @@ export async function publishArrival(
 }
 
 export const arrivalChoices = async (tx: Tx) => ({
+  suppliers: await tx<{ id: string; name: string }[]>`select id, legal_name as name from suppliers
+    where supplier_state <> 'blocked' order by legal_name limit 500`,
   categories: await tx<{ id: string; name: string }[]>`select c.id, t.name from categories c
     join category_translations t on t.category_id = c.id and t.language_code = 'en'
     where c.is_active order by c.sort_order, t.name`,
@@ -133,8 +159,18 @@ export const arrivalChoices = async (tx: Tx) => ({
 
 export const recentArrivals = (tx: Tx) => tx`
   select a.id, a.received_at, v.sku, v.variant_label as size, p.product_code as code, t.name, l.quantity, l.unit_cost, l.selling_price, p.publication_state as state
+    , s.legal_name as supplier, a.bill_number as bill
   from (select * from arrivals order by received_at desc limit 5) a
+  left join suppliers s on s.id = a.supplier_id
   join arrival_lines l on l.arrival_id = a.id
   join product_variants v on v.id = l.variant_id join products p on p.id = v.product_id
   join product_translations t on t.product_id = p.id and t.language_code = 'en'
   order by a.received_at desc, v.sku`;
+
+/** Where one product's stock came from, newest first. */
+export const purchasesOf = (tx: Tx, code: string) => tx`
+  select l.id, a.received_at, v.variant_label as size, l.quantity, l.unit_cost, l.goods_cost, s.legal_name as supplier, a.bill_number as bill
+  from arrival_lines l join arrivals a on a.id = l.arrival_id
+  join product_variants v on v.id = l.variant_id join products p on p.id = v.product_id
+  left join suppliers s on s.id = a.supplier_id
+  where p.product_code = ${code} order by a.received_at desc, v.sku limit 50`;

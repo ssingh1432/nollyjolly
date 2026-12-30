@@ -5,7 +5,7 @@ import { MAX_PHOTOS, PHOTO_TYPES } from '@/lib/photo-limits';
 import { cost, importTax, marginOf, paisa, rupees } from '@/lib/pricing';
 
 type Choice = { id: string; name: string };
-const STORE = 'arrival-draft-3';
+const STORE = 'arrival-draft-4';
 const line = () => ({
   key: Math.random().toString(36).slice(2), variant: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '',
   sizes: [] as { label: string; quantity: string }[],
@@ -32,12 +32,12 @@ async function shrink(file: File) {
 }
 const start = () => ({
   tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-  publish: true, lines: [line()],
+  publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '',
 });
 
-export function ArrivalForm({ id, action, saved, categories, variants, labels }: {
+export function ArrivalForm({ id, action, saved, categories, variants, suppliers, labels }: {
   id: string; action: (f: FormData) => void; saved: boolean;
-  categories: Choice[]; variants: Choice[]; labels: Record<string, string>;
+  categories: Choice[]; variants: Choice[]; suppliers: Choice[]; labels: Record<string, string>;
 }) {
   const t = (k: string) => labels[k] ?? k;
   const [s, setS] = useState(start);
@@ -94,6 +94,28 @@ export function ArrivalForm({ id, action, saved, categories, variants, labels }:
       return action(f);
     }}>
       <input type="hidden" name="payload" value={JSON.stringify({ id, ...s })} />
+      <section className="space-y-3 rounded-xl border border-divider bg-surface p-4">
+        <label className="block text-sm font-medium">{t('Bought from')}
+          <select className="field" value={s.supplier} onChange={(e) => set({ supplier: e.target.value })}>
+            <option value="">{t('New supplier…')}</option>
+            {suppliers.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        </label>
+        {!s.supplier && <>
+          <label className="block text-sm font-medium">{t('Supplier name')}
+            <input className="field" required maxLength={120} value={s.supplierName} onChange={(e) => set({ supplierName: e.target.value })} />
+          </label>
+          <label className="block text-sm font-medium">{t('Country')}
+            <select className="field" value={s.supplierCountry} onChange={(e) => set({ supplierCountry: e.target.value })}>
+              <option value="NP">Nepal</option><option value="IN">India</option><option value="CN">China</option>
+            </select>
+          </label>
+        </>}
+        <label className="block text-sm font-medium">{t('Bill number (if any)')}
+          <input className="field" maxLength={60} value={s.bill} onChange={(e) => set({ bill: e.target.value })} />
+        </label>
+      </section>
+
       {s.lines.map((l, i) => {
         const p = priced[i]!;
         const r = counted(p) ? result?.lines[next++] : undefined;

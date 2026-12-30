@@ -5,6 +5,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { getProduct, movesFrom, type State } from '@/lib/owner/products';
 import { words } from '@/lib/owner/words';
 import { listPhotos } from '@/lib/owner/photos';
+import { purchasesOf } from '@/lib/owner/arrivals';
 import { PhotoInput } from '@/components/photo-input';
 import { MAX_PHOTOS } from '@/lib/photo-limits';
 import { addPhoto, addVariant, makeFirstPhoto, removePhoto, setFeatured, setState, updateProduct } from '../../actions';
@@ -15,6 +16,7 @@ export default async function EditProductPage({ params, searchParams }: { params
   const p = await ownerRead((tx) => getProduct(tx, code));
   if (!p) notFound();
   const photos = await ownerRead((tx) => listPhotos(tx, p.code));
+  const bought = await ownerRead((tx) => purchasesOf(tx, p.code));
   const tr = await words();
   const hidden = <><input type="hidden" name="code" value={p.code} /><input type="hidden" name="version" value={p.version} /></>;
   return (
@@ -57,6 +59,18 @@ export default async function EditProductPage({ params, searchParams }: { params
           </form>
         )}
       </section>
+      {bought.length > 0 && (
+        <section className={panel}>
+          <h2 className="font-semibold">{tr('Bought from')}</h2>
+          {bought.map((b) => (
+            <p key={b.id} className="border-t pt-2 text-sm">
+              {new Date(b.received_at).toLocaleDateString('en-GB', { timeZone: 'Asia/Kathmandu' })} · <b>{b.supplier ?? '—'}</b>
+              {b.bill && ` · ${tr('Bill')} ${b.bill}`}
+              <br />{b.quantity} × {b.size} · रु {Number(b.goods_cost)} · {tr('Cost per piece')} रु {Number(b.unit_cost).toFixed(2)}
+            </p>
+          ))}
+        </section>
+      )}
       <section className={panel}>
         <h2 className="font-semibold">{tr('Variants')}</h2>
         <ul>{p.variants.map((v) => <li key={v.sku}>{v.sku} · {v.label}{!v.active && ` (${tr('Not yet priced')})`}</li>)}</ul>

@@ -17,7 +17,7 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
       <h1 className="title">{tr('New shipment')}</h1>
       <Message search={search} />
       <ArrivalForm key={randomUUID()} id={randomUUID()} action={publishArrival} saved={search.done === '1'}
-        categories={[...choices.categories]} variants={[...choices.variants]}
+        categories={[...choices.categories]} variants={[...choices.variants]} suppliers={[...choices.suppliers]}
         labels={Object.fromEntries(LABELS.map((k) => [k, tr(k)]))} />
       {recent.length > 0 && (
         <section className={panel}>
@@ -26,7 +26,7 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
           {recent.map((r) => (
             <p key={`${r.id}-${r.sku}`} className="border-t pt-2 text-sm">
               <Link className="link" href={`/owner/products/${r.code}`}>{r.code} · {r.name}{r.size !== 'Standard' && ` · ${r.size}`}</Link>
-              {' '}· {r.quantity} × रु {Number(r.selling_price)} · {tr('Cost per piece')} रु {Number(r.unit_cost).toFixed(2)} · {tr(r.state)}
+              {' '}· {r.quantity} × रु {Number(r.selling_price)} · {tr('Cost per piece')} रु {Number(r.unit_cost).toFixed(2)} · {tr(r.state)}{r.supplier && ` · ${r.supplier}`}{r.bill && ` · ${tr('Bill')} ${r.bill}`}
             </p>
           ))}
         </section>

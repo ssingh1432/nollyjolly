@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { product } from '@/lib/catalog';
-import { publishArrival, type ArrivalInput } from '@/lib/owner/arrivals';
+import { publishArrival, purchasesOf, type ArrivalInput } from '@/lib/owner/arrivals';
 import { asOwner, type Tx } from '@/lib/owner/db';
 import { balances } from '@/lib/owner/stock';
 import { cost, importTax, rupees } from '@/lib/pricing';
@@ -32,10 +32,12 @@ describe('publishing a shipment', () => {
     const name = `Arrival Mug ${randomUUID().slice(0, 8)}`;
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-      publish: true, lines: [{ variant: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '' }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ variant: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '' }],
     };
     await run((tx) => publishArrival(tx, 'business_owner', input));
     await expect(run((tx) => publishArrival(tx, 'business_owner', input))).rejects.toThrow('already_saved');
+    await expect(run((tx) => publishArrival(tx, 'business_owner', { ...input, id: randomUUID(), supplierName: ' ' })))
+      .rejects.toThrow('need_supplier');
 
     const [row] = await run((tx) => tx`select p.product_code as code, v.sku, v.id from products p
       join product_variants v on v.product_id = p.id join product_translations t on t.product_id = p.id and t.language_code = 'en'
@@ -43,6 +45,7 @@ describe('publishing a shipment', () => {
     // 1000 + 13% = 1130; 113 + 40 = 153; 153 / 0.7 = 218.57, rounded up.
     expect((await product((row!.code as string).toLowerCase(), 'en'))?.price).toBe('219.0000');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });
+    expect((await run((tx) => purchasesOf(tx, row!.code)))[0]).toMatchObject({ supplier: 'Arrival Test Supplier', bill: 'B-12', quantity: 10 });
 
     await expect(run((tx) => publishArrival(tx, 'business_owner',
       { ...input, id: randomUUID(), lines: [{ ...input.lines[0]!, margin: '' }] }))).rejects.toThrow('invalid');
@@ -61,7 +64,7 @@ describe('publishing a shipment', () => {
     const sizes = [{ label: 'S', quantity: '3' }, { label: 'M', quantity: '7' }];
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-      publish: true, lines: [{ variant: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ variant: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes }],
     };
     const photo = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#246' } }).jpeg().toBuffer();
     await expect(run((tx) => publishArrival(tx, 'business_owner',
