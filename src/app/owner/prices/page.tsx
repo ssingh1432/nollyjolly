@@ -20,7 +20,8 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
         {pending.map((p) => (
           <form key={p.id} action={decidePrice} className="flex flex-wrap items-center gap-2 border-t pt-2">
             <input type="hidden" name="id" value={p.id} />
-            <span className="flex-1">{p.sku}: {npr(p.old_price)} → <b>{npr(p.new_price)}</b> · {p.reason} · {p.by}</span>
+            <span className="flex-1">{p.sku}: {npr(p.old_price)} → <b>{npr(p.new_price)}</b> · {p.reason} · {p.by}
+              {p.fullCost && <span className="muted block">{tr('With extras')} रु {Number(p.fullCost).toFixed(2)} · {tr('Estimated margin')} {estimatedMargin(p.new_price, p.fullCost)}%</span>}</span>
             <button name="decision" value="approve" className={primary}>{tr('Approve')}</button>
             <button name="decision" value="reject" className={secondary}>{tr('Reject')}</button>
           </form>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { StateBadge } from '@/components/state-badge';
 import { field, primary, secondary, type Search } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
 import { listProducts, STATES } from '@/lib/owner/products';
@@ -23,12 +24,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
         </select>
         <button className={secondary}>{tr('Search')}</button>
       </form>
+      <Link href={state === 'published' ? '?' : '?state=published'} aria-current={state === 'published' ? 'true' : undefined}
+        className={state === 'published' ? 'chip !bg-brand-ink !text-white' : 'chip'}>{tr('Visible to customers')}</Link>
       {rows.length === 0 ? <p>{tr('Nothing found')}</p> : (
         <ul className="divide-y divide-divider rounded-xl border border-divider bg-surface">
           {rows.map((p) => (
             <li key={p.code}><Link href={`/owner/products/${p.code}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-tint">
               <span className="flex-1"><span className="block font-semibold">{p.name}</span><span className="muted">{p.code}</span></span>
-              <span className="rounded-full bg-tint px-2 py-1 text-xs">{tr(p.state)}</span>
+              <StateBadge state={p.state} label={tr(p.state)} />
             </Link></li>
           ))}
         </ul>

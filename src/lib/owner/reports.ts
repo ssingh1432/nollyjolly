@@ -39,3 +39,13 @@ export async function report(tx: Tx) {
     join orders o on o.id = x.order_id order by x.created_at desc limit 20`;
   return { sales: sales!, other: other!, products: [...products], unsold: [...unsold], customers: customers!, messages: [...messages] };
 }
+
+/** Today in Nepal: confirmed sales, and pieces received on the New shipment screen. */
+export async function todayFigures(tx: Tx) {
+  const [row] = await tx<{ sales: string; pieces: number }[]>`select
+    (select coalesce(sum(total), 0) from orders where order_status in ('confirmed','processing','completed')
+      and (placed_at at time zone 'Asia/Kathmandu')::date = (now() at time zone 'Asia/Kathmandu')::date) as sales,
+    (select coalesce(sum(l.quantity), 0)::int from arrival_lines l join arrivals a on a.id = l.arrival_id
+      where (a.received_at at time zone 'Asia/Kathmandu')::date = (now() at time zone 'Asia/Kathmandu')::date) as pieces`;
+  return row!;
+}

@@ -16,11 +16,11 @@ export function OwnerNav({ labels }: { labels: Record<keyof typeof ICONS, string
   const section = path.split('/')[2] ?? '';
   const active = section === '' ? 'home' : section in ICONS && section !== 'more' ? section : 'more';
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 bg-brand-ink pb-[env(safe-area-inset-bottom)]">
-      <div className="mx-auto grid max-w-4xl grid-cols-5">
+    <nav className="fixed inset-x-0 bottom-0 z-20 bg-brand-ink pb-[env(safe-area-inset-bottom)] lg:right-auto lg:top-0 lg:w-48 lg:pt-4">
+      <div className="mx-auto grid max-w-4xl grid-cols-5 lg:flex lg:flex-col">
         {(Object.keys(ICONS) as (keyof typeof ICONS)[]).map((key) => (
           <Link key={key} href={key === 'home' ? '/owner' : `/owner/${key}`} aria-current={active === key ? 'page' : undefined}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 border-t-4 text-xs ${active === key ? 'border-gold font-semibold text-gold' : 'border-transparent text-white'}`}>
+            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 border-t-4 text-xs lg:flex-row lg:justify-start lg:gap-3 lg:border-l-4 lg:border-t-0 lg:px-4 lg:text-sm ${active === key ? 'border-gold font-semibold text-gold' : 'border-transparent text-white'}`}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={key === 'more' ? 3.5 : 1.8} strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[key]} /></svg>
             {labels[key]}
           </Link>

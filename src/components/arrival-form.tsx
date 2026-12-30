@@ -8,7 +8,7 @@ type Choice = { id: string; name: string };
 type Product = Choice & { sizes: { variant: string; label: string; price: string | null }[] };
 type Size = { variant: string; label: string; quantity: string; goods: string; price: string; was?: string | null };
 const newSize = (): Size => ({ variant: '', label: '', quantity: '', goods: '', price: '' });
-const STORE = 'arrival-draft-5';
+const STORE = 'arrival-draft-6';
 const line = () => ({
   key: Math.random().toString(36).slice(2), product: '', name: '', category: '', quantity: '', goods: '', margin: '', price: '',
   sizes: [] as Size[], separate: false,
@@ -34,7 +34,7 @@ async function shrink(file: File) {
   }
 }
 const start = () => ({
-  tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
+  tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
   publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '',
 });
 
@@ -83,9 +83,9 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
   // Costs are shared once counts and totals are in; each price appears when that item has its own margin.
   const hasMargin = (bp: bigint) => bp >= 0n && bp < 10000n;
   const goods = rows.reduce((sum, r) => sum + r.goods, 0n);
-  const tax = s.tax.trim() === '' ? importTax(goods, num(s.customs), num(s.freight)) : num(s.tax);
+  const tax = s.tax.trim() === '' ? importTax(goods, num(s.customs), num(s.freight) + num(s.insurance)) : num(s.tax);
   const result = rows.length ? cost(rows.map((r) => ({ ...r, marginBp: hasMargin(r.marginBp) ? r.marginBp : 0n })), {
-    tax: s.taxClaimable ? 0n : tax, customs: num(s.customs), freight: num(s.freight),
+    tax: s.taxClaimable ? 0n : tax, customs: num(s.customs), freight: num(s.freight) + num(s.insurance) + num(s.handling) + num(s.other),
     extraPerPiece: num(s.delivery) + num(s.packaging) + num(s.store),
   }) : null;
   const costed = (id: string) => {
@@ -233,8 +233,11 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
         <div className="grid grid-cols-2 items-end gap-2">
           {input('Customs (Rs)', s.customs, (v) => set({ customs: v }))}
           {input('Freight (Rs)', s.freight, (v) => set({ freight: v }))}
+          {input('Insurance (Rs)', s.insurance, (v) => set({ insurance: v }))}
+          {input('Handling (Rs)', s.handling, (v) => set({ handling: v }))}
+          {input('Other (Rs)', s.other, (v) => set({ other: v }))}
         </div>
-        {input('Tax (Rs). Empty = 13%', s.tax, (v) => set({ tax: v }), { placeholder: rupees(importTax(goods, num(s.customs), num(s.freight))) })}
+        {input('Tax (Rs). Empty = 13%', s.tax, (v) => set({ tax: v }), { placeholder: rupees(importTax(goods, num(s.customs), num(s.freight) + num(s.insurance))) })}
         <label className="flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" className="size-5" checked={s.taxClaimable} onChange={(e) => set({ taxClaimable: e.target.checked })} />
           {t('Tax can be claimed back')}
