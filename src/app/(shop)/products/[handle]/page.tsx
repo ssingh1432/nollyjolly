@@ -44,6 +44,11 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const compared = ((await cookies()).get('compare')?.value ?? '').split('.').includes(p.id);
   const here = <input type="hidden" name="back" value={`/products/${p.handle}`} />;
   const buyable = p.variants.filter((v) => v.inStock);
+  // When sizes are priced differently, one number would mislead: show the range and each size's price.
+  const prices = p.variants.map((v) => Number(v.price));
+  const mixed = new Set(prices).size > 1;
+  const priceText = mixed ? `${formatPrice(String(Math.min(...prices)), lang)} – ${formatPrice(String(Math.max(...prices)), lang)}`
+    : formatPrice(p.price, lang);
   const structured = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.id, url,
     offers: { '@type': 'Offer', price: p.price, priceCurrency: p.currency,
@@ -66,7 +71,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
         ) : <Placeholder label={p.name} />}
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold">{p.name}</h1>
-          <p className="text-xl font-bold">{formatPrice(p.price, lang)}</p>
+          <p className="text-xl font-bold">{priceText}</p>
+          {mixed && <ul className="text-sm">{p.variants.map((v) => <li key={v.sku}>{v.label}: {formatPrice(v.price, lang)}</li>)}</ul>}
           <p className={orderable ? 'text-success' : 'font-semibold text-error'}>{status}</p>
           {p.fallback && <p className="text-xs">{t.fallback}</p>}
           {p.summary && <p lang={p.fallback ? 'en' : lang}>{p.summary}</p>}
@@ -84,7 +90,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
             <form action={addToCart} className="flex flex-wrap items-end gap-2">
               {here}
               {buyable.length === 1 ? <input type="hidden" name="sku" value={buyable[0]!.sku} />
-                : <select name="sku" aria-label={p.name} className="field w-auto">{buyable.map((v) => <option key={v.sku} value={v.sku}>{v.label}</option>)}</select>}
+                : <select name="sku" aria-label={p.name} className="field w-auto">{buyable.map((v) => <option key={v.sku} value={v.sku}>{v.label}{mixed && ` · ${formatPrice(v.price, lang)}`}</option>)}</select>}
               <label className="label">{w('quantity')}<input name="quantity" type="number" min={1} max={100} defaultValue={1} className="field w-24" /></label>
               <SubmitButton className="btn-cta">{w('add')}</SubmitButton>
             </form>
