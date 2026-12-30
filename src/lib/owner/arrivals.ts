@@ -21,7 +21,7 @@ export interface ArrivalLine {
   sizes: ArrivalSize[]; separate: boolean;
 }
 export interface ArrivalInput {
-  id: string; tax: string; taxClaimable: boolean; customs: string; freight: string;
+  id: string; tax: string; taxClaimable: boolean; customs: string; freight: string; insurance: string; handling: string; other: string;
   delivery: string; packaging: string; store: string; publish: boolean; lines: ArrivalLine[];
   /** An existing supplier's id, or empty with a name and country for a new one. */
   supplier: string; supplierName: string; supplierCountry: string; bill: string;
@@ -79,16 +79,19 @@ function read(input: ArrivalInput) {
     throw new Refused('need_supplier');
   const customs = amount(input.customs);
   const freight = amount(input.freight);
+  const insurance = amount(input.insurance);
+  const handling = amount(input.handling);
+  const other = amount(input.other);
   const goods = lines.reduce((sum, l) => sum + l.goods, 0n);
-  const tax = input.tax.trim() === '' ? importTax(goods, customs, freight) : amount(input.tax);
+  const tax = input.tax.trim() === '' ? importTax(goods, customs, freight + insurance) : amount(input.tax);
   const extras = { delivery: amount(input.delivery), packaging: amount(input.packaging), store: amount(input.store) };
   const shipment = {
-    tax: input.taxClaimable ? 0n : tax, customs, freight,
+    tax: input.taxClaimable ? 0n : tax, customs, freight: freight + insurance + handling + other,
     extraPerPiece: extras.delivery + extras.packaging + extras.store,
   };
   const costRows = lines.flatMap((l) => (l.separate ? l.sizes.filter((z) => z.quantity) : [l])
     .map((z) => ({ quantity: z.quantity, goods: z.goods, marginBp: l.marginBp })));
-  return { supplier, lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(costRows, shipment) };
+  return { supplier, lines, tax, customs, freight, insurance, handling, other, extras, taxClaimable: input.taxClaimable === true, result: cost(costRows, shipment) };
 }
 
 /** A name already on file is reused. A new one is saved as unverified, to be checked under Purchasing. */
@@ -110,9 +113,10 @@ export async function publishArrival(
   const a = read(input);
   const supplier = await supplierFor(tx, a.supplier);
   const [made] = await tx`insert into arrivals (id, tax, tax_claimable, customs, freight,
-      delivery_per_piece, packaging_per_piece, store_per_piece, received_by, bill_number, supplier_id)
+      delivery_per_piece, packaging_per_piece, store_per_piece, received_by, bill_number, supplier_id, insurance, handling, other_cost)
     values (${input.id}, ${rupees(a.tax)}, ${a.taxClaimable}, ${rupees(a.customs)}, ${rupees(a.freight)},
-      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${actor}, ${a.supplier.bill || null}, ${supplier})
+      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${actor}, ${a.supplier.bill || null}, ${supplier},
+      ${rupees(a.insurance)}, ${rupees(a.handling)}, ${rupees(a.other)})
     on conflict (id) do nothing returning id`;
   if (!made) throw new Refused('already_saved');
   const [warehouse] = await tx`select id from warehouses where is_active order by created_at limit 1`;
@@ -211,15 +215,36 @@ export const arrivalChoices = async (tx: Tx) => ({
     group by p.id, t.name order by p.product_code desc limit 300`,
 });
 
-export const recentArrivals = (tx: Tx) => tx`
-  select a.id, a.received_at, v.sku, v.variant_label as size, p.product_code as code, t.name, l.quantity, l.unit_cost, l.selling_price, p.publication_state as state
-    , s.legal_name as supplier, a.bill_number as bill
-  from (select * from arrivals order by received_at desc limit 5) a
-  left join suppliers s on s.id = a.supplier_id
-  join arrival_lines l on l.arrival_id = a.id
-  join product_variants v on v.id = l.variant_id join products p on p.id = v.product_id
-  join product_translations t on t.product_id = p.id and t.language_code = 'en'
-  order by a.received_at desc, v.sku`;
+export const PERIODS = ['today', 'week', 'all'] as const;
+export type Period = (typeof PERIODS)[number];
+
+export interface Received {
+  id: string; received_at: Date; supplier: string | null; bill: string | null;
+  goods: string; tax: string; tax_claimable: boolean; customs: string; freight: string; insurance: string; handling: string; other: string;
+  extras: string; total: string; pieces: number;
+  lines: { code: string; name: string; size: string; state: string; quantity: number; goods: string; unit: string; price: string; margin: string }[];
+}
+
+/** Shipments by Nepal date. `total` is what was spent: goods, tax that cannot be claimed back, and shipping costs. */
+export async function received(tx: Tx, period: Period) {
+  const since = period === 'all' ? null : period === 'today' ? 0 : 6;
+  const rows = await tx<Received[]>`
+    select a.id, a.received_at, s.legal_name as supplier, a.bill_number as bill, a.tax, a.tax_claimable, a.customs, a.freight,
+      a.insurance, a.handling, a.other_cost as other, a.delivery_per_piece + a.packaging_per_piece + a.store_per_piece as extras,
+      sum(l.goods_cost) as goods, sum(l.quantity)::int as pieces,
+      sum(l.goods_cost) + case when a.tax_claimable then 0 else a.tax end + a.customs + a.freight + a.insurance + a.handling + a.other_cost as total,
+      json_agg(json_build_object('code', p.product_code, 'name', t.name, 'size', v.variant_label, 'state', p.publication_state,
+        'quantity', l.quantity, 'goods', l.goods_cost::text, 'unit', l.unit_cost::text, 'price', l.selling_price::text,
+        'margin', l.margin_percent::text) order by p.product_code, v.sku) as lines
+    from arrivals a join arrival_lines l on l.arrival_id = a.id
+    join product_variants v on v.id = l.variant_id join products p on p.id = v.product_id
+    join product_translations t on t.product_id = p.id and t.language_code = 'en'
+    left join suppliers s on s.id = a.supplier_id
+    where ${since === null} or (a.received_at at time zone 'Asia/Kathmandu')::date
+      >= (now() at time zone 'Asia/Kathmandu')::date - ${since ?? 0}::int
+    group by a.id, s.legal_name order by a.received_at desc limit 30`;
+  return [...rows];
+}
 
 /** Where one product's stock came from, newest first. */
 export const purchasesOf = (tx: Tx, code: string) => tx`

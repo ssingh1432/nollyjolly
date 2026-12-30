@@ -38,7 +38,10 @@ export const priceList = (tx: Tx, q: string) => tx`
   order by (vp.selling_price is null) desc, v.sku limit 50`;
 
 export const pendingPrices = (tx: Tx) => tx`
-  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by
+  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by,
+    (select l.unit_cost + a.delivery_per_piece + a.packaging_per_piece + a.store_per_piece
+      from arrival_lines l join arrivals a on a.id = l.arrival_id
+      where l.variant_id = v.id order by a.received_at desc limit 1) as "fullCost"
   from price_proposals pp join product_variants v on v.id = pp.variant_id
   join staff_accounts s on s.role_key = pp.proposed_by
   where pp.status = 'pending' order by pp.proposed_at`;

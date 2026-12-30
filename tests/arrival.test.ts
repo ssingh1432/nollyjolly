@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { product } from '@/lib/catalog';
-import { publishArrival, purchasesOf, type ArrivalInput } from '@/lib/owner/arrivals';
+import { publishArrival, purchasesOf, received, type ArrivalInput } from '@/lib/owner/arrivals';
 import { asOwner, type Tx } from '@/lib/owner/db';
 import { balances } from '@/lib/owner/stock';
 import { cost, importTax, rupees } from '@/lib/pricing';
@@ -31,7 +31,7 @@ describe('publishing a shipment', () => {
     const [c] = await run((tx) => tx`select id from categories where category_key = 'household'`);
     const name = `Arrival Mug ${randomUUID().slice(0, 8)}`;
     const input: ArrivalInput = {
-      id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
+      id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
       publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '', sizes: [], separate: false }],
     };
     await run((tx) => publishArrival(tx, 'business_owner', input));
@@ -45,6 +45,8 @@ describe('publishing a shipment', () => {
     // 1000 + 13% = 1130; 113 + 40 = 153; 153 / 0.7 = 218.57, rounded up.
     expect((await product((row!.code as string).toLowerCase(), 'en'))?.price).toBe('219.0000');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });
+    const [shipment] = (await run((tx) => received(tx, 'today'))).filter((r) => r.lines[0]!.code === row!.code);
+    expect(shipment).toMatchObject({ pieces: 10, total: '1130.0000', supplier: 'Arrival Test Supplier' });
     expect((await run((tx) => purchasesOf(tx, row!.code)))[0]).toMatchObject({ supplier: 'Arrival Test Supplier', bill: 'B-12', quantity: 10 });
 
     await expect(run((tx) => publishArrival(tx, 'business_owner',
@@ -65,7 +67,7 @@ describe('publishing a shipment', () => {
     const size = (label: string, quantity: string) => ({ variant: '', label, quantity, goods: '', price: '' });
     const sizes = [size('S', '3'), size('M', '7')];
     const input: ArrivalInput = {
-      id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
+      id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
       publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes, separate: false }],
     };
     const photo = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#246' } }).jpeg().toBuffer();
@@ -89,7 +91,7 @@ describe('publishing a shipment', () => {
     const name = `Restock Mug ${randomUUID().slice(0, 8)}`;
     const size = (label: string, quantity: string, more = {}) => ({ variant: '', label, quantity, goods: '', price: '', ...more });
     const base = {
-      tax: '0', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '', store: '',
+      tax: '0', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '', store: '',
       publish: true, supplier: '', supplierName: 'Restock Supplier', supplierCountry: 'NP', bill: '',
     };
     const item = { product: '', name, category: c!.id as string, quantity: '', goods: '1000', margin: '50', price: '', separate: false };
