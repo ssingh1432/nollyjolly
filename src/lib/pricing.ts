@@ -3,8 +3,8 @@
  * Whole-number (paisa) arithmetic: money is never a floating point number.
  * Tax, customs and freight are shared between lines by each line's share of the goods value.
  */
-export interface CostLine { quantity: number; goods: bigint }
-export interface Shipment { tax: bigint; customs: bigint; freight: bigint; extraPerPiece: bigint; marginBp: bigint }
+export interface CostLine { quantity: number; goods: bigint; marginBp: bigint }
+export interface Shipment { tax: bigint; customs: bigint; freight: bigint; extraPerPiece: bigint }
 
 export const VAT_PERCENT = 13n;
 
@@ -36,7 +36,7 @@ export function cost(lines: CostLine[], s: Shipment) {
         unitCost: fixed4((unit * 100n + div / 2n) / div),
         fullCost: (full + div / 2n) / div,
         /** Margin is a share of the selling price. Rounded up to a whole rupee, so it is never below target. */
-        suggested: ceil(full * 10000n, div * (10000n - s.marginBp) * 100n) * 100n,
+        suggested: ceil(full * 10000n, div * (10000n - l.marginBp) * 100n) * 100n,
       };
     }),
   };

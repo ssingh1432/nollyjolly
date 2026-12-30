@@ -5,11 +5,11 @@ import { decidePrice, proposePrice } from './prices';
 import { createProduct, setState } from './products';
 
 export interface ArrivalLine {
-  variant: string; name: string; category: string; quantity: string; goods: string; price: string;
+  variant: string; name: string; category: string; quantity: string; goods: string; margin: string; price: string;
 }
 export interface ArrivalInput {
   id: string; tax: string; taxClaimable: boolean; customs: string; freight: string;
-  delivery: string; packaging: string; store: string; margin: string; publish: boolean; lines: ArrivalLine[];
+  delivery: string; packaging: string; store: string; publish: boolean; lines: ArrivalLine[];
 }
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -26,12 +26,12 @@ function read(input: ArrivalInput) {
     const name = String(l.name).normalize('NFC').trim();
     if (quantity < 1 || quantity > 100_000 || goods <= 0n) throw new Refused('invalid');
     if (l.variant ? !UUID.test(l.variant) : !name || name.length > 120 || !UUID.test(l.category)) throw new Refused('invalid');
-    return { variant: l.variant, name, category: l.category, quantity, goods, typed: String(l.price).trim() };
+    const marginBp = need(paisa(l.margin));
+    if (marginBp >= 10000n) throw new Refused('invalid');
+    return { variant: l.variant, name, category: l.category, quantity, goods, marginBp, typed: String(l.price).trim() };
   });
   const chosen = lines.filter((l) => l.variant).map((l) => l.variant);
   if (new Set(chosen).size !== chosen.length) throw new Refused('same_item_twice');
-  const margin = need(paisa(input.margin));
-  if (margin >= 10000n) throw new Refused('invalid');
   const customs = amount(input.customs);
   const freight = amount(input.freight);
   const goods = lines.reduce((sum, l) => sum + l.goods, 0n);
@@ -39,18 +39,18 @@ function read(input: ArrivalInput) {
   const extras = { delivery: amount(input.delivery), packaging: amount(input.packaging), store: amount(input.store) };
   const shipment = {
     tax: input.taxClaimable ? 0n : tax, customs, freight,
-    extraPerPiece: extras.delivery + extras.packaging + extras.store, marginBp: margin,
+    extraPerPiece: extras.delivery + extras.packaging + extras.store,
   };
-  return { lines, tax, customs, freight, extras, margin, taxClaimable: input.taxClaimable === true, result: cost(lines, shipment) };
+  return { lines, tax, customs, freight, extras, taxClaimable: input.taxClaimable === true, result: cost(lines, shipment) };
 }
 
 /** One push: adds counted stock, sets each price and, if chosen, puts new products in the shop. */
 export async function publishArrival(tx: Tx, actor: Actor, input: ArrivalInput) {
   const a = read(input);
   const [made] = await tx`insert into arrivals (id, tax, tax_claimable, customs, freight,
-      delivery_per_piece, packaging_per_piece, store_per_piece, margin_percent, received_by)
+      delivery_per_piece, packaging_per_piece, store_per_piece, received_by)
     values (${input.id}, ${rupees(a.tax)}, ${a.taxClaimable}, ${rupees(a.customs)}, ${rupees(a.freight)},
-      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${rupees(a.margin)}, ${actor})
+      ${rupees(a.extras.delivery)}, ${rupees(a.extras.packaging)}, ${rupees(a.extras.store)}, ${actor})
     on conflict (id) do nothing returning id`;
   if (!made) throw new Refused('already_saved');
   const [warehouse] = await tx`select id from warehouses where is_active order by created_at limit 1`;
@@ -74,8 +74,8 @@ export async function publishArrival(tx: Tx, actor: Actor, input: ArrivalInput) 
       where v.id = ${variant} for update of p`;
     if (!product || product.state === 'archived') throw new Refused('missing');
 
-    const [row] = await tx`insert into arrival_lines (arrival_id, variant_id, quantity, goods_cost, unit_cost, selling_price)
-      values (${input.id}, ${variant}, ${line.quantity}, ${rupees(line.goods)}, ${costed.unitCost}, ${rupees(price)}) returning id`;
+    const [row] = await tx`insert into arrival_lines (arrival_id, variant_id, quantity, goods_cost, unit_cost, margin_percent, selling_price)
+      values (${input.id}, ${variant}, ${line.quantity}, ${rupees(line.goods)}, ${costed.unitCost}, ${rupees(line.marginBp)}, ${rupees(price)}) returning id`;
     await tx`insert into inventory_movements
         (variant_id, warehouse_id, movement_type, on_hand_delta, reference_id, idempotency_key, actor, reason)
       values (${variant}, ${warehouse.id}, 'receipt', ${line.quantity}, ${input.id}, ${'arrival-' + row!.id}, ${actor}, 'Shipment arrived')`;

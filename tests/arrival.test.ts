@@ -11,13 +11,17 @@ const run = <T>(work: (tx: Tx) => Promise<T>) => asOwner('business_owner', work)
 
 describe('shipment costing', () => {
   it('shares costs by value and rounds the price up (owner example)', () => {
-    const lines = [[100, 10000], [100, 5000], [100, 5000], [1000, 30000]].map(([quantity, r]) => ({ quantity: quantity!, goods: BigInt(r! * 100) }));
+    const lines = [[100, 10000], [100, 5000], [100, 5000], [1000, 30000]].map(([quantity, r]) => ({ quantity: quantity!, goods: BigInt(r! * 100), marginBp: 3000n }));
     const tax = importTax(5_000_000n, 1_000_000n, 2_000_000n);
     expect(tax).toBe(1_040_000n);
-    const out = cost(lines, { tax, customs: 1_000_000n, freight: 2_000_000n, extraPerPiece: 4000n, marginBp: 3000n });
+    const out = cost(lines, { tax, customs: 1_000_000n, freight: 2_000_000n, extraPerPiece: 4000n });
     expect(rupees(out.total)).toBe('90400.00');
     expect(out.lines.map((l) => l.unitCost)).toEqual(['180.8000', '90.4000', '90.4000', '54.2400']);
     expect(out.lines.map((l) => rupees(l.suggested))).toEqual(['316.00', '187.00', '187.00', '135.00']);
+    // Each item takes its own margin; costs do not change.
+    const own = cost(lines.map((l, i) => ({ ...l, marginBp: i === 0 ? 4000n : 2000n })),
+      { tax, customs: 1_000_000n, freight: 2_000_000n, extraPerPiece: 4000n });
+    expect(own.lines.map((l) => rupees(l.suggested))).toEqual(['368.00', '163.00', '163.00', '118.00']);
   });
 });
 
@@ -27,7 +31,7 @@ describe('publishing a shipment', () => {
     const name = `Arrival Mug ${randomUUID().slice(0, 8)}`;
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
-      margin: '30', publish: true, lines: [{ variant: '', name, category: c!.id, quantity: '10', goods: '1000', price: '' }],
+      publish: true, lines: [{ variant: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '' }],
     };
     await run((tx) => publishArrival(tx, 'business_owner', input));
     await expect(run((tx) => publishArrival(tx, 'business_owner', input))).rejects.toThrow('already_saved');
@@ -39,9 +43,12 @@ describe('publishing a shipment', () => {
     expect((await product((row!.code as string).toLowerCase(), 'en'))?.price).toBe('219.0000');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });
 
+    await expect(run((tx) => publishArrival(tx, 'business_owner',
+      { ...input, id: randomUUID(), lines: [{ ...input.lines[0]!, margin: '' }] }))).rejects.toThrow('invalid');
+
     const bad = { ...input, id: randomUUID(), lines: [
-      { variant: row!.id as string, name: '', category: '', quantity: '5', goods: '500', price: '250' },
-      { variant: randomUUID(), name: '', category: '', quantity: '1', goods: '1', price: '' },
+      { variant: row!.id as string, name: '', category: '', quantity: '5', goods: '500', margin: '20', price: '250' },
+      { variant: randomUUID(), name: '', category: '', quantity: '1', goods: '1', margin: '20', price: '' },
     ] };
     await expect(run((tx) => publishArrival(tx, 'business_owner', bad))).rejects.toThrow('missing');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });

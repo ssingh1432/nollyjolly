@@ -8,7 +8,6 @@ create table arrivals (
   delivery_per_piece numeric(18,4) not null check (delivery_per_piece >= 0),
   packaging_per_piece numeric(18,4) not null check (packaging_per_piece >= 0),
   store_per_piece numeric(18,4) not null check (store_per_piece >= 0),
-  margin_percent numeric(5,2) not null check (margin_percent >= 0 and margin_percent < 100),
   received_by text not null references staff_accounts,
   received_at timestamptz not null default now()
 );
@@ -19,6 +18,7 @@ create table arrival_lines (
   quantity integer not null check (quantity > 0),
   goods_cost numeric(18,4) not null check (goods_cost > 0),
   unit_cost numeric(18,4) not null check (unit_cost > 0),
+  margin_percent numeric(5,2) not null check (margin_percent >= 0 and margin_percent < 100),
   selling_price numeric(18,4) not null check (selling_price > 0),
   unique (arrival_id, variant_id)
 );
