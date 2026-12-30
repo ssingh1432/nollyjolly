@@ -3,6 +3,15 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  'New shipment': 'नयाँ सामान आगमन', 'Cost, price and publish': 'लागत, मूल्य र प्रकाशन', Item: 'सामान', 'New product…': 'नयाँ सामान…',
+  'Good pieces counted': 'गनिएका राम्रा गोटा', 'Total paid for these (Rs)': 'यसको जम्मा खरिद रकम (रु)', 'Add item': 'सामान थप्नुहोस्',
+  'Shipment costs': 'ढुवानी लागत', 'Customs (Rs)': 'भन्सार (रु)', 'Freight (Rs)': 'ढुवानी भाडा (रु)', 'Tax (Rs). Empty = 13%': 'कर (रु)। खाली = १३%',
+  'Tax can be claimed back': 'कर फिर्ता दाबी गर्न मिल्छ', 'Extra per piece': 'प्रति गोटा थप खर्च', 'Delivery (Rs)': 'डेलिभरी (रु)',
+  'Packaging (Rs)': 'प्याकिङ (रु)', 'Store upkeep (Rs)': 'पसल खर्च (रु)', 'Margin % of selling price': 'बिक्री मूल्यमा नाफा %',
+  'Cost per piece': 'प्रति गोटा लागत', 'With extras': 'थप खर्चसहित', 'Selling price (Rs)': 'बिक्री मूल्य (रु)', 'Below cost': 'लागतभन्दा कम',
+  'Put new products in the shop now': 'नयाँ सामान अहिले नै पसलमा राख्नुहोस्', 'Publish shipment': 'प्रकाशन गर्नुहोस्',
+  'Recent shipments': 'हालका आगमन', 'Total cost': 'जम्मा लागत', 'Add photos on the product page.': 'तस्बिर सामानको पृष्ठमा थप्नुहोस्।',
+  same_item_twice: 'एउटै सामान दुई पटक छ।', already_saved: 'यो पहिले नै सुरक्षित भइसकेको छ।',
   Home: 'गृह', More: 'थप', Owner: 'मालिक', State: 'अवस्था', 'Needs your action': 'तपाईंले गर्नुपर्ने काम', 'All clear. Nothing needs you now.': 'सबै ठीक छ। अहिले केही गर्नु पर्दैन।',
   Critical: 'अति जरुरी', High: 'जरुरी', Medium: 'मध्यम', Low: 'सामान्य', 'Urgent support cases': 'अति जरुरी सहायता अनुरोध', 'Nothing found': 'केही भेटिएन',
   'Mark packed': 'प्याक भयो भनी राख्नुहोस्', 'Hand to courier': 'कुरियरलाई दिनुहोस्', 'Mark delivered': 'डेलिभर भयो भनी राख्नुहोस्', 'Delivery failed': 'डेलिभरी असफल',
@@ -36,6 +45,7 @@ const NE: Record<string, string> = {
   over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
 };
 const EN: Record<string, string> = {
+  same_item_twice: 'The same item is listed twice.', already_saved: 'This shipment was already saved.',
   invalid: 'Check what you entered.', changed: 'Someone else changed this first. The new values are shown.',
   missing: 'Not found.', not_allowed: 'Not possible in this state.', needs_price: 'Approve a price before publishing.',
   pending_exists: 'A price is already waiting for approval for this item.',

@@ -19,8 +19,11 @@ export async function report(tx: Tx) {
     group by 1 order by 3 desc limit 5`;
   // Unsold: in stock for 30 days with no sale. A missing cost is shown, never counted as zero.
   const unsold = await tx`select t.name, v.variant_label as variant, sum(b.on_hand)::int as units,
-      (select i.unit_cost from purchase_order_items i join purchase_orders po on po.id = i.purchase_order_id
-        where i.variant_id = v.id order by po.created_at desc limit 1) as cost
+      (select c.unit_cost from (
+        select i.unit_cost, po.created_at as at from purchase_order_items i join purchase_orders po on po.id = i.purchase_order_id
+          where i.variant_id = v.id
+        union all select l.unit_cost, a.received_at from arrival_lines l join arrivals a on a.id = l.arrival_id
+          where l.variant_id = v.id) c order by c.at desc limit 1) as cost
     from inventory_balances b join product_variants v on v.id = b.variant_id
     join product_translations t on t.product_id = v.product_id and t.language_code = 'en'
     where b.on_hand > 0 and (select min(m.occurred_at) from inventory_movements m where m.variant_id = v.id) < now() - interval '30 days'

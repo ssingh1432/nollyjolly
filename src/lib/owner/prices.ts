@@ -25,8 +25,11 @@ export async function decidePrice(tx: Tx, actor: Actor, id: string, approve: boo
 /** Variant list with current price and the latest purchase cost, for an estimated margin. */
 export const priceList = (tx: Tx, q: string) => tx`
   select v.id, v.sku, t.name, vp.selling_price as price,
-    (select i.unit_cost from purchase_order_items i join purchase_orders o on o.id = i.purchase_order_id
-      where i.variant_id = v.id and o.status = 'received' order by o.created_at desc limit 1) as cost
+    (select c.unit_cost from (
+      select i.unit_cost, o.created_at as at from purchase_order_items i join purchase_orders o on o.id = i.purchase_order_id
+        where i.variant_id = v.id and o.status = 'received'
+      union all select l.unit_cost, a.received_at from arrival_lines l join arrivals a on a.id = l.arrival_id
+        where l.variant_id = v.id) c order by c.at desc limit 1) as cost
   from product_variants v
   join products p on p.id = v.product_id and p.publication_state <> 'archived'
   join product_translations t on t.product_id = p.id and t.language_code = 'en'

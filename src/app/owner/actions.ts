@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import { secureCookies } from '@/lib/cookie-security';
 import { Refused } from '@/lib/owner/db';
+import * as arrivals from '@/lib/owner/arrivals';
 import * as photos from '@/lib/owner/photos';
 import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
@@ -73,6 +74,15 @@ export async function setFeatured(f: FormData) {
 export async function addVariant(f: FormData) {
   const code = productCode(f);
   await ownerAction(`/owner/products/${code}`, (tx) => products.addVariant(tx, code, text(f, 'label', { max: 60 })));
+}
+
+export async function publishArrival(f: FormData) {
+  await ownerAction('/owner/arrival', async (tx, actor) => {
+    let input: arrivals.ArrivalInput;
+    try { input = JSON.parse(String(f.get('payload') ?? '').slice(0, 20_000)); } catch { throw new Refused('invalid'); }
+    if (typeof input !== 'object' || input === null) throw new Refused('invalid');
+    await arrivals.publishArrival(tx, actor, input);
+  });
 }
 
 export async function proposePrice(f: FormData) {
