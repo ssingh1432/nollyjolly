@@ -5,6 +5,7 @@ import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import { secureCookies } from '@/lib/cookie-security';
 import { Refused } from '@/lib/owner/db';
 import * as arrivals from '@/lib/owner/arrivals';
+import { MAX_PHOTOS } from '@/lib/photo-limits';
 import * as photos from '@/lib/owner/photos';
 import * as ownerOrders from '@/lib/owner/orders';
 import { money, oneOf, optional, text, uuid, whole } from '@/lib/owner/input';
@@ -79,9 +80,14 @@ export async function addVariant(f: FormData) {
 export async function publishArrival(f: FormData) {
   await ownerAction('/owner/arrival', async (tx, actor) => {
     let input: arrivals.ArrivalInput;
-    try { input = JSON.parse(String(f.get('payload') ?? '').slice(0, 20_000)); } catch { throw new Refused('invalid'); }
+    try { input = JSON.parse(String(f.get('payload') ?? '').slice(0, 100_000)); } catch { throw new Refused('invalid'); }
     if (typeof input !== 'object' || input === null) throw new Refused('invalid');
-    await arrivals.publishArrival(tx, actor, input);
+    const photos = new Map<number, Buffer[]>();
+    for (let i = 0; i < 30; i++) {
+      const files = f.getAll(`photo.${i}`).filter((x): x is File => x instanceof File).slice(0, MAX_PHOTOS);
+      if (files.length) photos.set(i, await Promise.all(files.map(async (x) => Buffer.from(await x.arrayBuffer()))));
+    }
+    await arrivals.publishArrival(tx, actor, input, photos);
   });
 }
 

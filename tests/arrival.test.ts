@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { product } from '@/lib/catalog';
 import { publishArrival, type ArrivalInput } from '@/lib/owner/arrivals';
@@ -52,5 +53,29 @@ describe('publishing a shipment', () => {
     ] };
     await expect(run((tx) => publishArrival(tx, 'business_owner', bad))).rejects.toThrow('missing');
     expect((await run((tx) => balances(tx, row!.sku, false, 1)))[0]).toMatchObject({ on_hand: 10 });
+  });
+
+  it('makes one variant for each size, with its own stock and the same price, and adds photos', async () => {
+    const [c] = await run((tx) => tx`select id from categories where category_key = 'household'`);
+    const name = `Sized Mug ${randomUUID().slice(0, 8)}`;
+    const sizes = [{ label: 'S', quantity: '3' }, { label: 'M', quantity: '7' }];
+    const input: ArrivalInput = {
+      id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', delivery: '', packaging: '25', store: '15',
+      publish: true, lines: [{ variant: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes }],
+    };
+    const photo = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#246' } }).jpeg().toBuffer();
+    await expect(run((tx) => publishArrival(tx, 'business_owner',
+      { ...input, lines: [{ ...input.lines[0]!, sizes: [sizes[0]!, sizes[0]!] }] }))).rejects.toThrow('same_size_twice');
+    await run((tx) => publishArrival(tx, 'business_owner', input, new Map([[0, [photo]]])));
+
+    const rows = await run((tx) => tx`select v.sku, v.variant_label as size, l.quantity, l.goods_cost as goods,
+        vp.selling_price as price, b.on_hand,
+        (select count(*)::int from product_media m where m.product_id = v.product_id) as photos
+      from product_translations t join product_variants v on v.product_id = t.product_id
+      join arrival_lines l on l.variant_id = v.id join variant_prices vp on vp.variant_id = v.id
+      join inventory_balances b on b.variant_id = v.id
+      where t.name = ${name} and t.language_code = 'en' order by v.sku`);
+    expect(rows.map((r) => [r.size, r.on_hand, r.goods, r.price, r.photos])).toEqual(
+      [['S', 3, '300.0000', '219.0000', 1], ['M', 7, '700.0000', '219.0000', 1]]);
   });
 });
