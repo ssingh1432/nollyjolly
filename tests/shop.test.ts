@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { asOwner } from '@/lib/owner/db';
-import { advance, decide, refunded } from '@/lib/owner/orders';
+import { advance, decide, receiveBack, refunded } from '@/lib/owner/orders';
 import { asGuest, sha } from '@/lib/shop/db';
 import * as shop from '@/lib/shop/orders';
 
@@ -142,6 +142,40 @@ describe('owner decisions', () => {
     await owner((tx) => refunded(tx, row!.id, 'BANK-123'));
     await expect(owner((tx) => refunded(tx, row!.id, 'BANK-123'))).rejects.toThrow('not_allowed');
     expect(await status(a.g, n)).toMatchObject({ payment: 'refunded' });
+  });
+
+  it('returns and exchanges only when the item is back', async () => {
+    const before = await stock('NJ1010-STD');
+    const a = await order('NJ1010-STD', 3);
+    const n = await a.place();
+    const [row] = await owner((tx) => tx`select o.id, o.total, i.id as item, i.variant_id as variant from orders o
+      join order_items i on i.order_id = o.id where o.order_number = ${n}`);
+    await asGuest(a.g, (tx) => shop.payTest(tx, n, true));
+    for (const to of ['packed', 'handed_to_courier', 'delivered']) await owner((tx) => advance(tx, row!.id, to));
+    const ask = async (type: 'return_faulty' | 'exchange') => {
+      await asGuest(a.g, (tx) => shop.requestChange(tx, n, type, 'Does not work'));
+      const [r] = await owner((tx) => tx`select id from order_change_requests where order_id = ${row!.id} and status = 'pending'`);
+      await owner((tx) => decide(tx, r!.id, true));
+      return r!.id as string;
+    };
+    const back = (id: string, good: number, damaged: number, send: string | null = null) =>
+      owner((tx) => receiveBack(tx, id, [{ item: row!.item, good, damaged, send }]));
+
+    const first = await ask('return_faulty');
+    expect(await status(a.g, n)).toMatchObject({ payment: 'paid_test' });
+    await expect(back(first, 4, 0)).rejects.toThrow('too_many');
+    await back(first, 0, 1);
+    await expect(back(first, 1, 0)).rejects.toThrow('not_allowed');
+    const [owed] = await owner((tx) => tx`select payment_status as payment, refund_amount * 3 as three, total from orders where id = ${row!.id}`);
+    expect(owed).toMatchObject({ payment: 'refund_due' });
+    expect(Number(owed!.three)).toBe(Number(owed!.total));
+    // The damaged piece is on the shelf but cannot be sold.
+    expect(await stock('NJ1010-STD')).toMatchObject({ on_hand: before.on_hand - 2, reserved: before.reserved });
+
+    // One goes back to stock and the same item goes out again.
+    await back(await ask('exchange'), 1, 0, row!.variant);
+    expect(await stock('NJ1010-STD')).toMatchObject({ on_hand: before.on_hand - 2 });
+    await expect(back(await ask('exchange'), 1, 0, row!.variant)).rejects.toThrow('too_many');
   });
 
   it('cancels a packed order only when approved', async () => {

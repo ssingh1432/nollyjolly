@@ -3,6 +3,7 @@ import { Field, Message, panel, primary, secondary, type Search } from '@/compon
 import { OrderCard } from '@/components/order-card';
 import { ownerRead } from '@/lib/owner/guard';
 import { findOrders, openOrders, PAGE } from '@/lib/owner/orders';
+import { ReturnForm } from '@/components/return-form';
 import { words } from '@/lib/owner/words';
 import { decideRequest } from '../actions';
 
@@ -38,6 +39,8 @@ export default async function OwnerOrdersPage({ searchParams }: { searchParams: 
       )}
       {data.open && (
         <>
+          {data.open.returns.length > 0 && <h2 className="font-semibold">{tr('Waiting for the item to come back')}</h2>}
+          {data.open.returns.map((r) => <ReturnForm key={r.id} back={r} />)}
           <h2 className="font-semibold">{tr('Customer requests')}</h2>
           {data.open.requests.length === 0 && <p>{tr('Nothing waiting')}</p>}
           {data.open.requests.map((r) => (

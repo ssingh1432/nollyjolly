@@ -5,16 +5,16 @@ export const MONTHLY_TARGET = 200_000;
 
 /** Calendar month in Nepal time. Nepali (BS) months wait for a reliable calendar source. */
 export async function report(tx: Tx) {
-  const [sales] = await tx`select count(*)::int as orders, coalesce(sum(total), 0) as sales,
-      coalesce(round(avg(total)), 0) as average
+  const [sales] = await tx`select count(*)::int as orders, coalesce(sum(total - (select coalesce(sum(b.returned_quantity * b.unit_price), 0) from order_items b where b.order_id = orders.id)), 0) as sales,
+      coalesce(round(avg(total - (select coalesce(sum(b.returned_quantity * b.unit_price), 0) from order_items b where b.order_id = orders.id))), 0) as average
     from orders where order_status in ('confirmed','processing','completed') and fulfilment_status <> 'failed'
       and date_trunc('month', placed_at at time zone 'Asia/Kathmandu') = date_trunc('month', now() at time zone 'Asia/Kathmandu')`;
   const [other] = await tx`select
       count(*) filter (where order_status = 'cancelled')::int as cancelled,
       count(*) filter (where fulfilment_status = 'delivered')::int as delivered,
       count(*) filter (where fulfilment_status = 'failed')::int as failed,
-      coalesce(sum(total) filter (where payment_status = 'refund_due'), 0) as "refundsDue" from orders`;
-  const products = await tx`select i.name_snapshot as name, sum(i.quantity)::int as units, sum(i.quantity * i.unit_price) as sales
+      coalesce(sum(coalesce(refund_amount, total)) filter (where payment_status = 'refund_due'), 0) as "refundsDue" from orders`;
+  const products = await tx`select i.name_snapshot as name, sum(i.quantity - i.returned_quantity)::int as units, sum((i.quantity - i.returned_quantity) * i.unit_price) as sales
     from order_items i join orders o on o.id = i.order_id where o.order_status in ('confirmed','processing','completed') and o.fulfilment_status <> 'failed'
     group by 1 order by 3 desc limit 5`;
   // Unsold: in stock for 30 days with no sale. A missing cost is shown, never counted as zero.
@@ -43,7 +43,7 @@ export async function report(tx: Tx) {
 /** Today in Nepal: confirmed sales, and pieces received on the New shipment screen. */
 export async function todayFigures(tx: Tx) {
   const [row] = await tx<{ sales: string; pieces: number }[]>`select
-    (select coalesce(sum(total), 0) from orders where order_status in ('confirmed','processing','completed') and fulfilment_status <> 'failed'
+    (select coalesce(sum(total - (select coalesce(sum(b.returned_quantity * b.unit_price), 0) from order_items b where b.order_id = orders.id)), 0) from orders where order_status in ('confirmed','processing','completed') and fulfilment_status <> 'failed'
       and (placed_at at time zone 'Asia/Kathmandu')::date = (now() at time zone 'Asia/Kathmandu')::date) as sales,
     (select coalesce(sum(l.quantity), 0)::int from arrival_lines l join arrivals a on a.id = l.arrival_id
       where (a.received_at at time zone 'Asia/Kathmandu')::date = (now() at time zone 'Asia/Kathmandu')::date) as pieces`;

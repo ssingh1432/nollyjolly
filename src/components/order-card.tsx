@@ -49,6 +49,7 @@ export async function OrderCard({ order: o }: { order: OwnerOrder }) {
           <p className="muted">{tr('Returned puts the pieces back in stock. Check them for damage.')}</p>
         </div>
       )}
+      {o.payment === 'refund_due' && <p className="notice-warning">{tr('Refund to send')}: {rs(o.owed)}</p>}
       {o.refund && <p className="muted">{tr('Refund reference')}: {o.refund}</p>}
     </form>
     {o.payment === 'refund_due' && (

@@ -28,6 +28,7 @@ export default async function HomePage() {
     ['Critical', 'Urgent support cases', urgent, '/owner/support'],
     ['High', 'New orders', data.sales.orders.filter((o) => o.fulfilment === 'unpacked').length, '/owner/orders'],
     ['High', 'Customer requests', data.sales.requests.length, '/owner/orders'],
+    ['Medium', 'Returns to receive', data.sales.returns.length, '/owner/orders'],
     ['High', 'Support cases', data.cases.length - urgent, '/owner/support'],
     ['Medium', 'Low stock', data.low[0]?.total ?? 0, '/owner/stock?low=1'],
     ['Low', 'Reviews and questions', data.queue.reviews.length + data.queue.questions.length, '/owner/reviews'],
