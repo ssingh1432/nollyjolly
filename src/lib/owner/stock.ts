@@ -13,10 +13,13 @@ const location = async (tx: Tx) => {
 /** A request records the difference only. Stock changes when an owner approves it. */
 export async function requestAdjustment(tx: Tx, actor: Actor, variant: string, kind: (typeof KINDS)[number], quantity: number, reason: string) {
   const warehouse = await location(tx);
-  const [b] = await tx`select on_hand, version from inventory_balances where variant_id = ${variant} and warehouse_id = ${warehouse}`;
+  const [b] = await tx`select on_hand, reserved, damaged, version from inventory_balances where variant_id = ${variant} and warehouse_id = ${warehouse}`;
   const onHand = b?.on_hand ?? 0;
   if (kind !== 'count' && quantity === 0) throw new Refused('invalid');
   const delta = kind === 'count' ? quantity - onHand : kind === 'loss' ? -quantity : kind === 'found' ? quantity : 0;
+  // A count states what is there, so only the other kinds are checked here; approval checks again.
+  if (kind !== 'count' && onHand + delta < (b?.reserved ?? 0) + (b?.damaged ?? 0) + (kind === 'damage' ? quantity : 0))
+    throw new Refused('not_enough_stock');
   const [made] = await tx`insert into stock_adjustments
       (variant_id, warehouse_id, kind, on_hand_delta, damaged_delta, balance_version, reason, requested_by)
     values (${variant}, ${warehouse}, ${kind}, ${delta}, ${kind === 'damage' ? quantity : 0}, ${b?.version ?? 1}, ${reason}, ${actor})

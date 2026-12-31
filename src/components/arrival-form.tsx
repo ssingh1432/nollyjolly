@@ -36,12 +36,12 @@ async function shrink(file: File) {
 }
 const start = () => ({
   tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
-  publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '', supplierEvidence: '',
+  publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '', supplierEvidence: '', allowLoss: false,
 });
 
 export function ArrivalForm({ id, action, saved, categories, products, suppliers, labels }: {
   id: string; action: (f: FormData) => void; saved: boolean;
-  categories: Choice[]; products: Product[]; suppliers: (Choice & { state: string })[]; labels: Record<string, string>;
+  categories: Choice[]; products: Product[]; suppliers: (Choice & { state: string; country: string })[]; labels: Record<string, string>;
 }) {
   const t = (k: string) => labels[k] ?? k;
   const [s, setS] = useState(start);
@@ -101,6 +101,9 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
     </label>
   );
   let next = 0;
+  // Set while the items render, so the confirmation below them knows.
+  let loss = false;
+  const importing = (s.supplier ? suppliers.find((x) => x.id === s.supplier)?.country : s.supplierCountry) !== 'NP';
   return (
     <form className="space-y-3" action={(f) => {
       s.lines.forEach((l, i) => { if (!l.product) for (const photo of chosen.get(l.key) ?? []) f.append(`photo.${i}`, photo); });
@@ -130,7 +133,7 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
               value={s.supplierEvidence ?? ''} onChange={(e) => set({ supplierEvidence: e.target.value })} />
           </label>
         )}
-        {!s.supplier && s.supplierCountry !== 'NP' && <p role="alert" className="notice-warning">{t('import_blocked')}</p>}
+        {importing && <p role="alert" className="notice-warning">{t('import_blocked')}</p>}
         <label className="block text-sm font-medium">{t('Bill number (if any)')}
           <input className="field" maxLength={60} value={s.bill} onChange={(e) => set({ bill: e.target.value })} />
         </label>
@@ -140,7 +143,7 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
         const shared = separate(l) ? undefined : costed(`${i}`);
         const typed = (v: string) => (v.trim() === '' ? undefined : paisa(v) ?? undefined);
         const common = typed(l.price) ?? (shared?.hasMargin ? shared.suggested : undefined);
-        const summary = (r: NonNullable<ReturnType<typeof costed>>, price: bigint) => (
+        const summary = (r: NonNullable<ReturnType<typeof costed>>, price: bigint) => (loss ||= price < r.fullCost,
           <p className="rounded-lg bg-tint p-2 text-sm">
             {t('Cost per piece')} रु {Number(r.unitCost).toFixed(2)} · {t('With extras')} रु {rupees(r.fullCost)}
             <br />
@@ -264,8 +267,17 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
         <input type="checkbox" className="size-5" checked={s.publish} onChange={(e) => set({ publish: e.target.checked })} />
         {t('Put new products in the shop now')}
       </label>
+      {loss && (
+        <div role="alert" className="notice-error space-y-2">
+          <p className="font-semibold">{t('Some items sell below cost.')}</p>
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" className="size-5" checked={s.allowLoss} onChange={(e) => set({ allowLoss: e.target.checked })} />
+            {t('I know this sells at a loss')}
+          </label>
+        </div>
+      )}
       {photoBytes > MAX_REQUEST_PHOTOS && <p role="alert" className="notice-error">{t('Too many photos for one shipment')}</p>}
-      <SubmitButton className="btn w-full" disabled={!ready || busy > 0 || photoBytes > MAX_REQUEST_PHOTOS}>{t('Publish shipment')}</SubmitButton>
+      <SubmitButton className="btn w-full" disabled={!ready || busy > 0 || (loss && !s.allowLoss) || photoBytes > MAX_REQUEST_PHOTOS}>{t('Publish shipment')}</SubmitButton>
     </form>
   );
 }

@@ -23,7 +23,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
       {order.country !== 'NP' && <p className="notice-warning">{tr('import_blocked')}</p>}
       <form action={moveOrder} className="flex gap-2">
         {hidden}
-        {STEPS[order.status]?.map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}
+        {STEPS[order.status]?.filter((to) => to !== 'approved' || order.country === 'NP').map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}
       </form>
       <ul className={panel}>
         {order.lines.map((l) => <li key={l.id}>{l.sku} · {l.quantity} × रु {Number(l.cost).toLocaleString('en-IN')}</li>)}

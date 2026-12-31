@@ -14,10 +14,11 @@ const TABLES: Record<string, string> = {
   staff_sessions: 'Owner sign-in', featured_products: 'Featured product',
 };
 // Internal identifiers and hashes mean nothing to an owner.
-const HIDDEN = /(^id$|_id$|_hash$|_key$|^version$|_at$)/;
+const HIDDEN = /(^id$|_id$|_hash$|_key$|version$|_at$|_by$|^actor$)/;
+const WORDS: Record<string, string> = { business_owner: 'Business Owner', developer: 'Developer', true: 'yes', false: 'no' };
 /** Only the values that differ, as [field, before, after]. */
 function changes(before: Record<string, unknown> | null, after: Record<string, unknown> | null) {
-  const show = (v: unknown) => (v === null || v === undefined ? undefined : typeof v === 'object' ? JSON.stringify(v) : String(v));
+  const show = (v: unknown) => (v === null || v === undefined ? undefined : typeof v === 'object' ? JSON.stringify(v) : WORDS[String(v)] ?? String(v));
   return Object.keys({ ...before, ...after }).filter((k) => !HIDDEN.test(k))
     .map((k) => [k, show(before?.[k]), show(after?.[k])] as const).filter(([, a, b]) => a !== b);
 }
@@ -36,7 +37,7 @@ export default async function HistoryPage() {
           <summary>{r.at} · {r.who} · <b>{tr(ACTIONS[r.action as string] ?? r.action)}: {tr(TABLES[r.table_name as string] ?? r.table_name)}</b></summary>
           <ul className="break-words text-sm">
             {changes(r.before, r.after).map(([key, from, to]) => (
-              <li key={key}><span className="muted">{key.replaceAll('_', ' ')}:</span> {from !== undefined && to !== undefined ? `${from} → ${to}` : to ?? from}</li>
+              <li key={key}><span className="muted">{tr(key.replaceAll('_', ' '))}:</span> {from !== undefined && to !== undefined ? `${tr(from)} → ${tr(to)}` : tr(to ?? from!)}</li>
             ))}
           </ul>
         </details>
