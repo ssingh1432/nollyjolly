@@ -86,7 +86,7 @@ const W: Record<string, [string, string, string]> = {
   cancel: ['Cancellation', 'रद्द', 'रद्दीकरण'], address_change: ['Change address', 'ठेगाना बदल्ने', 'पता बदलें'],
   return_faulty: ['Faulty or not as described', 'खराब वा विवरणअनुसार छैन', 'ख़राब या विवरण से अलग'], exchange: ['Size or colour exchange', 'साइज वा रङ साट्ने', 'साइज़ या रंग बदलें'],
   change_of_mind: ['Return: changed my mind', 'फिर्ता: मन बदलियो', 'वापसी: मन बदल गया'],
-  pending: ['Waiting', 'बाँकी', 'लंबित'], accepted: ['Accepted', 'स्वीकृत', 'स्वीकृत'], rejected: ['Rejected', 'अस्वीकृत', 'अस्वीकृत'],
+  pending: ['Waiting', 'बाँकी', 'लंबित'], accepted: ['Accepted', 'स्वीकृत', 'स्वीकृत'], rejected: ['Rejected', 'अस्वीकृत', 'अस्वीकृत'], received: ['Item received', 'सामान प्राप्त भयो', 'सामान मिल गया'],
   e_invalid: ['Check what you entered.', 'प्रविष्टि जाँच गर्नुहोस्।', 'अपनी प्रविष्टि जाँचें।'],
   e_bad_contact: ['Enter a Nepal mobile number or an email.', 'नेपाली मोबाइल नम्बर वा इमेल लेख्नुहोस्।', 'नेपाल का मोबाइल नंबर या ईमेल लिखें।'],
   e_limit: ['That is more than the limit for this product.', 'यो सामानको सीमाभन्दा बढी भयो।', 'यह इस सामान की सीमा से अधिक है।'],

@@ -3,6 +3,22 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  too_many: 'किनेभन्दा बढी फिर्ता लिन मिल्दैन, र एउटा सामान एक पटक मात्र साट्न मिल्छ।',
+  return_accepted: 'सामान आउन बाँकी',
+  return_received: 'सामान प्राप्त भयो',
+  'Waiting for the item to come back': 'सामान फिर्ता आउन बाँकी',
+  'Returns to receive': 'फिर्ता आउन बाँकी सामान',
+  'We pay the pickup.': 'सामान लिन आउने खर्च हामी तिर्छौं।',
+  'The customer pays the pickup.': 'सामान फिर्ता पठाउने खर्च ग्राहकले तिर्छन्।',
+  'Came back good': 'राम्रो अवस्थामा आयो',
+  'Came back damaged': 'बिग्रिएर आयो',
+  'Send instead': 'बदलामा पठाउने',
+  'in stock': 'स्टकमा',
+  'Saving takes the replacement out of stock. Send it after saving.': 'सेभ गर्दा बदलामा पठाउने सामान स्टकबाट घट्छ। सेभ गरेपछि पठाउनुहोस्।',
+  'Saving puts the pieces back in stock and marks the refund due.': 'सेभ गर्दा सामान स्टकमा थपिन्छ र रकम फिर्ता बाँकी देखिन्छ।',
+  'Item received': 'सामान प्राप्त भयो',
+  'Close without it': 'सामान बिना बन्द गर्नुहोस्',
+  'Refund to send': 'फिर्ता पठाउनुपर्ने रकम',
   below_cost: 'लागतभन्दा कम मूल्य छ। घाटामा बेच्ने हो भने बाकसमा टिक लगाउनुहोस्।',
   'Some items sell below cost.': 'केही सामान लागतभन्दा कममा बिक्री हुँदैछ।',
   'I know this sells at a loss': 'घाटामा बिक्री हुन्छ भन्ने थाहा छ',
@@ -186,6 +202,8 @@ const NE: Record<string, string> = {
   'need_answer': 'स्वीकृत गर्न पहिले जवाफ लेख्नुहोस्।',
 };
 const EN: Record<string, string> = {
+  too_many: 'You cannot take back more than was bought, and an item can be exchanged only once.',
+  return_accepted: 'waiting for item', return_received: 'item received',
   below_cost: 'A price is below cost. Tick the box if you mean to sell at a loss.',
   category_exists: 'A category with this name already exists.', category_in_use: 'A category with products or sub-categories cannot be hidden.',
   show_parent_first: 'Show the category above it first.',

@@ -181,6 +181,16 @@ export async function decideRequest(f: FormData) {
   await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
 }
 
+export async function receiveReturn(f: FormData) {
+  await ownerAction('/owner/orders', (tx) => ownerOrders.receiveBack(tx, uuid(f, 'id'), f.getAll('item').map(String).map((item) => ({
+    item, good: Number(f.get(`good-${item}`)) || 0, damaged: Number(f.get(`damaged-${item}`)) || 0,
+    send: f.get(`send-${item}`) ? uuid(f, `send-${item}`) : null,
+  }))));
+}
+export async function closeReturn(f: FormData) {
+  await ownerAction('/owner/orders', (tx) => ownerOrders.closeBack(tx, uuid(f, 'id')));
+}
+
 const refuse = (code: string): never => { throw new Refused(code); };
 
 export async function decideReview(f: FormData) {
