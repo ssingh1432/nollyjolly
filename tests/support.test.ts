@@ -36,7 +36,7 @@ describe('reviews', () => {
     const code = 'NJ1014';
     expect((await support.productFeedback(code)).count).toBe(0);
     const [r] = await owner((tx) => tx`select id from product_reviews where order_item_id = ${row!.item}`);
-    await expect(owner((tx) => ownerSupport.decideReview(tx, 'developer', r!.id, false, null))).rejects.toThrow('invalid');
+    await expect(owner((tx) => ownerSupport.decideReview(tx, 'developer', r!.id, false, null))).rejects.toThrow('need_reason');
     await owner((tx) => ownerSupport.decideReview(tx, 'developer', r!.id, true, null));
     expect((await support.productFeedback(code)).count).toBe(1);
     // Editing needs approval again.

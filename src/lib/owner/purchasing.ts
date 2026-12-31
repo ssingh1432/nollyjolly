@@ -91,12 +91,12 @@ export const suppliers = (tx: Tx) => tx`
   from suppliers order by created_at desc limit 100`;
 
 export const orders = (tx: Tx) => tx`
-  select o.id, o.po_number as number, o.status, s.legal_name as supplier,
+  select o.id, o.po_number as number, o.status, s.legal_name as supplier, s.country_code as country,
     coalesce((select sum(quantity_ordered * unit_cost) from purchase_order_items i where i.purchase_order_id = o.id), 0) as total
   from purchase_orders o join suppliers s on s.id = o.supplier_id order by o.po_number desc limit 50`;
 
 export async function getOrder(tx: Tx, id: string) {
-  const [order] = await tx`select o.id, o.po_number as number, o.status, s.legal_name as supplier
+  const [order] = await tx`select o.id, o.po_number as number, o.status, s.legal_name as supplier, s.country_code as country
     from purchase_orders o join suppliers s on s.id = o.supplier_id where o.id = ${id}`;
   if (!order) return null;
   const lines = await tx`select i.id, v.sku, i.quantity_ordered as quantity, i.unit_cost as cost

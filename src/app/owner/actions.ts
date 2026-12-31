@@ -103,6 +103,7 @@ export async function publishArrival(f: FormData) {
       if (files.length) photos.set(i, await Promise.all(files.map(async (x) => Buffer.from(await x.arrayBuffer()))));
     }
     await arrivals.publishArrival(tx, actor, input, photos);
+    return `/owner/arrival?shipment=${input.id}`;
   });
 }
 
@@ -160,11 +161,18 @@ export async function receive(f: FormData) {
 }
 
 export async function advanceOrder(f: FormData) {
-  await ownerAction('/owner/orders', (tx) => ownerOrders.advance(tx, uuid(f, 'id'), oneOf(f, 'to', ['packed', 'handed_to_courier', 'delivered', 'failed'] as const)));
+  await ownerAction('/owner/orders', async (tx) => {
+    const id = uuid(f, 'id');
+    await ownerOrders.advance(tx, id, oneOf(f, 'to', ['packed', 'handed_to_courier', 'delivered', 'failed'] as const));
+    const [o] = await tx`select order_number as number from orders where id = ${id}`;
+    return `/owner/orders/${o!.number}`;
+  });
 }
 export async function decideRequest(f: FormData) {
   await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
 }
+
+const refuse = (code: string): never => { throw new Refused(code); };
 
 export async function decideReview(f: FormData) {
   await ownerAction('/owner/reviews', (tx, actor) =>
@@ -172,7 +180,7 @@ export async function decideReview(f: FormData) {
 }
 export async function answerQuestion(f: FormData) {
   await ownerAction('/owner/reviews', (tx, actor) =>
-    ownerSupport.answerQuestion(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve' ? text(f, 'answer', { max: 1000 }) : null));
+    ownerSupport.answerQuestion(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve' ? optional(f, 'answer', 1000) ?? refuse('need_answer') : null));
 }
 export async function replySupport(f: FormData) {
   const reference = String(f.get('reference')).replace(/\D/g, '').slice(0, 9);

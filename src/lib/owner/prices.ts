@@ -22,26 +22,27 @@ export async function decidePrice(tx: Tx, actor: Actor, id: string, approve: boo
   await tx`update product_variants set is_active = true where id = ${p.variant_id} and not is_active`;
 }
 
-/** Variant list with current price and the latest purchase cost, for an estimated margin. */
-export const priceList = (tx: Tx, q: string) => tx`
-  select v.id, v.sku, t.name, vp.selling_price as price,
-    (select c.unit_cost from (
-      select i.unit_cost, o.created_at as at from purchase_order_items i join purchase_orders o on o.id = i.purchase_order_id
-        where i.variant_id = v.id and o.status = 'received'
-      union all select l.unit_cost, a.received_at from arrival_lines l join arrivals a on a.id = l.arrival_id
-        where l.variant_id = v.id) c order by c.at desc limit 1) as cost
+/** The latest cost of one piece. Shipments include delivery, packaging and upkeep, as on New shipment. */
+const latestCost = (tx: Tx) => tx`(select c.cost from (
+    select i.unit_cost as cost, o.created_at as at from purchase_order_items i join purchase_orders o on o.id = i.purchase_order_id
+      where i.variant_id = v.id and o.status = 'received'
+    union all select l.unit_cost + a.delivery_per_piece + a.packaging_per_piece + a.store_per_piece, a.received_at
+      from arrival_lines l join arrivals a on a.id = l.arrival_id where l.variant_id = v.id) c order by c.at desc limit 1)`;
+
+export const PRICE_PAGE = 20;
+
+/** Variant list with current price and cost, for an estimated margin. Unpriced items come first. */
+export const priceList = (tx: Tx, q: string, page = 1, size = PRICE_PAGE) => tx`
+  select v.id, v.sku, t.name, vp.selling_price as price, ${latestCost(tx)} as cost, count(*) over()::int as total
   from product_variants v
   join products p on p.id = v.product_id and p.publication_state <> 'archived'
   join product_translations t on t.product_id = p.id and t.language_code = 'en'
   left join variant_prices vp on vp.variant_id = v.id and vp.effective_until is null
   where ${q} = '' or strpos(lower(t.name || ' ' || v.sku), lower(${q})) > 0
-  order by (vp.selling_price is null) desc, v.sku limit 50`;
+  order by (vp.selling_price is null) desc, v.sku limit ${size} offset ${(page - 1) * size}`;
 
 export const pendingPrices = (tx: Tx) => tx`
-  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by,
-    (select l.unit_cost + a.delivery_per_piece + a.packaging_per_piece + a.store_per_piece
-      from arrival_lines l join arrivals a on a.id = l.arrival_id
-      where l.variant_id = v.id order by a.received_at desc limit 1) as "fullCost"
+  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by, ${latestCost(tx)} as "fullCost"
   from price_proposals pp join product_variants v on v.id = pp.variant_id
   join staff_accounts s on s.role_key = pp.proposed_by
   where pp.status = 'pending' order by pp.proposed_at`;

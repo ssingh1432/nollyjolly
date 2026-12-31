@@ -32,12 +32,17 @@ describe('publishing a shipment', () => {
     const name = `Arrival Mug ${randomUUID().slice(0, 8)}`;
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
-      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '', sizes: [], separate: false }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', supplierEvidence: 'Checked in test', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '', sizes: [], separate: false }],
     };
     await run((tx) => publishArrival(tx, 'business_owner', input));
     await expect(run((tx) => publishArrival(tx, 'business_owner', input))).rejects.toThrow('already_saved');
     await expect(run((tx) => publishArrival(tx, 'business_owner', { ...input, id: randomUUID(), supplierName: ' ' })))
       .rejects.toThrow('need_supplier');
+    // The same supplier checks as a purchase order.
+    await expect(run((tx) => publishArrival(tx, 'business_owner',
+      { ...input, id: randomUUID(), supplierName: `Unchecked ${randomUUID()}`, supplierEvidence: '' }))).rejects.toThrow('supplier_unverified');
+    await expect(run((tx) => publishArrival(tx, 'business_owner',
+      { ...input, id: randomUUID(), supplierCountry: 'CN' }))).rejects.toThrow('import_blocked');
 
     const [row] = await run((tx) => tx`select p.id as product, p.product_code as code, v.sku, v.id from products p
       join product_variants v on v.product_id = p.id join product_translations t on t.product_id = p.id and t.language_code = 'en'
@@ -68,7 +73,7 @@ describe('publishing a shipment', () => {
     const sizes = [size('S', '3'), size('M', '7')];
     const input: ArrivalInput = {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
-      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes, separate: false }],
+      publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', supplierEvidence: 'Checked in test', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '', goods: '1000', margin: '30', price: '', sizes, separate: false }],
     };
     const photo = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#246' } }).jpeg().toBuffer();
     await expect(run((tx) => publishArrival(tx, 'business_owner',
@@ -92,7 +97,7 @@ describe('publishing a shipment', () => {
     const size = (label: string, quantity: string, more = {}) => ({ variant: '', label, quantity, goods: '', price: '', ...more });
     const base = {
       tax: '0', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '', store: '',
-      publish: true, supplier: '', supplierName: 'Restock Supplier', supplierCountry: 'NP', bill: '',
+      publish: true, supplier: '', supplierName: 'Restock Supplier', supplierCountry: 'NP', supplierEvidence: 'Checked in test', bill: '',
     };
     const item = { product: '', name, category: c!.id as string, quantity: '', goods: '1000', margin: '50', price: '', separate: false };
     const send = (line: ArrivalInput['lines'][number]) =>

@@ -17,19 +17,19 @@ export default async function OwnerSupportPage({ searchParams }: { searchParams:
       {cases.length === 0 && <p>{tr('Nothing waiting')}</p>}
       {cases.map((c) => (
         <Link key={c.reference} href={`/owner/support/${c.reference}`} className="panel block">
-          <b>{c.reference}</b> · {c.subject} · {c.category} · {c.status}
-          <span className={c.alert ? 'notice-error mt-1 block' : 'muted block'}>Answer by {c.due}</span>
+          <b>{c.reference}</b> · {c.subject} · {tr(c.category)} · {tr(c.status)}
+          <span className={c.alert ? 'notice-error mt-1 block' : 'muted block'}>{!c.replied && <>{tr('First reply by')} {c.replyBy} · </>}{tr('Decide by (legal 15 days)')} {c.due}</span>
         </Link>
       ))}
       <details>
-        <summary className="chip">Record a call or chat</summary>
+        <summary className="chip">{tr('Record a call or chat')}</summary>
         <form action={recordSupport} className={panel}>
-          <Field label="Contact" name="contact" required maxLength={120} />
-          <label className="label">Channel<select name="channel" className={field}>{['phone', 'whatsapp', 'email', 'messenger', 'instagram'].map((c) => <option key={c}>{c}</option>)}</select></label>
-          <label className="label">Topic<select name="category" className={field}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-          <Field label="Subject" name="subject" required minLength={3} maxLength={120} />
-          <Field label="What they said" name="body" required maxLength={2000} />
-          <SubmitButton className={primary}>Save</SubmitButton>
+          <Field label={tr('Contact')} name="contact" required maxLength={120} />
+          <label className="label">{tr('Channel')}<select name="channel" className={field}>{['phone', 'whatsapp', 'email', 'messenger', 'instagram'].map((c) => <option key={c} value={c}>{tr(c)}</option>)}</select></label>
+          <label className="label">{tr('Topic')}<select name="category" className={field}>{CATEGORIES.map((c) => <option key={c} value={c}>{tr(c)}</option>)}</select></label>
+          <Field label={tr('Subject')} name="subject" required minLength={3} maxLength={120} />
+          <Field label={tr('What they said')} name="body" required maxLength={2000} />
+          <SubmitButton className={primary}>{tr('Save')}</SubmitButton>
         </form>
       </details>
     </>

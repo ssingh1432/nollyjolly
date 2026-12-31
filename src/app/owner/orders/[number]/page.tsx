@@ -1,0 +1,28 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Message, panel, type Search } from '@/components/owner';
+import { OrderCard } from '@/components/order-card';
+import { ownerRead } from '@/lib/owner/guard';
+import { orderDetail } from '@/lib/owner/orders';
+import { words } from '@/lib/owner/words';
+
+export default async function OwnerOrderPage({ params, searchParams }: { params: Promise<{ number: string }>; searchParams: Search }) {
+  const { number } = await params;
+  if (!/^\d{1,12}$/.test(number)) notFound();
+  const found = await ownerRead((tx) => orderDetail(tx, number));
+  if (!found) notFound();
+  const tr = await words();
+  return (
+    <>
+      <Message search={await searchParams} />
+      <Link className="link" href="/owner/orders">← {tr('Orders')}</Link>
+      <OrderCard order={found.order} />
+      {found.requests.length > 0 && (
+        <section className={panel}>
+          <h2 className="font-semibold">{tr('Customer requests')}</h2>
+          {found.requests.map((r) => <p key={r.id}>{tr(r.type)}: {r.reason} · <b>{tr(r.status)}</b></p>)}
+        </section>
+      )}
+    </>
+  );
+}

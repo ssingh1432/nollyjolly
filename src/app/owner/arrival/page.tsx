@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Message, type Search } from '@/components/owner';
 import { ArrivalForm } from '@/components/arrival-form';
 import { LABELS } from '@/lib/owner/arrival-labels';
-import { arrivalChoices } from '@/lib/owner/arrivals';
+import { arrivalChoices, received } from '@/lib/owner/arrivals';
 import { ownerRead } from '@/lib/owner/guard';
 import { words } from '@/lib/owner/words';
 import { publishArrival } from '../actions';
@@ -11,11 +11,24 @@ import { publishArrival } from '../actions';
 export default async function ArrivalPage({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
   const choices = await ownerRead(arrivalChoices);
+  const id = /^[0-9a-f-]{36}$/i.test(search.shipment ?? '') ? search.shipment! : null;
+  const saved = id ? (await ownerRead((tx) => received(tx, 'all', id)))[0] : undefined;
   const tr = await words();
   return (
     <>
       <h1 className="title">{tr('New shipment')}</h1>
       <Message search={search} />
+      {saved && (
+        <section className="panel">
+          <h2 className="font-semibold">{tr('Shipment saved')}: {saved.pieces} {tr('pieces')} · रु {Number(saved.total).toLocaleString('en-IN')}</h2>
+          {saved.lines.map((l) => (
+            <p key={l.code + l.size} className="border-t border-divider pt-2">
+              <Link className="link" href={`/owner/products/${l.code}`}>{l.code} · {l.name}</Link> · {l.size} · {l.quantity} × रु {Number(l.price)}
+              <span className="muted block">{tr(l.state)}</span>
+            </p>
+          ))}
+        </section>
+      )}
       <ArrivalForm key={randomUUID()} id={randomUUID()} action={publishArrival} saved={search.done === '1'}
         categories={[...choices.categories]} products={[...choices.products]} suppliers={[...choices.suppliers]}
         labels={Object.fromEntries(LABELS.map((k) => [k, tr(k)]))} />

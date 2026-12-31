@@ -61,9 +61,10 @@ export const balances = (tx: Tx, q: string, lowOnly: boolean, page: number) => t
   order by sku limit 20 offset ${(page - 1) * 20}`;
 
 export const pendingAdjustments = (tx: Tx) => tx`
-  select a.id, v.sku, a.kind, a.on_hand_delta, a.damaged_delta, a.reason, s.display_name as by
+  select a.id, v.sku, a.kind, coalesce(b.on_hand, 0) as on_hand, coalesce(b.damaged, 0) as damaged, a.on_hand_delta, a.damaged_delta, a.reason, s.display_name as by
   from stock_adjustments a join product_variants v on v.id = a.variant_id
   join staff_accounts s on s.role_key = a.requested_by
+  left join inventory_balances b on b.variant_id = a.variant_id and b.warehouse_id = a.warehouse_id
   where a.status = 'pending' order by a.requested_at`;
 
 export const movements = (tx: Tx) => tx`

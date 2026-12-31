@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Choice, Field, Message, panel, primary, secondary, type Search } from '@/components/owner';
+import { Field, Message, panel, primary, secondary, type Search } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
 import { balances, KINDS, movements, pendingAdjustments } from '@/lib/owner/stock';
 import { words } from '@/lib/owner/words';
@@ -29,7 +29,8 @@ export default async function StockPage({ searchParams }: { searchParams: Search
         {data.pending.map((a) => (
           <form key={a.id} action={decideAdjustment} className="flex flex-wrap items-center gap-2 border-t pt-2">
             <input type="hidden" name="id" value={a.id} />
-            <span className="flex-1">{a.sku}: {tr(a.kind)} · {change(a as never)} · {a.reason} · {a.by}</span>
+            <span className="w-full">{a.sku}: {tr(a.kind)} · <b>{tr('On hand')} {a.on_hand} → {a.on_hand + a.on_hand_delta}</b>
+              {a.damaged_delta !== 0 && ` · ${tr('Damaged')} ${a.damaged} → ${a.damaged + a.damaged_delta}`} · {a.reason} · {a.by}</span>
             <button name="decision" value="approve" className={primary}>{tr('Approve')}</button>
             <button name="decision" value="reject" className={secondary}>{tr('Reject')}</button>
           </form>
@@ -49,7 +50,12 @@ export default async function StockPage({ searchParams }: { searchParams: Search
           <p className="text-sm">{tr('On hand')} {v.on_hand} · {tr('Reserved')} {v.reserved} · {tr('Damaged')} {v.damaged}</p>
           <form action={requestAdjustment} className="space-y-2">
             <input type="hidden" name="variant" value={v.id} />
-            <Choice label={tr('Request adjustment')} name="kind" options={KINDS.map((k) => [k, tr(k)])} />
+            <label className="label">{tr('What happened')}
+              <select name="kind" required defaultValue="" className="field">
+                <option value="" disabled>{tr('Choose one')}</option>
+                {KINDS.map((k) => <option key={k} value={k}>{tr(k)}</option>)}
+              </select>
+            </label>
             <Field label={tr('Quantity')} name="quantity" type="number" min={0} max={100000} required />
             <Field label={tr('Reason')} name="reason" required minLength={3} maxLength={500} />
             <SubmitButton className={primary}>{tr('Save')}</SubmitButton>
@@ -65,10 +71,10 @@ export default async function StockPage({ searchParams }: { searchParams: Search
         {n > 1 ? <Link href={link(n - 1)}>← {tr('Previous')}</Link> : <span />}
         {n * 20 < (data.rows[0]?.total ?? 0) && <Link href={link(n + 1)}>{tr('Next')} →</Link>}
       </nav>
-      <section className={panel}>
-        <h2 className="font-semibold">{tr('Recent movements')}</h2>
+      <details className={panel}>
+        <summary className="font-semibold">{tr('Recent movements')}</summary>
         <ul className="text-sm">{data.history.map((m) => <li key={m.id}>{m.sku} · {change(m as never)} · {m.reason}</li>)}</ul>
-      </section>
+      </details>
     </>
   );
 }
