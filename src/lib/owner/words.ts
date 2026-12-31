@@ -3,6 +3,17 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  below_cost: 'लागतभन्दा कम मूल्य छ। घाटामा बेच्ने हो भने बाकसमा टिक लगाउनुहोस्।',
+  'Some items sell below cost.': 'केही सामान लागतभन्दा कममा बिक्री हुँदैछ।',
+  'I know this sells at a loss': 'घाटामा बिक्री हुन्छ भन्ने थाहा छ',
+  'Delivery attempts': 'डेलिभरी प्रयास',
+  'Send again': 'फेरि पठाउनुहोस्',
+  'Returned to shop': 'पसलमा फिर्ता आयो',
+  'Returned puts the pieces back in stock. Check them for damage.': 'फिर्ता आएका सामान स्टकमा थपिन्छन्। बिग्रिएको छ कि जाँच्नुहोस्।',
+  'Refund reference': 'रकम फिर्ताको सन्दर्भ नम्बर',
+  'Send the money first. This only records it.': 'पहिले रकम पठाउनुहोस्। यसले अभिलेख मात्र राख्छ।',
+  'Mark refunded': 'रकम फिर्ता भयो भनी चिन्ह लगाउनुहोस्',
+  refunded: 'रकम फिर्ता भयो',
   'New shipment': 'नयाँ सामान आगमन', 'Cost, price and publish': 'लागत, मूल्य र प्रकाशन', Item: 'सामान', 'New product…': 'नयाँ सामान…',
   'Good pieces counted': 'गनिएका राम्रा गोटा', 'Total paid for these (Rs)': 'यसको जम्मा खरिद रकम (रु)', 'Add item': 'सामान थप्नुहोस्',
   'Shipment costs': 'ढुवानी लागत', 'Customs (Rs)': 'भन्सार (रु)', 'Freight (Rs)': 'ढुवानी भाडा (रु)', 'Tax (Rs). Empty = 13%': 'कर (रु)। खाली = १३%',
@@ -175,6 +186,7 @@ const NE: Record<string, string> = {
   'need_answer': 'स्वीकृत गर्न पहिले जवाफ लेख्नुहोस्।',
 };
 const EN: Record<string, string> = {
+  below_cost: 'A price is below cost. Tick the box if you mean to sell at a loss.',
   category_exists: 'A category with this name already exists.', category_in_use: 'A category with products or sub-categories cannot be hidden.',
   show_parent_first: 'Show the category above it first.',
   need_supplier: 'Say who you bought this from.', supplier_blocked: 'This supplier is blocked.',

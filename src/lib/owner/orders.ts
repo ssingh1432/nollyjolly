@@ -5,13 +5,14 @@ export interface OrderItem { name: string; size: string; sku: string; quantity: 
 export interface OwnerOrder {
   id: string; number: string; total: string; payment: string; fulfilment: string; status: string;
   name: string; address: string; contact: string; placed: string; items: OrderItem[];
+  attempts: number; refund: string | null;
 }
 export const PAGE = 20;
 
 /** One query for every screen that shows an order, so what was bought is never left out. */
 const select = (tx: Tx) => tx`
   select o.id, o.order_number as number, o.total, o.payment_status as payment, o.fulfilment_status as fulfilment,
-    o.order_status as status, o.recipient_name as name, o.address_line || ', ' || o.district as address, o.contact,
+    o.order_status as status, o.delivery_attempts as attempts, o.refund_reference as refund, o.recipient_name as name, o.address_line || ', ' || o.district as address, o.contact,
     to_char(o.placed_at at time zone 'Asia/Kathmandu', 'YYYY-MM-DD HH24:MI') as placed, count(*) over()::int as found,
     (select coalesce(json_agg(json_build_object('name', i.name_snapshot, 'size', v.variant_label, 'sku', i.sku_snapshot,
         'quantity', i.quantity, 'price', i.unit_price::text) order by i.sku_snapshot), '[]'::json)
@@ -30,7 +31,7 @@ export async function openOrders(tx: Tx) {
 /** Delivered, failed and cancelled orders. A search also finds open ones. */
 export async function findOrders(tx: Tx, q: string, page: number) {
   const rows = await tx<(OwnerOrder & { found: number })[]>`${select(tx)}
-    where case when ${q} = '' then o.order_status in ('completed','cancelled') or o.fulfilment_status = 'failed'
+    where case when ${q} = '' then o.order_status in ('completed','cancelled')
       else strpos(lower(o.order_number::text || ' ' || o.recipient_name || ' ' || o.contact), lower(${q})) > 0 end
     order by o.placed_at desc limit ${PAGE} offset ${(page - 1) * PAGE}`;
   return { orders: [...rows], total: rows[0]?.found ?? 0 };
@@ -55,4 +56,5 @@ async function step(tx: Tx, run: (sp: Tx) => PromiseLike<unknown>) {
 }
 
 export const advance = (tx: Tx, order: string, to: string) => step(tx, (sp) => sp`select advance_order(${order}, ${to})`);
+export const refunded = (tx: Tx, order: string, reference: string) => step(tx, (sp) => sp`select mark_refunded(${order}, ${reference})`);
 export const decide = (tx: Tx, id: string, accept: boolean) => step(tx, (sp) => sp`select decide_request(${id}, ${accept})`);

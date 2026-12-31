@@ -84,8 +84,11 @@ describe('purchasing and stock', () => {
     expect((await balance(sku)).on_hand).toBe(0);
     await asOwner('business_owner', (tx) => decideAdjustment(tx, 'business_owner', found, true));
     await expect(run((tx) => decideAdjustment(tx, 'business_owner', count, true))).rejects.toThrow('stock_moved');
-    const loss = await run((tx) => requestAdjustment(tx, 'developer', variant, 'loss', 9, 'Too many'));
-    await expect(run((tx) => decideAdjustment(tx, 'developer', loss, true))).rejects.toThrow('not_enough_stock');
+    await expect(run((tx) => requestAdjustment(tx, 'developer', variant, 'loss', 9, 'Too many'))).rejects.toThrow('not_enough_stock');
+    const loss = await run((tx) => requestAdjustment(tx, 'developer', variant, 'loss', 2, 'Broken'));
+    const again = await run((tx) => requestAdjustment(tx, 'developer', variant, 'loss', 2, 'Broken again'));
+    await run((tx) => decideAdjustment(tx, 'developer', loss, false));
+    await run((tx) => decideAdjustment(tx, 'developer', again, false));
     expect((await balance(sku)).on_hand).toBe(3);
     const [event] = await run((tx) => tx`select actor from audit.events where table_name = 'inventory_movements' order by id desc limit 1`);
     expect(event!.actor).toBe('business_owner');

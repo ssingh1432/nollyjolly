@@ -34,6 +34,8 @@ describe('publishing a shipment', () => {
       id: randomUUID(), tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
       publish: true, supplier: '', supplierName: 'Arrival Test Supplier', supplierCountry: 'NP', supplierEvidence: 'Checked in test', bill: 'B-12', lines: [{ product: '', name, category: c!.id, quantity: '10', goods: '1000', margin: '30', price: '', sizes: [], separate: false }],
     };
+    const cheap = { ...input, lines: [{ ...input.lines[0]!, price: '50' }] };
+    await expect(run((tx) => publishArrival(tx, 'business_owner', cheap))).rejects.toThrow('below_cost');
     await run((tx) => publishArrival(tx, 'business_owner', input));
     await expect(run((tx) => publishArrival(tx, 'business_owner', input))).rejects.toThrow('already_saved');
     await expect(run((tx) => publishArrival(tx, 'business_owner', { ...input, id: randomUUID(), supplierName: ' ' })))

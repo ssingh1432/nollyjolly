@@ -1,3 +1,4 @@
+import { requestLang } from '@/lib/request-lang';
 import { randomUUID } from 'node:crypto';
 import Link from 'next/link';
 import { Message, type Search } from '@/components/owner';
@@ -14,6 +15,7 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
   const id = /^[0-9a-f-]{36}$/i.test(search.shipment ?? '') ? search.shipment! : null;
   const saved = id ? (await ownerRead((tx) => received(tx, 'all', id)))[0] : undefined;
   const tr = await words();
+  const { lang } = await requestLang();
   return (
     <>
       <h1 className="title">{tr('New shipment')}</h1>
@@ -30,7 +32,7 @@ export default async function ArrivalPage({ searchParams }: { searchParams: Sear
         </section>
       )}
       <ArrivalForm key={randomUUID()} id={randomUUID()} action={publishArrival} saved={search.done === '1'}
-        categories={[...choices.categories]} products={[...choices.products]} suppliers={[...choices.suppliers]}
+        categories={choices.categories.map((c) => ({ id: c.id, name: (lang === 'ne' && c.ne) || c.name }))} products={[...choices.products]} suppliers={[...choices.suppliers]}
         labels={Object.fromEntries(LABELS.map((k) => [k, tr(k)]))} />
       <p className="muted">{tr('Add photos on the product page.')} <Link className="link" href="/owner/purchasing">{tr('Received')}</Link></p>
     </>

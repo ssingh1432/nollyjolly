@@ -163,11 +163,20 @@ export async function receive(f: FormData) {
 export async function advanceOrder(f: FormData) {
   await ownerAction('/owner/orders', async (tx) => {
     const id = uuid(f, 'id');
-    await ownerOrders.advance(tx, id, oneOf(f, 'to', ['packed', 'handed_to_courier', 'delivered', 'failed'] as const));
+    await ownerOrders.advance(tx, id, oneOf(f, 'to', ['packed', 'handed_to_courier', 'delivered', 'failed', 'returned'] as const));
     const [o] = await tx`select order_number as number from orders where id = ${id}`;
     return `/owner/orders/${o!.number}`;
   });
 }
+export async function refundOrder(f: FormData) {
+  await ownerAction('/owner/orders', async (tx) => {
+    const id = uuid(f, 'id');
+    await ownerOrders.refunded(tx, id, text(f, 'reference', { min: 3, max: 100 }));
+    const [o] = await tx`select order_number as number from orders where id = ${id}`;
+    return `/owner/orders/${o!.number}`;
+  });
+}
+
 export async function decideRequest(f: FormData) {
   await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
 }

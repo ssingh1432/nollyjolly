@@ -27,6 +27,8 @@ export interface ArrivalInput {
   supplier: string; supplierName: string; supplierCountry: string; bill: string;
   /** How a new or unverified supplier was checked. */
   supplierEvidence?: string;
+  /** Set when the owner has confirmed a price under cost. */
+  allowLoss?: boolean;
 }
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -177,6 +179,8 @@ export async function publishArrival(
       const selling = size.price ?? (line.separate ? own?.suggested : line.price ?? shared!.suggested);
       if (selling === undefined) continue;
       if (selling <= 0n) throw new Refused('invalid');
+      const costOf = own ?? (size.quantity ? shared : null);
+      if (costOf && selling < costOf.fullCost && input.allowLoss !== true) throw new Refused('below_cost');
 
       if (size.quantity) {
         // One total for all sizes is split by pieces; the last size takes the remainder.
@@ -208,9 +212,10 @@ export async function publishArrival(
 }
 
 export const arrivalChoices = async (tx: Tx) => ({
-  suppliers: await tx<{ id: string; name: string; state: string }[]>`select id, legal_name as name, supplier_state as state from suppliers
+  suppliers: await tx<{ id: string; name: string; state: string; country: string }[]>`select id, legal_name as name, supplier_state as state, country_code as country from suppliers
     where supplier_state <> 'blocked' order by legal_name limit 500`,
-  categories: await tx<{ id: string; name: string }[]>`select c.id, t.name from categories c
+  categories: await tx<{ id: string; name: string; ne: string | null }[]>`select c.id, t.name, ne.name as ne from categories c
+    left join category_translations ne on ne.category_id = c.id and ne.language_code = 'ne'
     join category_translations t on t.category_id = c.id and t.language_code = 'en'
     where c.is_active order by c.sort_order, t.name`,
   products: await tx<{ id: string; name: string; sizes: { variant: string; label: string; price: string | null }[] }[]>`

@@ -79,6 +79,7 @@ const W: Record<string, [string, string, string]> = {
   pending_confirmation: ['Waiting for payment', 'भुक्तानी बाँकी', 'भुगतान बाकी'], confirmed: ['Confirmed', 'पक्का भयो', 'पुष्टि हो गई'],
   processing: ['Processing', 'तयारीमा', 'प्रक्रिया में'], completed: ['Completed', 'सम्पन्न', 'पूरा'], cancelled: ['Cancelled', 'रद्द', 'रद्द'],
   awaiting: ['Not paid', 'भुक्तानी बाँकी', 'भुगतान बाकी'], paid_test: ['Paid (test)', 'भुक्तानी भयो (परीक्षण)', 'भुगतान हुआ (परीक्षण)'],
+  refunded: ['Refunded', 'रकम फिर्ता भयो', 'रिफ़ंड हो गया'],
   refund_due: ['Refund due', 'फिर्ता दिनुपर्ने', 'रिफ़ंड बाकी'], not_paid: ['No payment taken', 'भुक्तानी लिइएन', 'कोई भुगतान नहीं लिया'],
   unpacked: ['Not packed', 'प्याक भएको छैन', 'पैक नहीं हुआ'], packed: ['Packed', 'प्याक भयो', 'पैक हो गया'],
   handed_to_courier: ['With courier', 'कुरियरमा', 'कूरियर के पास'], delivered: ['Delivered', 'डेलिभर भयो', 'डिलीवर हो गया'], failed: ['Delivery failed', 'डेलिभरी असफल', 'डिलीवरी विफल'],

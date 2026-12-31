@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { asOwner } from '@/lib/owner/db';
-import { advance, decide } from '@/lib/owner/orders';
+import { advance, decide, refunded } from '@/lib/owner/orders';
 import { asGuest, sha } from '@/lib/shop/db';
 import * as shop from '@/lib/shop/orders';
 
@@ -125,6 +125,25 @@ describe('after ordering', () => {
 });
 
 describe('owner decisions', () => {
+  it('sends a failed delivery once more, then returns the stock and records the refund', async () => {
+    const before = await stock('NJ1004-STD');
+    const a = await order('NJ1004-STD');
+    const n = await a.place();
+    const [row] = await owner((tx) => tx`select id from orders where order_number = ${n}`);
+    const step = (to: string) => owner((tx) => advance(tx, row!.id, to));
+    await asGuest(a.g, (tx) => shop.payTest(tx, n, true));
+    for (const to of ['packed', 'handed_to_courier', 'failed', 'handed_to_courier', 'failed']) await step(to);
+    expect((await stock('NJ1004-STD')).on_hand).toBe(before.on_hand - 1);
+    await expect(step('handed_to_courier')).rejects.toThrow('not_allowed');
+    await step('returned');
+    await expect(step('returned')).rejects.toThrow('not_allowed');
+    expect((await stock('NJ1004-STD')).on_hand).toBe(before.on_hand);
+    expect(await status(a.g, n)).toMatchObject({ status: 'cancelled', payment: 'refund_due' });
+    await owner((tx) => refunded(tx, row!.id, 'BANK-123'));
+    await expect(owner((tx) => refunded(tx, row!.id, 'BANK-123'))).rejects.toThrow('not_allowed');
+    expect(await status(a.g, n)).toMatchObject({ payment: 'refunded' });
+  });
+
   it('cancels a packed order only when approved', async () => {
     const before = await stock('NJ1010-STD');
     const a = await order('NJ1010-STD');

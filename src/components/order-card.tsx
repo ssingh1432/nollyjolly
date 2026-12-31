@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { panel, primary } from '@/components/owner';
+import { Field, panel, primary, secondary } from '@/components/owner';
 import type { OwnerOrder } from '@/lib/owner/orders';
 import { words } from '@/lib/owner/words';
-import { advanceOrder } from '@/app/owner/actions';
+import { advanceOrder, refundOrder } from '@/app/owner/actions';
 
 const ACTION: Record<string, string> = { packed: 'Mark packed', handed_to_courier: 'Hand to courier', delivered: 'Mark delivered', failed: 'Delivery failed' };
 const NEXT: Record<string, string[]> = { unpacked: ['packed'], packed: ['handed_to_courier'], handed_to_courier: ['delivered', 'failed'] };
+const ATTEMPTS = 2;
 const rs = (v: string | number) => `रु ${Number(v).toLocaleString('en-IN')}`;
 
 /** What to pack, where it goes and the next step. */
@@ -13,6 +14,7 @@ export async function OrderCard({ order: o }: { order: OwnerOrder }) {
   const tr = await words();
   const open = o.status === 'confirmed' || o.status === 'processing';
   return (
+    <div className="space-y-2">
     <form action={advanceOrder} className={panel}>
       <input type="hidden" name="id" value={o.id} />
       <p className="flex items-baseline justify-between gap-2">
@@ -37,6 +39,26 @@ export async function OrderCard({ order: o }: { order: OwnerOrder }) {
           {NEXT[o.fulfilment]?.map((to) => <button key={to} name="to" value={to} className={`${to === 'failed' ? 'btn-danger' : primary} flex-1`}>{tr(ACTION[to]!)}</button>)}
         </div>
       )}
+      {open && o.fulfilment === 'failed' && (
+        <div className="space-y-2">
+          <p className="notice-warning">{tr('Delivery attempts')}: {o.attempts} / {ATTEMPTS}</p>
+          <div className="flex flex-wrap gap-2">
+            {o.attempts < ATTEMPTS && <button name="to" value="handed_to_courier" className={`${primary} flex-1`}>{tr('Send again')}</button>}
+            <button name="to" value="returned" className="btn-danger flex-1">{tr('Returned to shop')}</button>
+          </div>
+          <p className="muted">{tr('Returned puts the pieces back in stock. Check them for damage.')}</p>
+        </div>
+      )}
+      {o.refund && <p className="muted">{tr('Refund reference')}: {o.refund}</p>}
     </form>
+    {o.payment === 'refund_due' && (
+      <form action={refundOrder} className={panel}>
+        <input type="hidden" name="id" value={o.id} />
+        <Field label={`#${o.number} · ${tr('Refund reference')}`} name="reference" required minLength={3} maxLength={100} />
+        <p className="muted">{tr('Send the money first. This only records it.')}</p>
+        <button className={secondary}>{tr('Mark refunded')}</button>
+      </form>
+    )}
+    </div>
   );
 }
