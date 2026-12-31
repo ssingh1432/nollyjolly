@@ -36,12 +36,12 @@ async function shrink(file: File) {
 }
 const start = () => ({
   tax: '', taxClaimable: false, customs: '', freight: '', insurance: '', handling: '', other: '', delivery: '', packaging: '25', store: '15',
-  publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '',
+  publish: true, lines: [line()], supplier: '', supplierName: '', supplierCountry: 'NP', bill: '', supplierEvidence: '',
 });
 
 export function ArrivalForm({ id, action, saved, categories, products, suppliers, labels }: {
   id: string; action: (f: FormData) => void; saved: boolean;
-  categories: Choice[]; products: Product[]; suppliers: Choice[]; labels: Record<string, string>;
+  categories: Choice[]; products: Product[]; suppliers: (Choice & { state: string })[]; labels: Record<string, string>;
 }) {
   const t = (k: string) => labels[k] ?? k;
   const [s, setS] = useState(start);
@@ -124,6 +124,13 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
             </select>
           </label>
         </>}
+        {suppliers.find((x) => x.id === s.supplier)?.state !== 'verified' && (
+          <label className="block text-sm font-medium">{t('How did you check this supplier?')}
+            <input className="field" required minLength={3} maxLength={500} placeholder={t('e.g. saw PAN certificate')}
+              value={s.supplierEvidence ?? ''} onChange={(e) => set({ supplierEvidence: e.target.value })} />
+          </label>
+        )}
+        {!s.supplier && s.supplierCountry !== 'NP' && <p role="alert" className="notice-warning">{t('import_blocked')}</p>}
         <label className="block text-sm font-medium">{t('Bill number (if any)')}
           <input className="field" maxLength={60} value={s.bill} onChange={(e) => set({ bill: e.target.value })} />
         </label>

@@ -1,7 +1,7 @@
 import 'server-only';
 import { cost, importTax, paisa, rupees } from '../pricing';
 import { Refused, type Actor, type Tx } from './db';
-import { addSupplier, COUNTRIES } from './purchasing';
+import { addSupplier, COUNTRIES, verifySupplier } from './purchasing';
 import { addPhoto } from './photos';
 import { decidePrice, proposePrice } from './prices';
 import { addVariant, createProduct, setState } from './products';
@@ -25,6 +25,8 @@ export interface ArrivalInput {
   delivery: string; packaging: string; store: string; publish: boolean; lines: ArrivalLine[];
   /** An existing supplier's id, or empty with a name and country for a new one. */
   supplier: string; supplierName: string; supplierCountry: string; bill: string;
+  /** How a new or unverified supplier was checked. */
+  supplierEvidence?: string;
 }
 
 const UUID = /^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -72,7 +74,9 @@ function read(input: ArrivalInput) {
   const supplier = {
     id: String(input.supplier ?? ''), name: String(input.supplierName ?? '').normalize('NFC').trim(),
     country: String(input.supplierCountry ?? ''), bill: String(input.bill ?? '').normalize('NFC').trim(),
+    evidence: String(input.supplierEvidence ?? '').normalize('NFC').trim(),
   };
+  if (supplier.evidence && (supplier.evidence.length < 3 || supplier.evidence.length > 500)) throw new Refused('invalid');
   if (supplier.bill.length > 60) throw new Refused('invalid');
   if (supplier.id ? !UUID.test(supplier.id)
     : !supplier.name || supplier.name.length > 120 || !(COUNTRIES as readonly string[]).includes(supplier.country))
@@ -94,16 +98,20 @@ function read(input: ArrivalInput) {
   return { supplier, lines, tax, customs, freight, insurance, handling, other, extras, taxClaimable: input.taxClaimable === true, result: cost(costRows, shipment) };
 }
 
-/** A name already on file is reused. A new one is saved as unverified, to be checked under Purchasing. */
-async function supplierFor(tx: Tx, chosen: { id: string; name: string; country: string }) {
+/** The same checks as a purchase order: a verified supplier, and no imports until their rules are verified (LTI-005). */
+async function supplierFor(tx: Tx, chosen: { id: string; name: string; country: string; evidence: string }) {
   const [found] = chosen.id
-    ? await tx`select id, supplier_state as state from suppliers where id = ${chosen.id}`
-    : await tx`select id, supplier_state as state from suppliers
+    ? await tx`select id, supplier_state as state, country_code as country from suppliers where id = ${chosen.id}`
+    : await tx`select id, supplier_state as state, country_code as country from suppliers
         where lower(legal_name) = lower(${chosen.name}) and country_code = ${chosen.country} limit 1`;
+  if (chosen.id && !found) throw new Refused('missing');
   if (found?.state === 'blocked') throw new Refused('supplier_blocked');
-  if (found) return found.id as string;
-  if (chosen.id) throw new Refused('missing');
-  return addSupplier(tx, chosen.name, chosen.country, null);
+  if ((found?.country ?? chosen.country) !== 'NP') throw new Refused('import_blocked');
+  if (found?.state === 'verified') return found.id as string;
+  if (!chosen.evidence) throw new Refused('supplier_unverified');
+  if (!found) return addSupplier(tx, chosen.name, chosen.country, chosen.evidence);
+  await verifySupplier(tx, found.id, chosen.evidence);
+  return found.id as string;
 }
 
 /** One push: adds counted stock, sets each price and, if chosen, puts new products in the shop. */
@@ -200,7 +208,7 @@ export async function publishArrival(
 }
 
 export const arrivalChoices = async (tx: Tx) => ({
-  suppliers: await tx<{ id: string; name: string }[]>`select id, legal_name as name from suppliers
+  suppliers: await tx<{ id: string; name: string; state: string }[]>`select id, legal_name as name, supplier_state as state from suppliers
     where supplier_state <> 'blocked' order by legal_name limit 500`,
   categories: await tx<{ id: string; name: string }[]>`select c.id, t.name from categories c
     join category_translations t on t.category_id = c.id and t.language_code = 'en'
@@ -226,7 +234,7 @@ export interface Received {
 }
 
 /** Shipments by Nepal date. `total` is what was spent: goods, tax that cannot be claimed back, and shipping costs. */
-export async function received(tx: Tx, period: Period) {
+export async function received(tx: Tx, period: Period, only: string | null = null) {
   const since = period === 'all' ? null : period === 'today' ? 0 : 6;
   const rows = await tx<Received[]>`
     select a.id, a.received_at, s.legal_name as supplier, a.bill_number as bill, a.tax, a.tax_claimable, a.customs, a.freight,
@@ -240,8 +248,8 @@ export async function received(tx: Tx, period: Period) {
     join product_variants v on v.id = l.variant_id join products p on p.id = v.product_id
     join product_translations t on t.product_id = p.id and t.language_code = 'en'
     left join suppliers s on s.id = a.supplier_id
-    where ${since === null} or (a.received_at at time zone 'Asia/Kathmandu')::date
-      >= (now() at time zone 'Asia/Kathmandu')::date - ${since ?? 0}::int
+    where (${only}::uuid is null or a.id = ${only}::uuid) and (${since === null} or (a.received_at at time zone 'Asia/Kathmandu')::date
+      >= (now() at time zone 'Asia/Kathmandu')::date - ${since ?? 0}::int)
     group by a.id, s.legal_name order by a.received_at desc limit 30`;
   return [...rows];
 }

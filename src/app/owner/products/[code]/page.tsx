@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Field, Message, panel, primary, secondary, type Search } from '@/components/owner';
 import { ProductFields } from '@/components/product-fields';
@@ -27,6 +28,9 @@ export default async function EditProductPage({ params, searchParams }: { params
         {hidden}
         {movesFrom(p.state as State).map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}
       </form>
+      {p.variants.some((v) => !v.active) && (
+        <Link className="link block" href={`/owner/prices?q=${p.code}`}>{tr('Set and approve a price')} →</Link>
+      )}
       <form action={setFeatured}>
         {hidden}<input type="hidden" name="featured" value={p.featured ? 'no' : 'yes'} />
         <SubmitButton className={secondary}>{p.featured ? '★' : '☆'} {tr('Featured')}</SubmitButton>

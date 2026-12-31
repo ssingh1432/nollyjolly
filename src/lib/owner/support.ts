@@ -16,7 +16,7 @@ export async function moderationQueue(tx: Tx) {
 
 /** A rejection must give a reason. A low rating is never one (D-025, Phase 5). */
 export async function decideReview(tx: Tx, actor: Actor, id: string, approve: boolean, reason: string | null) {
-  if (!approve && !reason) throw new Refused('invalid');
+  if (!approve && !reason) throw new Refused('need_reason');
   const done = await tx`update product_reviews set status = ${approve ? 'approved' : 'rejected'},
       rejection_reason = ${approve ? null : reason}, decided_by = ${actor}, decided_at = now()
     where id = ${id} and status = 'pending' returning id`;
@@ -31,13 +31,17 @@ export async function answerQuestion(tx: Tx, actor: Actor, id: string, answer: s
 }
 
 /** Open cases, nearest legal deadline first. `alert` is day 7 onwards. */
+const replyBy = (tx: Tx) => tx`to_char(case when extract(dow from (received_at at time zone 'Asia/Kathmandu') + interval '1 day') = 6
+        then (received_at at time zone 'Asia/Kathmandu') + interval '2 days'
+        else (received_at at time zone 'Asia/Kathmandu') + interval '1 day' end, 'YYYY-MM-DD') as "replyBy", first_reply_at is not null as replied`;
+
 export const openCases = async (tx: Tx) =>
-  [...(await tx`select reference, subject, category, channel, status, contact,
+  [...(await tx`select reference, subject, category, channel, status, contact, ${replyBy(tx)},
       to_char(due_at at time zone 'Asia/Kathmandu', 'YYYY-MM-DD') as due, received_at < now() - interval '7 days' as alert
     from support_cases where status not in ('resolved','closed') order by (category = 'safety') desc, due_at limit 100`)];
 
 export async function caseDetail(tx: Tx, reference: string) {
-  const [c] = await tx`select id, reference, subject, category, channel, status, contact,
+  const [c] = await tx`select id, reference, subject, category, channel, status, contact, ${replyBy(tx)},
       to_char(due_at at time zone 'Asia/Kathmandu', 'YYYY-MM-DD') as due from support_cases where reference = ${reference}`;
   if (!c) return null;
   const messages = await tx`select id, from_staff as staff, body from support_messages where case_id = ${c.id} order by created_at, id`;

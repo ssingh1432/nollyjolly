@@ -11,15 +11,16 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const [{ id }, search] = await Promise.all([params, searchParams]);
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const q = (search.q ?? '').slice(0, 80);
-  const data = await ownerRead(async (tx) => ({ order: await getOrder(tx, id), items: await priceList(tx, q) }));
+  const data = await ownerRead(async (tx) => ({ order: await getOrder(tx, id), items: await priceList(tx, q, 1, 50) }));
   if (!data.order) notFound();
-  const order = data.order as unknown as { number: string; supplier: string; status: string; lines: { id: string; sku: string; quantity: number; cost: string }[] };
+  const order = data.order as unknown as { number: string; supplier: string; status: string; country: string; lines: { id: string; sku: string; quantity: number; cost: string }[] };
   const tr = await words();
   const hidden = <input type="hidden" name="order" value={id} />;
   return (
     <>
       <Message search={search} />
       <h1 className="text-xl font-semibold">PO-{order.number} · {order.supplier} · {tr(order.status)}</h1>
+      {order.country !== 'NP' && <p className="notice-warning">{tr('import_blocked')}</p>}
       <form action={moveOrder} className="flex gap-2">
         {hidden}
         {STEPS[order.status]?.map((to) => <SubmitButton key={to} name="to" value={to} className={secondary}>→ {tr(to)}</SubmitButton>)}

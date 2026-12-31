@@ -108,7 +108,7 @@ export const listProducts = (tx: Tx, q: string, state: string, page: number) => 
 export async function getProduct(tx: Tx, code: string) {
   const [p] = await tx`select p.id, p.product_code as code, p.version, p.publication_state as state,
       p.primary_category_id as category, p.product_type as type,
-      en.name as en, ne.name as ne, hi.name as hi, en.short_description as summary,
+      en.name as en, nullif(ne.name, en.name) as ne, nullif(hi.name, en.name) as hi, en.short_description as summary,
       exists (select 1 from featured_products f where f.product_id = p.id) as featured,
       (select value_text from product_attribute_values a join product_attribute_definitions d
         on d.id = a.attribute_definition_id where a.product_id = p.id and d.attribute_key = 'colour' limit 1) as colour

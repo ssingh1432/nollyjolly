@@ -22,8 +22,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   const [w, { lang }, search, reviews] = await Promise.all([shopWords(), requestLang(), searchParams, readGuest((tx) => myReviews(tx, number))]);
   const open = o.status !== 'cancelled';
   const delivered = o.fulfilment === 'delivered';
-  const types = REQUEST_TYPES.filter((t) => t !== 'cancel' && (delivered ? t !== 'address_change'
-    : t === 'address_change' && open && ['unpacked', 'packed'].includes(o.fulfilment)));
+  const types = delivered ? REQUEST_TYPES.filter((t) => t !== 'cancel' && t !== 'address_change') : [];
+  const canMove = open && ['unpacked', 'packed'].includes(o.fulfilment);
   const hidden = <input type="hidden" name="number" value={number} />;
   return (
     <>
@@ -48,6 +48,14 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
         <form action={requestChange}>
           {hidden}<input type="hidden" name="type" value="cancel" />
           <SubmitButton className="btn-danger">{w('cancelOrder')}</SubmitButton>
+        </form>
+      )}
+      {canMove && (
+        <form action={requestChange} className="panel">
+          {hidden}<input type="hidden" name="type" value="address_change" />
+          <label className="label">{w('newAddress')}<input name="reason" required minLength={5} maxLength={200} autoComplete="street-address" className="field" /></label>
+          <p className="muted">{w('sameDistrict')}</p>
+          <SubmitButton className="btn-secondary">{w('address_change')}</SubmitButton>
         </form>
       )}
       {types.length > 0 && (

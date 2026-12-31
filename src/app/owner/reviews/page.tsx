@@ -16,10 +16,10 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
       {reviews.map((r) => (
         <form key={r.id} action={decideReview} className={panel}>
           <input type="hidden" name="id" value={r.id} />
-          <p><b>{r.name}</b> · ★ {r.rating} · decide by {r.due}</p>
+          <p><b>{r.name}</b> · ★ {r.rating} · {tr('Decide by')} {r.due}</p>
           <p>{r.body}</p>
-          {r.appeal && <p className="notice-warning">Appeal: {r.appeal}</p>}
-          <label className="label">Reason if rejecting (spam, abuse, unlawful or private; never because it is negative)<input name="reason" maxLength={300} className={field} /></label>
+          {r.appeal && <p className="notice-warning">{tr('Appeal')}: {r.appeal}</p>}
+          <label className="label">{tr('Reason if rejecting (spam, abuse, unlawful or private; never because it is negative)')}<input name="reason" maxLength={300} className={field} /></label>
           <SubmitButton name="decision" value="approve" className={primary}>{tr('Approve')}</SubmitButton>{' '}
           <SubmitButton name="decision" value="reject" className={secondary}>{tr('Reject')}</SubmitButton>
         </form>
@@ -28,7 +28,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Sear
         <form key={q.id} action={answerQuestion} className={panel}>
           <input type="hidden" name="id" value={q.id} />
           <p><b>{q.name}</b>: {q.body}</p>
-          <label className="label">Answer<input name="answer" maxLength={1000} className={field} /></label>
+          <label className="label">{tr('Answer')}<input name="answer" maxLength={1000} className={field} /></label>
           <SubmitButton name="decision" value="approve" className={primary}>{tr('Approve')}</SubmitButton>{' '}
           <SubmitButton name="decision" value="reject" className={secondary}>{tr('Reject')}</SubmitButton>
         </form>

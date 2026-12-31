@@ -27,7 +27,7 @@ export async function ownerAction(back: string, work: (tx: Tx, actor: Actor) => 
   let to = `${back}?done=1`;
   try {
     const next = await asOwner(actor, (tx) => work(tx, actor));
-    if (next) to = `${next}?done=1`;
+    if (next) to = `${next}${next.includes('?') ? '&' : '?'}done=1`;
   } catch (error) {
     if (!(error instanceof Refused)) console.error('owner action failed', back, (error as Error).message);
     to = `${back}?error=${error instanceof Refused ? error.message : 'failed'}`;

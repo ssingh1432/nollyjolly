@@ -18,7 +18,7 @@ const STYLE = {
 export default async function HomePage() {
   const data = await ownerRead(async (tx) => ({
     sales: await openOrders(tx), queue: await moderationQueue(tx), cases: await openCases(tx), prices: await pendingPrices(tx), adjustments: await pendingAdjustments(tx),
-    drafts: (await orders(tx)).filter((o) => o.status === 'draft'), low: await balances(tx, '', true, 1),
+    drafts: (await orders(tx)).filter((o) => o.status === 'draft' && o.country === 'NP'), low: await balances(tx, '', true, 1),
     today: await todayFigures(tx),
   }));
   const tr = await words();
