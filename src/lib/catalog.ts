@@ -222,3 +222,13 @@ export async function suggest(q: string, lang: Lang) {
   const { items } = await search({ q, category: null, filters: {}, sort: 'relevance', page: 1, pageSize: 6 }, lang);
   return items.map(({ handle, name }) => ({ handle, name }));
 }
+
+/** Public addresses for the sitemap: active categories and published products. */
+export async function sitemapEntries() {
+  const sql = db();
+  const [tree, rows] = await Promise.all([
+    categories('en'),
+    sql`select * from (${cards('en')} where p.publication_state = 'published') c order by c.id limit 45000`,
+  ]);
+  return { categories: tree.map((c) => c.key), products: rows.map((r) => handleFor(r.slug, r.id)) };
+}
