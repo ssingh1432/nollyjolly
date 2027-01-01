@@ -2,7 +2,8 @@ import { panel } from '@/components/owner';
 import { ownerRead } from '@/lib/owner/guard';
 import { words } from '@/lib/owner/words';
 
-const ACTIONS: Record<string, string> = { INSERT: 'Added', UPDATE: 'Changed', DELETE: 'Removed' };
+const ACTIONS: Record<string, string> = { INSERT: 'Added', UPDATE: 'Changed', DELETE: 'Removed',
+  sign_in: 'Signed in', add_contact: 'Added a contact', remove_contact: 'Removed a contact', close_account: 'Closed account' };
 const TABLES: Record<string, string> = {
   products: 'Product', product_translations: 'Product name', product_variants: 'Size / colour', product_media: 'Photo',
   variant_prices: 'Price', price_proposals: 'Price proposal', inventory_movements: 'Stock change', stock_adjustments: 'Stock request',
@@ -24,7 +25,7 @@ function changes(before: Record<string, unknown> | null, after: Record<string, u
 }
 
 export default async function HistoryPage() {
-  const rows = await ownerRead((tx) => tx`select e.id, coalesce(s.display_name, e.actor) as who, e.action, e.table_name, e.before, e.after,
+  const rows = await ownerRead((tx) => tx`select e.id, s.display_name as who, e.action, e.table_name, e.before, e.after,
     to_char(e.occurred_at at time zone 'Asia/Kathmandu', 'YYYY-MM-DD HH24:MI') as at
     from audit.events e left join staff_accounts s on s.role_key = e.actor
     where e.actor <> 'system' order by e.id desc limit 50`);
@@ -34,7 +35,7 @@ export default async function HistoryPage() {
       <h1 className="text-xl font-semibold">{tr('History')}</h1>
       {rows.map((r) => (
         <details key={r.id} className={panel}>
-          <summary>{r.at} · {r.who} · <b>{tr(ACTIONS[r.action as string] ?? r.action)}: {tr(TABLES[r.table_name as string] ?? r.table_name)}</b></summary>
+          <summary>{r.at} · {r.who ?? tr('Customer')} · <b>{tr(ACTIONS[r.action as string] ?? r.action)}: {tr(TABLES[r.table_name as string] ?? r.table_name)}</b></summary>
           <ul className="break-words text-sm">
             {changes(r.before, r.after).map(([key, from, to]) => (
               <li key={key}><span className="muted">{tr(key.replaceAll('_', ' '))}:</span> {from !== undefined && to !== undefined ? `${tr(from)} → ${tr(to)}` : tr(to ?? from!)}</li>
