@@ -11,11 +11,13 @@ export async function proposePrice(tx: Tx, actor: Actor, variant: string, price:
 }
 
 /** Either owner may approve a price, including their own (Phase 9 accepted default). */
-export async function decidePrice(tx: Tx, actor: Actor, id: string, approve: boolean) {
+export async function decidePrice(tx: Tx, actor: Actor, id: string, approve: boolean, allowLoss = false) {
   const [p] = await tx`update price_proposals set status = ${approve ? 'approved' : 'rejected'},
       decided_by = ${actor}, decided_at = now() where id = ${id} and status = 'pending' returning *`;
   if (!p) throw new Refused('changed');
   if (!approve) return;
+  const [c] = await tx`select ${latestCost(tx)} as cost from product_variants v where v.id = ${p.variant_id}`;
+  if (c?.cost != null && Number(p.new_price) < Number(c.cost) && !allowLoss) throw new Refused('below_cost');
   // The old price period closes exactly where the new one starts; history is kept.
   await tx`update variant_prices set effective_until = now() where variant_id = ${p.variant_id} and effective_until is null`;
   await tx`insert into variant_prices (variant_id, selling_price, effective_from) values (${p.variant_id}, ${p.new_price}, now())`;
@@ -33,7 +35,7 @@ export const PRICE_PAGE = 20;
 
 /** Variant list with current price and cost, for an estimated margin. Unpriced items come first. */
 export const priceList = (tx: Tx, q: string, page = 1, size = PRICE_PAGE) => tx`
-  select v.id, v.sku, t.name, vp.selling_price as price, ${latestCost(tx)} as cost, count(*) over()::int as total
+  select v.id, v.sku, t.name || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as name, vp.selling_price as price, ${latestCost(tx)} as cost, count(*) over()::int as total
   from product_variants v
   join products p on p.id = v.product_id and p.publication_state <> 'archived'
   join product_translations t on t.product_id = p.id and t.language_code = 'en'
@@ -42,7 +44,7 @@ export const priceList = (tx: Tx, q: string, page = 1, size = PRICE_PAGE) => tx`
   order by (vp.selling_price is null) desc, v.sku limit ${size} offset ${(page - 1) * size}`;
 
 export const pendingPrices = (tx: Tx) => tx`
-  select pp.id, v.sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by, ${latestCost(tx)} as "fullCost"
+  select pp.id, v.sku || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as sku, pp.old_price, pp.new_price, pp.reason, s.display_name as by, ${latestCost(tx)} as "fullCost"
   from price_proposals pp join product_variants v on v.id = pp.variant_id
   join staff_accounts s on s.role_key = pp.proposed_by
   where pp.status = 'pending' order by pp.proposed_at`;

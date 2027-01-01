@@ -4,6 +4,7 @@ import { Message, panel, type Search } from '@/components/owner';
 import { OrderCard } from '@/components/order-card';
 import { ownerRead } from '@/lib/owner/guard';
 import { orderDetail } from '@/lib/owner/orders';
+import { RequestForm } from '@/components/request-form';
 import { ReturnForm } from '@/components/return-form';
 import { words } from '@/lib/owner/words';
 
@@ -18,6 +19,9 @@ export default async function OwnerOrderPage({ params, searchParams }: { params:
       <Message search={await searchParams} />
       <Link className="link" href="/owner/orders">← {tr('Orders')}</Link>
       <OrderCard order={found.order} />
+      {found.requests.filter((r) => r.status === 'pending').map((r) => (
+        <RequestForm key={r.id} back request={r} />
+      ))}
       {found.returns.map((r) => <ReturnForm key={r.id} back={r} />)}
       {found.requests.length > 0 && (
         <section className={panel}>

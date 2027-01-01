@@ -51,7 +51,7 @@ export async function setThreshold(tx: Tx, variant: string, quantity: number) {
 
 export const balances = (tx: Tx, q: string, lowOnly: boolean, page: number) => tx`
   select *, count(*) over()::int as total from (
-    select v.id, v.sku, t.name, coalesce(b.on_hand, 0) as on_hand, coalesce(b.reserved, 0) as reserved,
+    select v.id, v.sku, t.name || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as name, coalesce(b.on_hand, 0) as on_hand, coalesce(b.reserved, 0) as reserved,
       coalesce(b.damaged, 0) as damaged, coalesce(b.on_hand - b.reserved - b.damaged, 0) as available,
       coalesce(s.low_stock_quantity, ${DEFAULT_THRESHOLD}) as threshold
     from product_variants v
@@ -64,13 +64,13 @@ export const balances = (tx: Tx, q: string, lowOnly: boolean, page: number) => t
   order by sku limit 20 offset ${(page - 1) * 20}`;
 
 export const pendingAdjustments = (tx: Tx) => tx`
-  select a.id, v.sku, a.kind, coalesce(b.on_hand, 0) as on_hand, coalesce(b.damaged, 0) as damaged, a.on_hand_delta, a.damaged_delta, a.reason, s.display_name as by
+  select a.id, v.sku || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as sku, a.kind, coalesce(b.on_hand, 0) as on_hand, coalesce(b.damaged, 0) as damaged, a.on_hand_delta, a.damaged_delta, a.reason, s.display_name as by
   from stock_adjustments a join product_variants v on v.id = a.variant_id
   join staff_accounts s on s.role_key = a.requested_by
   left join inventory_balances b on b.variant_id = a.variant_id and b.warehouse_id = a.warehouse_id
   where a.status = 'pending' order by a.requested_at`;
 
 export const movements = (tx: Tx) => tx`
-  select m.id, v.sku, m.movement_type as type, m.on_hand_delta, m.damaged_delta, m.reason, m.occurred_at
+  select m.id, v.sku || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as sku, m.movement_type as type, m.on_hand_delta, m.damaged_delta, m.reason, m.occurred_at
   from inventory_movements m join product_variants v on v.id = m.variant_id
   order by m.occurred_at desc limit 20`;
