@@ -1581,3 +1581,7 @@ No legal gate is closed by this entry.
 ## D-053: Installable web app (1 January 2027)
 
 The owner said to start it (D-016). The shop can be added to a phone or computer. Offline, only a "you are offline" notice is shown; no shop, account or owner page is stored on the device. The "NJ" icons are temporary until there is a logo. Not tested on a physical phone.
+
+## D-054: Sitemap (1 January 2027)
+
+The owner said to go on to the next item. `/sitemap.xml` lists the home and help pages, active categories and published products. Search engines remain blocked; switching indexing on needs launch approval.

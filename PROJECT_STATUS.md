@@ -22,7 +22,7 @@ Added since step 6 (see D-045 to D-052): security and spam fixes, product photos
 
 ## Not built
 
-Offers; review photos; profit margin in reports; Nepali months; accountant file; visitor totals; safety and low-stock alerts by email or app; a second delivery or extra quantity on one purchase order; supplier payments; attributes and size charts editing; access screen; asking for the authenticator code again; lost-authenticator recovery; Google, Apple and Huawei sign-in; SMS and email sending; sitemap. The installable web app is added (D-053) with temporary icons. The rest of the dashboard brief named in D-051 is not approved for building. Nepali owner wording needs review.
+Offers; review photos; profit margin in reports; Nepali months; accountant file; visitor totals; safety and low-stock alerts by email or app; a second delivery or extra quantity on one purchase order; supplier payments; attributes and size charts editing; access screen; asking for the authenticator code again; lost-authenticator recovery; Google, Apple and Huawei sign-in; SMS and email sending. The installable web app is added (D-053) with temporary icons, and the sitemap (D-054). The rest of the dashboard brief named in D-051 is not approved for building. Nepali owner wording needs review.
 
 ## Waiting outside code
 
