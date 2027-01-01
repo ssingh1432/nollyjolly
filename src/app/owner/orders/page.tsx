@@ -1,11 +1,11 @@
 import Link from 'next/link';
-import { Field, Message, panel, primary, secondary, type Search } from '@/components/owner';
+import { Field, Message, primary, secondary, type Search } from '@/components/owner';
 import { OrderCard } from '@/components/order-card';
 import { ownerRead } from '@/lib/owner/guard';
 import { findOrders, openOrders, PAGE } from '@/lib/owner/orders';
+import { RequestForm } from '@/components/request-form';
 import { ReturnForm } from '@/components/return-form';
 import { words } from '@/lib/owner/words';
-import { decideRequest } from '../actions';
 
 export default async function OwnerOrdersPage({ searchParams }: { searchParams: Search }) {
   const search = await searchParams;
@@ -43,21 +43,7 @@ export default async function OwnerOrdersPage({ searchParams }: { searchParams: 
           {data.open.returns.map((r) => <ReturnForm key={r.id} back={r} />)}
           <h2 className="font-semibold">{tr('Customer requests')}</h2>
           {data.open.requests.length === 0 && <p>{tr('Nothing waiting')}</p>}
-          {data.open.requests.map((r) => (
-            <form key={r.id} action={decideRequest} className={panel}>
-              <input type="hidden" name="id" value={r.id} />
-              <p><Link className="link font-bold" href={`/owner/orders/${r.number}`}>#{r.number}</Link> · {tr(r.type)}</p>
-              {r.type === 'address_change' ? (
-                <>
-                  <p className="muted">{tr('Address now')}: {r.oldAddress}, {r.district}</p>
-                  <p>{tr('New address asked')}: <b>{r.reason}</b></p>
-                  <p className="notice-warning">{tr('Approve only if this is a real address. The area stays the same.')}</p>
-                </>
-              ) : <p>{r.reason}</p>}
-              <button name="decision" value="approve" className={primary}>{tr('Approve')}</button>{' '}
-              <button name="decision" value="reject" className={secondary}>{tr('Reject')}</button>
-            </form>
-          ))}
+          {data.open.requests.map((r) => <RequestForm key={r.id} request={r} />)}
         </>
       )}
     </>

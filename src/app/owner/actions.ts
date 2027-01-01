@@ -113,7 +113,7 @@ export async function proposePrice(f: FormData) {
   });
 }
 export async function decidePrice(f: FormData) {
-  await ownerAction('/owner/prices', (tx, actor) => prices.decidePrice(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve'));
+  await ownerAction('/owner/prices', (tx, actor) => prices.decidePrice(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve', f.get('allowLoss') === 'yes'));
 }
 
 export async function requestAdjustment(f: FormData) {
@@ -178,7 +178,12 @@ export async function refundOrder(f: FormData) {
 }
 
 export async function decideRequest(f: FormData) {
-  await ownerAction('/owner/orders', (tx) => ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve'));
+  const number = String(f.get('order') ?? '').replace(/\D/g, '').slice(0, 12);
+  const back = number ? `/owner/orders/${number}` : '/owner/orders';
+  await ownerAction(back, async (tx) => {
+    await ownerOrders.decide(tx, uuid(f, 'id'), f.get('decision') === 'approve');
+    return back;
+  });
 }
 
 export async function receiveReturn(f: FormData) {

@@ -26,6 +26,11 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
             <span className="w-full">{p.sku}: {npr(p.old_price)} → <b>{npr(p.new_price)}</b> · {p.reason} · {p.by}
               {p.fullCost && <span className="muted block">{tr('With extras')} रु {Number(p.fullCost).toFixed(2)} · {tr('Estimated margin')} {estimatedMargin(p.new_price, p.fullCost)}%</span>}
               {below(p.new_price, p.fullCost) && <span className="notice-error block">{tr('Below cost: you lose money on every sale.')}</span>}</span>
+            {below(p.new_price, p.fullCost) && (
+              <label className="flex min-h-11 w-full items-center gap-2 text-sm">
+                <input type="checkbox" name="allowLoss" value="yes" className="size-5" />{tr('I know this sells at a loss')}
+              </label>
+            )}
             <button name="decision" value="approve" className={primary}>{tr('Approve')}</button>
             <button name="decision" value="reject" className={secondary}>{tr('Reject')}</button>
           </form>

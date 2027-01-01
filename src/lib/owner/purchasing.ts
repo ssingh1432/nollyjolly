@@ -99,7 +99,7 @@ export async function getOrder(tx: Tx, id: string) {
   const [order] = await tx`select o.id, o.po_number as number, o.status, s.legal_name as supplier, s.country_code as country
     from purchase_orders o join suppliers s on s.id = o.supplier_id where o.id = ${id}`;
   if (!order) return null;
-  const lines = await tx`select i.id, v.sku, i.quantity_ordered as quantity, i.unit_cost as cost
+  const lines = await tx`select i.id, v.sku || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as sku, i.quantity_ordered as quantity, i.unit_cost as cost
     from purchase_order_items i join product_variants v on v.id = i.variant_id
     where i.purchase_order_id = ${id} order by v.sku`;
   return { ...order, lines: [...lines] };

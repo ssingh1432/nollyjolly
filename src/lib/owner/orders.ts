@@ -8,6 +8,7 @@ export interface OwnerOrder {
   attempts: number; refund: string | null; owed: string;
 }
 export const PAGE = 20;
+export interface OpenRequest { id: string; number: string; type: string; reason: string; oldAddress: string; district: string }
 
 /** One query for every screen that shows an order, so what was bought is never left out. */
 const select = (tx: Tx) => tx`
@@ -22,7 +23,7 @@ const select = (tx: Tx) => tx`
 export async function openOrders(tx: Tx) {
   await tx`select release_expired_holds()`;
   const orders = await tx<OwnerOrder[]>`${select(tx)} where o.order_status in ('confirmed','processing') order by o.placed_at limit 100`;
-  const requests = await tx`select r.id, r.request_type as type, r.reason, o.order_number as number,
+  const requests = await tx<OpenRequest[]>`select r.id, r.request_type as type, r.reason, o.order_number as number,
       o.address_line as "oldAddress", o.district
     from order_change_requests r join orders o on o.id = r.order_id where r.status = 'pending' order by r.created_at`;
   return { orders: [...orders], requests: [...requests], returns: await openReturns(tx) };
@@ -67,8 +68,9 @@ export async function findOrders(tx: Tx, q: string, page: number) {
 export async function orderDetail(tx: Tx, number: string) {
   const [order] = await tx<OwnerOrder[]>`${select(tx)} where o.order_number = ${number}`;
   if (!order) return null;
-  const requests = await tx`select id, request_type as type, reason, status from order_change_requests
-    where order_id = ${order.id} order by created_at`;
+  const requests = await tx<(OpenRequest & { status: string })[]>`select r.id, r.request_type as type, r.reason, r.status,
+      o.order_number as number, o.address_line as "oldAddress", o.district
+    from order_change_requests r join orders o on o.id = r.order_id where r.order_id = ${order.id} order by r.created_at`;
   return { order, requests: [...requests], returns: await openReturns(tx, order.id) };
 }
 
