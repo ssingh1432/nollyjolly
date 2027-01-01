@@ -1,4 +1,5 @@
-import { panel } from '@/components/owner';
+import { panel, primary } from '@/components/owner';
+import { months } from '@/lib/owner/accountant';
 import { ownerRead } from '@/lib/owner/guard';
 import { MONTHLY_TARGET, report } from '@/lib/owner/reports';
 import { words } from '@/lib/owner/words';
@@ -22,6 +23,14 @@ export default async function ReportsPage() {
     <>
       <h1 className="title">{tr('Reports')}</h1>
       <p className="muted">{tr('Calendar month, Nepal time. Profit margin is not shown: fees and delivery costs are not recorded yet.')}</p>
+      <form action="/owner/reports/accountant" method="get" className={panel}>
+        <h2 className="font-semibold">{tr('Accountant file')}</h2>
+        <p className="muted">{tr('Payments, refunds and purchases for one month. No customer names or phone numbers.')}</p>
+        <label className="block">{tr('Month')}
+          <select name="month" className="block min-h-11 w-full">{months().map((m) => <option key={m}>{m}</option>)}</select>
+        </label>
+        <button className={primary}>{tr('Download')}</button>
+      </form>
       {cards.map(([name, lines]) => (
         <section key={name} className={panel}>
           <h2 className="font-semibold">{tr(name)}</h2>
