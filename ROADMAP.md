@@ -4,8 +4,12 @@
 
 ## 1. Where we are
 
+Updated 1 January 2027.
+
 - Documentation is closed (D-038).
-- **Build steps 1 to 4 are merged (step 4 as a local test version, D-043). Step 6 without offers is authorised (D-044)** and in review. Step 5 and real sign-in wait for advice and providers. Each later step needs the owner's written yes.
+- **Build steps 1 to 3 are merged. Step 4 is merged as a local test version (D-043). Step 6 is merged without offers (D-044).**
+- Step 5, real sign-in, offers and step 7 are waiting (see section 4). Each later step needs the owner's written yes.
+- Nothing is deployed.
 - Current status: [PROJECT_STATUS.md](PROJECT_STATUS.md), top section only.
 
 ## 2. Words that mean different things
