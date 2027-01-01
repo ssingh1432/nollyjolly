@@ -1568,3 +1568,12 @@ The owner asked for three visitor-selectable themes (Warm as default, Premium, B
 ## D-051: Easier owner screens (29 December 2026)
 
 First part of the owner's dashboard brief: a five-button bottom bar, a home screen listing only what needs action by priority, larger lists, and navy, gold and smoke-white colours for owner screens. Secondary grey is darkened for readability. No new data, roles or permissions. The rest of the brief (business numbers, admin dashboard and staff permissions, money control, marketing, AI employees, integrations, marketplace switch) is not yet approved for building.
+
+## D-052: Work merged from 30 December 2026 to 1 January 2027 (recorded 1 January 2027)
+
+A record of pull requests #213 to #223, which had no entry here.
+
+- Owner said yes to: the New shipment screen with a required margin per item (#213), sizes and photos (#214), supplier and bill number (#215), restocking all sizes together (#216), simpler owner screens with one-owner approval kept (#217), category management (#218), owner-screen fixes with the block on India and China shipments kept (#219), and the dashboard fault fixes (#222, #223).
+- Also merged: failed delivery, refund and below-cost publishing fixes (#220), and returned goods, refunds and replacements (#221).
+
+No legal gate is closed by this entry.

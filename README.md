@@ -2,7 +2,7 @@
 
 Custom-built, Nepal-focused, single-vendor e-commerce platform.
 
-**Start here:** [ROADMAP.md](ROADMAP.md) (what to build and in what order) and the top section of [PROJECT_STATUS.md](PROJECT_STATUS.md). Documentation is closed (D-038); coding is not yet authorised.
+**Start here:** [ROADMAP.md](ROADMAP.md) (what to build and in what order) and the top section of [PROJECT_STATUS.md](PROJECT_STATUS.md). Documentation is closed (D-038). Building is under way, step by step with the owner's approval; nothing is deployed.
 
 ## Business baseline
 

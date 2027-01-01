@@ -1,6 +1,36 @@
-# Current status — 26 December 2026
+# Current status — 1 January 2027
 
-This summary is the current position. Everything below it is historical record.
+This section is the current position. Everything below it is historical record.
+
+## Build
+
+| Step | What | State |
+|---|---|---|
+| 1 | Catalogue, search, product pages, sample data | Merged |
+| 2 | Owner screens: products, prices, stock, purchasing | Merged |
+| 3 | Cart, checkout, orders, wishlist, comparison | Merged, test payments only |
+| 4 | Sign-in and accounts | Local test version merged. Real sign-in waits for LTI-002 legal advice and SMS/email providers |
+| 5 | Payments, then cash on delivery | Not started. Waits for legal and accounting advice, provider approval and invoice format |
+| 6 | Reviews, questions, support, queued messages, reports | Merged without offers. Offers wait for margin floors (D-032) |
+| 7 | Security test, restore drill, pilot, launch | Not started |
+
+Added since step 6 (see D-045 to D-052): security and spam fixes, product photos, Codespaces test store, colour themes, compact phone layout, New shipment screen, category management, owner screen redesign, failed delivery, refunds, returns and exchanges.
+
+**Checks on 1 January 2027:** 74 automated tests pass and the production build succeeds. The owner screens were walked through at phone screen size on a local copy; the five faults found were fixed (PRs #222, #223). These checks do not close the planned test cases in the Phase 16 plan.
+
+**Nothing is deployed.** No real payment, message sending or customer data exists.
+
+## Not built
+
+Offers; review photos; profit margin in reports; Nepali months; accountant file; visitor totals; safety and low-stock alerts by email or app; a second delivery or extra quantity on one purchase order; supplier payments; attributes and size charts editing; access screen; asking for the authenticator code again; lost-authenticator recovery; Google, Apple and Huawei sign-in; SMS and email sending; installable app; sitemap. The rest of the dashboard brief named in D-051 is not approved for building. Nepali owner wording needs review.
+
+## Waiting outside code
+
+Nepal lawyer and accountant; SMS, email, payment and courier providers; business registration; margin floors. F-12, F-20 and LTI-001 to LTI-007 stay open or conditional.
+
+---
+
+# Earlier status — 26 December 2026 (historical)
 
 - **Phases 1–2:** completed and approved.
 - **Phase 3:** logical design approved; follow-ups open.
