@@ -1585,3 +1585,7 @@ The owner said to start it (D-016). The shop can be added to a phone or computer
 ## D-054: Sitemap (1 January 2027)
 
 The owner said to go on to the next item. `/sitemap.xml` lists the home and help pages, active categories and published products. Search engines remain blocked; switching indexing on needs launch approval.
+
+## D-055: Accountant file, first version (1 January 2027)
+
+The owner said yes. The reports screen downloads a CSV for one calendar month: payments received, refunds paid and purchases, with stock value and refunds owed as of the download. No customer names, contacts or addresses. Each download is recorded in History. Nepali months, discounts, fees, courier cash and payment methods are not in it yet. The accountant has not confirmed the columns or tax treatment.

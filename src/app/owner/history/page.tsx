@@ -3,7 +3,7 @@ import { ownerRead } from '@/lib/owner/guard';
 import { words } from '@/lib/owner/words';
 
 const ACTIONS: Record<string, string> = { INSERT: 'Added', UPDATE: 'Changed', DELETE: 'Removed',
-  sign_in: 'Signed in', add_contact: 'Added a contact', remove_contact: 'Removed a contact', close_account: 'Closed account' };
+  sign_in: 'Signed in', add_contact: 'Added a contact', remove_contact: 'Removed a contact', close_account: 'Closed account', download: 'Downloaded' };
 const TABLES: Record<string, string> = {
   products: 'Product', product_translations: 'Product name', product_variants: 'Size / colour', product_media: 'Photo',
   variant_prices: 'Price', price_proposals: 'Price proposal', inventory_movements: 'Stock change', stock_adjustments: 'Stock request',
@@ -12,7 +12,7 @@ const TABLES: Record<string, string> = {
   product_reviews: 'Review', product_questions: 'Question', support_cases: 'Support case', support_messages: 'Support message',
   outbox: 'Customer message', arrivals: 'Shipment', arrival_lines: 'Shipment item', categories: 'Category',
   category_translations: 'Category name', accounts: 'Account', account_contacts: 'Contact', customer_sessions: 'Customer sign-in',
-  staff_sessions: 'Owner sign-in', featured_products: 'Featured product',
+  staff_sessions: 'Owner sign-in', featured_products: 'Featured product', accountant_file: 'Accountant file',
 };
 // Internal identifiers and hashes mean nothing to an owner.
 const HIDDEN = /(^id$|_id$|_hash$|_key$|version$|_at$|_by$|^actor$)/;
