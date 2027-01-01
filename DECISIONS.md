@@ -1577,3 +1577,7 @@ A record of pull requests #213 to #223, which had no entry here.
 - Also merged: failed delivery, refund and below-cost publishing fixes (#220), and returned goods, refunds and replacements (#221).
 
 No legal gate is closed by this entry.
+
+## D-053: Installable web app (1 January 2027)
+
+The owner said to start it (D-016). The shop can be added to a phone or computer. Offline, only a "you are offline" notice is shown; no shop, account or owner page is stored on the device. The "NJ" icons are temporary until there is a logo. Not tested on a physical phone.
