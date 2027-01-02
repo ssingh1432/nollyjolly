@@ -15,7 +15,7 @@ const photos = (tx: Tx, ref: unknown) => tx`(select coalesce(json_agg(f.id order
   from book_files f where f.ref = ${ref as never} and f.removed_at is null)`;
 
 export interface Row {
-  id: string; title: string; detail: string; date: string; amount: number | null; files: string[]; found: number;
+  id: string; label: string; title: string; detail: string; date: string; amount: number | null; files: string[]; found: number;
   /** Sales only. */
   order: string | null; bill: number | null; received: string | null;
 }
@@ -24,29 +24,28 @@ export interface Row {
 export async function bookRows(tx: Tx, tab: Tab, page: number) {
   const day = (v: unknown) => tx`to_char(${v as never} at time zone 'Asia/Kathmandu', 'YYYY-MM-DD')`;
   const source = {
-    sales: tx`select b.id, case b.kind when 'bill' then 'Bill S-' else 'Credit note C-' end || b.number as title,
-        'Order ' || o.order_number || ' · ' || b.buyer as detail, ${day(tx`b.issued_at`)} as date,
+    sales: tx`select b.id, case b.kind when 'bill' then 'Bill' else 'Credit note' end as label,
+        case b.kind when 'bill' then 'S-' else 'C-' end || b.number as title, '#' || o.order_number || ' · ' || b.buyer as detail, ${day(tx`b.issued_at`)} as date,
         (case b.kind when 'bill' then b.total else -b.total end)::float8 as amount, b.issued_at as at,
         case when b.kind = 'bill' then b.order_id end as "order", case when b.kind = 'bill' then b.number end as bill,
         (select p.received_into || ' · ' || p.reference || ' · ' || p.received_on from book_payments p
           where p.order_id = b.order_id and b.kind = 'bill') as received
       from sales_bills b join orders o on o.id = b.order_id`,
-    purchases: tx`select a.id, coalesce(s.legal_name, 'Supplier not recorded') as title,
-        'Shipment · bill ' || coalesce(nullif(a.bill_number, ''), 'number not recorded') as detail, ${day(tx`a.received_at`)} as date,
+    purchases: tx`select a.id, 'Shipment' as label, coalesce(s.legal_name, '—') as title, coalesce(a.bill_number, '') as detail, ${day(tx`a.received_at`)} as date,
         (select sum(l.goods_cost) from arrival_lines l where l.arrival_id = a.id)::float8
           + (a.tax + a.customs + a.freight + a.insurance + a.handling + a.other_cost)::float8 as amount, a.received_at as at,
         null::uuid as "order", null::int as bill, null::text as received
       from arrivals a left join suppliers s on s.id = a.supplier_id
       union all
-      select g.id, s.legal_name, 'Purchase order PO-' || o.po_number, ${day(tx`g.received_at`)},
+      select g.id, 'Purchase order', s.legal_name, 'PO-' || o.po_number, ${day(tx`g.received_at`)},
         (select sum(r.quantity_accepted * i.unit_cost) from goods_receipt_items r
           join purchase_order_items i on i.id = r.purchase_order_item_id where r.goods_receipt_id = g.id)::float8,
         g.received_at, null, null, null
       from goods_receipts g join purchase_orders o on o.id = g.purchase_order_id join suppliers s on s.id = o.supplier_id`,
-    costs: tx`select id, party as title, kind || coalesce(' · ' || nullif(reference, ''), '') as detail, entry_date::text as date,
+    costs: tx`select id, kind as label, party as title, reference as detail, entry_date::text as date,
         amount::float8 as amount, created_at as at, null::uuid as "order", null::int as bill, null::text as received
       from book_entries where removed_at is null and kind <> 'statement'`,
-    bank: tx`select id, party as title, kind || coalesce(' · ' || nullif(reference, ''), '') as detail, entry_date::text as date,
+    bank: tx`select id, kind as label, party as title, reference as detail, entry_date::text as date,
         amount::float8 as amount, created_at as at, null::uuid as "order", null::int as bill, null::text as received
       from book_entries where removed_at is null and kind = 'statement'`,
   }[tab];

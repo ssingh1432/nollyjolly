@@ -53,14 +53,15 @@ export const balances = (tx: Tx, q: string, lowOnly: boolean, page: number) => t
   select *, count(*) over()::int as total from (
     select v.id, v.sku, t.name || coalesce(' · ' || nullif(v.variant_label, 'Standard'), '') as name, coalesce(b.on_hand, 0) as on_hand, coalesce(b.reserved, 0) as reserved,
       coalesce(b.damaged, 0) as damaged, coalesce(b.on_hand - b.reserved - b.damaged, 0) as available,
-      coalesce(s.low_stock_quantity, ${DEFAULT_THRESHOLD}) as threshold
+      coalesce(s.low_stock_quantity, ${DEFAULT_THRESHOLD}) as threshold,
+      p.publication_state = 'published' and v.is_active as sells
     from product_variants v
     join products p on p.id = v.product_id and p.publication_state <> 'archived'
     join product_translations t on t.product_id = p.id and t.language_code = 'en'
     left join inventory_balances b on b.variant_id = v.id
     left join stock_thresholds s on s.variant_id = v.id
     where ${q} = '' or strpos(lower(t.name || ' ' || v.sku), lower(${q})) > 0) x
-  where not ${lowOnly} or available <= threshold
+  where not ${lowOnly} or (sells and available <= threshold)
   order by sku limit 20 offset ${(page - 1) * 20}`;
 
 export const pendingAdjustments = (tx: Tx) => tx`

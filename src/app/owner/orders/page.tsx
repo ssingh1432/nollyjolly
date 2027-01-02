@@ -29,8 +29,14 @@ export default async function OwnerOrdersPage({ searchParams }: { searchParams: 
         <Field label={tr('Order number, name or contact')} name="q" defaultValue={q} />
         <button className={secondary}>{tr('Search')}</button>
       </form>
+      {data.open && data.open.refunds.length > 0 && (
+        <>
+          <h2 className="font-semibold">{tr('Refunds to send')}</h2>
+          {data.open.refunds.map((o) => <OrderCard key={o.id} order={o} />)}
+        </>
+      )}
       {(data.open?.orders ?? data.found!.orders).map((o) => <OrderCard key={o.id} order={o} />)}
-      {(data.open?.orders ?? data.found!.orders).length === 0 && <p>{tr(q ? 'Nothing found' : 'Nothing waiting')}</p>}
+      {(data.open?.orders ?? data.found!.orders).length === 0 && !data.open?.refunds.length && <p>{tr(q ? 'Nothing found' : 'Nothing waiting')}</p>}
       {data.found && (
         <nav className="flex justify-between">
           {n > 1 ? <Link href={link(n - 1)}>← {tr('Previous')}</Link> : <span />}

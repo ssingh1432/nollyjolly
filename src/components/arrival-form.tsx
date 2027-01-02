@@ -123,7 +123,7 @@ export function ArrivalForm({ id, action, saved, categories, products, suppliers
           </label>
           <label className="block text-sm font-medium">{t('Country')}
             <select className="field" value={s.supplierCountry} onChange={(e) => set({ supplierCountry: e.target.value })}>
-              <option value="NP">Nepal</option><option value="IN">India</option><option value="CN">China</option>
+              <option value="NP">{t('Nepal')}</option><option value="IN">{t('India')}</option><option value="CN">{t('China')}</option>
             </select>
           </label>
         </>}

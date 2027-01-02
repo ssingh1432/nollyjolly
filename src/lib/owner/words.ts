@@ -3,6 +3,11 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  'Refunds to send': 'पठाउनुपर्ने रकम फिर्ता', 'Full cost per piece (Rs)': 'प्रति गोटा जम्मा लागत (रु)',
+  'Price (Rs). Empty = from cost and margin': 'मूल्य (रु)। खाली = लागत र नाफाबाट', need_cost: 'प्रति गोटा लागत भर्नुहोस्।',
+  need_margin: '० देखि ९९.९९ सम्मको नाफा भर्नुहोस्।', Nepal: 'नेपाल', India: 'भारत', China: 'चीन', NP: 'नेपाल', IN: 'भारत', CN: 'चीन',
+  'Credit note': 'क्रेडिट नोट',
+  'Payments, refunds, purchases and other costs for one month. No customer names or phone numbers.': 'एक महिनाको भुक्तानी, रकम फिर्ता, खरिद र अन्य खर्च। ग्राहकको नाम वा फोन नम्बर छैन।',
   'Remove photo': 'फोटो हटाउनुहोस्', 'Delete this entry': 'यो विवरण मेटाउनुहोस्',
   Books: 'हिसाब किताब', 'Bills, receipts, photos and payments': 'बिल, रसिद, फोटो र भुक्तानी',
   Sales: 'बिक्री', Purchases: 'खरिद', Costs: 'खर्च', Bank: 'बैंक', 'No photo': 'फोटो छैन', 'Add photo': 'फोटो थप्नुहोस्',
@@ -220,7 +225,7 @@ const NE: Record<string, string> = {
   'need_answer': 'स्वीकृत गर्न पहिले जवाफ लेख्नुहोस्।',
 };
 const EN: Record<string, string> = {
-  statement: 'bank statement', ads: 'advertising', other: 'other cost', bank: 'Business bank account', esewa: 'Business eSewa', khalti: 'Business Khalti',
+  statement: 'Bank statement', ads: 'Advertising', other: 'Other cost', courier: 'Courier', packaging: 'Packaging', rent: 'Rent', NP: 'Nepal', IN: 'India', CN: 'China', need_cost: 'Enter the cost per piece.', need_margin: 'Enter a margin from 0 to 99.99.', bank: 'Business bank account', esewa: 'Business eSewa', khalti: 'Business Khalti',
   too_many: 'You cannot take back more than was bought, and an item can be exchanged only once.',
   return_accepted: 'waiting for item', return_received: 'item received',
   below_cost: 'A price is below cost. Tick the box if you mean to sell at a loss.',

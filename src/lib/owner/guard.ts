@@ -24,13 +24,14 @@ export async function ownerRead<T>(work: (tx: Tx) => Promise<T>) {
 /** Runs one change, then returns to the page with a result message. */
 export async function ownerAction(back: string, work: (tx: Tx, actor: Actor) => Promise<string | void>) {
   const actor = await requireOwner();
-  let to = `${back}?done=1`;
+  const join = back.includes('?') ? '&' : '?';
+  let to = `${back}${join}done=1`;
   try {
     const next = await asOwner(actor, (tx) => work(tx, actor));
     if (next) to = `${next}${next.includes('?') ? '&' : '?'}done=1`;
   } catch (error) {
     if (!(error instanceof Refused)) console.error('owner action failed', back, (error as Error).message);
-    to = `${back}?error=${error instanceof Refused ? error.message : 'failed'}`;
+    to = `${back}${join}error=${error instanceof Refused ? error.message : 'failed'}`;
   }
   redirect(to);
 }

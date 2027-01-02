@@ -1599,3 +1599,9 @@ Payments are still test payments, and bills say they are not tax invoices. The i
 Margin: every item must be given a margin when priced. There is no fixed or minimum percentage; the owner sets it by demand and supply. This replaces the 40% minimum mentioned on 1 January.
 
 Business, PAN, VAT, e-commerce listing and ward registrations are under process (owner's statement). The owner will provide the documents for the website.
+
+## D-057: Owner walkthrough fixes (2 January 2027)
+
+The owner said to go ahead with all six faults found. Refunds owed now show on Home and in Orders. The Prices screen requires a margin, and asks for the full cost per piece when no purchase has given one; an empty price is worked out from both. A typed cost is an estimate: it is used for the margin only, not in the accountant file or stock value. Low stock counts only items on sale. Stock and Prices keep the search after saving. Missing Nepali words and book labels are added.
+
+Margin is a share of the selling price, so it stays below 100%. Doubling the cost is a 50% margin.

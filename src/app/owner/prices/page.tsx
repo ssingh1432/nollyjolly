@@ -14,6 +14,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
   const tr = await words();
   const below = (price: string | null, cost: string | null) => price !== null && cost !== null && Number(price) < Number(cost);
   const npr = (v: string | null) => (v === null ? '—' : Number(v).toLocaleString('en-IN'));
+  const back = <><input type="hidden" name="back_q" value={q} /><input type="hidden" name="back_page" value={n} /></>;
   return (
     <>
       <Message search={search} />
@@ -22,7 +23,7 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
         {pending.length === 0 && <p>{tr('Nothing waiting')}</p>}
         {pending.map((p) => (
           <form key={p.id} action={decidePrice} className="flex flex-wrap items-center gap-2 border-t pt-2">
-            <input type="hidden" name="id" value={p.id} />
+            <input type="hidden" name="id" value={p.id} />{back}
             <span className="w-full">{p.sku}: {npr(p.old_price)} → <b>{npr(p.new_price)}</b> · {p.reason} · {p.by}
               {p.fullCost && <span className="muted block">{tr('With extras')} रु {Number(p.fullCost).toFixed(2)} · {tr('Estimated margin')} {estimatedMargin(p.new_price, p.fullCost)}%</span>}
               {below(p.new_price, p.fullCost) && <span className="notice-error block">{tr('Below cost: you lose money on every sale.')}</span>}</span>
@@ -44,8 +45,12 @@ export default async function PricesPage({ searchParams }: { searchParams: Searc
             <summary>{v.sku} · {v.name} · रु {npr(v.price)}{margin !== null && ` · ${tr('Estimated margin')} ${margin}%`}
               {below(v.price, v.cost) && <b className="text-error"> · {tr('Below cost')}</b>}</summary>
             <form action={proposePrice} className="space-y-2">
-              <input type="hidden" name="variant" value={v.id} />
-              <Field label={tr('New price (NPR)')} name="price" inputMode="decimal" required pattern="\d{1,9}(\.\d{1,2})?" />
+              <input type="hidden" name="variant" value={v.id} />{back}
+              {v.cost == null
+                ? <Field label={tr('Full cost per piece (Rs)')} name="cost" inputMode="decimal" required pattern="\d{1,9}(\.\d{1,2})?" />
+                : <p className="muted">{tr('Cost per piece')} रु {Number(v.cost).toFixed(2)}</p>}
+              <Field label={tr('Margin % of selling price')} name="margin" inputMode="decimal" required pattern="\d{1,2}(\.\d{1,2})?" />
+              <Field label={tr('Price (Rs). Empty = from cost and margin')} name="price" inputMode="decimal" pattern="\d{1,9}(\.\d{1,2})?" />
               <Field label={tr('Reason')} name="reason" required minLength={3} maxLength={500} />
               <SubmitButton className={primary}>{tr('Propose price')}</SubmitButton>
             </form>
