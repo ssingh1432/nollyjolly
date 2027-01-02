@@ -25,7 +25,7 @@ export default async function ReportsPage() {
       <p className="muted">{tr('Calendar month, Nepal time. Profit margin is not shown: fees and delivery costs are not recorded yet.')}</p>
       <form action="/owner/reports/accountant" method="get" className={panel}>
         <h2 className="font-semibold">{tr('Accountant file')}</h2>
-        <p className="muted">{tr('Payments, refunds and purchases for one month. No customer names or phone numbers.')}</p>
+        <p className="muted">{tr('Payments, refunds, purchases and other costs for one month. No customer names or phone numbers.')}</p>
         <label className="block">{tr('Month')}
           <select name="month" className="block min-h-11 w-full">{months().map((m) => <option key={m}>{m}</option>)}</select>
         </label>

@@ -5,6 +5,7 @@ import * as categories from '@/lib/owner/categories';
 import { COOKIE, ownerAction, PENDING } from '@/lib/owner/guard';
 import { secureCookies } from '@/lib/cookie-security';
 import { Refused } from '@/lib/owner/db';
+import * as books from '@/lib/owner/books';
 import * as arrivals from '@/lib/owner/arrivals';
 import { MAX_PHOTOS } from '@/lib/photo-limits';
 import * as photos from '@/lib/owner/photos';
@@ -237,4 +238,34 @@ export async function makeFirstPhoto(f: FormData) {
 export async function removePhoto(f: FormData) {
   const code = productCode(f);
   await ownerAction(`/owner/products/${code}`, (tx) => photos.removePhoto(tx, code, uuid(f, 'photoId')));
+}
+
+const booksBack = (f: FormData) => `/owner/books/${oneOf(f, 'tab', books.TABS)}`;
+const day = (f: FormData) => {
+  const d = text(f, 'date', { max: 10 });
+  if (!books.validDay(d)) throw new Refused('invalid');
+  return d;
+};
+export async function addBookEntry(f: FormData) {
+  await ownerAction(booksBack(f), (tx, actor) => books.addEntry(tx, actor, {
+    kind: oneOf(f, 'kind', books.KINDS), date: day(f), party: text(f, 'party', { min: 2, max: 120 }),
+    reference: optional(f, 'reference', 60) ?? '', amount: f.get('amount') ? money(f, 'amount') : null,
+  }));
+}
+export async function removeBookEntry(f: FormData) {
+  await ownerAction(booksBack(f), (tx) => books.removeEntry(tx, uuid(f, 'id')));
+}
+export async function addBookPhoto(f: FormData) {
+  await ownerAction(booksBack(f), async (tx, actor) => {
+    const file = f.get('photo');
+    if (!(file instanceof File)) throw new Refused('bad_photo');
+    await books.addFile(tx, actor, uuid(f, 'ref'), Buffer.from(await file.arrayBuffer()));
+  });
+}
+export async function removeBookPhoto(f: FormData) {
+  await ownerAction(booksBack(f), (tx) => books.removeFile(tx, uuid(f, 'id')));
+}
+export async function recordReceived(f: FormData) {
+  await ownerAction('/owner/books/sales', (tx, actor) => books.recordReceived(tx, actor, uuid(f, 'order'),
+    oneOf(f, 'into', books.ACCOUNTS), text(f, 'reference', { min: 3, max: 60 }), day(f)));
 }

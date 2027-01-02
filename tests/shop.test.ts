@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { asOwner } from '@/lib/owner/db';
 import { advance, decide, receiveBack, refunded } from '@/lib/owner/orders';
 import { asGuest, sha } from '@/lib/shop/db';
+import * as books from '@/lib/owner/books';
 import * as shop from '@/lib/shop/orders';
 
 process.env.DATABASE_URL ??= 'postgres://postgres:postgres@127.0.0.1:5432/nollyjolly';
@@ -213,5 +214,20 @@ describe('unpaid orders', () => {
     const delivery = { contact: a.contact, name: 'Test Buyer', district: 'Kathmandu', address: 'Test Marg 1' };
     await expect(asGuest(a.g, async (tx) => shop.placeOrder(tx, randomUUID(), delivery, (await shop.cart(tx)).total)))
       .rejects.toThrow('unpaid_order');
+  });
+});
+
+describe('sales bills', () => {
+  it('writes one numbered bill when an order is paid, then records the money', async () => {
+    const o = await order('NJ1001-STD');
+    const n = await o.place();
+    await asGuest(o.g, (tx) => shop.payTest(tx, String(n), true));
+    const [b] = await owner((tx) => tx`select b.number, b.total, b.order_id, jsonb_array_length(b.lines) as lines
+      from sales_bills b join orders x on x.id = b.order_id where x.order_number = ${n}`);
+    expect(b!.lines).toBe(1);
+    await owner((tx) => books.recordReceived(tx, 'developer', b!.order_id, 'bank', 'TXN-1', '2027-01-01'));
+    const row = (await owner((tx) => books.bookRows(tx, 'sales', 1))).find((r) => r.order === b!.order_id)!;
+    expect(row.received).toContain('TXN-1');
+    expect((await owner((tx) => books.bill(tx, b!.number)))!.total).toBe(b!.total);
   });
 });

@@ -1589,3 +1589,13 @@ The owner said to go on to the next item. `/sitemap.xml` lists the home and help
 ## D-055: Accountant file, first version (1 January 2027)
 
 The owner said yes. The reports screen downloads a CSV for one calendar month: payments received, refunds paid and purchases, with stock value and refunds owed as of the download. No customer names, contacts or addresses. Each download is recorded in History. Nepali months, discounts, fees, courier cash and payment methods are not in it yet. The accountant has not confirmed the columns or tax treatment.
+
+## D-056: Owner books and margin rule (2 January 2027)
+
+The owner asked for a place inside the store for the books, with photos. **More > Books** has Sales, Purchases, Costs and Bank. A numbered bill is made when an order is paid and a credit note when a refund is recorded; neither can be changed. The owner records which business account (bank, eSewa or Khalti) received each sale, with its reference. Costs entered here appear in the accountant file. Deleted entries and photos are hidden, not erased.
+
+Payments are still test payments, and bills say they are not tax invoices. The invoice format, PAN and VAT details and record-keeping periods wait for registration and the accountant. Cash on delivery is not built.
+
+Margin: every item must be given a margin when priced. There is no fixed or minimum percentage; the owner sets it by demand and supply. This replaces the 40% minimum mentioned on 1 January.
+
+Business, PAN, VAT, e-commerce listing and ward registrations are under process (owner's statement). The owner will provide the documents for the website.
