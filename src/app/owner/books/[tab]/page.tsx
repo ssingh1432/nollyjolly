@@ -51,8 +51,8 @@ export default async function BookPage({ params, searchParams }: { params: Promi
       {rows.map((r) => (
         <details key={r.id} className={panel}>
           <summary>
-            <b>{r.title}</b> · {r.date}{r.amount !== null && ` · रु ${r.amount.toLocaleString('en-IN')}`}
-            <span className="muted block">{r.detail}</span>
+            <b>{tab === 'sales' ? `${tr(r.label)} ${r.title}` : r.title}</b> · {r.date}{r.amount !== null && ` · रु ${r.amount.toLocaleString('en-IN')}`}
+            <span className="muted block">{tab === 'sales' ? r.detail : [tr(r.label), r.detail].filter(Boolean).join(' · ')}</span>
             {r.files.length === 0 && tab !== 'sales' && <span className="block text-error">{tr('No photo')}</span>}
             {r.order && !r.received && <span className="block text-error">{tr('Not seen in business account')}</span>}
           </summary>
@@ -63,7 +63,7 @@ export default async function BookPage({ params, searchParams }: { params: Promi
                 <li key={id}>
                   <a href={`/owner/books/file/${id}`} target="_blank">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/owner/books/file/${id}?small`} alt={`${tr('Add photo')}: ${r.title}`} className="size-24 rounded-lg object-cover" />
+                    <img src={`/owner/books/file/${id}?small`} alt={`${tr('Photos')}: ${r.title}`} className="size-24 rounded-lg object-cover" />
                   </a>
                   <form action={removeBookPhoto}>
                     <input type="hidden" name="tab" value={tab} /><input type="hidden" name="id" value={id} />

@@ -27,6 +27,7 @@ export default async function HomePage() {
   const tasks = ([
     ['Critical', 'Urgent support cases', urgent, '/owner/support'],
     ['High', 'New orders', data.sales.orders.filter((o) => o.fulfilment === 'unpacked').length, '/owner/orders'],
+    ['High', 'Refunds to send', data.sales.refunds.length + data.sales.orders.filter((o) => o.payment === 'refund_due').length, '/owner/orders'],
     ['High', 'Customer requests', data.sales.requests.length, '/owner/orders'],
     ['Medium', 'Returns to receive', data.sales.returns.length, '/owner/orders'],
     ['High', 'Support cases', data.cases.length - urgent, '/owner/support'],

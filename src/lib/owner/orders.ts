@@ -26,7 +26,10 @@ export async function openOrders(tx: Tx) {
   const requests = await tx<OpenRequest[]>`select r.id, r.request_type as type, r.reason, o.order_number as number,
       o.address_line as "oldAddress", o.district
     from order_change_requests r join orders o on o.id = r.order_id where r.status = 'pending' order by r.created_at`;
-  return { orders: [...orders], requests: [...requests], returns: await openReturns(tx) };
+  // Money owed on cancelled and returned orders, which are no longer in the list above.
+  const refunds = await tx<OwnerOrder[]>`${select(tx)} where o.payment_status = 'refund_due'
+    and o.order_status not in ('confirmed','processing') order by o.placed_at limit 100`;
+  return { orders: [...orders], refunds: [...refunds], requests: [...requests], returns: await openReturns(tx) };
 }
 
 export interface OpenReturn {

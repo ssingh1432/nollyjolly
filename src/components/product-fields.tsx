@@ -1,9 +1,11 @@
 import { Choice, Field } from './owner';
 import { categories } from '@/lib/catalog';
+import { requestLang } from '@/lib/request-lang';
 import { words } from '@/lib/owner/words';
 
 export async function ProductFields({ values = {} }: { values?: Record<string, string | null> }) {
-  const [tr, tree] = await Promise.all([words(), categories('en')]);
+  const { lang } = await requestLang();
+  const [tr, tree] = await Promise.all([words(), categories(lang)]);
   const v = (key: string) => values[key] ?? '';
   return (
     <>

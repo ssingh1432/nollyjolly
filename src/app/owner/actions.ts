@@ -108,27 +108,40 @@ export async function publishArrival(f: FormData) {
   });
 }
 
+/** Returns to the same search and page after a save. */
+const keep = (path: string, f: FormData) => {
+  const kept = new URLSearchParams();
+  for (const [name, field] of [['q', 'back_q'], ['low', 'back_low'], ['page', 'back_page']] as const) {
+    const value = String(f.get(field) ?? '').slice(0, 80);
+    if (value) kept.set(name, value);
+  }
+  return kept.size ? `${path}?${kept}` : path;
+};
+
 export async function proposePrice(f: FormData) {
-  await ownerAction('/owner/prices', async (tx, actor) => {
-    await prices.proposePrice(tx, actor, uuid(f, 'variant'), money(f, 'price'), text(f, 'reason', { min: 3, max: 500 }));
+  await ownerAction(keep('/owner/prices', f), async (tx, actor) => {
+    await prices.priceWithMargin(tx, actor, uuid(f, 'variant'), {
+      cost: f.get('cost') ? money(f, 'cost') : null, margin: String(f.get('margin') ?? ''),
+      price: f.get('price') ? money(f, 'price') : null, reason: text(f, 'reason', { min: 3, max: 500 }),
+    });
   });
 }
 export async function decidePrice(f: FormData) {
-  await ownerAction('/owner/prices', (tx, actor) => prices.decidePrice(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve', f.get('allowLoss') === 'yes'));
+  await ownerAction(keep('/owner/prices', f), (tx, actor) => prices.decidePrice(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve', f.get('allowLoss') === 'yes'));
 }
 
 export async function requestAdjustment(f: FormData) {
-  await ownerAction('/owner/stock', async (tx, actor) => {
+  await ownerAction(keep('/owner/stock', f), async (tx, actor) => {
     await stock.requestAdjustment(tx, actor, uuid(f, 'variant'), oneOf(f, 'kind', stock.KINDS), whole(f, 'quantity'),
       text(f, 'reason', { min: 3, max: 500 }));
   });
 }
 export async function decideAdjustment(f: FormData) {
-  await ownerAction('/owner/stock', (tx, actor) =>
+  await ownerAction(keep('/owner/stock', f), (tx, actor) =>
     stock.decideAdjustment(tx, actor, uuid(f, 'id'), f.get('decision') === 'approve'));
 }
 export async function setThreshold(f: FormData) {
-  await ownerAction('/owner/stock', (tx) => stock.setThreshold(tx, uuid(f, 'variant'), whole(f, 'quantity')));
+  await ownerAction(keep('/owner/stock', f), (tx) => stock.setThreshold(tx, uuid(f, 'variant'), whole(f, 'quantity')));
 }
 
 export async function addSupplier(f: FormData) {
