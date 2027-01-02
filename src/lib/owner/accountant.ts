@@ -1,7 +1,7 @@
 import 'server-only';
 import type { Tx } from './db';
 
-export interface Entry { date: string; type: 'Payment received' | 'Refund paid' | 'Purchase'; reference: string; details: string; amount: number }
+export interface Entry { date: string; type: 'Payment received' | 'Refund paid' | 'Purchase' | 'Other cost'; reference: string; details: string; amount: number }
 
 /** Text typed by people must never run as a spreadsheet formula. */
 const cell = (v: string | number) => {
@@ -50,6 +50,9 @@ async function entries(tx: Tx, month: string) {
         join purchase_order_items i on i.id = r.purchase_order_item_id
         join purchase_orders o on o.id = g.purchase_order_id join suppliers s on s.id = o.supplier_id
       group by g.id, o.po_number, s.legal_name
+      union all
+      select (entry_date::timestamp at time zone 'Asia/Kathmandu'), 'Other cost', kind || coalesce(' ' || nullif(reference, ''), ''), party, -amount
+      from book_entries where removed_at is null and kind <> 'statement'
     )
     select to_char(at at time zone 'Asia/Kathmandu', 'YYYY-MM-DD') as date, type, reference, details, amount::float8 as amount
     from money where to_char(at at time zone 'Asia/Kathmandu', 'YYYY-MM') = ${month}
@@ -81,6 +84,7 @@ export async function accountantFile(tx: Tx, month: string) {
     ['Payments received', total('Payment received')],
     ['Refunds paid', total('Refund paid')],
     ['Purchases', total('Purchase')],
+    ['Other costs (courier, ads, packaging, rent, other)', total('Other cost')],
     ['Refunds still owed today', now!.owed],
     ['Stock value at cost today', now!.stock],
     ['Pieces with no cost today (not in stock value)', String(now!.uncosted)],

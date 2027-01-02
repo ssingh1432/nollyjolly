@@ -18,6 +18,8 @@ Added since step 6 (see D-045 to D-052): security and spam fixes, product photos
 
 **Checks on 1 January 2027:** 74 automated tests pass and the production build succeeds. The owner screens were walked through at phone screen size on a local copy; the five faults found were fixed (PRs #222, #223). These checks do not close the planned test cases in the Phase 16 plan.
 
+**2 January 2027:** owner books added (D-056), in review.
+
 **Nothing is deployed.** No real payment, message sending or customer data exists.
 
 ## Not built

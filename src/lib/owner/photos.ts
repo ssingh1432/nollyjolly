@@ -8,7 +8,7 @@ import { Refused, type Tx } from './db';
  * The content decides the type, never the file name. Every photo is decoded and written again,
  * which drops location and camera data and anything hidden in the file.
  */
-export async function process(input: Buffer) {
+export async function process(input: Buffer, max = 1200) {
   if (!input.length || input.length > MAX_PHOTO_BYTES) throw new Refused('photo_too_big');
   try {
     const open = () => sharp(input, { limitInputPixels: 40_000_000, failOn: 'error' });
@@ -16,7 +16,7 @@ export async function process(input: Buffer) {
     if (!['jpeg', 'png', 'webp'].includes(format ?? '') || Math.min(width, height) < 200) throw new Refused('bad_photo');
     const resize = (size: number) => open().rotate()
       .resize(size, size, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-    return { full: await resize(1200), thumbnail: await resize(480) };
+    return { full: await resize(max), thumbnail: await resize(480) };
   } catch (error) {
     throw error instanceof Refused ? error : new Refused('bad_photo');
   }

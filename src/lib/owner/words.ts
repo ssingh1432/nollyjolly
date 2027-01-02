@@ -3,6 +3,14 @@ import { requestLang } from '../request-lang';
 
 // Nepali wording is a draft and needs owner review. Hindi users see English here (Phase 9: English and Nepali).
 const NE: Record<string, string> = {
+  'Remove photo': 'फोटो हटाउनुहोस्', 'Delete this entry': 'यो विवरण मेटाउनुहोस्',
+  Books: 'हिसाब किताब', 'Bills, receipts, photos and payments': 'बिल, रसिद, फोटो र भुक्तानी',
+  Sales: 'बिक्री', Purchases: 'खरिद', Costs: 'खर्च', Bank: 'बैंक', 'No photo': 'फोटो छैन', 'Add photo': 'फोटो थप्नुहोस्',
+  'Not seen in business account': 'व्यवसायको खातामा पुष्टि भएको छैन', 'Money received into': 'रकम आएको खाता',
+  'Payment reference': 'भुक्तानी सन्दर्भ नम्बर', Date: 'मिति', 'Save payment': 'भुक्तानी सुरक्षित गर्नुहोस्',
+  'Open bill': 'बिल खोल्नुहोस्', 'Add cost': 'खर्च थप्नुहोस्', 'Add statement': 'स्टेटमेन्ट थप्नुहोस्', 'Paid to': 'कसलाई तिरेको',
+  'Amount (Rs)': 'रकम (रु)', Remove: 'हटाउनुहोस्', Type: 'प्रकार', courier: 'कुरियर', ads: 'विज्ञापन', packaging: 'प्याकिङ', rent: 'भाडा', other: 'अन्य खर्च',
+  statement: 'बैंक स्टेटमेन्ट', bank: 'व्यवसाय बैंक खाता', esewa: 'व्यवसाय eSewa', khalti: 'व्यवसाय Khalti',
   too_many: 'किनेभन्दा बढी फिर्ता लिन मिल्दैन, र एउटा सामान एक पटक मात्र साट्न मिल्छ।',
   return_accepted: 'सामान आउन बाँकी',
   return_received: 'सामान प्राप्त भयो',
@@ -62,7 +70,7 @@ const NE: Record<string, string> = {
   packed: 'प्याक भयो', handed_to_courier: 'कुरियरलाई दिइयो', delivered: 'डेलिभर भयो', Products: 'सामान', Prices: 'मूल्य', Stock: 'स्टक', Purchasing: 'खरिद', History: 'इतिहास', 'Sign out': 'बाहिर निस्कनुहोस्',
   Search: 'खोज्नुहोस्', Save: 'सुरक्षित गर्नुहोस्', Add: 'थप्नुहोस्', Approve: 'स्वीकृत', Reject: 'अस्वीकार', Open: 'खोल्नुहोस्',
   'New product': 'नयाँ सामान', 'Name (English)': 'नाम (अंग्रेजी)', 'Name (Nepali)': 'नाम (नेपाली)', 'Name (Hindi)': 'नाम (हिन्दी)',
-  Category: 'वर्ग', Type: 'प्रकार', Colour: 'रङ', 'Short description (English)': 'छोटो विवरण (अंग्रेजी)', Featured: 'विशेष',
+  Category: 'वर्ग', Colour: 'रङ', 'Short description (English)': 'छोटो विवरण (अंग्रेजी)', Featured: 'विशेष',
   Variants: 'भेरियन्ट', 'Variant name': 'भेरियन्टको नाम', 'Not yet priced': 'मूल्य तोकिएको छैन', All: 'सबै',
   draft: 'मस्यौदा', published: 'प्रकाशित', discontinued: 'बन्द गरिएको', withdrawn: 'फिर्ता लिइएको', archived: 'संग्रहित',
   approved: 'स्वीकृत', sent: 'पठाइएको', accepted: 'आपूर्तिकर्ताले स्वीकारेको', received: 'प्राप्त', cancelled: 'रद्द',
@@ -80,7 +88,7 @@ const NE: Record<string, string> = {
   pending_exists: 'यसको एउटा मूल्य प्रस्ताव पहिले नै बाँकी छ।', stock_moved: 'गन्तीपछि स्टक बदलिएको छ। फेरि गन्नुहोस्।',
   not_enough_stock: 'पर्याप्त स्टक छैन।', supplier_unverified: 'पहिले आपूर्तिकर्ता प्रमाणित गर्नुहोस्।',
   import_blocked: 'आयात नियम पुष्टि नभएसम्म विदेशी आदेश स्वीकृत हुँदैन।', empty_order: 'आदेशमा सामान थप्नुहोस्।',
-  Photos: 'तस्बिर', 'Make first': 'पहिलो बनाउनुहोस्', Remove: 'हटाउनुहोस्', 'Add photo': 'तस्बिर थप्नुहोस्', 'What the photo shows': 'तस्बिरमा के छ',
+  Photos: 'तस्बिर', 'Make first': 'पहिलो बनाउनुहोस्', 'What the photo shows': 'तस्बिरमा के छ',
   photo_too_big: 'तस्बिर ८ MB भन्दा सानो हुनुपर्छ।', bad_photo: 'कम्तीमा २०० पिक्सेलको JPG, PNG वा WebP तस्बिर राख्नुहोस्।', too_many_photos: 'एउटा सामानमा ८ वटासम्म तस्बिर।',
   over_received: 'मगाएभन्दा बढी प्राप्ति दर्ता गर्न मिल्दैन।', failed: 'सुरक्षित गर्न सकिएन।',
   'To do': 'गर्नुपर्ने',
@@ -115,7 +123,7 @@ const NE: Record<string, string> = {
   'safety': 'सुरक्षा',
   'account': 'खाता',
   'privacy': 'गोपनीयता',
-  'other': 'अन्य',
+
   'phone': 'फोन',
   'whatsapp': 'WhatsApp',
   'email': 'इमेल',
@@ -212,6 +220,7 @@ const NE: Record<string, string> = {
   'need_answer': 'स्वीकृत गर्न पहिले जवाफ लेख्नुहोस्।',
 };
 const EN: Record<string, string> = {
+  statement: 'bank statement', ads: 'advertising', other: 'other cost', bank: 'Business bank account', esewa: 'Business eSewa', khalti: 'Business Khalti',
   too_many: 'You cannot take back more than was bought, and an item can be exchanged only once.',
   return_accepted: 'waiting for item', return_received: 'item received',
   below_cost: 'A price is below cost. Tick the box if you mean to sell at a loss.',
